@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { GameSearchDialog } from '@/components/game/game-search-dialog';
+import { GameDetailDialog } from '@/components/game/game-detail-dialog';
 import { useUserGames, useLibraryStats } from '@/db/hooks';
 import { deleteGame } from '@/db/operations';
 import { downloadBackupFile } from '@/db/backup';
+import { calculateCriticDelta, getRatingTier } from '@/lib/rating-utils';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -16,7 +18,7 @@ import {
   Flame,
   CheckCircle2,
 } from 'lucide-react';
-import type { GameStatus } from '@/types/game';
+import type { GameStatus, UserGame } from '@/types/game';
 
 const STATUS_LABELS: Record<GameStatus, { label: string; color: string }> = {
   playing: { label: 'En cours', color: 'bg-emerald-950 text-emerald-400 border-emerald-800/40' },
@@ -29,10 +31,17 @@ const STATUS_LABELS: Record<GameStatus, { label: string; color: string }> = {
 
 export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
+  const [selectedGame, setSelectedGame] = useState<UserGame | null>(null);
+  const [detailOpen, setDetailOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<GameStatus | 'all'>('all');
 
   const games = useUserGames(selectedStatus === 'all' ? undefined : selectedStatus);
   const stats = useLibraryStats();
+
+  const handleOpenDetail = (game: UserGame) => {
+    setSelectedGame(game);
+    setDetailOpen(true);
+  };
 
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
@@ -180,68 +189,106 @@ export default function App() {
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-              {games.map((game) => (
-                <div
-                  key={game.id}
-                  className="group relative flex flex-col rounded-2xl border border-neutral-800/70 bg-neutral-900/40 overflow-hidden hover:border-neutral-700/80 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-black/50"
-                >
-                  <div className="relative aspect-[3/4] w-full bg-neutral-900 overflow-hidden">
-                    <img
-                      src={game.coverUrl}
-                      alt={game.title}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                    <div className="absolute top-2 left-2">
-                      <span
-                        className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border backdrop-blur-md ${
-                          STATUS_LABELS[game.status].color
-                        }`}
-                      >
-                        {STATUS_LABELS[game.status].label}
-                      </span>
-                    </div>
+              {games.map((game) => {
+                const playerTier = getRatingTier(game.rating);
+                const deltaInfo = calculateCriticDelta(game.rating, game.criticRating);
 
-                    {game.criticRating !== undefined && (
-                      <div className="absolute top-2 right-2">
+                return (
+                  <div
+                    key={game.id}
+                    onClick={() => handleOpenDetail(game)}
+                    className="group relative flex flex-col rounded-2xl border border-neutral-800/70 bg-neutral-900/40 overflow-hidden hover:border-indigo-500/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 cursor-pointer"
+                  >
+                    <div className="relative aspect-[3/4] w-full bg-neutral-900 overflow-hidden">
+                      <img
+                        src={game.coverUrl}
+                        alt={game.title}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      {/* Badge Statut */}
+                      <div className="absolute top-2 left-2">
                         <span
-                          className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md border backdrop-blur-md ${
-                            game.criticRating >= 75
-                              ? 'bg-emerald-950/90 text-emerald-400 border-emerald-800/60'
-                              : game.criticRating >= 50
-                              ? 'bg-amber-950/90 text-amber-400 border-amber-800/60'
-                              : 'bg-rose-950/90 text-rose-400 border-rose-800/60'
+                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border backdrop-blur-md ${
+                            STATUS_LABELS[game.status].color
                           }`}
                         >
-                          {game.criticRating}
+                          {STATUS_LABELS[game.status].label}
                         </span>
                       </div>
-                    )}
-                  </div>
 
-                  <div className="p-3 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h4 className="font-semibold text-xs sm:text-sm text-neutral-100 line-clamp-1" title={game.title}>
-                        {game.title}
-                      </h4>
-                      <p className="text-[11px] text-neutral-400 mt-0.5">
-                        {game.platform} • {game.releaseYear}
-                      </p>
+                      {/* Badge Candidat GOTY */}
+                      {game.isGotyCandidate && (
+                        <div className="absolute bottom-2 left-2">
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md border backdrop-blur-md bg-amber-950/90 text-amber-300 border-amber-800/60 flex items-center gap-1">
+                            <Trophy className="w-3 h-3 text-amber-400" /> GOTY
+                          </span>
+                        </div>
+                      )}
+
+                      {/* Note Presse IGDB */}
+                      {game.criticRating !== undefined && (
+                        <div className="absolute top-2 right-2">
+                          <span
+                            className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md border backdrop-blur-md ${
+                              game.criticRating >= 75
+                                ? 'bg-emerald-950/90 text-emerald-400 border-emerald-800/60'
+                                : game.criticRating >= 50
+                                ? 'bg-amber-950/90 text-amber-400 border-amber-800/60'
+                                : 'bg-rose-950/90 text-rose-400 border-rose-800/60'
+                            }`}
+                          >
+                            {game.criticRating}
+                          </span>
+                        </div>
+                      )}
                     </div>
 
-                    <div className="mt-3 pt-2 border-t border-neutral-800/60 flex items-center justify-between text-xs text-neutral-400">
-                      <span>{game.rating > 0 ? `${game.rating}/100` : 'Non noté'}</span>
-                      <button
-                        onClick={() => game.id && deleteGame(game.id)}
-                        className="text-neutral-500 hover:text-rose-400 transition-colors p-1"
-                        title="Supprimer de la ludothèque"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                    <div className="p-3 flex-1 flex flex-col justify-between">
+                      <div>
+                        <h4 className="font-semibold text-xs sm:text-sm text-neutral-100 line-clamp-1" title={game.title}>
+                          {game.title}
+                        </h4>
+                        <p className="text-[11px] text-neutral-400 mt-0.5">
+                          {game.platform} • {game.releaseYear}
+                        </p>
+                      </div>
+
+                      <div className="mt-3 pt-2 border-t border-neutral-800/60 flex items-center justify-between text-xs">
+                        <div className="flex items-center gap-1.5">
+                          {game.rating > 0 ? (
+                            <span className={`font-bold ${playerTier.text}`}>
+                              {game.rating}/100
+                            </span>
+                          ) : (
+                            <span className="text-neutral-500 text-[11px]">Non noté</span>
+                          )}
+
+                          {deltaInfo && (
+                            <span
+                              className={`text-[10px] px-1 py-0.5 rounded border font-mono font-bold ${deltaInfo.badgeClass}`}
+                              title={deltaInfo.description}
+                            >
+                              {deltaInfo.formattedDelta}
+                            </span>
+                          )}
+                        </div>
+
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (game.id) deleteGame(game.id);
+                          }}
+                          className="text-neutral-500 hover:text-rose-400 transition-colors p-1"
+                          title="Supprimer de la ludothèque"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </section>
@@ -249,6 +296,16 @@ export default function App() {
 
       {/* Dialogue modal de recherche */}
       <GameSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+
+      {/* Dialogue modal de fiche détaillée et notation */}
+      <GameDetailDialog
+        game={selectedGame}
+        open={detailOpen}
+        onOpenChange={setDetailOpen}
+        onUpdated={() => {
+          // LiveQuery met automatiquement à jour la liste
+        }}
+      />
     </div>
   );
 }
