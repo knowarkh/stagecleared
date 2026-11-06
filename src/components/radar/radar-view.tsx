@@ -25,7 +25,7 @@ interface RadarViewProps {
 export function RadarView({ onOpenGameDetail }: RadarViewProps) {
   const [subTab, setSubTab] = useState<'global' | 'personal'>('global');
   const [days, setDays] = useState<number>(90);
-  const [sortOrder, setSortOrder] = useState<'date' | 'hypes'>('date');
+  const [sortOrder, setSortOrder] = useState<'date' | 'hypes'>('hypes');
   const [platformFilter, setPlatformFilter] = useState<string>('all');
 
   const [globalGames, setGlobalGames] = useState<NormalizedGame[]>([]);
@@ -42,7 +42,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
     if (subTab !== 'global') return;
 
     startTransition(async () => {
-      const res = await getUpcomingIgdbGames({ days, sort: sortOrder, limit: 30 });
+      const res = await getUpcomingIgdbGames({ days, sort: sortOrder, limit: 50 });
       if (res.error) {
         setError(res.error);
         setGlobalGames([]);
@@ -78,10 +78,30 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
     }
   };
 
-  // Filtrage par plateforme côté client
+  // Filtrage intelligent par plateforme côté client
   const filteredGlobalGames = globalGames.filter((g) => {
     if (platformFilter === 'all') return true;
-    return g.platforms.some((p) => p.toLowerCase().includes(platformFilter.toLowerCase()));
+    const filterLower = platformFilter.toLowerCase();
+
+    return g.platforms.some((p) => {
+      const pLower = p.toLowerCase();
+      if (filterLower === 'switch 2') {
+        return pLower.includes('switch 2');
+      }
+      if (filterLower === 'switch') {
+        return pLower.includes('switch') && !pLower.includes('switch 2');
+      }
+      if (filterLower === 'ps5') {
+        return pLower.includes('ps5') || pLower.includes('playstation 5');
+      }
+      if (filterLower === 'xbox') {
+        return pLower.includes('xbox');
+      }
+      if (filterLower === 'pc') {
+        return pLower.includes('pc') || pLower.includes('windows');
+      }
+      return pLower.includes(filterLower);
+    });
   });
 
   // Heure de référence figée pour le rendu pur
@@ -180,17 +200,24 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
       {subTab === 'global' && (
         <div className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-neutral-900 text-xs">
           <span className="text-neutral-500 mr-2">Plateformes :</span>
-          {['all', 'PC', 'PlayStation', 'Switch', 'Xbox'].map((plat) => (
+          {[
+            { id: 'all', label: 'Toutes' },
+            { id: 'PS5', label: 'PlayStation 5' },
+            { id: 'Switch 2', label: 'Nintendo Switch 2' },
+            { id: 'PC', label: 'PC' },
+            { id: 'Xbox', label: 'Xbox' },
+            { id: 'Switch', label: 'Switch 1' },
+          ].map((item) => (
             <button
-              key={plat}
-              onClick={() => setPlatformFilter(plat)}
+              key={item.id}
+              onClick={() => setPlatformFilter(item.id)}
               className={`px-2.5 py-1 rounded-lg border text-xs transition-colors ${
-                platformFilter === plat
-                  ? 'bg-neutral-100 text-neutral-950 font-semibold border-neutral-100'
+                platformFilter === item.id
+                  ? 'bg-neutral-100 text-neutral-950 font-semibold border-neutral-100 shadow-sm'
                   : 'bg-neutral-900/60 border-neutral-800 text-neutral-400 hover:text-neutral-200'
               }`}
             >
-              {plat === 'all' ? 'Toutes' : plat}
+              {item.label}
             </button>
           ))}
         </div>
@@ -270,8 +297,21 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                       </div>
 
                       <div className="mt-3 pt-2 border-t border-neutral-800/60 flex items-center justify-between text-xs">
-                        <span className="text-[11px] text-neutral-500 truncate max-w-[90px]">
-                          {game.platforms[0] || 'Multi'}
+                        <span
+                          className="text-[11px] text-neutral-400 font-medium truncate max-w-[100px]"
+                          title={game.platforms.join(', ')}
+                        >
+                          {game.platforms
+                            .map((p) => {
+                              if (p.includes('Switch 2')) return 'Switch 2';
+                              if (p.includes('PlayStation 5') || p.includes('PS5')) return 'PS5';
+                              if (p.includes('Xbox Series')) return 'Xbox';
+                              if (p.includes('Nintendo Switch')) return 'Switch';
+                              if (p.includes('PC')) return 'PC';
+                              return p;
+                            })
+                            .slice(0, 2)
+                            .join(', ')}
                         </span>
 
                         {localGame ? (

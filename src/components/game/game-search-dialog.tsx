@@ -9,12 +9,35 @@ import {
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Search, Loader2, Plus, Check, AlertCircle, Sparkles } from 'lucide-react';
+import { Search, Loader2, Plus, Check, AlertCircle, Sparkles, Flame } from 'lucide-react';
 import { searchIgdbGames } from '@/services/igdb';
 import { addGame } from '@/db/operations';
 import { useUserGames } from '@/db/hooks';
 import type { NormalizedGame } from '@/types/igdb';
 import type { GameStatus } from '@/types/game';
+
+function getPlatformBadgeStyle(plat: string) {
+  const lower = plat.toLowerCase();
+  if (lower.includes('switch 2')) {
+    return 'bg-rose-950/90 text-rose-300 border-rose-600/70 font-semibold shadow-sm';
+  }
+  if (lower.includes('switch')) {
+    return 'bg-red-950/80 text-red-300 border-red-700/50';
+  }
+  if (lower.includes('playstation 5') || lower.includes('ps5')) {
+    return 'bg-blue-950/90 text-blue-300 border-blue-600/70 font-semibold';
+  }
+  if (lower.includes('playstation') || lower.includes('ps4')) {
+    return 'bg-blue-950/70 text-blue-400 border-blue-800/50';
+  }
+  if (lower.includes('xbox')) {
+    return 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60 font-semibold';
+  }
+  if (lower.includes('pc') || lower.includes('windows')) {
+    return 'bg-neutral-800 text-neutral-300 border-neutral-700';
+  }
+  return 'bg-neutral-900 text-neutral-400 border-neutral-800';
+}
 
 interface GameSearchDialogProps {
   open: boolean;
@@ -57,7 +80,7 @@ export function GameSearchDialog({ open, onOpenChange, onGameAdded }: GameSearch
 
     const timer = setTimeout(() => {
       startTransition(async () => {
-        const res = await searchIgdbGames(trimmed, 12);
+        const res = await searchIgdbGames(trimmed, 25);
         if (res.error) {
           setError(res.error);
           setResults([]);
@@ -173,11 +196,17 @@ export function GameSearchDialog({ open, onOpenChange, onGameAdded }: GameSearch
                   />
                   <div className="flex flex-col justify-between flex-1 min-w-0">
                     <div>
-                      <h4 className="font-medium text-sm text-neutral-100 truncate" title={game.title}>
+                      <h4 className="font-semibold text-sm text-neutral-100 truncate" title={game.title}>
                         {game.title}
                       </h4>
                       <div className="flex items-center gap-2 mt-1 text-xs text-neutral-400">
-                        <span>{game.releaseYear}</span>
+                        <span className="font-medium text-neutral-300">{game.releaseYear}</span>
+                        {game.hypes !== undefined && game.hypes > 0 && (
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md border bg-amber-950/80 text-amber-300 border-amber-800/60 flex items-center gap-1">
+                            <Flame className="w-3 h-3 text-amber-400" />
+                            {game.hypes}
+                          </span>
+                        )}
                         {game.criticRating !== undefined && (
                           <span
                             className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
@@ -192,13 +221,35 @@ export function GameSearchDialog({ open, onOpenChange, onGameAdded }: GameSearch
                           </span>
                         )}
                       </div>
+
+                      {/* Badges Plateformes explicites (Switch 2, PS5, etc.) */}
+                      {game.platforms.length > 0 && (
+                        <div className="flex flex-wrap gap-1 mt-2">
+                          {game.platforms.slice(0, 3).map((plat) => (
+                            <Badge
+                              key={plat}
+                              variant="outline"
+                              className={`text-[10px] px-1.5 py-0 border ${getPlatformBadgeStyle(plat)}`}
+                            >
+                              {plat}
+                            </Badge>
+                          ))}
+                          {game.platforms.length > 3 && (
+                            <span className="text-[10px] text-neutral-500 self-center">
+                              +{game.platforms.length - 3}
+                            </span>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Badges Genres */}
                       {game.genres.length > 0 && (
                         <div className="flex flex-wrap gap-1 mt-1.5">
                           {game.genres.slice(0, 2).map((genre) => (
                             <Badge
                               key={genre}
                               variant="secondary"
-                              className="text-[10px] px-1.5 py-0 bg-neutral-800 text-neutral-400 border-neutral-700"
+                              className="text-[10px] px-1.5 py-0 bg-neutral-900/80 text-neutral-400 border-neutral-800"
                             >
                               {genre}
                             </Badge>

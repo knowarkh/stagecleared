@@ -27,12 +27,19 @@ export function useUserGame(id: number | null | undefined) {
 
 /**
  * Hook réactif pour récupérer les jeux terminés durant une année donnée (pivot du Bilan Wrapped)
+ * Prend en compte les jeux en statut "completed" et "mastered"
  */
 export function useCompletedGamesForYear(year: number) {
   return useLiveQuery(async () => {
     const yearPrefix = `${year}-`;
-    const allGames = await db.games.where('status').equals('completed').toArray();
-    return allGames.filter((g) => g.completedAt && g.completedAt.startsWith(yearPrefix));
+    const allGames = await db.games.toArray();
+    return allGames.filter((g) => {
+      const isDone = g.status === 'completed' || g.status === 'mastered';
+      if (!isDone) return false;
+      if (g.completedAt && g.completedAt.startsWith(yearPrefix)) return true;
+      // Fallback si pas de date précise de complétion mais jeu de l'année
+      return !g.completedAt && g.releaseYear === year;
+    });
   }, [year]);
 }
 

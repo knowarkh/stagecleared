@@ -1,0 +1,77 @@
+# Fiche Tech 05 : Moteur d'Export Visuel HD Côté Client (9:16 & 1:1) sans Serveur 📸🎨
+
+## 🎯 Problématique Métier & Technique
+L'un des vecteurs clés d'acquisition organique de StageCleared (identifié dans le Benchmark Concurrentiel) repose sur la viralité des bilans de fin d'année (**Game Wrapped**) et des grilles de pronostics **The Game Awards**.
+
+Pour que l'utilisateur partage fièrement ses accomplissements sur Instagram, TikTok, Twitter/X ou Discord, le visuel doit être :
+1. **Instantané & sans latence réseau serveur :** Généré en une fraction de seconde directement dans le navigateur.
+2. **Net & haute résolution (Retina) :** Pas de pixel flou ou d'artefact de compression sur écran OLED 120Hz ou 4K.
+3. **Multi-formats natifs :** Ratio vertical **9:16 (Story/Reels)** et ratio carré **1:1 (Post/Feed)**.
+4. **Zéro coût d'infrastructure :** Pas de batterie de serveurs Chromium headless (Puppeteer / Playwright) coûteux et vulnérables aux attaques DDoS ou SSRF.
+
+---
+
+## ⚖️ Analyse des Alternatives & Compromis (Trade-offs)
+
+| Solution | Avantages | Inconvénients | Verdict |
+| :--- | :--- | :--- | :---: |
+| **A. Serveur Headless Chromium (Puppeteer/Playwright)** | Rendu 100% fidèle identique à Chrome de bureau. | Coût élevé (RAM/CPU), latence de plusieurs secondes par rendu, risque de crash sous charge virale, contredit l'invariant Local-First. | ❌ Rejeté |
+| **B. Moteur Canvas impératif pur (`ctx.fillText`, `ctx.drawImage`)** | Contrôle pixel par pixel, très rapide. | Très verbeux, code d'UI difficile à maintenir, pas de flexbox ni de word-wrap natif sans bibliothèque tierce complexe. | ❌ Rejeté |
+| **C. Synthèse DOM-to-Canvas (`html-to-image`)** | Composants React réutilisés directement avec Tailwind CSS, rendu vectoriel Retina (`pixelRatio: 2`), 100% client-side, 0 € de coût serveur. | Nécessite que les images distantes supportent CORS (`Access-Control-Allow-Origin: *`) et que les web fonts soient prêtes. | ✅ **Solution Retenue** |
+
+---
+
+## 🛠️ Implémentation & Architecture Technique
+
+### 1. Prise en charge des En-têtes CORS (Cross-Origin Resource Sharing)
+L'API d'images d'IGDB (`https://images.igdb.com/igdb/image/upload/...`) envoie l'en-tête :
+```http
+Access-Control-Allow-Origin: *
+```
+Cela permet au navigateur d'accéder aux données binaires des pixels sans que le Canvas ne devienne « tainted » (corrompu pour des raisons de sécurité de la politique de même origine).
+
+### 2. Le Pipeline de Capture Haute Définition (`src/lib/export-image.ts`)
+```typescript
+import { toPng } from 'html-to-image';
+
+export async function captureElementToPng(
+  element: HTMLElement,
+  options: { pixelRatio?: number } = {}
+): Promise<string> {
+  const { pixelRatio = 2 } = options;
+
+  // 1. Attente active de la complétude du chargement des polices web
+  if (document.fonts) {
+    await document.fonts.ready;
+  }
+
+  // 2. Synthèse SVG/Canvas vers Data URL PNG
+  return await toPng(element, {
+    pixelRatio,
+    cacheBust: false,
+    filter: (node) => {
+      // Exclusion des contrôles interactifs tagués data-export-ignore
+      if (node instanceof HTMLElement && node.dataset.exportIgnore === 'true') {
+        return false;
+      }
+      return true;
+    },
+  });
+}
+```
+
+### 3. Ratios d'Aspect Adaptatifs
+Grâce aux utilitaires Tailwind CSS :
+- **Story (9:16) :** `aspect-[9/16] w-full max-w-md` (parfait pour Instagram Stories, Snapchat, TikTok).
+- **Post (1:1) :** `aspect-square w-full max-w-xl` (optimisé pour les publications Twitter/X, Threads, Discord).
+
+### 4. Partage Natif & Clipboard API
+L'application propose deux méthodes de récupération :
+1. **Téléchargement direct (`<a>` invisible avec attribut `download`)**
+2. **Copie dans le presse-papier (`navigator.clipboard.write([new ClipboardItem(...)])`)** pour coller immédiatement dans une conversation Discord ou un message sans encombrer le dossier de téléchargements.
+
+---
+
+## 💡 Leçons Apprises & Pièges Évités
+- **Piège du texte flou :** Un canvas rendu à l'échelle CSS 1:1 paraît flou sur un smartphone Retina. Forcer `pixelRatio: 2` (ou 3) garantit une netteté cristalline.
+- **Piège du bouton d'action capturé :** L'attribut `data-export-ignore="true"` combiné au filtre `html-to-image` masque automatiquement les boutons de vote ou de partage du visuel final.

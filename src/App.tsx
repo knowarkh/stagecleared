@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { GameSearchDialog } from '@/components/game/game-search-dialog';
 import { GameDetailDialog } from '@/components/game/game-detail-dialog';
 import { RadarView } from '@/components/radar/radar-view';
+import { TgaView } from '@/components/tga/tga-view';
+import { WrappedView } from '@/components/wrapped/wrapped-view';
 import { useUserGames, useLibraryStats } from '@/db/hooks';
 import { deleteGame } from '@/db/operations';
 import { downloadBackupFile } from '@/db/backup';
@@ -32,7 +34,7 @@ const STATUS_LABELS: Record<GameStatus, { label: string; color: string }> = {
 };
 
 export default function App() {
-  const [activeView, setActiveView] = useState<'library' | 'radar'>('library');
+  const [activeView, setActiveView] = useState<'library' | 'radar' | 'tga' | 'wrapped'>('library');
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedGame, setSelectedGame] = useState<UserGame | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
@@ -77,10 +79,10 @@ export default function App() {
         </div>
 
         {/* Navigation principale par onglets */}
-        <div className="flex items-center gap-1 bg-neutral-900/80 border border-neutral-800 p-1 rounded-xl">
+        <div className="flex items-center gap-1 bg-neutral-900/80 border border-neutral-800 p-1 rounded-xl overflow-x-auto">
           <button
             onClick={() => setActiveView('library')}
-            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 ${
+            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
               activeView === 'library'
                 ? 'bg-neutral-100 text-neutral-950 font-semibold shadow-sm'
                 : 'text-neutral-400 hover:text-neutral-200'
@@ -91,7 +93,7 @@ export default function App() {
           </button>
           <button
             onClick={() => setActiveView('radar')}
-            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 ${
+            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
               activeView === 'radar'
                 ? 'bg-neutral-100 text-neutral-950 font-semibold shadow-sm'
                 : 'text-neutral-400 hover:text-neutral-200'
@@ -99,6 +101,28 @@ export default function App() {
           >
             <Compass className="w-3.5 h-3.5" />
             <span>Radar Sorties</span>
+          </button>
+          <button
+            onClick={() => setActiveView('tga')}
+            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
+              activeView === 'tga'
+                ? 'bg-amber-500 text-neutral-950 font-bold shadow-sm'
+                : 'text-neutral-400 hover:text-amber-300'
+            }`}
+          >
+            <Trophy className="w-3.5 h-3.5 text-amber-400" />
+            <span>TGA 2026</span>
+          </button>
+          <button
+            onClick={() => setActiveView('wrapped')}
+            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
+              activeView === 'wrapped'
+                ? 'bg-indigo-600 text-white font-semibold shadow-sm'
+                : 'text-neutral-400 hover:text-indigo-300'
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+            <span>Game Wrapped</span>
           </button>
         </div>
 
@@ -127,9 +151,15 @@ export default function App() {
 
       {/* Corps principal */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-8">
-        {activeView === 'radar' ? (
+        {activeView === 'radar' && (
           <RadarView onOpenGameDetail={handleOpenDetailByIgdbId} />
-        ) : (
+        )}
+
+        {activeView === 'tga' && <TgaView />}
+
+        {activeView === 'wrapped' && <WrappedView />}
+
+        {activeView === 'library' && (
           <>
             {/* Résumé des statistiques */}
             <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">

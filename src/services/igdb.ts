@@ -9,7 +9,7 @@ export interface SearchResult {
 /**
  * Service client pour interagir avec le proxy sécurisé /api/games
  */
-export async function searchIgdbGames(query: string, limit = 15): Promise<SearchResult> {
+export async function searchIgdbGames(query: string, limit = 25): Promise<SearchResult> {
   const trimmed = query.trim();
   if (!trimmed) {
     return { games: [] };
@@ -63,7 +63,7 @@ export async function getIgdbGameById(id: number): Promise<NormalizedGame | null
 export async function getUpcomingIgdbGames(
   options: { days?: number; sort?: 'date' | 'hypes'; limit?: number } = {}
 ): Promise<SearchResult> {
-  const { days = 90, sort = 'date', limit = 30 } = options;
+  const { days = 90, sort = 'hypes', limit = 50 } = options;
   try {
     const res = await fetch(`/api/games?type=upcoming&days=${days}&sort=${sort}&limit=${limit}`);
     if (!res.ok) {

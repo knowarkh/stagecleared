@@ -28,7 +28,7 @@ Ces fiches détaillent les concepts clés de notre stack, les compromis techniqu
 | **02** | [Proxy Serverless Vercel Edge & Sécurisation Token Twitch/IGDB](./tech/02-proxy-serverless-igdb-twitch.md) | Backend Serverless / Sécurité | ✅ Terminé |
 | **03** | [Système de Notation Centésimale & Calcul du Delta Critique ($\Delta$)](./tech/03-systeme-notation-centesimale-double-jauge.md) | UX / Algorithme | ✅ Terminé |
 | **04** | [Radar de Sorties & Calculateur de Compte à Rebours Hype](./tech/04-radar-sorties-hype-countdown.md) | Intégration API / UX | ✅ Terminé |
-| **05** | Moteur d'Export Visuel HD Canvas (9:16 & 1:1) sans Serveur | Partage Social / Canvas | ⏳ Prévu |
+| **05** | [Moteur d'Export Visuel HD Canvas (9:16 & 1:1) sans Serveur](./tech/05-moteur-export-visuel-canvas-hd.md) | Partage Social / Canvas | ✅ Terminé |
 | **06** | PWA Offline-First, Web App Manifest & Service Worker | PWA & Mobile | ⏳ Prévu |
 | **07** | Sauvegarde Souveraine JSON & Synchro Google Drive Client-Side | Souveraineté & RGPD | ⏳ Prévu |
 

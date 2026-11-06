@@ -85,10 +85,10 @@ export interface TgaPrediction {
   year: number;
 
   /** Identifiant IGDB du jeu pronostiqué comme vainqueur officiel */
-  predictedGameId: number;
+  predictedGameId?: number;
 
   /** Identifiant IGDB du coup de cœur personnel du joueur */
-  favoriteGameId: number;
+  favoriteGameId?: number;
 
   /** Timestamp de dernière modification */
   updatedAt: number;

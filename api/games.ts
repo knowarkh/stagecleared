@@ -77,8 +77,8 @@ export default async function handler(
   const query = parsedUrl.searchParams.get('q') || req.query?.q;
   const gameId = parsedUrl.searchParams.get('id') || req.query?.id;
   const type = parsedUrl.searchParams.get('type') || req.query?.type;
-  const limitParam = parsedUrl.searchParams.get('limit') || req.query?.limit || '15';
-  const limit = Math.min(Math.max(parseInt(limitParam, 10) || 15, 1), 50);
+  const limitParam = parsedUrl.searchParams.get('limit') || req.query?.limit || (type === 'upcoming' ? '50' : '25');
+  const limit = Math.min(Math.max(parseInt(limitParam, 10) || 25, 1), 50);
 
   const clientId = process.env.TWITCH_CLIENT_ID;
   if (!clientId) {
@@ -121,16 +121,18 @@ export default async function handler(
       apicalypseBody = `fields ${baseFields}; where id = ${numericId}; limit 1;`;
     } else if (type === 'upcoming') {
       // 2. Radar de sorties : sorties annoncées sur 30 à 180 jours
+      // Par défaut trié par hype décroissante pour mettre en avant les titres majeurs (GTA 6, etc.)
       const daysParam = parseInt(parsedUrl.searchParams.get('days') || req.query?.days || '90', 10);
       const days = Math.min(Math.max(isNaN(daysParam) ? 90 : daysParam, 7), 180);
-      const sortParam = parsedUrl.searchParams.get('sort') || req.query?.sort;
-      const sortOrder = sortParam === 'hypes' ? 'hypes desc' : 'first_release_date asc';
+      const sortParam = parsedUrl.searchParams.get('sort') || req.query?.sort || 'hypes';
+      const sortOrder = sortParam === 'date' ? 'first_release_date asc' : 'hypes desc';
 
       const nowSec = Math.floor(Date.now() / 1000);
       const targetSec = nowSec + days * 24 * 60 * 60;
 
-      // Filtre les jeux ayant une date de sortie fixée dans la fenêtre demandée
-      apicalypseBody = `fields ${baseFields}; where first_release_date >= ${nowSec} & first_release_date <= ${targetSec}; sort ${sortOrder}; limit ${limit};`;
+      // Filtre version_parent = null pour éviter les doublons de packs/DLCs et cibler les jeux complets
+      const hypesFilter = sortParam === 'hypes' ? ' & hypes != null' : '';
+      apicalypseBody = `fields ${baseFields}; where first_release_date >= ${nowSec} & first_release_date <= ${targetSec} & version_parent = null${hypesFilter}; sort ${sortOrder}; limit ${limit};`;
     } else if (query && query.trim().length > 0) {
       // 3. Recherche textuelle avec échappement de chaîne
       const escapedQuery = query.replace(/"/g, '\\"').trim();

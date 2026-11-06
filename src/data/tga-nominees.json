@@ -1,0 +1,207 @@
+{
+  "year": 2026,
+  "categories": [
+    {
+      "slug": "game-of-the-year",
+      "name": "Game of the Year",
+      "description": "Récompense le jeu offrant la meilleure expérience absolue dans tous les domaines créatifs et techniques.",
+      "nominees": [
+        {
+          "igdbId": 119133,
+          "title": "Elden Ring: Shadow of the Erdtree",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7v21.jpg",
+          "releaseYear": 2024,
+          "winner": true
+        },
+        {
+          "igdbId": 114283,
+          "title": "Final Fantasy VII Rebirth",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7v7k.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 138549,
+          "title": "Black Myth: Wukong",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co83p7.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 250616,
+          "title": "Astro Bot",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8b3r.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 269785,
+          "title": "Metaphor: ReFantazio",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7y98.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 240403,
+          "title": "Balatro",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7o4b.jpg",
+          "releaseYear": 2024
+        }
+      ]
+    },
+    {
+      "slug": "best-game-direction",
+      "name": "Best Game Direction",
+      "description": "Récompense la vision créative exceptionnelle et l'innovation dans la conception et la réalisation du jeu.",
+      "nominees": [
+        {
+          "igdbId": 250616,
+          "title": "Astro Bot",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8b3r.jpg",
+          "releaseYear": 2024,
+          "winner": true
+        },
+        {
+          "igdbId": 240403,
+          "title": "Balatro",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7o4b.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 138549,
+          "title": "Black Myth: Wukong",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co83p7.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 119133,
+          "title": "Elden Ring: Shadow of the Erdtree",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7v21.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 114283,
+          "title": "Final Fantasy VII Rebirth",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7v7k.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 269785,
+          "title": "Metaphor: ReFantazio",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7y98.jpg",
+          "releaseYear": 2024
+        }
+      ]
+    },
+    {
+      "slug": "best-art-direction",
+      "name": "Best Art Direction",
+      "description": "Reconnaissance de l'excellence en matière de conception artistique et d'animation.",
+      "nominees": [
+        {
+          "igdbId": 250616,
+          "title": "Astro Bot",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8b3r.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 138549,
+          "title": "Black Myth: Wukong",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co83p7.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 119133,
+          "title": "Elden Ring: Shadow of the Erdtree",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7v21.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 269785,
+          "title": "Metaphor: ReFantazio",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7y98.jpg",
+          "releaseYear": 2024,
+          "winner": true
+        },
+        {
+          "igdbId": 151665,
+          "title": "Neva",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ksp.jpg",
+          "releaseYear": 2024
+        }
+      ]
+    },
+    {
+      "slug": "best-score-and-music",
+      "name": "Best Score and Music",
+      "description": "Célèbre l'excellence musicale, incluant la composition originale et la bande-son licenciée.",
+      "nominees": [
+        {
+          "igdbId": 250616,
+          "title": "Astro Bot",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8b3r.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 114283,
+          "title": "Final Fantasy VII Rebirth",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7v7k.jpg",
+          "releaseYear": 2024,
+          "winner": true
+        },
+        {
+          "igdbId": 269785,
+          "title": "Metaphor: ReFantazio",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7y98.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 119232,
+          "title": "Silent Hill 2 Remake",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co766z.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 141544,
+          "title": "Stellar Blade",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7qsf.jpg",
+          "releaseYear": 2024
+        }
+      ]
+    },
+    {
+      "slug": "best-indie",
+      "name": "Best Independent Game",
+      "description": "Pour une réalisation créative et technique exceptionnelle issue d'un studio en dehors du système d'édition traditionnel.",
+      "nominees": [
+        {
+          "igdbId": 240403,
+          "title": "Balatro",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7o4b.jpg",
+          "releaseYear": 2024,
+          "winner": true
+        },
+        {
+          "igdbId": 218765,
+          "title": "Animal Well",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co876k.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 267329,
+          "title": "Lorelei and the Laser Eyes",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co83m7.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 151665,
+          "title": "Neva",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ksp.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 260333,
+          "title": "UFO 50",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co89b6.jpg",
+          "releaseYear": 2024
+        }
+      ]
+    }
+  ]
+}
