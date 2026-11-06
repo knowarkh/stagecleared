@@ -1,0 +1,34 @@
+# Documentation Technique & Spécifications StageCleared 📚🎮
+
+Bienvenue dans l'espace documentaire de **StageCleared**, le tracker ludique nouvelle génération (Backlog, Radar de sorties, Bilan Annuel & Pronostics The Game Awards).
+
+Cet espace consigne l'ensemble des spécifications métier, des décisions d'architecture et de la base de connaissances techniques du projet.
+
+---
+
+## 🗂️ 1. Spécifications & Conception Métier
+
+Les documents de cadrage stratégique et fonctionnel sont archivés dans ce dossier :
+
+- 📄 **[Cahier des Charges - StageCleared PWA.pdf](./Cahier%20des%20Charges%20-%20StageCleared%20PWA.pdf)** : Spécifications complètes du produit, architecture Local-First, flux de données, modules Watchlist, Radar, TGA & Wrapped, et schéma Dexie.js.
+- 🎯 **[Spécification - Système de Notation StageCleared.pdf](./Spécification%20-%20Système%20de%20Notation%20StageCleared.pdf)** : Définition du barème centésimal (0 à 100), rendu de la double jauge (Joueur vs Presse IGDB) et formule de l'Indice de Divergence Critique ($\Delta$).
+- 📊 **[Benchmark Concurrentiel et Stratégie d'Acquisition.pdf](./Benchmark%20Concurrentiel%20et%20Stratégie%20d'Acquisition.pdf)** : Analyse comparative des concurrents (Backloggd, Stash, GG, GameTrack), positionnement océan bleu et leviers d'acquisition viraux à 0 € de budget marketing.
+- 🌐 **[Guide Architecture DNS et Comptes Vercel.pdf](./Guide%20Architecture%20DNS%20et%20Comptes%20Vercel.pdf)** : Analyse d'isolation technique des sous-domaines, Same-Origin Policy (SOP), règles de sécurité des cookies et gestion mono-compte Vercel.
+- 🛒 **[Guide Achat Domaine Vercel - stagecleared.com](./Guide%20Achat%20Domaine%20Vercel%20-%20stagecleared.com)** : Fiche décisionnelle pour la réservation du domaine racine sur Vercel Domains et checklist technique post-achat.
+
+---
+
+## 🛠️ 2. Fiches « Culture Tech » & Architecture (`docs/tech/`)
+
+Ces fiches détaillent les concepts clés de notre stack, les compromis techniques (*trade-offs*) et les pièges évités au fur et à mesure du développement incrémental :
+
+| N° | Fiche Technique | Thématique | Statut |
+| :---: | :--- | :--- | :---: |
+| **01** | Architecture Local-First avec Dexie.js (IndexedDB réactif) | Base de données locale | ⏳ Prévu |
+| **02** | Proxy Serverless Vercel Edge & Sécurisation Token Twitch/IGDB | Backend Serverless / Sécurité | ⏳ Prévu |
+| **03** | Système de Notation Centésimale & Calcul du Delta Critique ($\Delta$) | UX / Algorithme | ⏳ Prévu |
+| **04** | Radar de Sorties & Calculateur de Compte à Rebours Hype | Intégration API / UX | ⏳ Prévu |
+| **05** | Moteur d'Export Visuel HD Canvas (9:16 & 1:1) sans Serveur | Partage Social / Canvas | ⏳ Prévu |
+| **06** | PWA Offline-First, Web App Manifest & Service Worker | PWA & Mobile | ⏳ Prévu |
+| **07** | Sauvegarde Souveraine JSON & Synchro Google Drive Client-Side | Souveraineté & RGPD | ⏳ Prévu |
+
