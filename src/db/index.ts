@@ -12,15 +12,15 @@ export class StageClearedDB extends Dexie {
   constructor() {
     super('StageClearedLocalDB');
 
-    // Définition de la version 1 du schéma et indexation rigoureuse
-    // ++id : Clé primaire auto-incrémentée
-    // igdbId : Index unique pour éviter les ajouts en doublon
-    // status, rating, completedAt, platform, releaseDateUnix : Index de filtrage et tri rapide
-    // [status+rating] : Index composé pour accélérer les classements par catégorie
-    // [categorySlug+year] : Clé composite primaire pour les votes TGA
+    // Définition de la version 1 du schéma initial
     this.version(1).stores({
       games: '++id, &igdbId, status, rating, completedAt, platform, releaseDateUnix, isGotyCandidate, [status+rating]',
       predictions: '[categorySlug+year], year',
+    });
+
+    // Version 2 : Ajout de l'index updatedAt pour le tri chronologique instantané
+    this.version(2).stores({
+      games: '++id, &igdbId, status, rating, completedAt, platform, releaseDateUnix, isGotyCandidate, updatedAt, [status+rating]',
     });
   }
 }
@@ -29,4 +29,3 @@ export class StageClearedDB extends Dexie {
  * Singleton de base de données exporté pour toute l'application.
  */
 export const db = new StageClearedDB();
-

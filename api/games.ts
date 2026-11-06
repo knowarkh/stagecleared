@@ -120,10 +120,17 @@ export default async function handler(
       }
       apicalypseBody = `fields ${baseFields}; where id = ${numericId}; limit 1;`;
     } else if (type === 'upcoming') {
-      // 2. Radar de sorties : sorties annoncées sur les 90 prochains jours
+      // 2. Radar de sorties : sorties annoncées sur 30 à 180 jours
+      const daysParam = parseInt(parsedUrl.searchParams.get('days') || req.query?.days || '90', 10);
+      const days = Math.min(Math.max(isNaN(daysParam) ? 90 : daysParam, 7), 180);
+      const sortParam = parsedUrl.searchParams.get('sort') || req.query?.sort;
+      const sortOrder = sortParam === 'hypes' ? 'hypes desc' : 'first_release_date asc';
+
       const nowSec = Math.floor(Date.now() / 1000);
-      const in90DaysSec = nowSec + 90 * 24 * 60 * 60;
-      apicalypseBody = `fields ${baseFields}; where first_release_date >= ${nowSec} & first_release_date <= ${in90DaysSec}; sort first_release_date asc; limit ${limit};`;
+      const targetSec = nowSec + days * 24 * 60 * 60;
+
+      // Filtre les jeux ayant une date de sortie fixée dans la fenêtre demandée
+      apicalypseBody = `fields ${baseFields}; where first_release_date >= ${nowSec} & first_release_date <= ${targetSec}; sort ${sortOrder}; limit ${limit};`;
     } else if (query && query.trim().length > 0) {
       // 3. Recherche textuelle avec échappement de chaîne
       const escapedQuery = query.replace(/"/g, '\\"').trim();

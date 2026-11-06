@@ -58,11 +58,14 @@ export async function getIgdbGameById(id: number): Promise<NormalizedGame | null
 }
 
 /**
- * Récupère le flux des sorties annoncées sur les 90 prochains jours (Radar de sorties)
+ * Récupère le flux des sorties annoncées (Radar de sorties)
  */
-export async function getUpcomingIgdbGames(limit = 30): Promise<SearchResult> {
+export async function getUpcomingIgdbGames(
+  options: { days?: number; sort?: 'date' | 'hypes'; limit?: number } = {}
+): Promise<SearchResult> {
+  const { days = 90, sort = 'date', limit = 30 } = options;
   try {
-    const res = await fetch(`/api/games?type=upcoming&limit=${limit}`);
+    const res = await fetch(`/api/games?type=upcoming&days=${days}&sort=${sort}&limit=${limit}`);
     if (!res.ok) {
       const errorData = (await res.json().catch(() => ({}))) as { error?: string };
       return {

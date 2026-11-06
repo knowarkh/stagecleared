@@ -8,7 +8,8 @@ import type { GameStatus } from '@/types/game';
 export function useUserGames(statusFilter?: GameStatus) {
   return useLiveQuery(async () => {
     if (statusFilter) {
-      return await db.games.where('status').equals(statusFilter).reverse().sortBy('updatedAt');
+      const items = await db.games.where('status').equals(statusFilter).toArray();
+      return items.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
     }
     return await db.games.orderBy('updatedAt').reverse().toArray();
   }, [statusFilter]);
