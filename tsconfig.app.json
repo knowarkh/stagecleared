@@ -13,7 +13,6 @@
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
     /* Alias de chemin pour shadcn/ui */
-    "baseUrl": ".",
     "paths": {
       "@/*": [
         "./src/*"
