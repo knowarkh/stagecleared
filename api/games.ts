@@ -1,0 +1,170 @@
+import type { IncomingMessage, ServerResponse } from 'http';
+
+interface TwitchTokenCache {
+  accessToken: string;
+  expiresAt: number;
+}
+
+let cachedTwitchToken: TwitchTokenCache | null = null;
+
+/**
+ * Récupère ou réutilise un token d'accès Twitch OAuth2 valide
+ * Met en cache le token en mémoire avec 60 secondes de marge de sécurité (pattern LootBase)
+ */
+async function getTwitchAccessToken(): Promise<string | null> {
+  const clientId = process.env.TWITCH_CLIENT_ID;
+  const clientSecret = process.env.TWITCH_CLIENT_SECRET;
+
+  if (!clientId || !clientSecret) {
+    return null;
+  }
+
+  const now = Date.now();
+  if (cachedTwitchToken && cachedTwitchToken.expiresAt > now + 60000) {
+    return cachedTwitchToken.accessToken;
+  }
+
+  try {
+    const url = `https://id.twitch.tv/oauth2/token?client_id=${encodeURIComponent(
+      clientId
+    )}&client_secret=${encodeURIComponent(clientSecret)}&grant_type=client_credentials`;
+
+    const res = await fetch(url, { method: 'POST' });
+    if (!res.ok) {
+      console.error('[IGDB Proxy] Échec obtention token Twitch:', res.status, res.statusText);
+      return null;
+    }
+
+    const data = (await res.json()) as { access_token: string; expires_in: number };
+    cachedTwitchToken = {
+      accessToken: data.access_token,
+      expiresAt: now + data.expires_in * 1000,
+    };
+    return cachedTwitchToken.accessToken;
+  } catch (err) {
+    console.error('[IGDB Proxy] Erreur réseau Twitch OAuth:', err);
+    return null;
+  }
+}
+
+/**
+ * Handler HTTP principal Vercel Serverless / Middleware Vite
+ */
+export default async function handler(
+  req: IncomingMessage & { query?: Record<string, string> },
+  res: ServerResponse
+) {
+  // En-têtes CORS et Cache
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') {
+    res.statusCode = 204;
+    res.end();
+    return;
+  }
+
+  if (req.method !== 'GET') {
+    res.statusCode = 405;
+    res.setHeader('Content-Type', 'application/json');
+    res.end(JSON.stringify({ error: 'Méthode non autorisée. Seul GET est accepté.' }));
+    return;
+  }
+
+  // Extraction des paramètres de recherche depuis l'URL
+  const parsedUrl = new URL(req.url || '', 'http://localhost');
+  const query = parsedUrl.searchParams.get('q') || req.query?.q;
+  const gameId = parsedUrl.searchParams.get('id') || req.query?.id;
+  const type = parsedUrl.searchParams.get('type') || req.query?.type;
+  const limitParam = parsedUrl.searchParams.get('limit') || req.query?.limit || '15';
+  const limit = Math.min(Math.max(parseInt(limitParam, 10) || 15, 1), 50);
+
+  const clientId = process.env.TWITCH_CLIENT_ID;
+  if (!clientId) {
+    res.statusCode = 500;
+    res.setHeader('Content-Type', 'application/json');
+    res.end(
+      JSON.stringify({
+        error: 'Configuration serveur manquante : TWITCH_CLIENT_ID non défini.',
+      })
+    );
+    return;
+  }
+
+  const token = await getTwitchAccessToken();
+  if (!token) {
+    res.statusCode = 502;
+    res.setHeader('Content-Type', 'application/json');
+    res.end(
+      JSON.stringify({
+        error: "Impossible d'obtenir un jeton d'authentification Twitch valide.",
+      })
+    );
+    return;
+  }
+
+  try {
+    let apicalypseBody = '';
+    const baseFields =
+      'id, name, cover.image_id, cover.url, first_release_date, total_rating, total_rating_count, hypes, genres.name, platforms.name, franchises.name, summary';
+
+    if (gameId) {
+      // 1. Recherche par identifiant unique IGDB
+      const numericId = parseInt(gameId, 10);
+      if (isNaN(numericId)) {
+        res.statusCode = 400;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ error: "L'identifiant du jeu doit être un entier." }));
+        return;
+      }
+      apicalypseBody = `fields ${baseFields}; where id = ${numericId}; limit 1;`;
+    } else if (type === 'upcoming') {
+      // 2. Radar de sorties : sorties annoncées sur les 90 prochains jours
+      const nowSec = Math.floor(Date.now() / 1000);
+      const in90DaysSec = nowSec + 90 * 24 * 60 * 60;
+      apicalypseBody = `fields ${baseFields}; where first_release_date >= ${nowSec} & first_release_date <= ${in90DaysSec}; sort first_release_date asc; limit ${limit};`;
+    } else if (query && query.trim().length > 0) {
+      // 3. Recherche textuelle avec échappement de chaîne
+      const escapedQuery = query.replace(/"/g, '\\"').trim();
+      apicalypseBody = `fields ${baseFields}; search "${escapedQuery}"; limit ${limit};`;
+    } else {
+      res.statusCode = 400;
+      res.setHeader('Content-Type', 'application/json');
+      res.end(JSON.stringify({ error: 'Paramètre manquant : q, id ou type=upcoming est requis.' }));
+      return;
+    }
+
+    const igdbRes = await fetch('https://api.igdb.com/v4/games', {
+      method: 'POST',
+      headers: {
+        'Client-ID': clientId,
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/json',
+      },
+      body: apicalypseBody,
+    });
+
+    if (!igdbRes.ok) {
+      const errText = await igdbRes.text();
+      console.error('[IGDB Proxy] Erreur IGDB API:', igdbRes.status, errText);
+      res.statusCode = igdbRes.status;
+      res.setHeader('Content-Type', 'application/json');
+      res.end(JSON.stringify({ error: `Erreur retournée par IGDB : ${igdbRes.statusText}` }));
+      return;
+    }
+
+    const games = await igdbRes.json();
+
+    // Cache HTTP Edge / Browser : 1h de cache, 2h de tolérance stale
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=7200');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.statusCode = 200;
+    res.end(JSON.stringify(games));
+  } catch (err) {
+    console.error('[IGDB Proxy] Erreur inattendue:', err);
+    res.statusCode = 500;
+    res.setHeader('Content-Type', 'application/json');
+    res.end(JSON.stringify({ error: 'Erreur interne lors de la communication avec IGDB.' }));
+  }
+}

@@ -25,7 +25,7 @@ Ces fiches détaillent les concepts clés de notre stack, les compromis techniqu
 | N° | Fiche Technique | Thématique | Statut |
 | :---: | :--- | :--- | :---: |
 | **01** | [Architecture Local-First avec Dexie.js (IndexedDB réactif)](./tech/01-architecture-local-first-dexie.md) | Base de données locale | ✅ Terminé |
-| **02** | Proxy Serverless Vercel Edge & Sécurisation Token Twitch/IGDB | Backend Serverless / Sécurité | ⏳ Prévu |
+| **02** | [Proxy Serverless Vercel Edge & Sécurisation Token Twitch/IGDB](./tech/02-proxy-serverless-igdb-twitch.md) | Backend Serverless / Sécurité | ✅ Terminé |
 | **03** | Système de Notation Centésimale & Calcul du Delta Critique ($\Delta$) | UX / Algorithme | ⏳ Prévu |
 | **04** | Radar de Sorties & Calculateur de Compte à Rebours Hype | Intégration API / UX | ⏳ Prévu |
 | **05** | Moteur d'Export Visuel HD Canvas (9:16 & 1:1) sans Serveur | Partage Social / Canvas | ⏳ Prévu |
