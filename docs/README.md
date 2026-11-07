@@ -31,4 +31,5 @@ Ces fiches détaillent les concepts clés de notre stack, les compromis techniqu
 | **05** | [Moteur d'Export Visuel HD Canvas (9:16 & 1:1) sans Serveur](./tech/05-moteur-export-visuel-canvas-hd.md) | Partage Social / Canvas | ✅ Terminé |
 | **06** | PWA Offline-First, Web App Manifest & Service Worker | PWA & Mobile | ⏳ Prévu |
 | **07** | Sauvegarde Souveraine JSON & Synchro Google Drive Client-Side | Souveraineté & RGPD | ⏳ Prévu |
+| **08** | [Gouvernance des Dépendances & DevSecOps avec Dependabot](./tech/08-gouvernance-dependances-dependabot-devsecops.md) | Sécurité & CI/CD | ✅ Terminé |
 

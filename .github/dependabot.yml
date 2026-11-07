@@ -1,0 +1,68 @@
+# Configuration Dependabot pour StageCleared
+# Documentation : https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  # 1. Gestion des dépendances npm
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Paris"
+    open-pull-requests-limit: 5
+
+    # Respect des conventions de commit du projet (Conventional Commits)
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+
+    # Regroupement des PRs pour éviter la fatigue d'alerte (1 seule PR par groupe)
+    groups:
+      dev-dependencies:
+        patterns:
+          - "@types/*"
+          - "@eslint/*"
+          - "eslint*"
+          - "typescript*"
+          - "vite*"
+          - "postcss"
+          - "tailwindcss"
+          - "autoprefixer"
+        update-types:
+          - "minor"
+          - "patch"
+
+      runtime-dependencies:
+        patterns:
+          - "react*"
+          - "dexie*"
+          - "lucide-react"
+          - "@base-ui/*"
+          - "html-to-image"
+          - "class-variance-authority"
+        update-types:
+          - "minor"
+          - "patch"
+
+    # Ne pas ouvrir automatiquement de PR pour les sauts de versions majeures
+    # (ex: React 20, Dexie 5, Tailwind v4) nécessitant un audit d'architecture manuel
+    ignore:
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "dexie"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]
+
+  # 2. Gestion des workflows GitHub Actions (dès qu'une CI sera mise en place)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "ci(actions)"
+      include: "scope"
