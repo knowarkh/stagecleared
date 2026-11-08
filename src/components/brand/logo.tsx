@@ -77,15 +77,10 @@ export function StageClearedLogo({
         </div>
       </div>
 
-      {/* Titre et sous-titre officiels */}
-      <div className="flex flex-col">
-        <span className="font-extrabold tracking-tight text-base sm:text-lg text-white transition-colors duration-200 group-hover:text-neutral-100">
-          StageCleared
-        </span>
-        <p className="text-[11px] text-neutral-400 hidden sm:block tracking-tight">
-          Tracker ludique & Bilan Annuel
-        </p>
-      </div>
+      {/* Titre officiel */}
+      <span className="font-extrabold tracking-tight text-base sm:text-lg text-white transition-colors duration-200 group-hover:text-neutral-100">
+        StageCleared
+      </span>
     </div>
   );
 }
