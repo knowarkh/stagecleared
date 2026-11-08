@@ -2,6 +2,7 @@ export interface StageClearedLogoProps {
   size?: 'sm' | 'md' | 'lg';
   animated?: boolean;
   className?: string;
+  onClick?: () => void;
 }
 
 /**
@@ -41,6 +42,7 @@ export function StageClearedLogo({
   size = 'md',
   animated = true,
   className = '',
+  onClick,
 }: StageClearedLogoProps) {
   const sizeClasses = {
     sm: 'w-8 h-8',
@@ -55,7 +57,10 @@ export function StageClearedLogo({
   }[size];
 
   return (
-    <div className={`group flex items-center gap-3 select-none cursor-pointer ${className}`}>
+    <div
+      onClick={onClick}
+      className={`group flex items-center gap-3 select-none cursor-pointer ${className}`}
+    >
       {/* Médaillon circulaire avec fond couleur Primary dynamique */}
       <div
         style={{ background: 'var(--brand-gradient)' }}

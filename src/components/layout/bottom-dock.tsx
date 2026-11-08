@@ -1,7 +1,7 @@
 import { Gamepad2, Compass, Trophy, Sparkles } from 'lucide-react';
 import { haptics } from '@/lib/haptics';
 
-export type ActiveView = 'library' | 'radar' | 'tga' | 'wrapped';
+export type ActiveView = 'library' | 'radar' | 'tga' | 'wrapped' | 'settings';
 
 interface BottomDockProps {
   activeView: ActiveView;

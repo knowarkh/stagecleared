@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { GameSearchDialog } from '@/components/game/game-search-dialog';
 import { GameDetailDialog } from '@/components/game/game-detail-dialog';
-import { SettingsDialog } from '@/components/settings/settings-dialog';
+import { SettingsView } from '@/components/settings/settings-view';
 import { JoystickThemeSwitch } from '@/components/ui/joystick-theme-switch';
 import { BottomDock, type ActiveView } from '@/components/layout/bottom-dock';
 import { StageClearedLogo } from '@/components/brand/logo';
@@ -50,7 +50,6 @@ function getCardPlatformBadge(platform: string) {
 export default function App() {
   const [activeView, setActiveView] = useState<ActiveView>('library');
   const [searchOpen, setSearchOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [selectedGame, setSelectedGame] = useState<UserGame | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<GameStatus | 'all'>('all');
@@ -107,7 +106,14 @@ export default function App() {
       {/* Barre de navigation supérieure */}
       <header className="sticky top-0 z-30 backdrop-blur-md bg-background/85 border-b border-border px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 transition-colors">
         {/* Logo & Titre */}
-        <StageClearedLogo animated className="shrink-0" />
+        <StageClearedLogo
+          animated
+          className="shrink-0"
+          onClick={() => {
+            haptics.selection();
+            setActiveView('library');
+          }}
+        />
 
         {/* Navigation Desktop par onglets (masquée sur smartphone car Dock bas) */}
         <div className="hidden md:flex items-center gap-1 bg-muted/80 border border-border p-1 rounded-xl">
@@ -179,13 +185,17 @@ export default function App() {
             size="sm"
             onClick={() => {
               haptics.selection();
-              setSettingsOpen(true);
+              setActiveView(activeView === 'settings' ? 'library' : 'settings');
             }}
-            variant="outline"
-            className="h-9 px-2.5 sm:px-3 border-border bg-card/70 hover:bg-muted text-foreground flex items-center gap-1.5 text-xs rounded-xl shrink-0 transition-colors shadow-sm"
+            variant={activeView === 'settings' ? 'default' : 'outline'}
+            className={`h-9 px-2.5 sm:px-3 flex items-center gap-1.5 text-xs rounded-xl shrink-0 transition-colors shadow-sm ${
+              activeView === 'settings'
+                ? 'bg-foreground text-background font-semibold border-foreground shadow-sm'
+                : 'border-border bg-card hover:bg-muted text-foreground'
+            }`}
             title="Paramètres de l'application"
           >
-            <Settings className="w-4 h-4 text-brand" />
+            <Settings className={`w-4 h-4 ${activeView === 'settings' ? 'text-background' : 'text-brand'}`} />
             <span className="hidden sm:inline">Paramètres</span>
           </Button>
 
@@ -211,6 +221,10 @@ export default function App() {
 
       {/* Corps principal : pb-28 pour éviter que le BottomDock ne masque du contenu sur mobile */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-8 pb-28 md:pb-12">
+        {activeView === 'settings' && (
+          <SettingsView onBackToLibrary={() => setActiveView('library')} />
+        )}
+
         {activeView === 'radar' && (
           <RadarView onOpenGameDetail={handleOpenDetailByIgdbId} />
         )}
@@ -449,9 +463,6 @@ export default function App() {
 
       {/* Dialogue modal de recherche IGDB */}
       <GameSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
-
-      {/* Dialogue modal des paramètres et personnalisation */}
-      <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
 
       {/* Dialogue modal de fiche détaillée et notation */}
       <GameDetailDialog
