@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { GameSearchDialog } from '@/components/game/game-search-dialog';
 import { GameDetailDialog } from '@/components/game/game-detail-dialog';
-import { DataManagementDialog } from '@/components/backup/data-management-dialog';
+import { SettingsDialog } from '@/components/settings/settings-dialog';
+import { JoystickThemeSwitch } from '@/components/ui/joystick-theme-switch';
 import { BottomDock, type ActiveView } from '@/components/layout/bottom-dock';
 import { StageClearedLogo } from '@/components/brand/logo';
 import { RadarView } from '@/components/radar/radar-view';
@@ -15,7 +16,7 @@ import { Button } from '@/components/ui/button';
 import {
   Gamepad2,
   Search,
-  HardDrive,
+  Sliders,
   Trash2,
   Clock,
   Sparkles,
@@ -49,7 +50,7 @@ function getCardPlatformBadge(platform: string) {
 export default function App() {
   const [activeView, setActiveView] = useState<ActiveView>('library');
   const [searchOpen, setSearchOpen] = useState(false);
-  const [dataOpen, setDataOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [selectedGame, setSelectedGame] = useState<UserGame | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<GameStatus | 'all'>('all');
@@ -102,14 +103,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-brand selection:text-white transition-colors duration-200">
       {/* Barre de navigation supérieure */}
-      <header className="sticky top-0 z-30 backdrop-blur-md bg-neutral-950/80 border-b border-neutral-800/80 px-4 sm:px-8 py-3 flex items-center justify-between">
+      <header className="sticky top-0 z-30 backdrop-blur-md bg-background/80 border-b border-border px-4 sm:px-8 py-3 flex items-center justify-between transition-colors">
         {/* Logo & Titre */}
         <StageClearedLogo animated />
 
         {/* Navigation Desktop par onglets (masquée sur smartphone car Dock bas) */}
-        <div className="hidden md:flex items-center gap-1 bg-neutral-900/80 border border-neutral-800 p-1 rounded-xl">
+        <div className="hidden md:flex items-center gap-1 bg-muted/80 border border-border p-1 rounded-xl">
           <button
             onClick={() => {
               haptics.selection();
@@ -117,8 +118,8 @@ export default function App() {
             }}
             className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
               activeView === 'library'
-                ? 'bg-neutral-100 text-neutral-950 font-semibold shadow-sm'
-                : 'text-neutral-400 hover:text-neutral-200'
+                ? 'bg-card text-foreground font-semibold shadow-sm'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             <Gamepad2 className="w-3.5 h-3.5" />
@@ -131,8 +132,8 @@ export default function App() {
             }}
             className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
               activeView === 'radar'
-                ? 'bg-neutral-100 text-neutral-950 font-semibold shadow-sm'
-                : 'text-neutral-400 hover:text-neutral-200'
+                ? 'bg-card text-foreground font-semibold shadow-sm'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             <Compass className="w-3.5 h-3.5" />
@@ -146,10 +147,10 @@ export default function App() {
             className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
               activeView === 'tga'
                 ? 'bg-amber-500 text-neutral-950 font-bold shadow-sm'
-                : 'text-neutral-400 hover:text-amber-300'
+                : 'text-muted-foreground hover:text-amber-500'
             }`}
           >
-            <Trophy className="w-3.5 h-3.5 text-amber-400" />
+            <Trophy className="w-3.5 h-3.5 text-amber-500" />
             <span>TGA 2026</span>
           </button>
           <button
@@ -159,42 +160,47 @@ export default function App() {
             }}
             className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
               activeView === 'wrapped'
-                ? 'bg-indigo-600 text-white font-semibold shadow-sm'
-                : 'text-neutral-400 hover:text-indigo-300'
+                ? 'bg-brand text-white font-semibold shadow-sm'
+                : 'text-muted-foreground hover:text-brand'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+            <Sparkles className="w-3.5 h-3.5 text-brand" />
             <span>Game Wrapped</span>
           </button>
         </div>
 
-        {/* Actions droite : Données & Recherche */}
+        {/* Actions droite : Thème Joystick, Paramètres & Recherche */}
         <div className="flex items-center gap-2">
+          {/* Joystick Switch Thème */}
+          <JoystickThemeSwitch size="md" />
+
+          {/* Bouton Paramètres */}
           <Button
             size="sm"
             onClick={() => {
               haptics.selection();
-              setDataOpen(true);
+              setSettingsOpen(true);
             }}
             variant="outline"
-            className="h-9 border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 text-neutral-300 hover:text-white flex items-center gap-1.5 text-xs rounded-xl"
-            title="Gestion des données et sauvegardes JSON"
+            className="h-9 border-border bg-card/60 hover:bg-muted text-foreground flex items-center gap-1.5 text-xs rounded-xl transition-colors"
+            title="Paramètres de l'application"
           >
-            <HardDrive className="w-3.5 h-3.5 text-indigo-400" />
-            <span className="hidden sm:inline">Données</span>
+            <Sliders className="w-3.5 h-3.5 text-brand" />
+            <span className="hidden sm:inline">Paramètres</span>
           </Button>
 
+          {/* Bouton Recherche */}
           <Button
             size="sm"
             onClick={() => {
               haptics.selection();
               setSearchOpen(true);
             }}
-            className="h-9 bg-indigo-600 hover:bg-indigo-500 text-white font-medium flex items-center gap-2 text-xs rounded-xl shadow-md shadow-indigo-600/25"
+            className="h-9 bg-brand hover:brightness-110 text-white font-medium flex items-center gap-2 text-xs rounded-xl shadow-md shadow-brand/25 transition-all"
           >
             <Search className="w-3.5 h-3.5" />
             <span>Rechercher</span>
-            <kbd className="hidden lg:inline-flex items-center text-[10px] bg-indigo-700/60 border border-indigo-400/30 px-1 rounded font-mono text-indigo-200">
+            <kbd className="hidden lg:inline-flex items-center text-[10px] bg-black/20 border border-white/20 px-1 rounded font-mono text-white/90">
               ⌘K
             </kbd>
           </Button>
@@ -440,8 +446,8 @@ export default function App() {
       {/* Dialogue modal de recherche IGDB */}
       <GameSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
 
-      {/* Dialogue modal de gestion des données et sauvegardes */}
-      <DataManagementDialog open={dataOpen} onOpenChange={setDataOpen} />
+      {/* Dialogue modal des paramètres et personnalisation */}
+      <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
 
       {/* Dialogue modal de fiche détaillée et notation */}
       <GameDetailDialog

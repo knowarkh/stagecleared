@@ -41,6 +41,9 @@ export default {
           DEFAULT: "var(--card)",
           foreground: "var(--card-foreground)",
         },
+        brand: {
+          DEFAULT: "rgb(var(--brand-primary) / <alpha-value>)",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

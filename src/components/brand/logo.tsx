@@ -56,11 +56,12 @@ export function StageClearedLogo({
 
   return (
     <div className={`group flex items-center gap-3 select-none cursor-pointer ${className}`}>
-      {/* Médaillon circulaire avec fond couleur Primary (dégradé indigo/violet signature) */}
+      {/* Médaillon circulaire avec fond couleur Primary dynamique */}
       <div
-        className={`relative ${sizeClasses} rounded-full bg-gradient-to-br from-indigo-500 via-indigo-600 to-purple-600 border border-indigo-400/40 flex items-center justify-center shrink-0 shadow-lg shadow-indigo-600/30 transition-all duration-300 ${
+        style={{ background: 'var(--brand-gradient)' }}
+        className={`relative ${sizeClasses} rounded-full border border-white/20 flex items-center justify-center shrink-0 shadow-lg shadow-black/40 transition-all duration-300 ${
           animated
-            ? 'group-hover:scale-110 group-hover:border-indigo-300/60 group-hover:rotate-[-6deg] group-hover:shadow-[0_0_24px_rgba(99,102,241,0.55)] active:scale-95'
+            ? 'group-hover:scale-110 group-hover:border-white/50 group-hover:rotate-[-6deg] group-hover:shadow-[0_0_24px_rgba(255,255,255,0.35)] active:scale-95'
             : ''
         }`}
       >
