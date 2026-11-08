@@ -3,6 +3,7 @@ import { GameSearchDialog } from '@/components/game/game-search-dialog';
 import { GameDetailDialog } from '@/components/game/game-detail-dialog';
 import { DataManagementDialog } from '@/components/backup/data-management-dialog';
 import { BottomDock, type ActiveView } from '@/components/layout/bottom-dock';
+import { StageClearedLogo } from '@/components/brand/logo';
 import { RadarView } from '@/components/radar/radar-view';
 import { TgaView } from '@/components/tga/tga-view';
 import { WrappedView } from '@/components/wrapped/wrapped-view';
@@ -11,7 +12,6 @@ import { deleteGame } from '@/db/operations';
 import { calculateCriticDelta, getRatingTier } from '@/lib/rating-utils';
 import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import {
   Gamepad2,
   Search,
@@ -106,25 +106,7 @@ export default function App() {
       {/* Barre de navigation supérieure */}
       <header className="sticky top-0 z-30 backdrop-blur-md bg-neutral-950/80 border-b border-neutral-800/80 px-4 sm:px-8 py-3 flex items-center justify-between">
         {/* Logo & Titre */}
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
-            <Gamepad2 className="w-5 h-5 text-white" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-bold tracking-tight text-base sm:text-lg">StageCleared</span>
-              <Badge
-                variant="outline"
-                className="text-[10px] px-1.5 py-0 border-indigo-800/60 bg-indigo-950/40 text-indigo-300 font-mono"
-              >
-                Local-First
-              </Badge>
-            </div>
-            <p className="text-[11px] text-neutral-400 hidden sm:block">
-              Tracker ludique & Bilan Annuel
-            </p>
-          </div>
-        </div>
+        <StageClearedLogo variant="gamepad-contour" animated interactive />
 
         {/* Navigation Desktop par onglets (masquée sur smartphone car Dock bas) */}
         <div className="hidden md:flex items-center gap-1 bg-neutral-900/80 border border-neutral-800 p-1 rounded-xl">
