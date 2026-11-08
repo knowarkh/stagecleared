@@ -45,26 +45,26 @@ export function GameRatingGauge({
 
   return (
     <div
-      className={`rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-5 flex flex-col gap-4 ${className}`}
+      className={`rounded-2xl border border-border bg-card p-4 sm:p-5 flex flex-col gap-4 shadow-sm ${className}`}
     >
       {/* En-tête : Les deux scores côte à côte */}
-      <div className="grid grid-cols-2 gap-4 divide-x divide-neutral-800/80">
+      <div className="grid grid-cols-2 gap-4 divide-x divide-border">
         {/* Mon Avis */}
         <div className="flex flex-col">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Mon Avis
           </span>
           <div className="flex items-baseline gap-1 mt-1">
             <span
               className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${
-                playerRating > 0 ? playerTier.text : 'text-neutral-500'
+                playerRating > 0 ? playerTier.text : 'text-muted-foreground'
               }`}
             >
               {playerRating > 0 ? playerRating : '—'}
             </span>
-            <span className="text-xs text-neutral-500 font-medium">/100</span>
+            <span className="text-xs text-muted-foreground font-medium">/100</span>
           </div>
-          <span className="text-[10px] text-neutral-400 mt-0.5 truncate">
+          <span className="text-[10px] text-muted-foreground mt-0.5 truncate">
             {playerRating > 0 ? playerTier.label : 'Non noté'}
           </span>
         </div>
@@ -72,11 +72,11 @@ export function GameRatingGauge({
         {/* Presse Internationale (IGDB) */}
         <div className="flex flex-col pl-4">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               Presse IGDB
             </span>
             {criticRatingCount !== undefined && criticRatingCount > 0 && (
-              <span className="text-[10px] text-neutral-500 font-medium hidden sm:inline">
+              <span className="text-[10px] text-muted-foreground font-medium hidden sm:inline">
                 ({criticRatingCount} tests)
               </span>
             )}
@@ -84,14 +84,14 @@ export function GameRatingGauge({
           <div className="flex items-baseline gap-1 mt-1">
             <span
               className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${
-                criticTier ? criticTier.text : 'text-neutral-500'
+                criticTier ? criticTier.text : 'text-muted-foreground'
               }`}
             >
               {criticRating !== undefined ? criticRating : '—'}
             </span>
-            <span className="text-xs text-neutral-500 font-medium">/100</span>
+            <span className="text-xs text-muted-foreground font-medium">/100</span>
           </div>
-          <span className="text-[10px] text-neutral-400 mt-0.5 truncate">
+          <span className="text-[10px] text-muted-foreground mt-0.5 truncate">
             {criticTier ? criticTier.label : 'Non répertorié'}
           </span>
         </div>
@@ -102,15 +102,15 @@ export function GameRatingGauge({
         {/* Jauge Joueur */}
         <div className="space-y-1">
           <div className="flex justify-between text-xs font-medium">
-            <span className="text-neutral-300">Votre appréciation</span>
-            <span className={playerRating > 0 ? playerTier.text : 'text-neutral-500'}>
+            <span className="text-foreground">Votre appréciation</span>
+            <span className={playerRating > 0 ? playerTier.text : 'text-muted-foreground'}>
               {playerRating}%
             </span>
           </div>
-          <div className="h-2 w-full bg-neutral-950 rounded-full overflow-hidden border border-neutral-800">
+          <div className="h-2 w-full bg-muted rounded-full overflow-hidden border border-border">
             <div
               className={`h-full transition-all duration-300 ${
-                playerRating > 0 ? playerTier.progressBg : 'bg-neutral-800'
+                playerRating > 0 ? playerTier.progressBg : 'bg-muted'
               }`}
               style={{ width: `${Math.min(Math.max(playerRating, 0), 100)}%` }}
             />
@@ -121,13 +121,13 @@ export function GameRatingGauge({
         {criticRating !== undefined && (
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-medium">
-              <span className="text-neutral-400">Consensus critique</span>
+              <span className="text-muted-foreground">Consensus critique</span>
               <span className={criticTier?.text}>{criticRating}%</span>
             </div>
-            <div className="h-2 w-full bg-neutral-950 rounded-full overflow-hidden border border-neutral-800">
+            <div className="h-2 w-full bg-muted rounded-full overflow-hidden border border-border">
               <div
                 className={`h-full transition-all duration-300 ${
-                  criticTier ? criticTier.progressBg : 'bg-neutral-800'
+                  criticTier ? criticTier.progressBg : 'bg-muted'
                 }`}
                 style={{ width: `${Math.min(Math.max(criticRating, 0), 100)}%` }}
               />
@@ -138,16 +138,16 @@ export function GameRatingGauge({
 
       {/* Slider interactif si en mode édition */}
       {isEditable && (
-        <div className="pt-2 border-t border-neutral-800/80 space-y-2">
+        <div className="pt-2 border-t border-border space-y-2">
           <div className="flex items-center justify-between">
             <label
               htmlFor={sliderId}
-              className="text-xs font-medium text-neutral-300 flex items-center gap-1.5"
+              className="text-xs font-medium text-foreground flex items-center gap-1.5"
             >
-              <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+              <Sparkles className="w-3.5 h-3.5 text-brand" />
               <span>Ajuster ma note (0 à 100) :</span>
             </label>
-            <span className="text-xs font-mono font-bold text-indigo-400">
+            <span className="text-xs font-mono font-bold text-brand">
               {playerRating} pts
             </span>
           </div>
@@ -166,7 +166,7 @@ export function GameRatingGauge({
 
       {/* Indice de Divergence Critique (Le Delta Δ) */}
       {deltaInfo && (
-        <div className="mt-1 pt-3 border-t border-neutral-800/80 flex flex-wrap items-center justify-between gap-2">
+        <div className="mt-1 pt-3 border-t border-border flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Badge
               variant="outline"
@@ -175,11 +175,11 @@ export function GameRatingGauge({
               <DeltaIcon className="w-3.5 h-3.5" />
               <span>{deltaInfo.formattedDelta}</span>
             </Badge>
-            <span className="text-xs font-medium text-neutral-200">
+            <span className="text-xs font-medium text-foreground">
               {deltaInfo.title}
             </span>
           </div>
-          <span className="text-[11px] text-neutral-400 text-right">
+          <span className="text-[11px] text-muted-foreground text-right">
             {deltaInfo.description}
           </span>
         </div>

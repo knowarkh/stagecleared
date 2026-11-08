@@ -115,21 +115,21 @@ function GameDetailContent({
 
   return (
     <>
-      <DialogHeader className="p-4 sm:p-6 border-b border-neutral-800/80 bg-neutral-900/40">
+      <DialogHeader className="p-4 sm:p-6 border-b border-border bg-muted/40">
         <div className="flex gap-4 items-start">
           <img
             src={game.coverUrl}
             alt={game.title}
-            className="w-20 h-28 object-cover rounded-xl bg-neutral-900 shadow-xl border border-neutral-800 shrink-0"
+            className="w-20 h-28 object-cover rounded-xl bg-muted shadow-xl border border-border shrink-0"
           />
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <DialogTitle className="text-lg sm:text-xl font-bold tracking-tight text-neutral-100">
+              <DialogTitle className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
                 {game.title}
               </DialogTitle>
               <Badge
                 variant="outline"
-                className="text-xs border-neutral-800 bg-neutral-900 text-neutral-400"
+                className="text-xs border-border bg-muted text-muted-foreground"
               >
                 {game.releaseYear}
               </Badge>
@@ -140,7 +140,7 @@ function GameDetailContent({
                 {game.genres.map((genre) => (
                   <span
                     key={genre}
-                    className="text-[11px] px-2 py-0.5 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-400"
+                    className="text-[11px] px-2 py-0.5 rounded-md bg-muted border border-border text-muted-foreground"
                   >
                     {genre}
                   </span>
@@ -149,18 +149,18 @@ function GameDetailContent({
             )}
 
             {game.releaseDateText && (
-              <p className="text-xs text-neutral-400 mt-2">
-                Sortie : <span className="text-neutral-200">{game.releaseDateText}</span>
+              <p className="text-xs text-muted-foreground mt-2">
+                Sortie : <span className="text-foreground">{game.releaseDateText}</span>
               </p>
             )}
           </div>
         </div>
       </DialogHeader>
 
-      <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 divide-y divide-neutral-900">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 divide-y divide-border">
         {/* Section 1 : La Double Jauge Comparative & Curseur */}
         <div>
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
             Notation Centésimale & Écart Presse
           </h4>
           <GameRatingGauge
@@ -173,7 +173,7 @@ function GameDetailContent({
 
         {/* Section 2 : Statut du cycle de vie */}
         <div className="pt-5 space-y-3">
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Statut du jeu
           </h4>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -188,8 +188,8 @@ function GameDetailContent({
                   onClick={() => handleStatusChange(st.id)}
                   className={`h-9 text-xs justify-start px-3 rounded-xl transition-all ${
                     isSelected
-                      ? 'bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-md shadow-indigo-600/20'
-                      : 'border-neutral-800 bg-neutral-900/40 text-neutral-300 hover:text-white hover:bg-neutral-800'
+                      ? 'bg-brand hover:brightness-110 text-white font-semibold shadow-md shadow-brand/20'
+                      : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted'
                   }`}
                 >
                   {st.label}
@@ -203,8 +203,8 @@ function GameDetailContent({
         <div className="pt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Support / Plateforme */}
           <div className="space-y-2">
-            <label className="text-xs font-medium text-neutral-300 flex items-center gap-1.5">
-              <Gamepad className="w-3.5 h-3.5 text-neutral-400" />
+            <label className="text-xs font-medium text-foreground flex items-center gap-1.5">
+              <Gamepad className="w-3.5 h-3.5 text-muted-foreground" />
               <span>Plateforme :</span>
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -218,8 +218,8 @@ function GameDetailContent({
                   }}
                   className={`text-xs px-2.5 py-1 rounded-lg border transition-colors ${
                     platform === p
-                      ? 'bg-neutral-100 text-neutral-950 font-semibold border-neutral-100'
-                      : 'bg-neutral-900/60 border-neutral-800 text-neutral-400 hover:text-neutral-200'
+                      ? 'bg-foreground text-background font-semibold border-foreground shadow-sm'
+                      : 'bg-card border-border text-muted-foreground hover:text-foreground hover:bg-muted'
                   }`}
                 >
                   {p}
@@ -232,9 +232,9 @@ function GameDetailContent({
           <div className="space-y-2">
             <label
               htmlFor="hours-played-input"
-              className="text-xs font-medium text-neutral-300 flex items-center gap-1.5"
+              className="text-xs font-medium text-foreground flex items-center gap-1.5"
             >
-              <Clock className="w-3.5 h-3.5 text-neutral-400" />
+              <Clock className="w-3.5 h-3.5 text-muted-foreground" />
               <span>Temps de jeu (heures) :</span>
             </label>
             <Input
@@ -244,7 +244,7 @@ function GameDetailContent({
               value={hoursPlayed || ''}
               onChange={(e) => setHoursPlayed(parseInt(e.target.value, 10) || 0)}
               placeholder="Ex: 45"
-              className="bg-neutral-900 border-neutral-800 text-neutral-100 h-9"
+              className="bg-muted/50 border-border text-foreground h-9"
             />
           </div>
 
@@ -252,9 +252,9 @@ function GameDetailContent({
           <div className="space-y-2 sm:col-span-2">
             <label
               htmlFor="completion-date-input"
-              className="text-xs font-medium text-neutral-300 flex items-center gap-1.5"
+              className="text-xs font-medium text-foreground flex items-center gap-1.5"
             >
-              <Calendar className="w-3.5 h-3.5 text-neutral-400" />
+              <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
               <span>Date de fin (pivot pour le bilan Wrapped) :</span>
             </label>
             <Input
@@ -262,29 +262,29 @@ function GameDetailContent({
               type="date"
               value={completedAt}
               onChange={(e) => setCompletedAt(e.target.value)}
-              className="bg-neutral-900 border-neutral-800 text-neutral-100 h-9 max-w-xs"
+              className="bg-muted/50 border-border text-foreground h-9 max-w-xs"
             />
           </div>
         </div>
 
         {/* Section 4 : Candidat GOTY & Micro-Critique */}
         <div className="pt-5 space-y-4">
-          <div className="flex items-center justify-between p-3.5 rounded-xl border border-neutral-800 bg-neutral-900/30">
+          <div className="flex items-center justify-between p-3.5 rounded-xl border border-border bg-muted/30">
             <div className="flex items-center gap-2.5">
               <div
                 className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                   isGotyCandidate
-                    ? 'bg-amber-950/80 text-amber-400 border border-amber-800/60'
-                    : 'bg-neutral-900 text-neutral-500 border border-neutral-800'
+                    ? 'bg-amber-500/20 text-amber-500 border border-amber-500/40'
+                    : 'bg-muted text-muted-foreground border border-border'
                 }`}
               >
                 <Trophy className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs font-semibold text-neutral-200">
+                <div className="text-xs font-semibold text-foreground">
                   Candidat à mon GOTY personnel
                 </div>
-                <div className="text-[11px] text-neutral-500">
+                <div className="text-[11px] text-muted-foreground">
                   Présélectionne ce jeu pour composer votre Top 10 annuel
                 </div>
               </div>
@@ -299,8 +299,8 @@ function GameDetailContent({
               }}
               className={`h-8 text-xs font-semibold ${
                 isGotyCandidate
-                  ? 'bg-amber-500 hover:bg-amber-400 text-neutral-950'
-                  : 'border-neutral-800 text-neutral-400 hover:text-white'
+                  ? 'bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold shadow-sm'
+                  : 'border-border text-muted-foreground hover:text-foreground hover:bg-muted'
               }`}
             >
               {isGotyCandidate ? 'Présélectionné' : 'Sélectionner'}
@@ -311,9 +311,9 @@ function GameDetailContent({
           <div className="space-y-2">
             <label
               htmlFor="user-review-input"
-              className="text-xs font-medium text-neutral-300 flex items-center gap-1.5"
+              className="text-xs font-medium text-foreground flex items-center gap-1.5"
             >
-              <Sparkles className="w-3.5 h-3.5 text-neutral-400" />
+              <Sparkles className="w-3.5 h-3.5 text-muted-foreground" />
               <span>Mon avis / Micro-critique :</span>
             </label>
             <textarea
@@ -322,20 +322,20 @@ function GameDetailContent({
               value={userReview}
               onChange={(e) => setUserReview(e.target.value)}
               placeholder="Vos impressions, points forts, coup de cœur..."
-              className="w-full rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-100 text-xs p-3 placeholder:text-neutral-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="w-full rounded-xl bg-muted/50 border border-border text-foreground text-xs p-3 placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-brand"
             />
           </div>
         </div>
       </div>
 
       {/* Footer avec actions de sauvegarde */}
-      <div className="p-4 sm:p-5 border-t border-neutral-800/80 bg-neutral-900/50 flex items-center justify-between">
+      <div className="p-4 sm:p-5 border-t border-border bg-muted/30 flex items-center justify-between">
         <Button
           type="button"
           variant="ghost"
           size="sm"
           onClick={handleDelete}
-          className="text-neutral-500 hover:text-rose-400 hover:bg-rose-950/20 text-xs flex items-center gap-1.5"
+          className="text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 text-xs flex items-center gap-1.5"
         >
           <Trash2 className="w-3.5 h-3.5" />
           <span>Retirer de la ludothèque</span>
@@ -348,7 +348,7 @@ function GameDetailContent({
           className={`text-xs font-medium flex items-center gap-1.5 transition-all ${
             isSaved
               ? 'bg-emerald-600 text-white'
-              : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/20'
+              : 'bg-brand hover:brightness-110 text-white shadow-md shadow-brand/20'
           }`}
         >
           {isSaved ? (
@@ -379,7 +379,7 @@ export function GameDetailDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] flex flex-col p-0 gap-0 overflow-hidden bg-neutral-950 text-neutral-100 border-neutral-800">
+      <DialogContent className="max-w-2xl max-h-[90vh] flex flex-col p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl">
         <GameDetailContent
           key={game.id}
           game={game}

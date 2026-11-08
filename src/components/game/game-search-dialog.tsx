@@ -20,24 +20,24 @@ import type { GameStatus } from '@/types/game';
 function getPlatformBadgeStyle(plat: string) {
   const lower = plat.toLowerCase();
   if (lower.includes('switch 2')) {
-    return 'bg-rose-950/90 text-rose-300 border-rose-600/70 font-semibold shadow-sm';
+    return 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/40 font-semibold';
   }
   if (lower.includes('switch')) {
-    return 'bg-red-950/80 text-red-300 border-red-700/50';
+    return 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/40';
   }
   if (lower.includes('playstation 5') || lower.includes('ps5')) {
-    return 'bg-blue-950/90 text-blue-300 border-blue-600/70 font-semibold';
+    return 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/40 font-semibold';
   }
   if (lower.includes('playstation') || lower.includes('ps4')) {
-    return 'bg-blue-950/70 text-blue-400 border-blue-800/50';
+    return 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30';
   }
   if (lower.includes('xbox')) {
-    return 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60 font-semibold';
+    return 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40 font-semibold';
   }
   if (lower.includes('pc') || lower.includes('windows')) {
-    return 'bg-neutral-800 text-neutral-300 border-neutral-700';
+    return 'bg-neutral-500/15 text-neutral-700 dark:text-neutral-300 border-neutral-500/30';
   }
-  return 'bg-neutral-900 text-neutral-400 border-neutral-800';
+  return 'bg-muted text-muted-foreground border-border';
 }
 
 interface GameSearchDialogProps {
@@ -124,42 +124,42 @@ export function GameSearchDialog({ open, onOpenChange, onGameAdded }: GameSearch
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[85vh] flex flex-col p-0 gap-0 overflow-hidden bg-neutral-950 text-neutral-100 border-neutral-800">
-        <DialogHeader className="p-4 sm:p-6 border-b border-neutral-800/80 bg-neutral-900/50">
+      <DialogContent className="max-w-2xl max-h-[85vh] flex flex-col p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl">
+        <DialogHeader className="p-4 sm:p-6 border-b border-border bg-muted/40">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-indigo-400" />
-            <DialogTitle className="text-lg font-semibold tracking-tight">
+            <Sparkles className="w-5 h-5 text-brand" />
+            <DialogTitle className="text-lg font-semibold tracking-tight text-foreground">
               Rechercher un jeu vidéo
             </DialogTitle>
           </div>
-          <DialogDescription className="text-sm text-neutral-400">
+          <DialogDescription className="text-sm text-muted-foreground">
             Catalogue officiel Twitch / IGDB v4 avec jaquettes haute définition et notes presse.
           </DialogDescription>
 
           <div className="relative mt-3">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
               value={query}
               onChange={(e) => handleQueryChange(e.target.value)}
               placeholder="Ex: Elden Ring, Zelda, Cyberpunk, Hades..."
-              className="pl-9 pr-10 bg-neutral-900 border-neutral-800 text-neutral-100 placeholder:text-neutral-500 focus-visible:ring-indigo-500"
+              className="pl-9 pr-10 bg-muted/60 border-border text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
               autoFocus
             />
             {isPending && (
-              <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 animate-spin" />
+              <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground animate-spin" />
             )}
           </div>
         </DialogHeader>
 
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 divide-y divide-neutral-900">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 divide-y divide-border">
           {error && (
-            <div className="p-4 rounded-xl border border-rose-900/40 bg-rose-950/20 text-rose-300 flex items-start gap-3">
+            <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300 flex items-start gap-3">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
               <div className="text-sm">
                 <p className="font-medium">Échec de la recherche</p>
-                <p className="text-neutral-400 text-xs mt-1">{error}</p>
+                <p className="text-muted-foreground text-xs mt-1">{error}</p>
                 {error.includes('TWITCH') && (
-                  <p className="text-xs text-neutral-500 mt-2">
+                  <p className="text-xs text-muted-foreground mt-2">
                     💡 Assurez-vous d'avoir configuré vos clés <code>TWITCH_CLIENT_ID</code> et{' '}
                     <code>TWITCH_CLIENT_SECRET</code> dans votre fichier <code>.env.local</code>.
                   </p>
@@ -169,13 +169,13 @@ export function GameSearchDialog({ open, onOpenChange, onGameAdded }: GameSearch
           )}
 
           {!error && query.trim() && !isPending && results.length === 0 && (
-            <div className="text-center py-12 text-neutral-500 text-sm">
+            <div className="text-center py-12 text-muted-foreground text-sm">
               Aucun résultat trouvé pour « {query} ».
             </div>
           )}
 
           {!error && !query.trim() && (
-            <div className="text-center py-12 text-neutral-500 text-sm">
+            <div className="text-center py-12 text-muted-foreground text-sm">
               Saisissez le titre d'un jeu pour explorer le catalogue mondial.
             </div>
           )}
@@ -188,35 +188,35 @@ export function GameSearchDialog({ open, onOpenChange, onGameAdded }: GameSearch
               return (
                 <div
                   key={game.igdbId}
-                  className="flex gap-3 p-3 rounded-xl border border-neutral-800/60 bg-neutral-900/40 hover:bg-neutral-900/80 transition-colors"
+                  className="flex gap-3 p-3 rounded-xl border border-border bg-card hover:bg-muted/40 transition-colors shadow-sm"
                 >
                   <img
                     src={game.coverUrl}
                     alt={game.title}
-                    className="w-16 h-22 object-cover rounded-md bg-neutral-800 shrink-0 shadow-md"
+                    className="w-16 h-22 object-cover rounded-md bg-muted shrink-0 shadow-sm border border-border"
                     loading="lazy"
                   />
                   <div className="flex flex-col justify-between flex-1 min-w-0">
                     <div>
-                      <h4 className="font-semibold text-sm text-neutral-100 truncate" title={game.title}>
+                      <h4 className="font-semibold text-sm text-card-foreground truncate" title={game.title}>
                         {game.title}
                       </h4>
-                      <div className="flex items-center gap-2 mt-1 text-xs text-neutral-400">
-                        <span className="font-medium text-neutral-300">{game.releaseYear}</span>
+                      <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
+                        <span className="font-medium text-foreground">{game.releaseYear}</span>
                         {game.hypes !== undefined && game.hypes > 0 && (
-                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md border bg-amber-950/80 text-amber-300 border-amber-800/60 flex items-center gap-1">
-                            <Flame className="w-3 h-3 text-amber-400" />
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md border bg-amber-500/90 text-neutral-950 border-amber-400 flex items-center gap-1 shadow-sm">
+                            <Flame className="w-3 h-3 text-neutral-950" />
                             {game.hypes}
                           </span>
                         )}
                         {game.criticRating !== undefined && (
                           <span
-                            className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                            className={`px-1.5 py-0.5 rounded text-[10px] font-bold shadow-sm ${
                               game.criticRating >= 75
-                                ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/40'
+                                ? 'bg-emerald-500/90 text-white'
                                 : game.criticRating >= 50
-                                ? 'bg-amber-950 text-amber-400 border border-amber-800/40'
-                                : 'bg-rose-950 text-rose-400 border border-rose-800/40'
+                                ? 'bg-amber-500/90 text-neutral-950'
+                                : 'bg-rose-500/90 text-white'
                             }`}
                           >
                             {game.criticRating}/100
@@ -237,7 +237,7 @@ export function GameSearchDialog({ open, onOpenChange, onGameAdded }: GameSearch
                             </Badge>
                           ))}
                           {game.platforms.length > 3 && (
-                            <span className="text-[10px] text-neutral-500 self-center">
+                            <span className="text-[10px] text-muted-foreground self-center">
                               +{game.platforms.length - 3}
                             </span>
                           )}
@@ -251,7 +251,7 @@ export function GameSearchDialog({ open, onOpenChange, onGameAdded }: GameSearch
                             <Badge
                               key={genre}
                               variant="secondary"
-                              className="text-[10px] px-1.5 py-0 bg-neutral-900/80 text-neutral-400 border-neutral-800"
+                              className="text-[10px] px-1.5 py-0 bg-muted text-muted-foreground border-border"
                             >
                               {genre}
                             </Badge>
@@ -264,17 +264,16 @@ export function GameSearchDialog({ open, onOpenChange, onGameAdded }: GameSearch
                       {isAlreadyAdded ? (
                         <Badge
                           variant="outline"
-                          className="text-[11px] text-emerald-400 border-emerald-800/50 bg-emerald-950/30 flex items-center gap-1"
+                          className="text-[11px] text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1"
                         >
                           <Check className="w-3 h-3" /> Dans la ludothèque
                         </Badge>
                       ) : (
                         <Button
                           size="sm"
-                          variant="secondary"
                           disabled={isAdding}
                           onClick={() => handleQuickAdd(game, 'backlog')}
-                          className="h-7 text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-medium flex items-center gap-1"
+                          className="h-7 text-xs bg-brand hover:brightness-110 text-white font-medium flex items-center gap-1 shadow-sm"
                         >
                           {isAdding ? (
                             <Loader2 className="w-3 h-3 animate-spin" />

@@ -79,7 +79,7 @@ export function StageClearedLogo({
       </div>
 
       {/* Titre officiel */}
-      <span className="font-extrabold tracking-tight text-base sm:text-lg text-white transition-colors duration-200 group-hover:text-neutral-100">
+      <span className="font-extrabold tracking-tight text-base sm:text-lg text-foreground transition-colors duration-200 group-hover:text-brand">
         StageCleared
       </span>
     </div>

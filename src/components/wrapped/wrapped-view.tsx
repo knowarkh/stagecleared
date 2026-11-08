@@ -168,28 +168,28 @@ export function WrappedView() {
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
       {/* Barre d'outils et sélecteur d'année */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-neutral-900/60 border border-neutral-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-card border border-border shadow-sm">
         <div>
           <div className="flex items-center gap-2">
-            <Sparkles className="w-6 h-6 text-indigo-400" />
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            <Sparkles className="w-6 h-6 text-brand" />
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
               Bilan Annuel Game Wrapped
             </h2>
             <Badge
               variant="outline"
-              className="text-xs border-indigo-500/40 bg-indigo-950/40 text-indigo-300 font-semibold"
+              className="text-xs border-brand/30 bg-brand/10 text-brand font-semibold"
             >
               Rétrospective {selectedYear}
             </Badge>
           </div>
-          <p className="text-sm text-neutral-400 mt-1">
+          <p className="text-sm text-muted-foreground mt-1">
             Générez et exportez vos statistiques ludiques sous forme de carte visuelle ultra-haute résolution.
           </p>
         </div>
 
         {/* Sélecteur d'année & format */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 bg-neutral-950 p-1 rounded-xl border border-neutral-800">
+          <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
             {[currentYear, currentYear - 1, currentYear - 2].map((y) => (
               <button
                 key={y}
@@ -199,8 +199,8 @@ export function WrappedView() {
                 }}
                 className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
                   selectedYear === y
-                    ? 'bg-neutral-800 text-white font-semibold'
-                    : 'text-neutral-400 hover:text-white'
+                    ? 'bg-card text-foreground font-semibold shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 {y}
@@ -208,7 +208,7 @@ export function WrappedView() {
             ))}
           </div>
 
-          <div className="flex items-center gap-1 bg-neutral-950 p-1 rounded-xl border border-neutral-800">
+          <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
             <button
               onClick={() => {
                 haptics.selection();
@@ -216,8 +216,8 @@ export function WrappedView() {
               }}
               className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
                 format === 'story'
-                  ? 'bg-indigo-600 text-white font-semibold'
-                  : 'text-neutral-400 hover:text-white'
+                  ? 'bg-brand text-white font-semibold shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               Story 9:16
@@ -229,8 +229,8 @@ export function WrappedView() {
               }}
               className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
                 format === 'post'
-                  ? 'bg-indigo-600 text-white font-semibold'
-                  : 'text-neutral-400 hover:text-white'
+                  ? 'bg-brand text-white font-semibold shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               Post 1:1
@@ -242,7 +242,7 @@ export function WrappedView() {
             variant="outline"
             onClick={handleCopyClipboard}
             disabled={isExporting || stats.completedCount === 0}
-            className="h-9 text-xs rounded-xl border-neutral-800 bg-neutral-900/60 text-neutral-300 hover:text-white flex items-center gap-1.5"
+            className="h-9 text-xs rounded-xl border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted flex items-center gap-1.5"
             title="Copier l'image"
           >
             {isExporting ? (
@@ -257,7 +257,7 @@ export function WrappedView() {
             size="sm"
             onClick={handleExportPng}
             disabled={isExporting || stats.completedCount === 0}
-            className="h-9 text-xs rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold flex items-center gap-1.5 shadow-md shadow-indigo-600/20"
+            className="h-9 text-xs rounded-xl bg-brand hover:brightness-110 text-white font-semibold flex items-center gap-1.5 shadow-md shadow-brand/20"
           >
             {isExporting ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -270,20 +270,20 @@ export function WrappedView() {
       </div>
 
       {copyFeedback && (
-        <div className="p-3 rounded-xl bg-emerald-950/60 border border-emerald-800/60 text-emerald-300 text-xs font-medium text-center animate-in fade-in duration-200">
+        <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-medium text-center animate-in fade-in duration-200">
           ✨ {copyFeedback}
         </div>
       )}
 
       {stats.completedCount === 0 ? (
-        <div className="py-20 text-center flex flex-col items-center justify-center border border-dashed border-neutral-800 rounded-3xl p-8 bg-neutral-900/20">
-          <div className="w-16 h-16 rounded-2xl bg-indigo-950/40 border border-indigo-800/30 flex items-center justify-center text-indigo-400 mb-4 shadow-inner">
+        <div className="py-20 text-center flex flex-col items-center justify-center border border-dashed border-border rounded-3xl p-8 bg-card/60 dark:bg-neutral-900/20">
+          <div className="w-16 h-16 rounded-2xl bg-brand/10 border border-brand/25 flex items-center justify-center text-brand mb-4 shadow-sm">
             <Calendar className="w-8 h-8" />
           </div>
-          <h3 className="text-lg font-semibold text-neutral-200">
+          <h3 className="text-lg font-semibold text-foreground">
             Aucun jeu terminé en {selectedYear}
           </h3>
-          <p className="text-sm text-neutral-500 max-w-md mt-1 mb-6">
+          <p className="text-sm text-muted-foreground max-w-md mt-1 mb-6">
             Marquez des jeux en statut « Terminé » ou « 100% / Platine » avec une date de complétion en {selectedYear} dans votre ludothèque pour générer votre rétrospective.
           </p>
         </div>

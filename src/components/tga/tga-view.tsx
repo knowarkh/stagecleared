@@ -141,21 +141,21 @@ export function TgaView() {
   return (
     <div className="space-y-8 max-w-6xl mx-auto">
       {/* En-tête de section TGA */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-gradient-to-r from-amber-950/30 via-neutral-900/60 to-purple-950/30 border border-neutral-800">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-card border border-border shadow-sm">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Trophy className="w-6 h-6 text-amber-400" />
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            <Trophy className="w-6 h-6 text-amber-500" />
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
               The Game Awards {currentYear}
             </h2>
             <Badge
               variant="outline"
-              className="text-xs border-amber-500/40 bg-amber-950/40 text-amber-300 font-semibold"
+              className="text-xs border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold"
             >
               Élection Officielle
             </Badge>
           </div>
-          <p className="text-sm text-neutral-400 max-w-xl">
+          <p className="text-sm text-muted-foreground max-w-xl">
             Votez selon deux axes : votre <strong>Coup de Cœur</strong> (votre jeu préféré) et votre{' '}
             <strong>Pronostic Vainqueur</strong> (qui remportera la statuette).
           </p>
@@ -170,7 +170,7 @@ export function TgaView() {
             className={`h-9 text-xs rounded-xl flex items-center gap-2 transition-all ${
               ceremonyMode
                 ? 'bg-amber-500 text-neutral-950 font-bold border-amber-400 shadow-md shadow-amber-500/20'
-                : 'border-neutral-800 bg-neutral-900/60 text-neutral-300 hover:text-white'
+                : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted'
             }`}
           >
             <Eye className="w-4 h-4" />
@@ -183,7 +183,7 @@ export function TgaView() {
             variant="outline"
             onClick={handleCopyClipboard}
             disabled={isExporting}
-            className="h-9 text-xs rounded-xl border-neutral-800 bg-neutral-900/60 text-neutral-300 hover:text-white flex items-center gap-1.5"
+            className="h-9 text-xs rounded-xl border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted flex items-center gap-1.5"
             title="Copier l'image dans le presse-papier"
           >
             {isExporting ? (
@@ -198,7 +198,7 @@ export function TgaView() {
             size="sm"
             onClick={handleExportPng}
             disabled={isExporting}
-            className="h-9 text-xs rounded-xl bg-amber-600 hover:bg-amber-500 text-neutral-950 font-bold flex items-center gap-1.5 shadow-md shadow-amber-600/20"
+            className="h-9 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20"
           >
             {isExporting ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -211,29 +211,29 @@ export function TgaView() {
       </div>
 
       {copyFeedback && (
-        <div className="p-3 rounded-xl bg-emerald-950/60 border border-emerald-800/60 text-emerald-300 text-xs font-medium text-center animate-in fade-in duration-200">
+        <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-medium text-center animate-in fade-in duration-200">
           ✨ {copyFeedback}
         </div>
       )}
 
       {/* Bannière récapitulative Mode Cérémonie */}
       {ceremonyMode && (
-        <div className="p-5 rounded-2xl bg-neutral-900/80 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-5 rounded-2xl bg-card border border-amber-500/40 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500">
               <Trophy className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-base font-bold text-white flex items-center gap-2">
+              <div className="text-base font-bold text-foreground flex items-center gap-2">
                 Précision des Pronostics : {accuracyPct}%
               </div>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-muted-foreground">
                 {correctCount} bonne(s) prédiction(s) sur {totalEvaluated} catégorie(s) évaluée(s).
               </p>
             </div>
           </div>
 
-          <div className="text-xs text-neutral-400 flex items-center gap-4">
+          <div className="text-xs text-muted-foreground flex items-center gap-4">
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
               <span>Pronostic gagnant</span>

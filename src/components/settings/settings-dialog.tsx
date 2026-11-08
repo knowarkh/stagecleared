@@ -19,6 +19,7 @@ import { haptics } from '@/lib/haptics';
 import {
   Palette,
   Sliders,
+  Settings,
   HardDrive,
   Info,
   Check,
@@ -164,7 +165,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
         <DialogHeader className="p-4 sm:p-6 border-b border-border bg-muted/40">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-brand/10 border border-brand/30 flex items-center justify-center text-brand">
-              <Sliders className="w-4 h-4" />
+              <Settings className="w-4 h-4" />
             </div>
             <div>
               <DialogTitle className="text-lg font-bold tracking-tight">

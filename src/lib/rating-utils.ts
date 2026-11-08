@@ -26,11 +26,11 @@ export function getRatingTier(rating: number): RatingColorConfig {
   if (rating >= 75) {
     return {
       tier: 'emerald',
-      text: 'text-emerald-400',
-      bg: 'bg-emerald-950/40',
-      border: 'border-emerald-800/40',
+      text: 'text-emerald-600 dark:text-emerald-400',
+      bg: 'bg-emerald-500/10 dark:bg-emerald-950/40',
+      border: 'border-emerald-500/20 dark:border-emerald-800/40',
       progressBg: 'bg-emerald-500',
-      badgeClass: 'bg-emerald-950 text-emerald-400 border-emerald-800/50',
+      badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
       label: 'Acclamé / Prétendant GOTY',
     };
   }
@@ -38,22 +38,22 @@ export function getRatingTier(rating: number): RatingColorConfig {
   if (rating >= 50) {
     return {
       tier: 'amber',
-      text: 'text-amber-400',
-      bg: 'bg-amber-950/40',
-      border: 'border-amber-800/40',
+      text: 'text-amber-600 dark:text-amber-400',
+      bg: 'bg-amber-500/10 dark:bg-amber-950/40',
+      border: 'border-amber-500/20 dark:border-amber-800/40',
       progressBg: 'bg-amber-500',
-      badgeClass: 'bg-amber-950 text-amber-400 border-amber-800/50',
+      badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
       label: 'Mitigé / Joueurs avertis',
     };
   }
 
   return {
     tier: 'rose',
-    text: 'text-rose-400',
-    bg: 'bg-rose-950/40',
-    border: 'border-rose-800/40',
+    text: 'text-rose-600 dark:text-rose-400',
+    bg: 'bg-rose-500/10 dark:bg-rose-950/40',
+    border: 'border-rose-500/20 dark:border-rose-800/40',
     progressBg: 'bg-rose-500',
-    badgeClass: 'bg-rose-950 text-rose-400 border-rose-800/50',
+    badgeClass: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30',
     label: 'Déception critique',
   };
 }
@@ -95,7 +95,7 @@ export function calculateCriticDelta(
       type: 'marginal_favorite',
       title: 'Coup de Cœur Marginal',
       description: 'Nettement plus enthousiaste que la presse',
-      badgeClass: 'bg-emerald-950/80 text-emerald-400 border-emerald-800',
+      badgeClass: 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/40',
     };
   }
 
@@ -106,7 +106,7 @@ export function calculateCriticDelta(
       type: 'enthusiastic',
       title: 'Regard Favorable',
       description: 'Plus enthousiaste que le consensus',
-      badgeClass: 'bg-emerald-950/60 text-emerald-400 border-emerald-800/60',
+      badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
     };
   }
 
@@ -117,7 +117,7 @@ export function calculateCriticDelta(
       type: 'aligned',
       title: 'Alignement Parfait',
       description: 'En accord complet avec la presse',
-      badgeClass: 'bg-neutral-900 text-neutral-300 border-neutral-700',
+      badgeClass: 'bg-muted text-foreground border-border',
     };
   }
 
@@ -128,7 +128,7 @@ export function calculateCriticDelta(
       type: 'severe',
       title: 'Regard Sévère',
       description: 'Plus critique que le consensus',
-      badgeClass: 'bg-amber-950/60 text-amber-400 border-amber-800/60',
+      badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40',
     };
   }
 
@@ -138,7 +138,7 @@ export function calculateCriticDelta(
     type: 'disillusion',
     title: 'La Désillusion',
     description: 'Nettement plus critique que la presse',
-    badgeClass: 'bg-rose-950/80 text-rose-400 border-rose-800',
+    badgeClass: 'bg-rose-500/20 text-rose-700 dark:text-rose-300 border-rose-500/40',
   };
 }
 

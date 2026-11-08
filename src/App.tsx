@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button';
 import {
   Gamepad2,
   Search,
-  Sliders,
+  Settings,
   Trash2,
   Clock,
   Sparkles,
@@ -28,23 +28,23 @@ import {
 import type { GameStatus, UserGame } from '@/types/game';
 
 const STATUS_LABELS: Record<GameStatus, { label: string; color: string }> = {
-  playing: { label: 'En cours', color: 'bg-emerald-950 text-emerald-400 border-emerald-800/40' },
-  completed: { label: 'Terminé', color: 'bg-blue-950 text-blue-400 border-blue-800/40' },
-  mastered: { label: '100% / Platine', color: 'bg-purple-950 text-purple-400 border-purple-800/40' },
-  backlog: { label: 'Backlog', color: 'bg-neutral-800 text-neutral-300 border-neutral-700' },
-  wishlist: { label: 'Wishlist', color: 'bg-amber-950 text-amber-400 border-amber-800/40' },
-  dropped: { label: 'Abandonné', color: 'bg-rose-950 text-rose-400 border-rose-800/40' },
+  playing: { label: 'En cours', color: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30' },
+  completed: { label: 'Terminé', color: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30' },
+  mastered: { label: '100% / Platine', color: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30' },
+  backlog: { label: 'Backlog', color: 'bg-neutral-500/15 text-neutral-700 dark:text-neutral-300 border-neutral-500/30' },
+  wishlist: { label: 'Wishlist', color: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30' },
+  dropped: { label: 'Abandonné', color: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30' },
 };
 
 function getCardPlatformBadge(platform: string) {
   const p = platform.toLowerCase();
-  if (p.includes('switch 2')) return 'bg-rose-950/70 text-rose-300 border-rose-800/50';
-  if (p.includes('switch')) return 'bg-red-950/70 text-red-300 border-red-800/50';
-  if (p.includes('ps5') || p.includes('playstation 5')) return 'bg-blue-950/70 text-blue-300 border-blue-800/50';
-  if (p.includes('xbox')) return 'bg-emerald-950/70 text-emerald-300 border-emerald-800/50';
-  if (p.includes('steam deck') || p.includes('deck')) return 'bg-purple-950/70 text-purple-300 border-purple-800/50';
-  if (p.includes('pc')) return 'bg-neutral-800/80 text-neutral-300 border-neutral-700/60';
-  return 'bg-neutral-900 text-neutral-400 border-neutral-800';
+  if (p.includes('switch 2')) return 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30';
+  if (p.includes('switch')) return 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/30';
+  if (p.includes('ps5') || p.includes('playstation 5')) return 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30';
+  if (p.includes('xbox')) return 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30';
+  if (p.includes('steam deck') || p.includes('deck')) return 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30';
+  if (p.includes('pc')) return 'bg-neutral-500/15 text-neutral-700 dark:text-neutral-300 border-neutral-500/30';
+  return 'bg-muted text-muted-foreground border-border';
 }
 
 export default function App() {
@@ -105,9 +105,9 @@ export default function App() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-brand selection:text-white transition-colors duration-200">
       {/* Barre de navigation supérieure */}
-      <header className="sticky top-0 z-30 backdrop-blur-md bg-background/80 border-b border-border px-4 sm:px-8 py-3 flex items-center justify-between transition-colors">
+      <header className="sticky top-0 z-30 backdrop-blur-md bg-background/85 border-b border-border px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 transition-colors">
         {/* Logo & Titre */}
-        <StageClearedLogo animated />
+        <StageClearedLogo animated className="shrink-0" />
 
         {/* Navigation Desktop par onglets (masquée sur smartphone car Dock bas) */}
         <div className="hidden md:flex items-center gap-1 bg-muted/80 border border-border p-1 rounded-xl">
@@ -170,11 +170,11 @@ export default function App() {
         </div>
 
         {/* Actions droite : Thème Joystick, Paramètres & Recherche */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           {/* Joystick Switch Thème */}
-          <JoystickThemeSwitch size="md" />
+          <JoystickThemeSwitch size="md" className="shrink-0" />
 
-          {/* Bouton Paramètres */}
+          {/* Bouton Paramètres (icône roue crantée + masquage texte sur mobile) */}
           <Button
             size="sm"
             onClick={() => {
@@ -182,10 +182,10 @@ export default function App() {
               setSettingsOpen(true);
             }}
             variant="outline"
-            className="h-9 border-border bg-card/60 hover:bg-muted text-foreground flex items-center gap-1.5 text-xs rounded-xl transition-colors"
+            className="h-9 px-2.5 sm:px-3 border-border bg-card/70 hover:bg-muted text-foreground flex items-center gap-1.5 text-xs rounded-xl shrink-0 transition-colors shadow-sm"
             title="Paramètres de l'application"
           >
-            <Sliders className="w-3.5 h-3.5 text-brand" />
+            <Settings className="w-4 h-4 text-brand" />
             <span className="hidden sm:inline">Paramètres</span>
           </Button>
 
@@ -196,10 +196,10 @@ export default function App() {
               haptics.selection();
               setSearchOpen(true);
             }}
-            className="h-9 bg-brand hover:brightness-110 text-white font-medium flex items-center gap-2 text-xs rounded-xl shadow-md shadow-brand/25 transition-all"
+            className="h-9 px-2.5 sm:px-3 bg-brand hover:brightness-110 text-white font-medium flex items-center gap-1.5 text-xs rounded-xl shadow-md shadow-brand/25 shrink-0 transition-all"
           >
             <Search className="w-3.5 h-3.5" />
-            <span>Rechercher</span>
+            <span className="hidden sm:inline">Rechercher</span>
             <kbd className="hidden lg:inline-flex items-center text-[10px] bg-black/20 border border-white/20 px-1 rounded font-mono text-white/90">
               ⌘K
             </kbd>
@@ -221,57 +221,57 @@ export default function App() {
           <>
             {/* Résumé des statistiques */}
             <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="p-4 rounded-2xl border border-neutral-800/70 bg-neutral-900/40 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-950/60 border border-indigo-800/40 flex items-center justify-center shrink-0">
-                  <Trophy className="w-5 h-5 text-indigo-400" />
+              <div className="p-4 rounded-2xl border border-border bg-card shadow-sm flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center shrink-0">
+                  <Trophy className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                 </div>
                 <div>
-                  <div className="text-xl font-bold tracking-tight">{stats?.totalGames || 0}</div>
-                  <div className="text-xs text-neutral-400">Total jeux</div>
+                  <div className="text-xl font-bold tracking-tight text-card-foreground">{stats?.totalGames || 0}</div>
+                  <div className="text-xs text-muted-foreground">Total jeux</div>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl border border-neutral-800/70 bg-neutral-900/40 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-800/40 flex items-center justify-center shrink-0">
-                  <Flame className="w-5 h-5 text-emerald-400" />
+              <div className="p-4 rounded-2xl border border-border bg-card shadow-sm flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
+                  <Flame className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 </div>
                 <div>
-                  <div className="text-xl font-bold tracking-tight">{stats?.counts.playing || 0}</div>
-                  <div className="text-xs text-neutral-400">En cours</div>
+                  <div className="text-xl font-bold tracking-tight text-card-foreground">{stats?.counts.playing || 0}</div>
+                  <div className="text-xs text-muted-foreground">En cours</div>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl border border-neutral-800/70 bg-neutral-900/40 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-950/60 border border-blue-800/40 flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-5 h-5 text-blue-400" />
+              <div className="p-4 rounded-2xl border border-border bg-card shadow-sm flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
-                  <div className="text-xl font-bold tracking-tight">{stats?.counts.completed || 0}</div>
-                  <div className="text-xs text-neutral-400">Terminés</div>
+                  <div className="text-xl font-bold tracking-tight text-card-foreground">{stats?.counts.completed || 0}</div>
+                  <div className="text-xs text-muted-foreground">Terminés</div>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl border border-neutral-800/70 bg-neutral-900/40 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-purple-950/60 border border-purple-800/40 flex items-center justify-center shrink-0">
-                  <Clock className="w-5 h-5 text-purple-400" />
+              <div className="p-4 rounded-2xl border border-border bg-card shadow-sm flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0">
+                  <Clock className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                 </div>
                 <div>
-                  <div className="text-xl font-bold tracking-tight">{stats?.totalHours || 0} h</div>
-                  <div className="text-xs text-neutral-400">Temps estimé</div>
+                  <div className="text-xl font-bold tracking-tight text-card-foreground">{stats?.totalHours || 0} h</div>
+                  <div className="text-xs text-muted-foreground">Temps estimé</div>
                 </div>
               </div>
             </section>
 
             {/* Barre de filtres de statut */}
-            <section className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-neutral-900 overflow-x-auto">
+            <section className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-border overflow-x-auto">
               <Button
                 size="sm"
                 variant={selectedStatus === 'all' ? 'default' : 'outline'}
                 onClick={() => handleStatusFilterChange('all')}
                 className={`h-8 text-xs rounded-xl transition-all ${
                   selectedStatus === 'all'
-                    ? 'bg-neutral-100 text-neutral-950 font-semibold shadow-sm'
-                    : 'border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-white'
+                    ? 'bg-foreground text-background font-semibold shadow-sm'
+                    : 'border-border bg-card dark:bg-neutral-900/40 text-muted-foreground hover:text-foreground hover:bg-muted'
                 }`}
               >
                 Tous ({stats?.totalGames || 0})
@@ -288,8 +288,8 @@ export default function App() {
                     onClick={() => handleStatusFilterChange(st)}
                     className={`h-8 text-xs rounded-xl transition-all ${
                       isSelected
-                        ? 'bg-neutral-100 text-neutral-950 font-semibold shadow-sm'
-                        : 'border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-white'
+                        ? 'bg-foreground text-background font-semibold shadow-sm'
+                        : 'border-border bg-card dark:bg-neutral-900/40 text-muted-foreground hover:text-foreground hover:bg-muted'
                     }`}
                   >
                     {STATUS_LABELS[st].label} ({count})
@@ -301,12 +301,12 @@ export default function App() {
             {/* Grille de jeux */}
             <section>
               {!games || games.length === 0 ? (
-                <div className="py-20 text-center flex flex-col items-center justify-center border border-dashed border-neutral-800 rounded-3xl p-8 bg-neutral-900/20">
-                  <div className="w-16 h-16 rounded-2xl bg-indigo-950/40 border border-indigo-800/30 flex items-center justify-center text-indigo-400 mb-4 shadow-inner">
+                <div className="py-20 text-center flex flex-col items-center justify-center border border-dashed border-border rounded-3xl p-8 bg-card/60 dark:bg-neutral-900/20">
+                  <div className="w-16 h-16 rounded-2xl bg-brand/10 border border-brand/25 flex items-center justify-center text-brand mb-4 shadow-sm">
                     <Sparkles className="w-8 h-8" />
                   </div>
-                  <h3 className="text-lg font-semibold text-neutral-200">Votre bibliothèque est vide</h3>
-                  <p className="text-sm text-neutral-500 max-w-md mt-1 mb-6">
+                  <h3 className="text-lg font-semibold text-foreground">Votre bibliothèque est vide</h3>
+                  <p className="text-sm text-muted-foreground max-w-md mt-1 mb-6">
                     Recherchez vos jeux préférés parmi le catalogue mondial IGDB pour commencer à répertorier votre historique et vos coups de cœur.
                   </p>
                   <Button
@@ -314,7 +314,7 @@ export default function App() {
                       haptics.selection();
                       setSearchOpen(true);
                     }}
-                    className="bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-2 rounded-xl shadow-md shadow-indigo-600/20"
+                    className="bg-brand hover:brightness-110 text-white flex items-center gap-2 rounded-xl shadow-md shadow-brand/25"
                   >
                     <Search className="w-4 h-4" />
                     <span>Rechercher mon premier jeu</span>
@@ -331,9 +331,9 @@ export default function App() {
                       <div
                         key={game.id}
                         onClick={() => handleOpenDetail(game)}
-                        className="group relative flex flex-col rounded-2xl border border-neutral-800/80 bg-neutral-900/40 overflow-hidden hover:border-indigo-500/50 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 cursor-pointer"
+                        className="group relative flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-brand/50 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10 cursor-pointer shadow-sm"
                       >
-                        <div className="relative aspect-[3/4] w-full bg-neutral-900 overflow-hidden">
+                        <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden">
                           <img
                             src={game.coverUrl}
                             alt={game.title}
@@ -343,7 +343,7 @@ export default function App() {
                           {/* Badge Statut */}
                           <div className="absolute top-2 left-2">
                             <span
-                              className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border backdrop-blur-md ${
+                              className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border backdrop-blur-md shadow-sm ${
                                 STATUS_LABELS[game.status].color
                               }`}
                             >
@@ -354,8 +354,8 @@ export default function App() {
                           {/* Badge Candidat GOTY */}
                           {game.isGotyCandidate && (
                             <div className="absolute bottom-2 left-2">
-                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md border backdrop-blur-md bg-amber-950/90 text-amber-300 border-amber-800/60 flex items-center gap-1 shadow-sm">
-                                <Trophy className="w-3 h-3 text-amber-400" /> GOTY
+                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md border backdrop-blur-md bg-amber-500/90 text-neutral-950 border-amber-400 flex items-center gap-1 shadow-sm">
+                                <Trophy className="w-3 h-3 text-neutral-950" /> GOTY
                               </span>
                             </div>
                           )}
@@ -364,12 +364,12 @@ export default function App() {
                           {game.criticRating !== undefined && (
                             <div className="absolute top-2 right-2">
                               <span
-                                className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md border backdrop-blur-md ${
+                                className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md border backdrop-blur-md shadow-sm ${
                                   game.criticRating >= 75
-                                    ? 'bg-emerald-950/90 text-emerald-400 border-emerald-800/60'
+                                    ? 'bg-emerald-500/90 text-white border-emerald-400'
                                     : game.criticRating >= 50
-                                    ? 'bg-amber-950/90 text-amber-400 border-amber-800/60'
-                                    : 'bg-rose-950/90 text-rose-400 border-rose-800/60'
+                                    ? 'bg-amber-500/90 text-neutral-950 border-amber-400'
+                                    : 'bg-rose-500/90 text-white border-rose-400'
                                 }`}
                               >
                                 {game.criticRating}
@@ -380,7 +380,7 @@ export default function App() {
 
                         <div className="p-3 flex-1 flex flex-col justify-between">
                           <div>
-                            <h4 className="font-semibold text-xs sm:text-sm text-neutral-100 line-clamp-1" title={game.title}>
+                            <h4 className="font-semibold text-xs sm:text-sm text-card-foreground line-clamp-1" title={game.title}>
                               {game.title}
                             </h4>
                             <div className="flex items-center gap-1.5 mt-1">
@@ -389,20 +389,20 @@ export default function App() {
                               >
                                 {game.platform}
                               </span>
-                              <span className="text-[11px] text-neutral-500 font-mono">
+                              <span className="text-[11px] text-muted-foreground font-mono">
                                 {game.releaseYear}
                               </span>
                             </div>
                           </div>
 
-                          <div className="mt-3 pt-2 border-t border-neutral-800/60 flex items-center justify-between text-xs">
+                          <div className="mt-3 pt-2 border-t border-border flex items-center justify-between text-xs">
                             <div className="flex items-center gap-1.5">
                               {game.rating > 0 ? (
                                 <span className={`font-bold ${playerTier.text}`}>
                                   {game.rating}/100
                                 </span>
                               ) : (
-                                <span className="text-neutral-500 text-[11px]">Non noté</span>
+                                <span className="text-muted-foreground text-[11px]">Non noté</span>
                               )}
 
                               {deltaInfo && (
@@ -419,7 +419,7 @@ export default function App() {
                               onClick={(e) => {
                                 if (game.id) handleDeleteGame(game.id, e);
                               }}
-                              className="text-neutral-500 hover:text-rose-400 transition-colors p-1"
+                              className="text-muted-foreground hover:text-rose-500 transition-colors p-1"
                               title="Supprimer de la ludothèque"
                             >
                               <Trash2 className="w-3.5 h-3.5" />

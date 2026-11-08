@@ -119,7 +119,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
   return (
     <div className="space-y-6">
       {/* Sélecteur de sous-onglet : Radar Global vs Mon Radar Perso */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-1.5 rounded-2xl bg-neutral-900/60 border border-neutral-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-2 rounded-2xl bg-card border border-border shadow-sm">
         <div className="flex items-center gap-1.5">
           <Button
             size="sm"
@@ -127,8 +127,8 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
             onClick={() => setSubTab('global')}
             className={`h-9 text-xs rounded-xl flex items-center gap-2 ${
               subTab === 'global'
-                ? 'bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-md shadow-indigo-600/20'
-                : 'text-neutral-400 hover:text-white'
+                ? 'bg-brand hover:brightness-110 text-white font-semibold shadow-md shadow-brand/20'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             <Compass className="w-4 h-4" />
@@ -141,8 +141,8 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
             onClick={() => setSubTab('personal')}
             className={`h-9 text-xs rounded-xl flex items-center gap-2 ${
               subTab === 'personal'
-                ? 'bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-md shadow-indigo-600/20'
-                : 'text-neutral-400 hover:text-white'
+                ? 'bg-brand hover:brightness-110 text-white font-semibold shadow-md shadow-brand/20'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             <Bookmark className="w-4 h-4" />
@@ -153,15 +153,15 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
         {subTab === 'global' && (
           <div className="flex items-center gap-2 px-2 overflow-x-auto pb-1 sm:pb-0">
             {/* Fenêtre temporelle */}
-            <div className="flex items-center gap-1 bg-neutral-950 p-1 rounded-xl border border-neutral-800 shrink-0">
+            <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border shrink-0">
               {[30, 60, 90].map((d) => (
                 <button
                   key={d}
                   onClick={() => setDays(d)}
                   className={`text-[11px] px-2.5 py-1 rounded-lg font-medium transition-colors ${
                     days === d
-                      ? 'bg-neutral-800 text-neutral-100 font-semibold'
-                      : 'text-neutral-400 hover:text-neutral-200'
+                      ? 'bg-card text-foreground font-semibold shadow-sm'
+                      : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   {d}j
@@ -170,13 +170,13 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
             </div>
 
             {/* Tri */}
-            <div className="flex items-center gap-1 bg-neutral-950 p-1 rounded-xl border border-neutral-800 shrink-0">
+            <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border shrink-0">
               <button
                 onClick={() => setSortOrder('date')}
                 className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition-colors ${
                   sortOrder === 'date'
-                    ? 'bg-neutral-800 text-neutral-100 font-semibold'
-                    : 'text-neutral-400 hover:text-neutral-200'
+                    ? 'bg-card text-foreground font-semibold shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
                 title="Trier par date chronologique"
               >
@@ -186,12 +186,12 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                 onClick={() => setSortOrder('hypes')}
                 className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition-colors ${
                   sortOrder === 'hypes'
-                    ? 'bg-neutral-800 text-neutral-100 font-semibold'
-                    : 'text-neutral-400 hover:text-neutral-200'
+                    ? 'bg-card text-foreground font-semibold shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
                 title="Trier par popularité d'attente (Hype)"
               >
-                <Flame className="w-3 h-3 text-amber-400" /> Hype
+                <Flame className="w-3 h-3 text-amber-500" /> Hype
               </button>
             </div>
           </div>
@@ -200,8 +200,8 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
 
       {/* Barre de filtre par plateforme pour le Radar Global */}
       {subTab === 'global' && (
-        <div className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-neutral-900 text-xs">
-          <span className="text-neutral-500 mr-2">Plateformes :</span>
+        <div className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-border text-xs">
+          <span className="text-muted-foreground mr-2">Plateformes :</span>
           {[
             { id: 'all', label: 'Toutes' },
             { id: 'PS5', label: 'PlayStation 5' },
@@ -215,8 +215,8 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
               onClick={() => setPlatformFilter(item.id)}
               className={`px-2.5 py-1 rounded-lg border text-xs transition-colors ${
                 platformFilter === item.id
-                  ? 'bg-neutral-100 text-neutral-950 font-semibold border-neutral-100 shadow-sm'
-                  : 'bg-neutral-900/60 border-neutral-800 text-neutral-400 hover:text-neutral-200'
+                  ? 'bg-foreground text-background font-semibold border-foreground shadow-sm'
+                  : 'bg-card border-border text-muted-foreground hover:text-foreground hover:bg-muted'
               }`}
             >
               {item.label}
@@ -230,23 +230,23 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
         <div>
           {isPending && (
             <div className="py-20 text-center flex flex-col items-center justify-center">
-              <Loader2 className="w-8 h-8 text-indigo-400 animate-spin mb-3" />
-              <p className="text-sm text-neutral-400">Scan des sorties mondiales IGDB sur {days} jours...</p>
+              <Loader2 className="w-8 h-8 text-brand animate-spin mb-3" />
+              <p className="text-sm text-muted-foreground">Scan des sorties mondiales IGDB sur {days} jours...</p>
             </div>
           )}
 
           {error && !isPending && (
-            <div className="p-4 rounded-xl border border-rose-900/40 bg-rose-950/20 text-rose-300 flex items-start gap-3">
+            <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300 flex items-start gap-3">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium text-sm">Impossible de charger le Radar</p>
-                <p className="text-neutral-400 text-xs mt-1">{error}</p>
+                <p className="text-muted-foreground text-xs mt-1">{error}</p>
               </div>
             </div>
           )}
 
           {!isPending && !error && filteredGlobalGames.length === 0 && (
-            <div className="py-20 text-center text-neutral-500 text-sm">
+            <div className="py-20 text-center text-muted-foreground text-sm">
               Aucun lancement trouvé pour cette période et ce filtre.
             </div>
           )}
@@ -261,9 +261,9 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                 return (
                   <div
                     key={game.igdbId}
-                    className="group relative flex flex-col rounded-2xl border border-neutral-800/70 bg-neutral-900/40 overflow-hidden hover:border-indigo-500/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10"
+                    className="group relative flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-brand/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10 shadow-sm"
                   >
-                    <div className="relative aspect-[3/4] w-full bg-neutral-900 overflow-hidden">
+                    <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden">
                       <img
                         src={game.coverUrl}
                         alt={game.title}
@@ -273,14 +273,14 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                       {/* Badge Compte à Rebours */}
                       <div className="absolute top-2 left-2 right-2 flex items-center justify-between">
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-md border backdrop-blur-md ${countdown.badgeClass}`}
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-md border backdrop-blur-md shadow-sm ${countdown.badgeClass}`}
                         >
                           {countdown.text}
                         </span>
 
                         {game.hypes !== undefined && game.hypes > 0 && (
-                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md border backdrop-blur-md bg-amber-950/80 text-amber-300 border-amber-800/60 flex items-center gap-1">
-                            <Flame className="w-3 h-3 text-amber-400" />
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md border backdrop-blur-md bg-amber-500/90 text-neutral-950 border-amber-400 flex items-center gap-1 shadow-sm">
+                            <Flame className="w-3 h-3 text-neutral-950" />
                             {game.hypes}
                           </span>
                         )}
@@ -289,18 +289,18 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
 
                     <div className="p-3 flex-1 flex flex-col justify-between">
                       <div>
-                        <h4 className="font-semibold text-xs sm:text-sm text-neutral-100 line-clamp-1" title={game.title}>
+                        <h4 className="font-semibold text-xs sm:text-sm text-card-foreground line-clamp-1" title={game.title}>
                           {game.title}
                         </h4>
-                        <p className="text-[11px] text-neutral-400 mt-0.5 flex items-center gap-1">
+                        <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1">
                           <Clock className="w-3 h-3" />
                           <span>{formatReadableDate(game.releaseDateUnix)}</span>
                         </p>
                       </div>
 
-                      <div className="mt-3 pt-2 border-t border-neutral-800/60 flex items-center justify-between text-xs">
+                      <div className="mt-3 pt-2 border-t border-border flex items-center justify-between text-xs">
                         <span
-                          className="text-[11px] text-neutral-400 font-medium truncate max-w-[100px]"
+                          className="text-[11px] text-muted-foreground font-medium truncate max-w-[100px]"
                           title={game.platforms.join(', ')}
                         >
                           {game.platforms
@@ -319,7 +319,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                         {localGame ? (
                           <Badge
                             variant="outline"
-                            className="text-[10px] px-1.5 py-0.5 text-emerald-400 border-emerald-800/60 bg-emerald-950/30 flex items-center gap-1"
+                            className="text-[10px] px-1.5 py-0.5 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1"
                           >
                             <Check className="w-3 h-3" /> Dans la ludothèque
                           </Badge>
@@ -329,7 +329,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                             variant="outline"
                             disabled={isAdding}
                             onClick={() => handleAddToWishlist(game)}
-                            className="h-7 text-xs border-indigo-900/60 bg-indigo-950/40 hover:bg-indigo-900 text-indigo-300 hover:text-white font-medium flex items-center gap-1 px-2"
+                            className="h-7 text-xs border-brand/30 bg-brand/10 hover:bg-brand/20 text-brand font-medium flex items-center gap-1 px-2"
                           >
                             {isAdding ? (
                               <Loader2 className="w-3 h-3 animate-spin" />
@@ -353,17 +353,17 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
       {subTab === 'personal' && (
         <div>
           {personalRadarGames.length === 0 ? (
-            <div className="py-20 text-center flex flex-col items-center justify-center border border-dashed border-neutral-800 rounded-3xl p-8 bg-neutral-900/20">
-              <div className="w-16 h-16 rounded-2xl bg-indigo-950/40 border border-indigo-800/30 flex items-center justify-center text-indigo-400 mb-4 shadow-inner">
+            <div className="py-20 text-center flex flex-col items-center justify-center border border-dashed border-border rounded-3xl p-8 bg-card/60 dark:bg-neutral-900/20">
+              <div className="w-16 h-16 rounded-2xl bg-brand/10 border border-brand/25 flex items-center justify-center text-brand mb-4 shadow-sm">
                 <Bookmark className="w-8 h-8" />
               </div>
-              <h3 className="text-lg font-semibold text-neutral-200">Aucun jeu dans votre Radar Perso</h3>
-              <p className="text-sm text-neutral-500 max-w-md mt-1 mb-6">
+              <h3 className="text-lg font-semibold text-foreground">Aucun jeu dans votre Radar Perso</h3>
+              <p className="text-sm text-muted-foreground max-w-md mt-1 mb-6">
                 Ajoutez des jeux à venir en Wishlist depuis le Radar Global pour suivre vos comptes à rebours personnels.
               </p>
               <Button
                 onClick={() => setSubTab('global')}
-                className="bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-2"
+                className="bg-brand hover:brightness-110 text-white flex items-center gap-2 shadow-md shadow-brand/25"
               >
                 <Compass className="w-4 h-4" />
                 <span>Explorer le Radar Global</span>
@@ -378,9 +378,9 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                   <div
                     key={game.id}
                     onClick={() => onOpenGameDetail?.(game.igdbId)}
-                    className="group relative flex flex-col rounded-2xl border border-neutral-800/70 bg-neutral-900/40 overflow-hidden hover:border-indigo-500/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 cursor-pointer"
+                    className="group relative flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-brand/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10 cursor-pointer shadow-sm"
                   >
-                    <div className="relative aspect-[3/4] w-full bg-neutral-900 overflow-hidden">
+                    <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden">
                       <img
                         src={game.coverUrl}
                         alt={game.title}
@@ -389,7 +389,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                       />
                       <div className="absolute top-2 left-2">
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-md border backdrop-blur-md ${countdown.badgeClass}`}
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-md border backdrop-blur-md shadow-sm ${countdown.badgeClass}`}
                         >
                           {countdown.text}
                         </span>
@@ -398,18 +398,18 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
 
                     <div className="p-3 flex-1 flex flex-col justify-between">
                       <div>
-                        <h4 className="font-semibold text-xs sm:text-sm text-neutral-100 line-clamp-1" title={game.title}>
+                        <h4 className="font-semibold text-xs sm:text-sm text-card-foreground line-clamp-1" title={game.title}>
                           {game.title}
                         </h4>
-                        <p className="text-[11px] text-neutral-400 mt-0.5 flex items-center gap-1">
-                          <Calendar className="w-3 h-3 text-indigo-400" />
+                        <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1">
+                          <Calendar className="w-3 h-3 text-brand" />
                           <span>{game.releaseDateText || formatReadableDate(game.releaseDateUnix)}</span>
                         </p>
                       </div>
 
-                      <div className="mt-3 pt-2 border-t border-neutral-800/60 flex items-center justify-between text-xs text-neutral-400">
+                      <div className="mt-3 pt-2 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
                         <span>{game.platform}</span>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-neutral-800 text-neutral-300">
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-muted text-foreground border border-border">
                           {game.status}
                         </span>
                       </div>
