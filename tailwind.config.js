@@ -42,7 +42,7 @@ export default {
           foreground: "var(--card-foreground)",
         },
         brand: {
-          DEFAULT: "rgb(var(--brand-primary) / <alpha-value>)",
+          DEFAULT: "rgb(var(--brand-primary, 99 102 241) / <alpha-value>)",
         },
       },
       borderRadius: {

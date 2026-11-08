@@ -189,18 +189,20 @@ export default function App() {
             <span className="hidden sm:inline">Paramètres</span>
           </Button>
 
-          {/* Bouton Recherche */}
+          {/* Bouton Recherche Principal (Primary CTA) */}
           <Button
             size="sm"
+            variant="default"
             onClick={() => {
               haptics.selection();
               setSearchOpen(true);
             }}
-            className="h-9 px-2.5 sm:px-3 bg-brand hover:brightness-110 text-white font-medium flex items-center gap-1.5 text-xs rounded-xl shadow-md shadow-brand/25 shrink-0 transition-all"
+            style={{ background: 'var(--brand-gradient)' }}
+            className="h-9 px-2.5 sm:px-3 bg-primary hover:opacity-95 text-primary-foreground font-semibold flex items-center gap-1.5 text-xs rounded-xl shadow-md shadow-brand/25 shrink-0 transition-all border border-white/10"
           >
-            <Search className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Rechercher</span>
-            <kbd className="hidden lg:inline-flex items-center text-[10px] bg-black/20 border border-white/20 px-1 rounded font-mono text-white/90">
+            <Search className="w-3.5 h-3.5 text-white" />
+            <span className="hidden sm:inline text-white">Rechercher</span>
+            <kbd className="hidden lg:inline-flex items-center text-[10px] bg-black/25 border border-white/20 px-1 rounded font-mono text-white/90">
               ⌘K
             </kbd>
           </Button>
@@ -310,14 +312,16 @@ export default function App() {
                     Recherchez vos jeux préférés parmi le catalogue mondial IGDB pour commencer à répertorier votre historique et vos coups de cœur.
                   </p>
                   <Button
+                    variant="default"
                     onClick={() => {
                       haptics.selection();
                       setSearchOpen(true);
                     }}
-                    className="bg-brand hover:brightness-110 text-white flex items-center gap-2 rounded-xl shadow-md shadow-brand/25"
+                    style={{ background: 'var(--brand-gradient)' }}
+                    className="bg-primary hover:opacity-95 text-primary-foreground flex items-center gap-2 rounded-xl shadow-md shadow-brand/25 font-semibold text-white border border-white/10"
                   >
-                    <Search className="w-4 h-4" />
-                    <span>Rechercher mon premier jeu</span>
+                    <Search className="w-4 h-4 text-white" />
+                    <span className="text-white">Rechercher mon premier jeu</span>
                   </Button>
                 </div>
               ) : (
