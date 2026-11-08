@@ -106,7 +106,7 @@ export default function App() {
       {/* Barre de navigation supérieure */}
       <header className="sticky top-0 z-30 backdrop-blur-md bg-neutral-950/80 border-b border-neutral-800/80 px-4 sm:px-8 py-3 flex items-center justify-between">
         {/* Logo & Titre */}
-        <StageClearedLogo variant="gamepad-contour" animated interactive />
+        <StageClearedLogo animated />
 
         {/* Navigation Desktop par onglets (masquée sur smartphone car Dock bas) */}
         <div className="hidden md:flex items-center gap-1 bg-neutral-900/80 border border-neutral-800 p-1 rounded-xl">
