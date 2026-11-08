@@ -2,6 +2,7 @@ import { useState, useRef, useMemo } from 'react';
 import { useCompletedGamesForYear } from '@/db/hooks';
 import { captureElementToPng, downloadDataUrl, copyImageToClipboard } from '@/lib/export-image';
 import { getRatingTier } from '@/lib/rating-utils';
+import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -133,8 +134,10 @@ export function WrappedView() {
         pixelRatio: 2,
       });
       downloadDataUrl(dataUrl, `stagecleared-wrapped-${selectedYear}-${format}.png`);
+      haptics.success();
     } catch (err) {
       console.error('Erreur export Wrapped:', err);
+      haptics.warning();
     } finally {
       setIsExporting(false);
     }
@@ -146,6 +149,7 @@ export function WrappedView() {
     try {
       const dataUrl = await captureElementToPng(exportCardRef.current, { pixelRatio: 2 });
       const copied = await copyImageToClipboard(dataUrl);
+      haptics.success();
       if (copied) {
         setCopyFeedback('Image HD copiée dans le presse-papier !');
       } else {
@@ -155,6 +159,7 @@ export function WrappedView() {
       setTimeout(() => setCopyFeedback(null), 3000);
     } catch (err) {
       console.error('Erreur copie:', err);
+      haptics.warning();
     } finally {
       setIsExporting(false);
     }
@@ -188,7 +193,10 @@ export function WrappedView() {
             {[currentYear, currentYear - 1, currentYear - 2].map((y) => (
               <button
                 key={y}
-                onClick={() => setSelectedYear(y)}
+                onClick={() => {
+                  haptics.selection();
+                  setSelectedYear(y);
+                }}
                 className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
                   selectedYear === y
                     ? 'bg-neutral-800 text-white font-semibold'
@@ -202,7 +210,10 @@ export function WrappedView() {
 
           <div className="flex items-center gap-1 bg-neutral-950 p-1 rounded-xl border border-neutral-800">
             <button
-              onClick={() => setFormat('story')}
+              onClick={() => {
+                haptics.selection();
+                setFormat('story');
+              }}
               className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
                 format === 'story'
                   ? 'bg-indigo-600 text-white font-semibold'
@@ -212,7 +223,10 @@ export function WrappedView() {
               Story 9:16
             </button>
             <button
-              onClick={() => setFormat('post')}
+              onClick={() => {
+                haptics.selection();
+                setFormat('post');
+              }}
               className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
                 format === 'post'
                   ? 'bg-indigo-600 text-white font-semibold'

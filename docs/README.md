@@ -30,6 +30,6 @@ Ces fiches détaillent les concepts clés de notre stack, les compromis techniqu
 | **04** | [Radar de Sorties & Calculateur de Compte à Rebours Hype](./tech/04-radar-sorties-hype-countdown.md) | Intégration API / UX | ✅ Terminé |
 | **05** | [Moteur d'Export Visuel HD Canvas (9:16 & 1:1) sans Serveur](./tech/05-moteur-export-visuel-canvas-hd.md) | Partage Social / Canvas | ✅ Terminé |
 | **06** | PWA Offline-First, Web App Manifest & Service Worker | PWA & Mobile | ⏳ Prévu |
-| **07** | Sauvegarde Souveraine JSON & Synchro Google Drive Client-Side | Souveraineté & RGPD | ⏳ Prévu |
+| **07** | [Ergonomie Mobile-First, Dock Flottant, Retours Haptiques & Restauration JSON](./tech/07-ergonomie-mobile-dock-haptique-et-restauration-json.md) | UX / Ergonomie & Souveraineté | ✅ Terminé |
 | **08** | [Gouvernance des Dépendances & DevSecOps avec Dependabot](./tech/08-gouvernance-dependances-dependabot-devsecops.md) | Sécurité & CI/CD | ✅ Terminé |
 

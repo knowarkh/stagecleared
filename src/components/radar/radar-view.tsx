@@ -3,6 +3,7 @@ import { getUpcomingIgdbGames } from '@/services/igdb';
 import { useUserGames } from '@/db/hooks';
 import { addGame } from '@/db/operations';
 import { getReleaseCountdown, formatReadableDate } from '@/lib/date-utils';
+import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -71,6 +72,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
         genres: game.genres,
         isGotyCandidate: false,
       });
+      haptics.success();
     } catch (err) {
       console.error('Erreur ajout Wishlist:', err);
     } finally {

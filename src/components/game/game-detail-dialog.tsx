@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { GameRatingGauge } from './game-rating-gauge';
 import { updateGame, deleteGame } from '@/db/operations';
+import { haptics } from '@/lib/haptics';
 import type { UserGame, GameStatus } from '@/types/game';
 import {
   Calendar,
@@ -65,6 +66,7 @@ function GameDetailContent({
   const [isSaved, setIsSaved] = useState<boolean>(false);
 
   const handleStatusChange = (newStatus: GameStatus) => {
+    haptics.selection();
     setStatus(newStatus);
     if ((newStatus === 'completed' || newStatus === 'mastered') && !completedAt) {
       setCompletedAt(new Date().toISOString().split('T')[0]);
@@ -83,16 +85,19 @@ function GameDetailContent({
         userReview: userReview || undefined,
         isGotyCandidate,
       });
+      haptics.success();
       setIsSaved(true);
       onUpdated?.();
       setTimeout(() => setIsSaved(false), 2000);
     } catch (err) {
       console.error('Erreur mise à jour jeu:', err);
+      haptics.warning();
     }
   };
 
   const handleDelete = async () => {
     if (!game.id) return;
+    haptics.warning();
     const confirmDelete = window.confirm(
       `Êtes-vous sûr de vouloir retirer « ${game.title} » de votre ludothèque ?`
     );
@@ -100,6 +105,7 @@ function GameDetailContent({
 
     try {
       await deleteGame(game.id);
+      haptics.success();
       onDeleted?.();
       onOpenChange(false);
     } catch (err) {
@@ -206,7 +212,10 @@ function GameDetailContent({
                 <button
                   key={p}
                   type="button"
-                  onClick={() => setPlatform(p)}
+                  onClick={() => {
+                    haptics.selection();
+                    setPlatform(p);
+                  }}
                   className={`text-xs px-2.5 py-1 rounded-lg border transition-colors ${
                     platform === p
                       ? 'bg-neutral-100 text-neutral-950 font-semibold border-neutral-100'
@@ -284,7 +293,10 @@ function GameDetailContent({
               type="button"
               size="sm"
               variant={isGotyCandidate ? 'default' : 'outline'}
-              onClick={() => setIsGotyCandidate(!isGotyCandidate)}
+              onClick={() => {
+                haptics.toggle();
+                setIsGotyCandidate(!isGotyCandidate);
+              }}
               className={`h-8 text-xs font-semibold ${
                 isGotyCandidate
                   ? 'bg-amber-500 hover:bg-amber-400 text-neutral-950'

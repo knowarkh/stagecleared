@@ -3,6 +3,7 @@ import tgaData from '@/data/tga-nominees.json';
 import { useTgaPredictions } from '@/db/hooks';
 import { saveTgaPrediction } from '@/db/operations';
 import { captureElementToPng, downloadDataUrl, copyImageToClipboard } from '@/lib/export-image';
+import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -76,9 +77,7 @@ export function TgaView() {
       predictedGameId: newPredicted,
     });
 
-    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-      navigator.vibrate(12);
-    }
+    haptics.vote();
   };
 
   // Calcul du score en mode cérémonie
@@ -108,8 +107,10 @@ export function TgaView() {
         pixelRatio: 2,
       });
       downloadDataUrl(dataUrl, `stagecleared-tga-${currentYear}.png`);
+      haptics.success();
     } catch (err) {
       console.error('Erreur export TGA:', err);
+      haptics.warning();
     } finally {
       setIsExporting(false);
     }
@@ -121,6 +122,7 @@ export function TgaView() {
     try {
       const dataUrl = await captureElementToPng(exportRef.current, { pixelRatio: 2 });
       const copied = await copyImageToClipboard(dataUrl);
+      haptics.success();
       if (copied) {
         setCopyFeedback('Image copiée dans le presse-papier !');
       } else {
@@ -130,6 +132,7 @@ export function TgaView() {
       setTimeout(() => setCopyFeedback(null), 3000);
     } catch (err) {
       console.error('Erreur copie:', err);
+      haptics.warning();
     } finally {
       setIsExporting(false);
     }

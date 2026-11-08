@@ -1,19 +1,21 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { GameSearchDialog } from '@/components/game/game-search-dialog';
 import { GameDetailDialog } from '@/components/game/game-detail-dialog';
+import { DataManagementDialog } from '@/components/backup/data-management-dialog';
+import { BottomDock, type ActiveView } from '@/components/layout/bottom-dock';
 import { RadarView } from '@/components/radar/radar-view';
 import { TgaView } from '@/components/tga/tga-view';
 import { WrappedView } from '@/components/wrapped/wrapped-view';
 import { useUserGames, useLibraryStats } from '@/db/hooks';
 import { deleteGame } from '@/db/operations';
-import { downloadBackupFile } from '@/db/backup';
 import { calculateCriticDelta, getRatingTier } from '@/lib/rating-utils';
+import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
   Gamepad2,
   Search,
-  Download,
+  HardDrive,
   Trash2,
   Clock,
   Sparkles,
@@ -33,9 +35,21 @@ const STATUS_LABELS: Record<GameStatus, { label: string; color: string }> = {
   dropped: { label: 'Abandonné', color: 'bg-rose-950 text-rose-400 border-rose-800/40' },
 };
 
+function getCardPlatformBadge(platform: string) {
+  const p = platform.toLowerCase();
+  if (p.includes('switch 2')) return 'bg-rose-950/70 text-rose-300 border-rose-800/50';
+  if (p.includes('switch')) return 'bg-red-950/70 text-red-300 border-red-800/50';
+  if (p.includes('ps5') || p.includes('playstation 5')) return 'bg-blue-950/70 text-blue-300 border-blue-800/50';
+  if (p.includes('xbox')) return 'bg-emerald-950/70 text-emerald-300 border-emerald-800/50';
+  if (p.includes('steam deck') || p.includes('deck')) return 'bg-purple-950/70 text-purple-300 border-purple-800/50';
+  if (p.includes('pc')) return 'bg-neutral-800/80 text-neutral-300 border-neutral-700/60';
+  return 'bg-neutral-900 text-neutral-400 border-neutral-800';
+}
+
 export default function App() {
-  const [activeView, setActiveView] = useState<'library' | 'radar' | 'tga' | 'wrapped'>('library');
+  const [activeView, setActiveView] = useState<ActiveView>('library');
   const [searchOpen, setSearchOpen] = useState(false);
+  const [dataOpen, setDataOpen] = useState(false);
   const [selectedGame, setSelectedGame] = useState<UserGame | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<GameStatus | 'all'>('all');
@@ -44,7 +58,21 @@ export default function App() {
   const allGames = useUserGames();
   const stats = useLibraryStats();
 
+  // Raccourci clavier global ⌘K / Ctrl+K pour ouvrir la recherche
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        haptics.selection();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   const handleOpenDetail = (game: UserGame) => {
+    haptics.selection();
     setSelectedGame(game);
     setDetailOpen(true);
   };
@@ -52,23 +80,43 @@ export default function App() {
   const handleOpenDetailByIgdbId = (igdbId: number) => {
     const found = allGames?.find((g) => g.igdbId === igdbId);
     if (found) {
+      haptics.selection();
       setSelectedGame(found);
       setDetailOpen(true);
+    }
+  };
+
+  const handleStatusFilterChange = (st: GameStatus | 'all') => {
+    haptics.selection();
+    setSelectedStatus(st);
+  };
+
+  const handleDeleteGame = async (gameId: number, e: React.MouseEvent) => {
+    e.stopPropagation();
+    haptics.warning();
+    const confirmed = window.confirm('Retirer ce jeu de votre ludothèque ?');
+    if (confirmed) {
+      await deleteGame(gameId);
+      haptics.success();
     }
   };
 
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
       {/* Barre de navigation supérieure */}
-      <header className="sticky top-0 z-40 backdrop-blur-md bg-neutral-950/80 border-b border-neutral-800/80 px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      <header className="sticky top-0 z-30 backdrop-blur-md bg-neutral-950/80 border-b border-neutral-800/80 px-4 sm:px-8 py-3 flex items-center justify-between">
+        {/* Logo & Titre */}
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
             <Gamepad2 className="w-5 h-5 text-white" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <span className="font-bold tracking-tight text-base sm:text-lg">StageCleared</span>
-              <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-indigo-800/60 bg-indigo-950/40 text-indigo-300">
+              <Badge
+                variant="outline"
+                className="text-[10px] px-1.5 py-0 border-indigo-800/60 bg-indigo-950/40 text-indigo-300 font-mono"
+              >
                 Local-First
               </Badge>
             </div>
@@ -78,10 +126,13 @@ export default function App() {
           </div>
         </div>
 
-        {/* Navigation principale par onglets */}
-        <div className="flex items-center gap-1 bg-neutral-900/80 border border-neutral-800 p-1 rounded-xl overflow-x-auto">
+        {/* Navigation Desktop par onglets (masquée sur smartphone car Dock bas) */}
+        <div className="hidden md:flex items-center gap-1 bg-neutral-900/80 border border-neutral-800 p-1 rounded-xl">
           <button
-            onClick={() => setActiveView('library')}
+            onClick={() => {
+              haptics.selection();
+              setActiveView('library');
+            }}
             className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
               activeView === 'library'
                 ? 'bg-neutral-100 text-neutral-950 font-semibold shadow-sm'
@@ -92,7 +143,10 @@ export default function App() {
             <span>Ma Ludothèque</span>
           </button>
           <button
-            onClick={() => setActiveView('radar')}
+            onClick={() => {
+              haptics.selection();
+              setActiveView('radar');
+            }}
             className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
               activeView === 'radar'
                 ? 'bg-neutral-100 text-neutral-950 font-semibold shadow-sm'
@@ -103,7 +157,10 @@ export default function App() {
             <span>Radar Sorties</span>
           </button>
           <button
-            onClick={() => setActiveView('tga')}
+            onClick={() => {
+              haptics.selection();
+              setActiveView('tga');
+            }}
             className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
               activeView === 'tga'
                 ? 'bg-amber-500 text-neutral-950 font-bold shadow-sm'
@@ -114,7 +171,10 @@ export default function App() {
             <span>TGA 2026</span>
           </button>
           <button
-            onClick={() => setActiveView('wrapped')}
+            onClick={() => {
+              haptics.selection();
+              setActiveView('wrapped');
+            }}
             className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
               activeView === 'wrapped'
                 ? 'bg-indigo-600 text-white font-semibold shadow-sm'
@@ -126,31 +186,41 @@ export default function App() {
           </button>
         </div>
 
+        {/* Actions droite : Données & Recherche */}
         <div className="flex items-center gap-2">
           <Button
             size="sm"
-            onClick={() => downloadBackupFile()}
+            onClick={() => {
+              haptics.selection();
+              setDataOpen(true);
+            }}
             variant="outline"
-            className="h-9 border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 text-neutral-300 hover:text-white flex items-center gap-1.5 text-xs"
-            title="Exporter la sauvegarde JSON"
+            className="h-9 border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 text-neutral-300 hover:text-white flex items-center gap-1.5 text-xs rounded-xl"
+            title="Gestion des données et sauvegardes JSON"
           >
-            <Download className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Sauvegarder</span>
+            <HardDrive className="w-3.5 h-3.5 text-indigo-400" />
+            <span className="hidden sm:inline">Données</span>
           </Button>
 
           <Button
             size="sm"
-            onClick={() => setSearchOpen(true)}
-            className="h-9 bg-indigo-600 hover:bg-indigo-500 text-white font-medium flex items-center gap-1.5 text-xs shadow-md shadow-indigo-600/20"
+            onClick={() => {
+              haptics.selection();
+              setSearchOpen(true);
+            }}
+            className="h-9 bg-indigo-600 hover:bg-indigo-500 text-white font-medium flex items-center gap-2 text-xs rounded-xl shadow-md shadow-indigo-600/25"
           >
             <Search className="w-3.5 h-3.5" />
             <span>Rechercher</span>
+            <kbd className="hidden lg:inline-flex items-center text-[10px] bg-indigo-700/60 border border-indigo-400/30 px-1 rounded font-mono text-indigo-200">
+              ⌘K
+            </kbd>
           </Button>
         </div>
       </header>
 
-      {/* Corps principal */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-8">
+      {/* Corps principal : pb-28 pour éviter que le BottomDock ne masque du contenu sur mobile */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-8 pb-28 md:pb-12">
         {activeView === 'radar' && (
           <RadarView onOpenGameDetail={handleOpenDetailByIgdbId} />
         )}
@@ -205,14 +275,14 @@ export default function App() {
             </section>
 
             {/* Barre de filtres de statut */}
-            <section className="flex flex-wrap items-center gap-2 pb-2 border-b border-neutral-900">
+            <section className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-neutral-900 overflow-x-auto">
               <Button
                 size="sm"
                 variant={selectedStatus === 'all' ? 'default' : 'outline'}
-                onClick={() => setSelectedStatus('all')}
-                className={`h-8 text-xs rounded-lg ${
+                onClick={() => handleStatusFilterChange('all')}
+                className={`h-8 text-xs rounded-xl transition-all ${
                   selectedStatus === 'all'
-                    ? 'bg-neutral-100 text-neutral-950 font-semibold'
+                    ? 'bg-neutral-100 text-neutral-950 font-semibold shadow-sm'
                     : 'border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-white'
                 }`}
               >
@@ -227,10 +297,10 @@ export default function App() {
                     key={st}
                     size="sm"
                     variant={isSelected ? 'default' : 'outline'}
-                    onClick={() => setSelectedStatus(st)}
-                    className={`h-8 text-xs rounded-lg ${
+                    onClick={() => handleStatusFilterChange(st)}
+                    className={`h-8 text-xs rounded-xl transition-all ${
                       isSelected
-                        ? 'bg-neutral-100 text-neutral-950 font-semibold'
+                        ? 'bg-neutral-100 text-neutral-950 font-semibold shadow-sm'
                         : 'border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-white'
                     }`}
                   >
@@ -252,24 +322,28 @@ export default function App() {
                     Recherchez vos jeux préférés parmi le catalogue mondial IGDB pour commencer à répertorier votre historique et vos coups de cœur.
                   </p>
                   <Button
-                    onClick={() => setSearchOpen(true)}
-                    className="bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-2"
+                    onClick={() => {
+                      haptics.selection();
+                      setSearchOpen(true);
+                    }}
+                    className="bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-2 rounded-xl shadow-md shadow-indigo-600/20"
                   >
                     <Search className="w-4 h-4" />
                     <span>Rechercher mon premier jeu</span>
                   </Button>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
                   {games.map((game) => {
                     const playerTier = getRatingTier(game.rating);
                     const deltaInfo = calculateCriticDelta(game.rating, game.criticRating);
+                    const platformBadgeClass = getCardPlatformBadge(game.platform);
 
                     return (
                       <div
                         key={game.id}
                         onClick={() => handleOpenDetail(game)}
-                        className="group relative flex flex-col rounded-2xl border border-neutral-800/70 bg-neutral-900/40 overflow-hidden hover:border-indigo-500/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 cursor-pointer"
+                        className="group relative flex flex-col rounded-2xl border border-neutral-800/80 bg-neutral-900/40 overflow-hidden hover:border-indigo-500/50 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 cursor-pointer"
                       >
                         <div className="relative aspect-[3/4] w-full bg-neutral-900 overflow-hidden">
                           <img
@@ -292,7 +366,7 @@ export default function App() {
                           {/* Badge Candidat GOTY */}
                           {game.isGotyCandidate && (
                             <div className="absolute bottom-2 left-2">
-                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md border backdrop-blur-md bg-amber-950/90 text-amber-300 border-amber-800/60 flex items-center gap-1">
+                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md border backdrop-blur-md bg-amber-950/90 text-amber-300 border-amber-800/60 flex items-center gap-1 shadow-sm">
                                 <Trophy className="w-3 h-3 text-amber-400" /> GOTY
                               </span>
                             </div>
@@ -321,9 +395,16 @@ export default function App() {
                             <h4 className="font-semibold text-xs sm:text-sm text-neutral-100 line-clamp-1" title={game.title}>
                               {game.title}
                             </h4>
-                            <p className="text-[11px] text-neutral-400 mt-0.5">
-                              {game.platform} • {game.releaseYear}
-                            </p>
+                            <div className="flex items-center gap-1.5 mt-1">
+                              <span
+                                className={`text-[10px] px-1.5 py-0.2 rounded border font-medium ${platformBadgeClass}`}
+                              >
+                                {game.platform}
+                              </span>
+                              <span className="text-[11px] text-neutral-500 font-mono">
+                                {game.releaseYear}
+                              </span>
+                            </div>
                           </div>
 
                           <div className="mt-3 pt-2 border-t border-neutral-800/60 flex items-center justify-between text-xs">
@@ -348,8 +429,7 @@ export default function App() {
 
                             <button
                               onClick={(e) => {
-                                e.stopPropagation();
-                                if (game.id) deleteGame(game.id);
+                                if (game.id) handleDeleteGame(game.id, e);
                               }}
                               className="text-neutral-500 hover:text-rose-400 transition-colors p-1"
                               title="Supprimer de la ludothèque"
@@ -368,8 +448,18 @@ export default function App() {
         )}
       </main>
 
-      {/* Dialogue modal de recherche */}
+      {/* Navigation Mobile Bottom Dock (optimisée pour le pouce à une main) */}
+      <BottomDock
+        activeView={activeView}
+        onViewChange={setActiveView}
+        gamesCount={stats?.totalGames}
+      />
+
+      {/* Dialogue modal de recherche IGDB */}
       <GameSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+
+      {/* Dialogue modal de gestion des données et sauvegardes */}
+      <DataManagementDialog open={dataOpen} onOpenChange={setDataOpen} />
 
       {/* Dialogue modal de fiche détaillée et notation */}
       <GameDetailDialog

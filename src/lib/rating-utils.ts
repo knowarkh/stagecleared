@@ -142,16 +142,19 @@ export function calculateCriticDelta(
   };
 }
 
+import { haptics } from './haptics';
+
+export { haptics };
+
 /**
  * Déclenche une vibration haptique légère sur smartphone tactile (10 ms)
+ * Rétrocompatibilité : utilise le module centralisé haptics.
  */
 export function triggerHapticFeedback(durationMs = 10): void {
-  if (typeof window !== 'undefined' && 'navigator' in window && navigator.vibrate) {
-    try {
-      navigator.vibrate(durationMs);
-    } catch {
-      // Ignoré si le navigateur bloque les vibrations non déclenchées par l'utilisateur
-    }
+  if (durationMs <= 10) {
+    haptics.slider();
+  } else {
+    haptics.selection();
   }
 }
 

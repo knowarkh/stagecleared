@@ -13,6 +13,7 @@ import { Search, Loader2, Plus, Check, AlertCircle, Sparkles, Flame } from 'luci
 import { searchIgdbGames } from '@/services/igdb';
 import { addGame } from '@/db/operations';
 import { useUserGames } from '@/db/hooks';
+import { haptics } from '@/lib/haptics';
 import type { NormalizedGame } from '@/types/igdb';
 import type { GameStatus } from '@/types/game';
 
@@ -112,6 +113,7 @@ export function GameSearchDialog({ open, onOpenChange, onGameAdded }: GameSearch
         genres: game.genres,
         isGotyCandidate: false,
       });
+      haptics.success();
       onGameAdded?.(game.igdbId);
     } catch (err) {
       console.error('Erreur ajout jeu:', err);
