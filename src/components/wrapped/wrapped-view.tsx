@@ -2,9 +2,11 @@ import { useState, useRef, useMemo } from 'react';
 import { useCompletedGamesForYear } from '@/db/hooks';
 import { captureElementToPng, downloadDataUrl, copyImageToClipboard } from '@/lib/export-image';
 import { getRatingTier } from '@/lib/rating-utils';
+import { useAppSettings } from '@/lib/theme';
 import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Switch } from '@/components/ui/switch';
 import {
   Sparkles,
   Trophy,
@@ -18,6 +20,7 @@ import {
   CheckCircle2,
   Heart,
   TrendingDown,
+  Palette,
 } from 'lucide-react';
 import type { UserGame } from '@/types/game';
 
@@ -38,6 +41,11 @@ export function WrappedView() {
   const [format, setFormat] = useState<'story' | 'post'>('story');
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
+
+  const { settings, updateSettings } = useAppSettings();
+  const wrappedTheme = settings.wrappedTheme || 'dark';
+  const wrappedShowHours = settings.wrappedShowHours !== false;
+  const wrappedShowDelta = settings.wrappedShowDelta !== false;
 
   const completedGames = useCompletedGamesForYear(selectedYear);
   const exportCardRef = useRef<HTMLDivElement>(null);
@@ -275,6 +283,70 @@ export function WrappedView() {
         </div>
       )}
 
+      {/* Ruban de Personnalisation Graphique & Filtres de Contenu */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 p-3.5 sm:p-4 rounded-3xl bg-card border border-border shadow-xs">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="text-xs font-semibold text-foreground flex items-center gap-1.5 shrink-0">
+            <Palette className="w-4 h-4 text-brand" />
+            <span>Fond de la carte :</span>
+          </div>
+
+          <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
+            <button
+              type="button"
+              onClick={() => {
+                haptics.selection();
+                updateSettings({ wrappedTheme: 'dark' });
+              }}
+              className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
+                wrappedTheme === 'dark'
+                  ? 'bg-foreground text-background font-semibold shadow-xs'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              Obsidian Sombre
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                haptics.selection();
+                updateSettings({ wrappedTheme: 'brand' });
+              }}
+              className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors flex items-center gap-1.5 ${
+                wrappedTheme === 'brand'
+                  ? 'bg-brand text-white font-semibold shadow-xs'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              <span className="w-2 h-2 rounded-full bg-current shadow-xs" />
+              <span>Couleur Thème ({settings.primaryColor})</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4 text-xs flex-wrap">
+          <label className="flex items-center gap-2 cursor-pointer select-none text-muted-foreground hover:text-foreground">
+            <Switch
+              size="sm"
+              checked={wrappedShowHours}
+              onCheckedChange={(checked) => updateSettings({ wrappedShowHours: checked })}
+              aria-label="Afficher ou masquer les heures de jeu"
+            />
+            <span>Temps de jeu</span>
+          </label>
+
+          <label className="flex items-center gap-2 cursor-pointer select-none text-muted-foreground hover:text-foreground">
+            <Switch
+              size="sm"
+              checked={wrappedShowDelta}
+              onCheckedChange={(checked) => updateSettings({ wrappedShowDelta: checked })}
+              aria-label="Afficher ou masquer les divergences totem et désillusion"
+            />
+            <span>Totem & Désillusion</span>
+          </label>
+        </div>
+      </div>
+
       {stats.completedCount === 0 ? (
         <div className="py-20 text-center flex flex-col items-center justify-center border border-dashed border-border rounded-3xl p-8 bg-card/60 dark:bg-neutral-900/20">
           <div className="w-16 h-16 rounded-2xl bg-brand/10 border border-brand/25 flex items-center justify-center text-brand mb-4 shadow-sm">
@@ -292,18 +364,52 @@ export function WrappedView() {
         <div className="flex justify-center p-2 sm:p-4">
           <div
             ref={exportCardRef}
-            className={`relative rounded-3xl bg-gradient-to-br from-neutral-950 via-indigo-950/40 to-neutral-950 border border-neutral-800 p-6 sm:p-8 overflow-hidden shadow-2xl transition-all ${
+            style={{
+              background:
+                wrappedTheme === 'brand'
+                  ? 'radial-gradient(ellipse at 50% -10%, rgba(var(--brand-primary), 0.38) 0%, rgba(var(--brand-primary), 0.12) 48%, rgba(10, 10, 14, 0.98) 100%)'
+                  : 'linear-gradient(135deg, #09090b 0%, #121217 50%, #09090b 100%)',
+            }}
+            className={`relative rounded-3xl ${
+              wrappedTheme === 'brand'
+                ? 'border-brand/40 shadow-2xl shadow-brand/15'
+                : 'border-neutral-800 shadow-2xl'
+            } border p-6 sm:p-8 overflow-hidden transition-all ${
               format === 'story' ? 'w-full max-w-md aspect-[9/16]' : 'w-full max-w-xl aspect-square'
             } flex flex-col justify-between`}
           >
-            {/* Effet d'arrière-plan Glowing Aura */}
-            <div className="absolute top-0 right-0 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+            {/* Effet d'arrière-plan Glowing Aura dynamique */}
+            <div
+              className="absolute top-0 right-0 w-80 h-80 rounded-full blur-3xl pointer-events-none transition-all duration-300"
+              style={{
+                backgroundColor:
+                  wrappedTheme === 'brand'
+                    ? 'rgba(var(--brand-primary), 0.22)'
+                    : 'rgba(99, 102, 241, 0.08)',
+              }}
+            />
+            <div
+              className="absolute bottom-0 left-0 w-80 h-80 rounded-full blur-3xl pointer-events-none transition-all duration-300"
+              style={{
+                backgroundColor:
+                  wrappedTheme === 'brand'
+                    ? 'rgba(var(--brand-primary), 0.16)'
+                    : 'rgba(168, 85, 247, 0.06)',
+              }}
+            />
 
             {/* En-tête de la carte Wrapped */}
             <div className="relative z-10 flex items-center justify-between border-b border-neutral-800/80 pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg">
+                <div
+                  className="w-8 h-8 rounded-xl flex items-center justify-center shadow-lg text-white"
+                  style={{
+                    background:
+                      wrappedTheme === 'brand'
+                        ? 'var(--brand-gradient, linear-gradient(135deg, #6366f1, #a855f7))'
+                        : 'linear-gradient(135deg, #6366f1, #9333ea)',
+                  }}
+                >
                   <Gamepad2 className="w-4 h-4 text-white" />
                 </div>
                 <div>
@@ -316,14 +422,26 @@ export function WrappedView() {
               </div>
 
               <div className="text-right">
-                <div className="text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400 font-mono">
+                <div
+                  className="text-2xl font-black tracking-tight text-transparent bg-clip-text font-mono"
+                  style={{
+                    backgroundImage:
+                      wrappedTheme === 'brand'
+                        ? 'linear-gradient(to right, rgb(var(--brand-primary)), #e0e7ff, rgb(var(--brand-primary)))'
+                        : 'linear-gradient(to right, #818cf8, #c084fc, #f472b6)',
+                  }}
+                >
                   {selectedYear}
                 </div>
               </div>
             </div>
 
-            {/* Grille de statistiques clés */}
-            <div className="relative z-10 grid grid-cols-2 gap-3 my-4">
+            {/* Grille de statistiques clés adaptative */}
+            <div
+              className={`relative z-10 grid ${
+                wrappedShowHours ? 'grid-cols-2' : 'grid-cols-3'
+              } gap-2.5 sm:gap-3 my-4`}
+            >
               <div className="p-3.5 rounded-2xl bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md">
                 <div className="text-[11px] text-neutral-400 flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-blue-400" />
@@ -334,15 +452,17 @@ export function WrappedView() {
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md">
-                <div className="text-[11px] text-neutral-400 flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-purple-400" />
-                  <span>Temps de jeu</span>
+              {wrappedShowHours && (
+                <div className="p-3.5 rounded-2xl bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md">
+                  <div className="text-[11px] text-neutral-400 flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-purple-400" />
+                    <span>Temps de jeu</span>
+                  </div>
+                  <div className="text-2xl font-black text-white mt-1">
+                    {stats.totalHours} <span className="text-sm font-normal text-neutral-400">h</span>
+                  </div>
                 </div>
-                <div className="text-2xl font-black text-white mt-1">
-                  {stats.totalHours} <span className="text-sm font-normal text-neutral-400">h</span>
-                </div>
-              </div>
+              )}
 
               <div className="p-3.5 rounded-2xl bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md">
                 <div className="text-[11px] text-neutral-400 flex items-center gap-1.5">
@@ -359,7 +479,7 @@ export function WrappedView() {
                   <Gamepad2 className="w-3.5 h-3.5 text-amber-400" />
                   <span>Top Plateforme</span>
                 </div>
-                <div className="text-lg font-bold text-white mt-1 truncate">
+                <div className="text-base sm:text-lg font-bold text-white mt-1 truncate">
                   {stats.topPlatform}
                 </div>
               </div>
@@ -409,7 +529,7 @@ export function WrappedView() {
             </div>
 
             {/* Jeu Totem & Divergence Critique */}
-            {stats.totemGame && (
+            {wrappedShowDelta && stats.totemGame && (
               <div className="relative z-10 p-3 rounded-2xl bg-gradient-to-r from-emerald-950/40 to-neutral-900/40 border border-emerald-800/50 my-1.5">
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="font-bold text-emerald-300 flex items-center gap-1">
@@ -426,7 +546,7 @@ export function WrappedView() {
             )}
 
             {/* Désillusion / Regard sévère */}
-            {stats.disillusionGame && (
+            {wrappedShowDelta && stats.disillusionGame && (
               <div className="relative z-10 p-3 rounded-2xl bg-gradient-to-r from-rose-950/40 to-neutral-900/40 border border-rose-800/50 my-1.5">
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="font-bold text-rose-300 flex items-center gap-1">

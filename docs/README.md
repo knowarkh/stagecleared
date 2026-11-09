@@ -15,6 +15,7 @@ Les documents de cadrage stratégique et fonctionnel sont archivés dans ce doss
 - 📊 **[Benchmark Concurrentiel et Stratégie d'Acquisition.pdf](./Benchmark%20Concurrentiel%20et%20Stratégie%20d'Acquisition.pdf)** : Analyse comparative des concurrents (Backloggd, Stash, GG, GameTrack), positionnement océan bleu et leviers d'acquisition viraux à 0 € de budget marketing.
 - 🌐 **[Guide Architecture DNS et Comptes Vercel.pdf](./Guide%20Architecture%20DNS%20et%20Comptes%20Vercel.pdf)** : Analyse d'isolation technique des sous-domaines, Same-Origin Policy (SOP), règles de sécurité des cookies et gestion mono-compte Vercel.
 - 🛒 **[Guide Achat Domaine Vercel - stagecleared.com](./Guide%20Achat%20Domaine%20Vercel%20-%20stagecleared.com)** : Fiche décisionnelle pour la réservation du domaine racine sur Vercel Domains et checklist technique post-achat.
+- 💎 **[Mémo Stratégique : Monétisation Future, Supporter Pass & Badge Donateur](./strategie-monetisation-supporter-pass-et-badge-donateur.md)** : Cadrage éthique Local-First, Sceau Mécène / Badge Donateur, packs cosmétiques artistiques et validation par clé cryptographique hors-ligne.
 
 ---
 

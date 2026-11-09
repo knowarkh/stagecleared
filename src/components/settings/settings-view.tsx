@@ -496,6 +496,82 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
                 aria-label="Activer ou désactiver l'indice de divergence critique"
               />
             </div>
+
+            {/* Options Bilan Annuel Game Wrapped */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-4">
+              <div>
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <Palette className="w-4 h-4 text-brand" />
+                  Bilan Annuel Game Wrapped (Export HD)
+                </h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Personnalisez l'ambiance par défaut et le contenu affiché sur votre carte de rétrospective.
+                </p>
+              </div>
+
+              <div className="space-y-3 pt-1 border-t border-border/60">
+                <div className="flex items-center justify-between">
+                  <div className="text-xs text-foreground font-medium">
+                    Ambiance de fond par défaut
+                  </div>
+                  <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        haptics.selection();
+                        updateSettings({ wrappedTheme: 'dark' });
+                      }}
+                      className={`text-[11px] px-2.5 py-1 rounded-lg font-medium transition-colors ${
+                        settings.wrappedTheme === 'dark'
+                          ? 'bg-card text-foreground font-semibold shadow-xs'
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      Obsidian Sombre
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        haptics.selection();
+                        updateSettings({ wrappedTheme: 'brand' });
+                      }}
+                      className={`text-[11px] px-2.5 py-1 rounded-lg font-medium transition-colors flex items-center gap-1.5 ${
+                        settings.wrappedTheme === 'brand'
+                          ? 'bg-brand text-white font-semibold shadow-xs'
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      <span className="w-2 h-2 rounded-full bg-current shadow-xs" />
+                      <span>Couleur Thème</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-1">
+                  <div>
+                    <div className="text-xs text-foreground font-medium">Afficher le temps de jeu</div>
+                    <div className="text-[11px] text-muted-foreground">Inclure le total d'heures estimées dans le bilan</div>
+                  </div>
+                  <Switch
+                    checked={settings.wrappedShowHours !== false}
+                    onCheckedChange={(checked) => updateSettings({ wrappedShowHours: checked })}
+                    aria-label="Afficher le temps de jeu sur le Wrapped"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between pt-1">
+                  <div>
+                    <div className="text-xs text-foreground font-medium">Afficher les divergences critiques</div>
+                    <div className="text-[11px] text-muted-foreground">Mettre en avant le Jeu Totem et la Désillusion</div>
+                  </div>
+                  <Switch
+                    checked={settings.wrappedShowDelta !== false}
+                    onCheckedChange={(checked) => updateSettings({ wrappedShowDelta: checked })}
+                    aria-label="Afficher les divergences critiques sur le Wrapped"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         )}
 

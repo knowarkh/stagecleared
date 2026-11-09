@@ -70,8 +70,15 @@ L'application propose deux méthodes de récupération :
 1. **Téléchargement direct (`<a>` invisible avec attribut `download`)**
 2. **Copie dans le presse-papier (`navigator.clipboard.write([new ClipboardItem(...)])`)** pour coller immédiatement dans une conversation Discord ou un message sans encombrer le dossier de téléchargements.
 
+### 5. Personnalisation Réactive & Ambiance Thème (`WrappedTheme`)
+Le moteur de personnalisation de la carte Wrapped permet à l'utilisateur d'adapter le rendu avant l'exportation :
+- **Ambiance Sombre Obsidian (`dark`) :** Arrière-plan minimaliste sombre (`#050508`) accentuant le contraste des jaquettes de jeux et des médailles.
+- **Ambiance Teintée Couleur Thème (`brand`) :** Dégradé radial dynamique basé sur la couleur d'accent active du thème (`rgba(var(--brand-primary), 0.38)`). Deux orbes lumineuses en flou gaussien (`blur-3xl`) viennent draper la carte aux couleurs du thème sans affecter la lisibilité.
+- **Filtres de Confidentialité & Épure :** Toggles réactifs permettant de masquer le total d'heures (pour ceux ne souhaitant pas exposer leur temps d'écran) ou le bloc Totem/Désillusion (pour un visuel épuré centré sur le podium). Le DOM capturé par `exportCardRef` réagit instantanément via `dexie-react-hooks` / `useAppSettings`.
+
 ---
 
 ## 💡 Leçons Apprises & Pièges Évités
 - **Piège du texte flou :** Un canvas rendu à l'échelle CSS 1:1 paraît flou sur un smartphone Retina. Forcer `pixelRatio: 2` (ou 3) garantit une netteté cristalline.
 - **Piège du bouton d'action capturé :** L'attribut `data-export-ignore="true"` combiné au filtre `html-to-image` masque automatiquement les boutons de vote ou de partage du visuel final.
+- **Piège des variables CSS et fonctions de couleur en Canvas :** `html-to-image` synthétise le DOM en SVG ForeignObject puis en Canvas. L'utilisation directe de variables RGB normalisées (`rgba(var(--brand-primary), alpha)`) garantit une interprétation parfaite du moteur de rasterization SVG sans bug de parsing lié à `oklch` ou `color()`.

@@ -3,6 +3,7 @@ import type { LibraryLayoutMode } from '@/types/game';
 
 export type ThemeMode = 'dark' | 'light' | 'system';
 export type PrimaryColor = 'indigo' | 'emerald' | 'blue' | 'rose' | 'amber' | 'fuchsia';
+export type WrappedTheme = 'dark' | 'brand';
 
 export interface AppSettings {
   theme: ThemeMode;
@@ -13,6 +14,9 @@ export interface AppSettings {
   defaultRadarSort: 'hypes' | 'date';
   libraryLayout: LibraryLayoutMode;
   radarLayout: LibraryLayoutMode;
+  wrappedTheme: WrappedTheme;
+  wrappedShowHours: boolean;
+  wrappedShowDelta: boolean;
 }
 
 const STORAGE_KEY = 'stagecleared-settings-v1';
@@ -77,6 +81,9 @@ export const DEFAULT_SETTINGS: AppSettings = {
   defaultRadarSort: 'hypes',
   libraryLayout: 'grid',
   radarLayout: 'grid',
+  wrappedTheme: 'dark',
+  wrappedShowHours: true,
+  wrappedShowDelta: true,
 };
 
 /**
