@@ -4,6 +4,7 @@ import type { LibraryLayoutMode } from '@/types/game';
 export type ThemeMode = 'dark' | 'light' | 'system';
 export type PrimaryColor = 'indigo' | 'emerald' | 'blue' | 'rose' | 'amber' | 'fuchsia';
 export type WrappedTheme = 'dark' | 'brand';
+export type WrappedTopCount = 3 | 5 | 10;
 
 export interface AppSettings {
   theme: ThemeMode;
@@ -17,6 +18,7 @@ export interface AppSettings {
   wrappedTheme: WrappedTheme;
   wrappedShowHours: boolean;
   wrappedShowDelta: boolean;
+  wrappedTopCount: WrappedTopCount;
 }
 
 const STORAGE_KEY = 'stagecleared-settings-v1';
@@ -84,6 +86,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   wrappedTheme: 'dark',
   wrappedShowHours: true,
   wrappedShowDelta: true,
+  wrappedTopCount: 5,
 };
 
 /**

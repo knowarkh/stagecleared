@@ -76,9 +76,17 @@ Le moteur de personnalisation de la carte Wrapped permet à l'utilisateur d'adap
 - **Ambiance Teintée Couleur Thème (`brand`) :** Dégradé radial dynamique basé sur la couleur d'accent active du thème (`rgba(var(--brand-primary), 0.38)`). Deux orbes lumineuses en flou gaussien (`blur-3xl`) viennent draper la carte aux couleurs du thème sans affecter la lisibilité.
 - **Filtres de Confidentialité & Épure :** Toggles réactifs permettant de masquer le total d'heures (pour ceux ne souhaitant pas exposer leur temps d'écran) ou le bloc Totem/Désillusion (pour un visuel épuré centré sur le podium). Le DOM capturé par `exportCardRef` réagit instantanément via `dexie-react-hooks` / `useAppSettings`.
 
+### 6. Gestion du Budget Vertical en Ratio Carré (1:1) & Palmarès Adaptatif (Top 3, 5, 10)
+En format carré 1:1 (`aspect-square`), la hauteur disponible est strictement contrainte par la largeur ($H = W$). Pour éviter tout rognage du contenu inférieur :
+- **Statistiques clés condensées sur 1 ligne :** En 1:1, les 4 métriques sont disposées en `grid-cols-4` (ou `grid-cols-3` si les heures sont masquées) au lieu de 2 lignes superposées, économisant immédiatement $\approx 80\text{ px}$.
+- **Divergences critiques en côte-à-côte :** Si le Jeu Totem et la Désillusion sont tous deux actifs, ils basculent en `grid-cols-2` en 1:1 au lieu d'une pile verticale, économisant $\approx 50\text{ px}$.
+- **Top 10 en grille 2 colonnes :** En format carré, un Top 10 s'affiche sur 2 colonnes (#1 à #5 à gauche, #6 à #10 à droite), occupant la même hauteur qu'un Top 5 standard tout en restant parfaitement net et lisible.
+- **Médailles Podium Top 3 :** Les 3 premiers bénéficient d'icônes médailles (🥇, 🥈, 🥉) pour valoriser le podium annuel.
+
 ---
 
 ## 💡 Leçons Apprises & Pièges Évités
 - **Piège du texte flou :** Un canvas rendu à l'échelle CSS 1:1 paraît flou sur un smartphone Retina. Forcer `pixelRatio: 2` (ou 3) garantit une netteté cristalline.
 - **Piège du bouton d'action capturé :** L'attribut `data-export-ignore="true"` combiné au filtre `html-to-image` masque automatiquement les boutons de vote ou de partage du visuel final.
 - **Piège des variables CSS et fonctions de couleur en Canvas :** `html-to-image` synthétise le DOM en SVG ForeignObject puis en Canvas. L'utilisation directe de variables RGB normalisées (`rgba(var(--brand-primary), alpha)`) garantit une interprétation parfaite du moteur de rasterization SVG sans bug de parsing lié à `oklch` ou `color()`.
+- **Piège de l'overflow-hidden en aspect-square :** La contrainte `aspect-square` combinée à `overflow-hidden` masque impitoyablement tout contenu vertical excédant la largeur. Tout composant multi-format doit recalculer son budget vertical et adapter ses grilles (1 rangée vs 2 rangées, côte-à-côte vs empilé).
