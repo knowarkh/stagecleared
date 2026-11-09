@@ -8,7 +8,6 @@ import {
   Keyboard,
   Headphones,
   Search,
-  Sparkles,
   RotateCcw,
 } from 'lucide-react';
 
@@ -40,12 +39,12 @@ export function GameEmptyState({
 
       {/* Composition de périphériques gaming en apesanteur (Floating Gaming Gear) */}
       <div className="relative w-44 h-40 flex items-center justify-center mb-6 select-none">
-        {/* Périphérique Central : Manette de jeu signature */}
+        {/* Périphérique Central : Manette de jeu signature (taille harmonisée) */}
         <div
           style={{ background: 'var(--brand-gradient)' }}
-          className="w-20 h-20 rounded-3xl border border-white/25 flex items-center justify-center text-white shadow-xl shadow-brand/35 animate-float z-10 transition-transform hover:scale-110"
+          className="w-16 h-16 rounded-2xl border border-white/25 flex items-center justify-center text-white shadow-xl shadow-brand/35 animate-float z-10 transition-transform hover:scale-110"
         >
-          <Gamepad2 className="w-10 h-10 drop-shadow-md text-white" />
+          <Gamepad2 className="w-8 h-8 drop-shadow-md text-white" />
         </div>
 
         {/* Satellite 1 (Haut-Gauche) : Stick Arcade Rétro */}
@@ -78,11 +77,6 @@ export function GameEmptyState({
           title="Casque Audio Immersion"
         >
           <Headphones className="w-5 h-5 text-purple-500" />
-        </div>
-
-        {/* Particule étincelle */}
-        <div className="absolute top-2 right-12 animate-pulse text-amber-400">
-          <Sparkles className="w-3.5 h-3.5" />
         </div>
       </div>
 
