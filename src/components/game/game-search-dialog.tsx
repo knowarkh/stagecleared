@@ -243,23 +243,23 @@ export function GameSearchDialog({
               {Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}
-                  className="flex gap-3 p-3 rounded-xl border border-border bg-card shadow-sm"
+                  className="flex gap-3.5 p-3 rounded-2xl border border-border bg-card shadow-xs"
                 >
-                  <Skeleton className="w-16 h-22 rounded-md shrink-0" />
+                  <Skeleton className="w-24 sm:w-28 md:w-32 aspect-[3/4] rounded-xl shrink-0" />
                   <div className="flex flex-col justify-between flex-1 min-w-0 py-0.5 space-y-2">
                     <div className="space-y-1.5">
-                      <Skeleton className="h-4 w-3/4" />
+                      <Skeleton className="h-4 w-3/4 rounded-md" />
                       <div className="flex items-center gap-2">
-                        <Skeleton className="h-3 w-10" />
-                        <Skeleton className="h-3 w-14" />
+                        <Skeleton className="h-3 w-10 rounded-md" />
+                        <Skeleton className="h-3 w-14 rounded-full" />
                       </div>
                       <div className="flex gap-1 pt-1">
-                        <Skeleton className="h-4 w-12 rounded" />
-                        <Skeleton className="h-4 w-14 rounded" />
+                        <Skeleton className="h-4 w-12 rounded-lg" />
+                        <Skeleton className="h-4 w-14 rounded-lg" />
                       </div>
                     </div>
                     <div className="flex justify-end">
-                      <Skeleton className="h-7 w-20 rounded-md" />
+                      <Skeleton className="h-7 w-20 rounded-xl" />
                     </div>
                   </div>
                 </div>
@@ -275,121 +275,123 @@ export function GameSearchDialog({
               }`}
             >
               {results.map((game) => {
-              const isAlreadyAdded = existingIgdbIds.has(game.igdbId);
-              const isAdding = addingId === game.igdbId;
+                const isAlreadyAdded = existingIgdbIds.has(game.igdbId);
+                const isAdding = addingId === game.igdbId;
 
-              return (
-                <div
-                  key={game.igdbId}
-                  className="flex gap-3 p-3 rounded-xl border border-border bg-card hover:bg-muted/40 transition-colors shadow-sm"
-                >
-                  <img
-                    src={game.coverUrl}
-                    alt={game.title}
-                    className="w-16 h-22 object-cover rounded-md bg-muted shrink-0 shadow-sm border border-border"
-                    loading="lazy"
-                  />
-                  <div className="flex flex-col justify-between flex-1 min-w-0">
-                    <div>
-                      <h4 className="font-semibold text-sm text-card-foreground truncate" title={game.title}>
-                        {game.title}
-                      </h4>
-                      <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
-                        <span className="font-medium text-foreground">{game.releaseYear}</span>
-                        {game.hypes !== undefined && game.hypes > 0 && (
-                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md border bg-amber-500/90 text-neutral-950 border-amber-400 flex items-center gap-1 shadow-sm">
-                            <Flame className="w-3 h-3 text-neutral-950" />
-                            {game.hypes}
-                          </span>
-                        )}
-                        {game.criticRating !== undefined && (
-                          <span
-                            className={`px-1.5 py-0.5 rounded text-[10px] font-bold shadow-sm ${
-                              game.criticRating >= 75
-                                ? 'bg-emerald-500/90 text-white'
-                                : game.criticRating >= 50
-                                ? 'bg-amber-500/90 text-neutral-950'
-                                : 'bg-rose-500/90 text-white'
-                            }`}
-                          >
-                            {game.criticRating}/100
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Badges Plateformes explicites (Switch 2, PS5, etc.) */}
-                      {game.platforms.length > 0 && (
-                        <div className="flex flex-wrap gap-1 mt-2">
-                          {game.platforms.slice(0, 3).map((plat) => (
-                            <Badge
-                              key={plat}
-                              variant="outline"
-                              className={`text-[10px] px-1.5 py-0 border ${getPlatformBadgeStyle(plat)}`}
+                return (
+                  <div
+                    key={game.igdbId}
+                    className="group flex gap-3.5 p-3 rounded-2xl border border-border bg-card hover:bg-muted/30 transition-all shadow-xs hover:border-brand/40"
+                  >
+                    <div className="relative w-24 sm:w-28 md:w-32 aspect-[3/4] rounded-xl overflow-hidden bg-muted shrink-0 shadow-md shadow-black/20 border border-border/80">
+                      <img
+                        src={game.coverUrl}
+                        alt={game.title}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="flex flex-col justify-between flex-1 min-w-0">
+                      <div>
+                        <h4 className="font-semibold text-sm text-card-foreground truncate" title={game.title}>
+                          {game.title}
+                        </h4>
+                        <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
+                          <span className="font-medium text-foreground">{game.releaseYear}</span>
+                          {game.hypes !== undefined && game.hypes > 0 && (
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-amber-500/90 text-neutral-950 border-amber-400 flex items-center gap-1 shadow-xs">
+                              <Flame className="w-3 h-3 text-neutral-950" />
+                              {game.hypes}
+                            </span>
+                          )}
+                          {game.criticRating !== undefined && (
+                            <span
+                              className={`px-2 py-0.5 rounded-lg text-[10px] font-bold shadow-xs border ${
+                                game.criticRating >= 75
+                                  ? 'bg-emerald-500/90 text-white border-emerald-400/50'
+                                  : game.criticRating >= 50
+                                  ? 'bg-amber-500/90 text-neutral-950 border-amber-400/50'
+                                  : 'bg-rose-500/90 text-white border-rose-400/50'
+                              }`}
                             >
-                              {plat}
-                            </Badge>
-                          ))}
-                          {game.platforms.length > 3 && (
-                            <span className="text-[10px] text-muted-foreground self-center">
-                              +{game.platforms.length - 3}
+                              {game.criticRating}/100
                             </span>
                           )}
                         </div>
-                      )}
 
-                      {/* Badges Genres */}
-                      {game.genres.length > 0 && (
-                        <div className="flex flex-wrap gap-1 mt-1.5">
-                          {game.genres.slice(0, 2).map((genre) => (
-                            <Badge
-                              key={genre}
-                              variant="secondary"
-                              className="text-[10px] px-1.5 py-0 bg-muted text-muted-foreground border-border"
-                            >
-                              {genre}
-                            </Badge>
-                          ))}
-                        </div>
-                      )}
-                    </div>
+                        {/* Badges Plateformes explicites (Switch 2, PS5, etc.) */}
+                        {game.platforms.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 mt-2">
+                            {game.platforms.slice(0, 3).map((plat) => (
+                              <Badge
+                                key={plat}
+                                variant="outline"
+                                className={`text-[10px] px-2 py-0.5 rounded-lg border shadow-xs ${getPlatformBadgeStyle(plat)}`}
+                              >
+                                {plat}
+                              </Badge>
+                            ))}
+                            {game.platforms.length > 3 && (
+                              <span className="text-[10px] text-muted-foreground self-center">
+                                +{game.platforms.length - 3}
+                              </span>
+                            )}
+                          </div>
+                        )}
 
-                    <div className="mt-2 flex items-center justify-end">
-                      {isAlreadyAdded ? (
-                        <Badge
-                          variant="outline"
-                          className="text-[11px] text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1 font-medium"
-                        >
-                          <Check className="w-3 h-3" /> Dans la ludothèque
-                        </Badge>
-                      ) : addedGameId === game.igdbId ? (
-                        <Button
-                          size="sm"
-                          disabled
-                          className="h-7 text-xs bg-emerald-600 text-white font-medium flex items-center gap-1 shadow-sm transition-all animate-in zoom-in-95"
-                        >
-                          <Check className="w-3 h-3" />
-                          Ajouté !
-                        </Button>
-                      ) : (
-                        <Button
-                          size="sm"
-                          disabled={isAdding}
-                          onClick={() => handleQuickAdd(game, 'backlog')}
-                          className="h-7 text-xs bg-brand hover:brightness-110 text-white font-medium flex items-center gap-1 shadow-sm transition-transform active:scale-95"
-                        >
-                          {isAdding ? (
-                            <Loader2 className="w-3 h-3 animate-spin" />
-                          ) : (
-                            <Plus className="w-3 h-3" />
-                          )}
-                          Ajouter
-                        </Button>
-                      )}
+                        {/* Badges Genres */}
+                        {game.genres.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 mt-1.5">
+                            {game.genres.slice(0, 2).map((genre) => (
+                              <Badge
+                                key={genre}
+                                variant="secondary"
+                                className="text-[10px] px-2 py-0.5 rounded-lg bg-muted/80 text-muted-foreground border border-border/80 font-medium"
+                              >
+                                {genre}
+                              </Badge>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="mt-2.5 flex items-center justify-end">
+                        {isAlreadyAdded ? (
+                          <Badge
+                            variant="outline"
+                            className="text-[11px] px-2.5 py-1 rounded-xl text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1.5 font-medium shadow-xs"
+                          >
+                            <Check className="w-3.5 h-3.5" /> Dans la ludothèque
+                          </Badge>
+                        ) : addedGameId === game.igdbId ? (
+                          <Button
+                            size="sm"
+                            disabled
+                            className="h-7 text-xs rounded-xl bg-emerald-600 text-white font-medium flex items-center gap-1.5 px-3 shadow-xs transition-all animate-in zoom-in-95"
+                          >
+                            <Check className="w-3.5 h-3.5" />
+                            Ajouté !
+                          </Button>
+                        ) : (
+                          <Button
+                            size="sm"
+                            disabled={isAdding}
+                            onClick={() => handleQuickAdd(game, 'backlog')}
+                            className="h-7 text-xs rounded-xl bg-brand hover:brightness-110 text-white font-medium flex items-center gap-1.5 px-3 shadow-sm shadow-brand/25 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
+                          >
+                            {isAdding ? (
+                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                            ) : (
+                              <Plus className="w-3.5 h-3.5" />
+                            )}
+                            Ajouter
+                          </Button>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
           </div>
           )}
         </div>
