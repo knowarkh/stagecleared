@@ -27,7 +27,8 @@ Conçu selon les standards WAI-ARIA (`role="switch"`, `aria-checked`), il garant
 ### B. Le Système de Toasts Gaming Découplé (`src/lib/toast.ts` & `src/components/ui/toast.tsx`)
 Plutôt que d'introduire une lourde dépendance externe :
 - Un **store d'événements observateur (*Subscriber Pattern*)** ultra-léger et typé strictement en TypeScript.
-- Positionnement ergonomique : au-dessus du BottomDock mobile (`bottom-[calc(4.8rem+env(safe-area-inset-bottom))]`) et en coin inférieur droit sur grand écran.
+- **Téléportation via `createPortal` au niveau de `document.body` :** Isolation totale du contexte d'empilement CSS (*Stacking Context*) avec un `z-[9999]`, garantissant qu'aucun backdrop modal `@base-ui/react` ne puisse masquer le toast.
+- **Positionnement haute visibilité (style succès console / Steam Achievement) :** Bannière haute centrée sur mobile (`top-4 inset-x-3`) et coin supérieur droit sur grand écran (`sm:top-5 sm:right-5 sm:w-[25rem]`).
 - Prise en charge des vignettes de jaquette IGDB et boutons d'action contextuels (*« Voir la fiche »*).
 - Auto-destruction minutée avec nettoyage des timers mémoire.
 
@@ -38,14 +39,12 @@ Plutôt que d'introduire une lourde dépendance externe :
          ▼
 [ Mutation Dexie.js (addGame) + Vibration Haptique ]
          │
+         ├──► [ Émission Toast Gaming immédiat (jaquette + "Voir la fiche") ]
          ▼
-[ Bouton vert "Ajouté !" (350 ms) ]
+[ Bouton vert "Ajouté !" (400 ms) ]
          │
          ▼
-[ Fermeture fluide Dialog + Émission Toast Gaming ]
-         │
-         ▼
-[ Toast avec jaquette + Bouton "Voir la fiche" ]
+[ Fermeture fluide Dialog ]
 ```
 
 ---

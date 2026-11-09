@@ -122,29 +122,30 @@ export function GameSearchDialog({
         isGotyCandidate: false,
       });
 
-      // Feedback visuel immédiat dans la carte
+      // 1. Déclenchement du Toast Gaming immédiat (haute visibilité au premier plan)
+      toast.success(game.title, {
+        description: 'Ajouté à votre Backlog avec succès.',
+        imageUrl: game.coverUrl,
+        action: onOpenGameDetail
+          ? {
+              label: 'Voir la fiche',
+              onClick: () => onOpenGameDetail(game.igdbId),
+            }
+          : undefined,
+      });
+
+      // 2. Feedback visuel immédiat dans la carte
       setAddedGameId(game.igdbId);
       haptics.success();
       onGameAdded?.(game.igdbId);
 
-      // Fermeture fluide de la modal avec toast contextuel
+      // 3. Fermeture fluide de la modal
       setTimeout(() => {
         onOpenChange(false);
         setAddedGameId(null);
         setQuery('');
         setResults([]);
-
-        toast.success(game.title, {
-          description: 'Ajouté à votre Backlog avec succès.',
-          imageUrl: game.coverUrl,
-          action: onOpenGameDetail
-            ? {
-                label: 'Voir la fiche',
-                onClick: () => onOpenGameDetail(game.igdbId),
-              }
-            : undefined,
-        });
-      }, 350);
+      }, 400);
     } catch (err) {
       console.error('Erreur ajout jeu:', err);
       toast.error('Erreur lors de l\'ajout', {
