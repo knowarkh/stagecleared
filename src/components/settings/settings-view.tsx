@@ -1,8 +1,7 @@
 import { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { useAppSettings, PRIMARY_PALETTES, type PrimaryColor } from '@/lib/theme';
-import { JoystickThemeSwitch } from '@/components/ui/joystick-theme-switch';
+import { useAppSettings, PRIMARY_PALETTES, type PrimaryColor, type ThemeMode } from '@/lib/theme';
 import { downloadBackupFile, importBackupJson, type ImportResult } from '@/db/backup';
 import { useLibraryStats } from '@/db/hooks';
 import { clearAllLocalData } from '@/db/operations';
@@ -30,6 +29,9 @@ import {
   Flame,
   Calendar,
   ArrowLeft,
+  Moon,
+  Sun,
+  Laptop,
 } from 'lucide-react';
 
 interface SettingsViewProps {
@@ -37,6 +39,43 @@ interface SettingsViewProps {
 }
 
 type SettingsTab = 'appearance' | 'preferences' | 'data' | 'about';
+
+const TABS: Array<{ id: SettingsTab; label: string; icon: typeof Palette }> = [
+  { id: 'appearance', label: 'Apparence', icon: Palette },
+  { id: 'preferences', label: 'Préférences', icon: Sliders },
+  { id: 'data', label: 'Données', icon: HardDrive },
+  { id: 'about', label: 'À Propos', icon: Info },
+];
+
+const THEME_OPTIONS: Array<{
+  id: ThemeMode;
+  label: string;
+  badge: string;
+  icon: typeof Moon;
+  description: string;
+}> = [
+  {
+    id: 'dark',
+    label: 'Sombre',
+    badge: 'OLED Midnight',
+    icon: Moon,
+    description: 'Fond noir profond, préserve vos yeux et vos écrans OLED.',
+  },
+  {
+    id: 'light',
+    label: 'Clair',
+    badge: 'Studio Clean',
+    icon: Sun,
+    description: 'Palette lumineuse et contrastes équilibrés façon Nintendo.',
+  },
+  {
+    id: 'system',
+    label: 'Système',
+    badge: 'Automatique',
+    icon: Laptop,
+    description: 'Suit automatiquement le réglage clair/sombre de votre appareil.',
+  },
+];
 
 const PLATFORM_OPTIONS = [
   'PC',
@@ -50,7 +89,7 @@ const PLATFORM_OPTIONS = [
 
 export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
   const [activeTab, setActiveTab] = useState<SettingsTab>('appearance');
-  const { settings, updateSettings, isDark } = useAppSettings();
+  const { settings, updateSettings, resolvedTheme } = useAppSettings();
 
   // Données et statistiques de la base locale
   const stats = useLibraryStats();
@@ -161,96 +200,61 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
-      {/* En-tête de page Paramètres */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-card border border-border shadow-sm">
-        <div className="flex items-center gap-3">
-          {onBackToLibrary && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={onBackToLibrary}
-              className="h-10 w-10 p-0 rounded-2xl border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground shrink-0"
-              title="Retour à la ludothèque"
-            >
-              <ArrowLeft className="w-4 h-4" />
-            </Button>
-          )}
-
-          <div className="w-12 h-12 rounded-2xl bg-brand/10 border border-brand/25 flex items-center justify-center text-brand shrink-0">
-            <Settings className="w-6 h-6" />
-          </div>
-
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-              Paramètres & Personnalisation
-            </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              Apparence, préférences de jeu, sauvegardes locales et souveraineté.
-            </p>
-          </div>
+      {/* 1. Bouton Retour en haut, découplé de la card */}
+      {onBackToLibrary && (
+        <div className="flex items-center">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onBackToLibrary}
+            className="group -ml-2 text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-2 rounded-xl px-3 py-2 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+            <span>Retour à la ludothèque</span>
+          </Button>
         </div>
+      )}
 
-        {/* Navigation par onglets */}
-        <div className="flex items-center gap-1 p-1 bg-muted rounded-xl overflow-x-auto shrink-0">
-          <button
-            onClick={() => {
-              haptics.selection();
-              setActiveTab('appearance');
-            }}
-            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
-              activeTab === 'appearance'
-                ? 'bg-card text-foreground font-semibold shadow-sm'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Palette className="w-3.5 h-3.5" />
-            <span>Apparence</span>
-          </button>
+      {/* 2. En-tête concis */}
+      <div className="flex items-center gap-3">
+        <div className="w-10 h-10 rounded-2xl bg-brand/10 border border-brand/25 flex items-center justify-center text-brand shrink-0 shadow-sm">
+          <Settings className="w-5 h-5" />
+        </div>
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+            Paramètres
+          </h1>
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            Préférences et personnalisation de votre espace.
+          </p>
+        </div>
+      </div>
 
-          <button
-            onClick={() => {
-              haptics.selection();
-              setActiveTab('preferences');
-            }}
-            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
-              activeTab === 'preferences'
-                ? 'bg-card text-foreground font-semibold shadow-sm'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Sliders className="w-3.5 h-3.5" />
-            <span>Préférences</span>
-          </button>
-
-          <button
-            onClick={() => {
-              haptics.selection();
-              setActiveTab('data');
-            }}
-            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
-              activeTab === 'data'
-                ? 'bg-card text-foreground font-semibold shadow-sm'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <HardDrive className="w-3.5 h-3.5" />
-            <span>Données</span>
-          </button>
-
-          <button
-            onClick={() => {
-              haptics.selection();
-              setActiveTab('about');
-            }}
-            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
-              activeTab === 'about'
-                ? 'bg-card text-foreground font-semibold shadow-sm'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Info className="w-3.5 h-3.5" />
-            <span>À Propos</span>
-          </button>
+      {/* 3. Navigation par onglets responsive (Mobile swipe rail / Desktop grille équilibrée) */}
+      <div className="p-1.5 bg-muted/70 border border-border rounded-2xl">
+        <div className="flex sm:grid sm:grid-cols-4 gap-1.5 overflow-x-auto no-scrollbar scroll-smooth">
+          {TABS.map((tab) => {
+            const isActive = activeTab === tab.id;
+            const Icon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  haptics.selection();
+                  setActiveTab(tab.id);
+                }}
+                className={`min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-2 shrink-0 sm:shrink ${
+                  isActive
+                    ? 'bg-card text-foreground font-semibold shadow-sm border border-border/80'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-card/40'
+                }`}
+              >
+                <Icon className={`w-4 h-4 ${isActive ? 'text-brand' : 'text-muted-foreground'}`} />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -259,23 +263,66 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
         {/* ONGLET 1 : APPARENCE */}
         {activeTab === 'appearance' && (
           <div className="space-y-6">
-            {/* Thème avec switch Joystick */}
-            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
+            {/* Mode d'affichage avec 3 options : Sombre, Clair, Système */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-3">
               <div>
-                <h4 className="text-sm font-semibold flex items-center gap-2">
+                <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
                   Mode d'Affichage
                   <Badge variant="outline" className="text-[10px] py-0 border-border">
-                    {isDark ? 'OLED Midnight' : 'Studio Clean'}
+                    {settings.theme === 'system'
+                      ? `Système (${resolvedTheme === 'dark' ? 'Sombre' : 'Clair'})`
+                      : settings.theme === 'dark'
+                      ? 'OLED Midnight'
+                      : 'Studio Clean'}
                   </Badge>
                 </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  {isDark
-                    ? 'Fond noir profond préservant les écrans OLED et le confort nocturne.'
-                    : 'Fond blanc albâtre doux, contrastes équilibrés façon Nintendo eShop.'}
+                  Choisissez votre thème visuel ou laissez l'application s'aligner sur votre système d'exploitation.
                 </p>
               </div>
-              <div className="shrink-0 ml-4">
-                <JoystickThemeSwitch size="md" />
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                {THEME_OPTIONS.map((opt) => {
+                  const isSelected = settings.theme === opt.id;
+                  const Icon = opt.icon;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => {
+                        haptics.selection();
+                        updateSettings({ theme: opt.id });
+                      }}
+                      className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between ${
+                        isSelected
+                          ? 'border-foreground bg-muted/80 shadow-md ring-2 ring-brand/30'
+                          : 'border-border bg-card hover:bg-muted/40'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div
+                          className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                            isSelected
+                              ? 'bg-brand/15 text-brand border border-brand/30'
+                              : 'bg-muted text-muted-foreground'
+                          }`}
+                        >
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        {isSelected && <Check className="w-4 h-4 text-foreground" />}
+                      </div>
+                      <div className="mt-3">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs font-bold text-foreground">{opt.label}</span>
+                          <span className="text-[10px] text-muted-foreground">({opt.badge})</span>
+                        </div>
+                        <p className="text-[11px] text-muted-foreground mt-1 leading-snug">
+                          {opt.description}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

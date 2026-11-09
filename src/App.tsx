@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { GameSearchDialog } from '@/components/game/game-search-dialog';
 import { GameDetailDialog } from '@/components/game/game-detail-dialog';
 import { SettingsView } from '@/components/settings/settings-view';
-import { JoystickThemeSwitch } from '@/components/ui/joystick-theme-switch';
 import { BottomDock, type ActiveView } from '@/components/layout/bottom-dock';
 import { StageClearedLogo } from '@/components/brand/logo';
 import { RadarView } from '@/components/radar/radar-view';
@@ -175,11 +174,8 @@ export default function App() {
           </button>
         </div>
 
-        {/* Actions droite : Thème Joystick, Paramètres & Recherche */}
+        {/* Actions droite : Paramètres & Recherche */}
         <div className="flex items-center gap-2 shrink-0">
-          {/* Joystick Switch Thème */}
-          <JoystickThemeSwitch size="md" className="shrink-0" />
-
           {/* Bouton Paramètres (icône roue crantée + masquage texte sur mobile) */}
           <Button
             size="sm"

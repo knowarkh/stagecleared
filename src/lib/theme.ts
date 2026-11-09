@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-export type ThemeMode = 'dark' | 'light';
+export type ThemeMode = 'dark' | 'light' | 'system';
 export type PrimaryColor = 'indigo' | 'emerald' | 'blue' | 'rose' | 'amber' | 'fuchsia';
 
 export interface AppSettings {
@@ -89,14 +89,29 @@ export function getStoredSettings(): AppSettings {
 }
 
 /**
+ * Détermine le thème effectif (sombre ou clair) en résolvant l'option 'system'
+ * via la Media Query prefers-color-scheme native du navigateur / OS.
+ */
+export function getResolvedTheme(theme: ThemeMode): 'dark' | 'light' {
+  if (theme === 'system') {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    return 'dark'; // Fallback par défaut
+  }
+  return theme;
+}
+
+/**
  * Applique le thème et la couleur primaire au niveau du document HTML
  */
 export function applyThemeToDom(theme: ThemeMode, primaryColor: PrimaryColor): void {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
+  const resolved = getResolvedTheme(theme);
 
   // 1. Classe Dark / Light
-  if (theme === 'dark') {
+  if (resolved === 'dark') {
     root.classList.add('dark');
     root.classList.remove('light');
   } else {
@@ -134,8 +149,23 @@ export function saveSettings(partial: Partial<AppSettings>): AppSettings {
 export function useAppSettings() {
   const [settings, setSettings] = useState<AppSettings>(getStoredSettings);
 
+  // Synchronise le thème initial et écoute les changements système si mode 'system'
   useEffect(() => {
     applyThemeToDom(settings.theme, settings.primaryColor);
+
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const handleSystemChange = () => {
+      if (settings.theme === 'system') {
+        applyThemeToDom('system', settings.primaryColor);
+        // Déclenche une réactivité locale
+        setSettings((prev) => ({ ...prev }));
+      }
+    };
+
+    mediaQuery.addEventListener('change', handleSystemChange);
+    return () => mediaQuery.removeEventListener('change', handleSystemChange);
   }, [settings.theme, settings.primaryColor]);
 
   useEffect(() => {
@@ -155,15 +185,12 @@ export function useAppSettings() {
     setSettings(updated);
   };
 
-  const toggleTheme = () => {
-    const newTheme: ThemeMode = settings.theme === 'dark' ? 'light' : 'dark';
-    updateSettings({ theme: newTheme });
-  };
+  const resolvedTheme = getResolvedTheme(settings.theme);
 
   return {
     settings,
     updateSettings,
-    toggleTheme,
-    isDark: settings.theme === 'dark',
+    resolvedTheme,
+    isDark: resolvedTheme === 'dark',
   };
 }
