@@ -20,6 +20,7 @@ import { formatCompletedDate, getReleaseCountdown } from '@/lib/date-utils';
 import { useAppSettings } from '@/lib/theme';
 import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 import {
   Gamepad2,
   Search,
@@ -372,7 +373,11 @@ export default function App() {
                   <Trophy className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                 </div>
                 <div>
-                  <div className="text-xl font-bold tracking-tight text-card-foreground">{stats?.totalGames || 0}</div>
+                  {stats === undefined ? (
+                    <Skeleton className="h-7 w-12 rounded-lg mb-1" />
+                  ) : (
+                    <div className="text-xl font-bold tracking-tight text-card-foreground">{stats.totalGames}</div>
+                  )}
                   <div className="text-xs text-muted-foreground">Total jeux</div>
                 </div>
               </div>
@@ -382,7 +387,11 @@ export default function App() {
                   <Flame className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 </div>
                 <div>
-                  <div className="text-xl font-bold tracking-tight text-card-foreground">{stats?.counts.playing || 0}</div>
+                  {stats === undefined ? (
+                    <Skeleton className="h-7 w-10 rounded-lg mb-1" />
+                  ) : (
+                    <div className="text-xl font-bold tracking-tight text-card-foreground">{stats.counts.playing}</div>
+                  )}
                   <div className="text-xs text-muted-foreground">En cours</div>
                 </div>
               </div>
@@ -392,7 +401,11 @@ export default function App() {
                   <CheckCircle2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
-                  <div className="text-xl font-bold tracking-tight text-card-foreground">{stats?.counts.completed || 0}</div>
+                  {stats === undefined ? (
+                    <Skeleton className="h-7 w-10 rounded-lg mb-1" />
+                  ) : (
+                    <div className="text-xl font-bold tracking-tight text-card-foreground">{stats.counts.completed}</div>
+                  )}
                   <div className="text-xs text-muted-foreground">Terminés</div>
                 </div>
               </div>
@@ -402,7 +415,11 @@ export default function App() {
                   <Clock className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                 </div>
                 <div>
-                  <div className="text-xl font-bold tracking-tight text-card-foreground">{stats?.totalHours || 0} h</div>
+                  {stats === undefined ? (
+                    <Skeleton className="h-7 w-14 rounded-lg mb-1" />
+                  ) : (
+                    <div className="text-xl font-bold tracking-tight text-card-foreground">{stats.totalHours} h</div>
+                  )}
                   <div className="text-xs text-muted-foreground">Temps estimé</div>
                 </div>
               </div>
@@ -471,7 +488,52 @@ export default function App() {
 
             {/* Grille ou Liste de jeux */}
             <section className="relative z-0">
-              {!games || games.length === 0 ? (
+              {games === undefined ? (
+                /* Chargement initial Dexie (Skeletons pour éviter le Flash of Empty State) */
+                layoutMode === 'list' ? (
+                  <div className="flex flex-col gap-2 sm:gap-2.5">
+                    {Array.from({ length: 8 }).map((_, i) => (
+                      <div
+                        key={i}
+                        className="flex items-center justify-between gap-3 p-2.5 sm:p-3 rounded-2xl border border-border bg-card/60 shadow-xs"
+                      >
+                        <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                          <Skeleton className="w-12 h-16 sm:w-14 sm:h-18 rounded-xl shrink-0" />
+                          <div className="min-w-0 flex-1 space-y-2">
+                            <Skeleton className="h-4 w-44 max-w-[70%]" />
+                            <div className="flex items-center gap-2">
+                              <Skeleton className="h-3 w-16" />
+                              <Skeleton className="h-3 w-28" />
+                            </div>
+                          </div>
+                        </div>
+                        <Skeleton className="h-8 w-20 rounded-xl shrink-0" />
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
+                    {Array.from({ length: 12 }).map((_, i) => (
+                      <div
+                        key={i}
+                        className="flex flex-col rounded-2xl border border-border bg-card overflow-hidden shadow-sm"
+                      >
+                        <div className="relative aspect-[3/4] w-full">
+                          <Skeleton className="w-full h-full rounded-none" />
+                        </div>
+                        <div className="p-3 space-y-2">
+                          <Skeleton className="h-3.5 w-4/5" />
+                          <Skeleton className="h-3 w-1/2" />
+                          <div className="pt-2 flex justify-between items-center">
+                            <Skeleton className="h-6 w-14 rounded-md" />
+                            <Skeleton className="h-6 w-8 rounded-md" />
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )
+              ) : games.length === 0 ? (
                 <GameEmptyState
                   statusFilter={selectedStatus}
                   statusLabel={selectedStatus !== 'all' ? STATUS_LABELS[selectedStatus]?.label : undefined}

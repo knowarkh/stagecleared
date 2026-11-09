@@ -7,6 +7,7 @@ import { useAppSettings } from '@/lib/theme';
 import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
 import { CustomSelect, type SelectOption } from '@/components/ui/select';
 import { RadarGlobalListItem, RadarPersonalListItem } from './radar-list-item';
 import {
@@ -301,9 +302,15 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
             {/* Compteur de sorties */}
             <div className="text-[11px] text-muted-foreground font-medium shrink-0">
               {subTab === 'global' ? (
-                <span>
-                  <strong className="text-foreground font-semibold">{filteredGlobalGames.length}</strong> sorties
-                </span>
+                isPending ? (
+                  <span className="flex items-center gap-1.5 text-muted-foreground">
+                    <Loader2 className="w-3 h-3 animate-spin text-brand" /> Scan...
+                  </span>
+                ) : (
+                  <span>
+                    <strong className="text-foreground font-semibold">{filteredGlobalGames.length}</strong> sorties
+                  </span>
+                )
               ) : (
                 <span>
                   <strong className="text-foreground font-semibold">{personalRadarGames.length}</strong> jeu{personalRadarGames.length > 1 ? 'x' : ''}
@@ -318,9 +325,60 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
       {subTab === 'global' && (
         <div className="relative z-0">
           {isPending && (
-            <div className="py-20 text-center flex flex-col items-center justify-center">
-              <Loader2 className="w-8 h-8 text-brand animate-spin mb-3" />
-              <p className="text-sm text-muted-foreground">Scan des sorties mondiales IGDB sur {days} jours...</p>
+            <div className="space-y-4">
+              <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-brand/20 bg-brand/5 text-xs text-brand font-medium">
+                <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
+                <span>Scan des sorties mondiales IGDB sur {days} jours en cours...</span>
+              </div>
+
+              {layoutMode === 'list' ? (
+                /* Skeletons Liste Radar Global */
+                <div className="flex flex-col gap-2 sm:gap-2.5">
+                  {Array.from({ length: 8 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="flex items-center justify-between gap-3 p-2.5 sm:p-3 rounded-2xl border border-border bg-card/60 shadow-xs"
+                    >
+                      <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                        <Skeleton className="w-12 h-16 sm:w-14 sm:h-18 rounded-xl shrink-0" />
+                        <div className="min-w-0 flex-1 space-y-2">
+                          <Skeleton className="h-4 w-44 max-w-[70%]" />
+                          <div className="flex items-center gap-2">
+                            <Skeleton className="h-3 w-16" />
+                            <Skeleton className="h-3 w-28" />
+                          </div>
+                        </div>
+                      </div>
+                      <Skeleton className="h-8 w-24 rounded-xl shrink-0" />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                /* Skeletons Grille Radar Global */
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
+                  {Array.from({ length: 12 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="flex flex-col rounded-2xl border border-border bg-card overflow-hidden shadow-sm"
+                    >
+                      <div className="relative aspect-[3/4] w-full">
+                        <Skeleton className="w-full h-full rounded-none" />
+                        <div className="absolute top-2 left-2">
+                          <Skeleton className="h-4 w-12 rounded-md" />
+                        </div>
+                      </div>
+                      <div className="p-3 space-y-2">
+                        <Skeleton className="h-3.5 w-4/5" />
+                        <Skeleton className="h-3 w-1/2" />
+                        <div className="pt-2 flex justify-between items-center">
+                          <Skeleton className="h-6 w-16 rounded-md" />
+                          <Skeleton className="h-7 w-7 rounded-lg" />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 

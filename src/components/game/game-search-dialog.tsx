@@ -9,6 +9,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Search, Loader2, Plus, Check, AlertCircle, Sparkles, Flame, X } from 'lucide-react';
 import { searchIgdbGames } from '@/services/igdb';
 import { addGame } from '@/db/operations';
@@ -236,8 +237,44 @@ export function GameSearchDialog({
             </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {results.map((game) => {
+          {/* Skeletons de chargement pour la première recherche */}
+          {!error && isPending && results.length === 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {Array.from({ length: 4 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="flex gap-3 p-3 rounded-xl border border-border bg-card shadow-sm"
+                >
+                  <Skeleton className="w-16 h-22 rounded-md shrink-0" />
+                  <div className="flex flex-col justify-between flex-1 min-w-0 py-0.5 space-y-2">
+                    <div className="space-y-1.5">
+                      <Skeleton className="h-4 w-3/4" />
+                      <div className="flex items-center gap-2">
+                        <Skeleton className="h-3 w-10" />
+                        <Skeleton className="h-3 w-14" />
+                      </div>
+                      <div className="flex gap-1 pt-1">
+                        <Skeleton className="h-4 w-12 rounded" />
+                        <Skeleton className="h-4 w-14 rounded" />
+                      </div>
+                    </div>
+                    <div className="flex justify-end">
+                      <Skeleton className="h-7 w-20 rounded-md" />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Grille des résultats */}
+          {results.length > 0 && (
+            <div
+              className={`grid grid-cols-1 sm:grid-cols-2 gap-3 transition-opacity duration-200 ${
+                isPending ? 'opacity-60 pointer-events-none' : 'opacity-100'
+              }`}
+            >
+              {results.map((game) => {
               const isAlreadyAdded = existingIgdbIds.has(game.igdbId);
               const isAdding = addingId === game.igdbId;
 
@@ -354,6 +391,7 @@ export function GameSearchDialog({
               );
             })}
           </div>
+          )}
         </div>
       </DialogContent>
     </Dialog>
