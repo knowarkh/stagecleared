@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { GameSearchDialog } from '@/components/game/game-search-dialog';
 import { GameDetailDialog } from '@/components/game/game-detail-dialog';
+import { GameEmptyState } from '@/components/game/game-empty-state';
 import { SettingsView } from '@/components/settings/settings-view';
 import { Toaster } from '@/components/ui/toast';
 import { BottomDock, type ActiveView } from '@/components/layout/bottom-dock';
@@ -314,27 +315,18 @@ export default function App() {
             {/* Grille de jeux */}
             <section>
               {!games || games.length === 0 ? (
-                <div className="py-20 text-center flex flex-col items-center justify-center border border-dashed border-border rounded-3xl p-8 bg-card/60 dark:bg-neutral-900/20">
-                  <div className="w-16 h-16 rounded-2xl bg-brand/10 border border-brand/25 flex items-center justify-center text-brand mb-4 shadow-sm">
-                    <Sparkles className="w-8 h-8" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground">Votre bibliothèque est vide</h3>
-                  <p className="text-sm text-muted-foreground max-w-md mt-1 mb-6">
-                    Recherchez vos jeux préférés parmi le catalogue mondial IGDB pour commencer à répertorier votre historique et vos coups de cœur.
-                  </p>
-                  <Button
-                    variant="default"
-                    onClick={() => {
-                      haptics.selection();
-                      setSearchOpen(true);
-                    }}
-                    style={{ background: 'var(--brand-gradient)' }}
-                    className="bg-primary hover:opacity-95 text-primary-foreground flex items-center gap-2 rounded-xl shadow-md shadow-brand/25 font-semibold text-white border border-white/10"
-                  >
-                    <Search className="w-4 h-4 text-white" />
-                    <span className="text-white">Rechercher mon premier jeu</span>
-                  </Button>
-                </div>
+                <GameEmptyState
+                  statusFilter={selectedStatus}
+                  statusLabel={selectedStatus !== 'all' ? STATUS_LABELS[selectedStatus]?.label : undefined}
+                  onOpenSearch={() => {
+                    haptics.selection();
+                    setSearchOpen(true);
+                  }}
+                  onResetFilter={() => {
+                    haptics.selection();
+                    setSelectedStatus('all');
+                  }}
+                />
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
                   {games.map((game) => {

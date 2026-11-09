@@ -151,4 +151,43 @@
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.3);
   }
+
+  /* Micro-animations Gaming Gear & Lévitation pour Empty State */
+  @keyframes gaming-float {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-8px) rotate(2deg);
+    }
+  }
+
+  @keyframes gaming-float-alt {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-6px) rotate(-3deg);
+    }
+  }
+
+  .animate-float {
+    animation: gaming-float 4s ease-in-out infinite;
+  }
+
+  .animate-float-alt {
+    animation: gaming-float-alt 4.5s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: gaming-float 5s ease-in-out 1s infinite;
+  }
+
+  /* Effet de pression physique bouton d'arcade mécanique */
+  .arcade-btn {
+    transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.1s ease;
+  }
+  .arcade-btn:active {
+    transform: translateY(2px) scale(0.985);
+  }
 }
