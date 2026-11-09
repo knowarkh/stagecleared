@@ -19,7 +19,7 @@ export function Toaster() {
     <aside
       aria-live="polite"
       aria-label="Notifications"
-      className="fixed z-[9999] top-4 inset-x-3 sm:inset-x-auto sm:top-5 sm:right-5 sm:w-[25rem] flex flex-col gap-2.5 pointer-events-none select-none"
+      className="fixed z-[9999] bottom-[calc(4.8rem+env(safe-area-inset-bottom))] inset-x-3 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[25rem] flex flex-col-reverse gap-2.5 pointer-events-none select-none"
     >
       {items.map((item) => {
         const IconComponent = {
@@ -47,7 +47,7 @@ export function Toaster() {
           <div
             key={item.id}
             role="status"
-            className={`pointer-events-auto rounded-2xl border bg-card/95 backdrop-blur-2xl p-3.5 shadow-2xl ring-1 flex items-start gap-3.5 transition-all animate-in slide-in-from-top-4 fade-in duration-300 ease-out ${accentBorder}`}
+            className={`pointer-events-auto rounded-2xl border bg-card/95 backdrop-blur-2xl p-3.5 shadow-2xl ring-1 flex items-start gap-3.5 transition-all animate-in slide-in-from-bottom-4 fade-in duration-300 ease-out ${accentBorder}`}
           >
             {/* Jaquette du jeu (si fournie) OU icône d'état */}
             {item.imageUrl ? (

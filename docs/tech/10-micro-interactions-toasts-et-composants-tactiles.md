@@ -28,7 +28,7 @@ Conçu selon les standards WAI-ARIA (`role="switch"`, `aria-checked`), il garant
 Plutôt que d'introduire une lourde dépendance externe :
 - Un **store d'événements observateur (*Subscriber Pattern*)** ultra-léger et typé strictement en TypeScript.
 - **Téléportation via `createPortal` au niveau de `document.body` :** Isolation totale du contexte d'empilement CSS (*Stacking Context*) avec un `z-[9999]`, garantissant qu'aucun backdrop modal `@base-ui/react` ne puisse masquer le toast.
-- **Positionnement haute visibilité (style succès console / Steam Achievement) :** Bannière haute centrée sur mobile (`top-4 inset-x-3`) et coin supérieur droit sur grand écran (`sm:top-5 sm:right-5 sm:w-[25rem]`).
+- **Positionnement ergonomique hybride :** En bas à droite sur grand écran (`sm:bottom-6 sm:right-6 sm:w-[25rem]`), et en bas juste au-dessus du dock mobile (`bottom-[calc(4.8rem+env(safe-area-inset-bottom))] inset-x-3`) pour une accessibilité immédiate au pouce dans la *Thumb Zone* sans jamais masquer la barre de navigation. Empilement vertical inversé (`flex-col-reverse`) pour que la notification la plus récente arrive naturellement au premier plan.
 - Prise en charge des vignettes de jaquette IGDB et boutons d'action contextuels (*« Voir la fiche »*).
 - Auto-destruction minutée avec nettoyage des timers mémoire.
 
