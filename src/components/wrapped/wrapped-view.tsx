@@ -2,7 +2,7 @@ import { useState, useRef, useMemo } from 'react';
 import { useCompletedGamesForYear } from '@/db/hooks';
 import { captureElementToPng, downloadDataUrl, copyImageToClipboard } from '@/lib/export-image';
 import { getRatingTier } from '@/lib/rating-utils';
-import { useAppSettings } from '@/lib/theme';
+import { useAppSettings, PRIMARY_PALETTES } from '@/lib/theme';
 import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -47,6 +47,10 @@ export function WrappedView() {
   const wrappedShowHours = settings.wrappedShowHours !== false;
   const wrappedShowDelta = settings.wrappedShowDelta !== false;
   const wrappedTopCount = settings.wrappedTopCount || 5;
+
+  const activePalette = useMemo(() => {
+    return PRIMARY_PALETTES.find((p) => p.id === settings.primaryColor) || PRIMARY_PALETTES[0];
+  }, [settings.primaryColor]);
 
   const completedGames = useCompletedGamesForYear(selectedYear);
   const exportCardRef = useRef<HTMLDivElement>(null);
@@ -141,6 +145,7 @@ export function WrappedView() {
       const dataUrl = await captureElementToPng(exportCardRef.current, {
         fileName: `stagecleared-wrapped-${selectedYear}`,
         pixelRatio: 2,
+        backgroundColor: '#09090b',
       });
       downloadDataUrl(dataUrl, `stagecleared-wrapped-${selectedYear}-${format}.png`);
       haptics.success();
@@ -156,7 +161,10 @@ export function WrappedView() {
     if (!exportCardRef.current) return;
     setIsExporting(true);
     try {
-      const dataUrl = await captureElementToPng(exportCardRef.current, { pixelRatio: 2 });
+      const dataUrl = await captureElementToPng(exportCardRef.current, {
+        pixelRatio: 2,
+        backgroundColor: '#09090b',
+      });
       const copied = await copyImageToClipboard(dataUrl);
       haptics.success();
       if (copied) {
@@ -405,10 +413,10 @@ export function WrappedView() {
             style={{
               background:
                 wrappedTheme === 'brand'
-                  ? 'radial-gradient(ellipse at 50% -10%, rgba(var(--brand-primary), 0.38) 0%, rgba(var(--brand-primary), 0.12) 48%, rgba(10, 10, 14, 0.98) 100%)'
+                  ? `radial-gradient(ellipse at 50% -10%, ${activePalette.colorHex}55 0%, ${activePalette.colorHex}18 45%, #09090b 100%)`
                   : 'linear-gradient(135deg, #09090b 0%, #121217 50%, #09090b 100%)',
             }}
-            className={`relative rounded-3xl ${
+            className={`relative rounded-3xl bg-[#09090b] ${
               wrappedTheme === 'brand'
                 ? 'border-brand/40 shadow-2xl shadow-brand/15'
                 : 'border-neutral-800 shadow-2xl'
@@ -424,7 +432,7 @@ export function WrappedView() {
               style={{
                 backgroundColor:
                   wrappedTheme === 'brand'
-                    ? 'rgba(var(--brand-primary), 0.22)'
+                    ? `${activePalette.colorHex}30`
                     : 'rgba(99, 102, 241, 0.08)',
               }}
             />
@@ -433,7 +441,7 @@ export function WrappedView() {
               style={{
                 backgroundColor:
                   wrappedTheme === 'brand'
-                    ? 'rgba(var(--brand-primary), 0.16)'
+                    ? `${activePalette.colorHex}20`
                     : 'rgba(168, 85, 247, 0.06)',
               }}
             />

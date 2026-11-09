@@ -247,7 +247,10 @@ export function TgaView() {
       )}
 
       {/* Grille des Catégories (capturable pour export image) */}
-      <div ref={exportRef} className="space-y-10 p-2 sm:p-4 rounded-3xl bg-neutral-950">
+      <div
+        ref={exportRef}
+        className="space-y-10 p-3 sm:p-5 rounded-3xl bg-card border border-border shadow-sm dark:bg-neutral-950/90 dark:border-neutral-800/80"
+      >
         {categories.map((category) => {
           const userPred = predictionsMap.get(category.slug);
           const officialWinner = category.nominees.find((n) => n.winner);
@@ -255,23 +258,23 @@ export function TgaView() {
           return (
             <div
               key={category.slug}
-              className="p-5 sm:p-6 rounded-3xl border border-neutral-800/80 bg-neutral-900/30 space-y-4"
+              className="p-5 sm:p-6 rounded-3xl border border-border bg-muted/40 dark:bg-neutral-900/30 dark:border-neutral-800/80 space-y-4"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-800/80 pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border dark:border-neutral-800/80 pb-3">
                 <div>
-                  <h3 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-amber-400" />
+                  <h3 className="text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-amber-500 dark:text-amber-400" />
                     {category.name}
                   </h3>
-                  <p className="text-xs text-neutral-400 mt-0.5">{category.description}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{category.description}</p>
                 </div>
 
                 {ceremonyMode && officialWinner && (
                   <Badge
                     variant="outline"
-                    className="text-xs border-amber-500/50 bg-amber-950/40 text-amber-300 flex items-center gap-1 self-start sm:self-auto"
+                    className="text-xs border-amber-500/50 bg-amber-500/10 text-amber-600 dark:bg-amber-950/40 dark:text-amber-300 flex items-center gap-1 self-start sm:self-auto font-semibold"
                   >
-                    <Trophy className="w-3.5 h-3.5 text-amber-400" /> Vainqueur : {officialWinner.title}
+                    <Trophy className="w-3.5 h-3.5 text-amber-500" /> Vainqueur : {officialWinner.title}
                   </Badge>
                 )}
               </div>
@@ -283,15 +286,15 @@ export function TgaView() {
                   const isPredicted = userPred?.predictedGameId === nominee.igdbId;
                   const isWinner = nominee.winner === true;
 
-                  let borderClass = 'border-neutral-800/80 bg-neutral-900/40';
+                  let borderClass = 'border-border bg-card dark:border-neutral-800/80 dark:bg-neutral-900/40 shadow-xs';
                   if (ceremonyMode) {
                     if (isWinner) {
-                      borderClass = 'border-amber-500/80 bg-amber-950/20 shadow-lg shadow-amber-500/10';
+                      borderClass = 'border-amber-500/80 bg-amber-500/15 dark:bg-amber-950/20 shadow-md shadow-amber-500/10';
                     } else if (isPredicted && !isWinner) {
-                      borderClass = 'border-rose-900/80 bg-rose-950/10 opacity-75';
+                      borderClass = 'border-rose-500/50 bg-rose-500/5 dark:border-rose-900/80 dark:bg-rose-950/10 opacity-75';
                     }
                   } else if (isFavorite || isPredicted) {
-                    borderClass = 'border-indigo-500/60 bg-neutral-900/80';
+                    borderClass = 'border-brand/70 bg-brand/5 dark:border-indigo-500/60 dark:bg-neutral-900/80 shadow-xs';
                   }
 
                   return (
@@ -300,7 +303,7 @@ export function TgaView() {
                       className={`relative flex flex-col rounded-2xl border ${borderClass} overflow-hidden transition-all`}
                     >
                       {/* Image de jaquette */}
-                      <div className="relative aspect-[3/4] w-full bg-neutral-900 overflow-hidden">
+                      <div className="relative aspect-[3/4] w-full bg-muted dark:bg-neutral-900 overflow-hidden">
                         <img
                           src={nominee.coverUrl}
                           alt={nominee.title}
@@ -324,7 +327,7 @@ export function TgaView() {
 
                         {/* Badge Gagnant en Mode Cérémonie */}
                         {ceremonyMode && isWinner && (
-                          <div className="absolute inset-x-0 bottom-0 py-1 bg-amber-500 text-neutral-950 text-[10px] font-bold text-center tracking-wider uppercase flex items-center justify-center gap-1">
+                          <div className="absolute inset-x-0 bottom-0 py-1 bg-amber-500 text-neutral-950 text-[10px] font-bold text-center tracking-wider uppercase flex items-center justify-center gap-1 shadow-sm">
                             <Trophy className="w-3 h-3" /> Lauréat TGA
                           </div>
                         )}
@@ -333,20 +336,20 @@ export function TgaView() {
                       {/* Infos et boutons de vote */}
                       <div className="p-2.5 flex-1 flex flex-col justify-between">
                         <div>
-                          <h4 className="font-semibold text-xs text-neutral-100 line-clamp-1" title={nominee.title}>
+                          <h4 className="font-semibold text-xs text-foreground line-clamp-1" title={nominee.title}>
                             {nominee.title}
                           </h4>
-                          <span className="text-[10px] text-neutral-500">{nominee.releaseYear}</span>
+                          <span className="text-[10px] text-muted-foreground">{nominee.releaseYear}</span>
                         </div>
 
                         {/* Boutons Double-Vote (masqués en export si souhaité) */}
-                        <div className="mt-2.5 pt-2 border-t border-neutral-800/60 flex items-center gap-1" data-export-ignore="true">
+                        <div className="mt-2.5 pt-2 border-t border-border/70 dark:border-neutral-800/60 flex items-center gap-1" data-export-ignore="true">
                           <button
                             onClick={() => handleVote(category.slug, 'favorite', nominee.igdbId)}
                             className={`flex-1 py-1 rounded-lg text-[10px] font-semibold flex items-center justify-center gap-1 transition-all ${
                               isFavorite
-                                ? 'bg-rose-600 text-white shadow-sm'
-                                : 'bg-neutral-800 text-neutral-400 hover:text-rose-300 hover:bg-neutral-700'
+                                ? 'bg-rose-600 text-white shadow-xs'
+                                : 'bg-muted text-muted-foreground hover:text-rose-600 dark:hover:text-rose-300 hover:bg-muted/80'
                             }`}
                             title="Mon Coup de Cœur"
                           >
@@ -358,8 +361,8 @@ export function TgaView() {
                             onClick={() => handleVote(category.slug, 'prediction', nominee.igdbId)}
                             className={`flex-1 py-1 rounded-lg text-[10px] font-semibold flex items-center justify-center gap-1 transition-all ${
                               isPredicted
-                                ? 'bg-amber-500 text-neutral-950 shadow-sm font-bold'
-                                : 'bg-neutral-800 text-neutral-400 hover:text-amber-300 hover:bg-neutral-700'
+                                ? 'bg-amber-500 text-neutral-950 shadow-xs font-bold'
+                                : 'bg-muted text-muted-foreground hover:text-amber-600 dark:hover:text-amber-300 hover:bg-muted/80'
                             }`}
                             title="Mon Pronostic Vainqueur"
                           >
@@ -372,11 +375,11 @@ export function TgaView() {
                         {ceremonyMode && isPredicted && (
                           <div className="mt-2 pt-1 text-[10px] font-bold flex items-center justify-center gap-1">
                             {isWinner ? (
-                              <span className="text-emerald-400 flex items-center gap-1">
+                              <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                                 <CheckCircle2 className="w-3 h-3" /> Exact (+1)
                               </span>
                             ) : (
-                              <span className="text-rose-400 flex items-center gap-1">
+                              <span className="text-rose-600 dark:text-rose-400 flex items-center gap-1">
                                 <XCircle className="w-3 h-3" /> Manqué
                               </span>
                             )}
@@ -392,8 +395,8 @@ export function TgaView() {
         })}
 
         {/* Filigrane d'exportation officiel */}
-        <div className="pt-4 border-t border-neutral-900 text-center text-xs text-neutral-500 flex items-center justify-center gap-2">
-          <Flame className="w-3.5 h-3.5 text-amber-400" />
+        <div className="pt-4 border-t border-border dark:border-neutral-900 text-center text-xs text-muted-foreground flex items-center justify-center gap-2">
+          <Flame className="w-3.5 h-3.5 text-amber-500" />
           <span>Grille pronostics TGA {currentYear} • Généré sur StageCleared.com</span>
         </div>
       </div>

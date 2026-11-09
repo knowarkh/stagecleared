@@ -416,24 +416,6 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
               </div>
             </div>
 
-            {/* Retours Haptiques (Vibrations mobiles) */}
-            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
-              <div>
-                <h4 className="text-sm font-semibold flex items-center gap-2">
-                  <Vibrate className="w-4 h-4 text-brand" />
-                  Retours Haptiques Tactiles
-                </h4>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Micro-vibrations lors des votes, slider de note et clics de navigation sur mobile.
-                </p>
-              </div>
-              <Switch
-                checked={settings.enableHaptics}
-                onCheckedChange={(checked) => updateSettings({ enableHaptics: checked })}
-                aria-label="Activer ou désactiver les retours haptiques tactiles"
-              />
-            </div>
-
             {/* Tri par défaut du Radar */}
             <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
               <div>
@@ -601,6 +583,24 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
                   />
                 </div>
               </div>
+            </div>
+
+            {/* Retours Haptiques (Vibrations mobiles) */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
+              <div>
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <Vibrate className="w-4 h-4 text-brand" />
+                  Retours Haptiques Tactiles
+                </h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Micro-vibrations lors des votes, slider de note et clics de navigation sur mobile.
+                </p>
+              </div>
+              <Switch
+                checked={settings.enableHaptics}
+                onCheckedChange={(checked) => updateSettings({ enableHaptics: checked })}
+                aria-label="Activer ou désactiver les retours haptiques tactiles"
+              />
             </div>
           </div>
         )}
