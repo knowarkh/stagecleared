@@ -5,6 +5,7 @@ export type ThemeMode = 'dark' | 'light' | 'system';
 export type PrimaryColor = 'indigo' | 'emerald' | 'blue' | 'rose' | 'amber' | 'fuchsia';
 export type WrappedTheme = 'dark' | 'brand';
 export type WrappedTopCount = 3 | 5 | 10;
+export type DefaultStartView = 'home' | 'library';
 
 export interface AppSettings {
   theme: ThemeMode;
@@ -19,6 +20,7 @@ export interface AppSettings {
   wrappedShowHours: boolean;
   wrappedShowDelta: boolean;
   wrappedTopCount: WrappedTopCount;
+  defaultStartView: DefaultStartView;
 }
 
 const STORAGE_KEY = 'stagecleared-settings-v1';
@@ -87,6 +89,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   wrappedShowHours: true,
   wrappedShowDelta: true,
   wrappedTopCount: 5,
+  defaultStartView: 'home',
 };
 
 /**

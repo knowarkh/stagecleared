@@ -37,4 +37,5 @@ Ces fiches détaillent les concepts clés de notre stack, les compromis techniqu
 | **10** | [Micro-Interactions, Toasts Gaming & Ergonomie des Contrôles](./tech/10-micro-interactions-toasts-et-composants-tactiles.md) | Design System & Micro-Interactions | ✅ Terminé |
 | **11** | [Barre d'Outils Tri, Filtres & Navigation Hybride](./tech/11-barre-outils-tri-filtres-et-navigation-ludotheque.md) | Ergonomie & Architecture Données | ✅ Terminé |
 | **12** | [Performance Perçue, Skeletons Shimmer & Résilience UX](./tech/12-performance-percue-skeletons-et-resilience-ux.md) | Performance & Ergonomie | ✅ Terminé |
+| **13** | [Tableau de Bord Cockpit Gaming & Démarrage Personnalisé](./tech/13-tableau-de-bord-cockpit-gaming-et-demarrage-personnalise.md) | Dashboard & Ergonomie | ✅ Terminé |
 

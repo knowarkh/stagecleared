@@ -6,6 +6,7 @@ import { GameSortFilterBar } from '@/components/game/game-sort-filter-bar';
 import { GameListItem } from '@/components/game/game-list-item';
 import { GameDeleteConfirmDialog } from '@/components/game/game-delete-confirm-dialog';
 import { SettingsView } from '@/components/settings/settings-view';
+import { HomeView } from '@/components/home/home-view';
 import { Toaster } from '@/components/ui/toast';
 import { toast } from '@/lib/toast';
 import { BottomDock, type ActiveView } from '@/components/layout/bottom-dock';
@@ -32,6 +33,7 @@ import {
   Flame,
   CheckCircle2,
   Compass,
+  Home,
 } from 'lucide-react';
 import type { GameStatus, UserGame, LibrarySortOption } from '@/types/game';
 
@@ -56,14 +58,14 @@ function getCardPlatformBadge(platform: string) {
 }
 
 export default function App() {
-  const [activeView, setActiveView] = useState<ActiveView>('library');
+  const { settings, updateSettings } = useAppSettings();
+  const [activeView, setActiveView] = useState<ActiveView>(() => settings.defaultStartView || 'home');
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedGame, setSelectedGame] = useState<UserGame | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<GameStatus | 'all'>('all');
   const [gameToDelete, setGameToDelete] = useState<UserGame | null>(null);
 
-  const { settings, updateSettings } = useAppSettings();
   const layoutMode = settings.libraryLayout || 'grid';
 
   const games = useUserGames(selectedStatus === 'all' ? undefined : selectedStatus);
@@ -245,12 +247,26 @@ export default function App() {
           className="shrink-0"
           onClick={() => {
             haptics.selection();
-            setActiveView('library');
+            setActiveView(settings.defaultStartView || 'home');
           }}
         />
 
         {/* Navigation Desktop par onglets (avec touche de primary et mise en valeur active) */}
         <div className="hidden md:flex items-center gap-1 bg-muted/60 dark:bg-neutral-900/80 border border-border/80 p-1 rounded-2xl shadow-inner backdrop-blur-md">
+          <button
+            onClick={() => {
+              haptics.selection();
+              setActiveView('home');
+            }}
+            className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
+              activeView === 'home'
+                ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
+                : 'text-muted-foreground hover:text-foreground hover:bg-card/70'
+            }`}
+          >
+            <Home className={`w-3.5 h-3.5 ${activeView === 'home' ? 'text-white' : 'text-brand'}`} />
+            <span>Accueil</span>
+          </button>
           <button
             onClick={() => {
               haptics.selection();
@@ -352,8 +368,23 @@ export default function App() {
 
       {/* Corps principal : pb-28 pour éviter que le BottomDock ne masque du contenu sur mobile */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-8 pb-28 md:pb-12">
+        {activeView === 'home' && (
+          <HomeView
+            onOpenSearch={() => setSearchOpen(true)}
+            onSelectGame={(game) => {
+              setSelectedGame(game);
+              setDetailOpen(true);
+            }}
+            onNavigateToView={(view) => setActiveView(view)}
+            onOpenLibraryStatus={(status) => {
+              setSelectedStatus(status);
+              setActiveView('library');
+            }}
+          />
+        )}
+
         {activeView === 'settings' && (
-          <SettingsView onBackToLibrary={() => setActiveView('library')} />
+          <SettingsView onBackToLibrary={() => setActiveView(settings.defaultStartView || 'home')} />
         )}
 
         {activeView === 'radar' && (

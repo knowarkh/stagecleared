@@ -1,0 +1,63 @@
+# Fiche Tech 13 : Tableau de Bord Cockpit Gaming & Démarrage Personnalisé 🚀🎮
+
+## 🎯 Problématique Métier & Ergonomie
+Avant cette évolution, l'utilisateur arrivait systématiquement sur la vue linéaire de sa **Ludothèque** lors de l'ouverture de l'application.
+
+Si ce comportement convenait à la consultation du catalogue, il présentait deux limites :
+1. **Absence de hiérarchisation quotidienne :** Le joueur devait chercher manuellement dans sa collection le jeu qu'il est en train de parcourir pour mettre à jour ses heures.
+2. **Effet « catalogue statique » :** L'application manquait d'un sentiment d'accueil chaleureux (« Cockpit Gaming ») synthétisant ses parties actives, ses attentes imminentes et sa progression annuelle.
+
+---
+
+## 🏛️ Invariants d'Architecture (Local-First & Zéro Latence)
+
+Le Tableau de Bord respecte scrupuleusement les règles d'or de StageCleared :
+- **0 ms de latence réseau :** Toutes les données agrégées proviennent exclusivement d'**IndexedDB** via **Dexie.js**.
+- **Réactivité totale avec `dexie-react-hooks` (`useLiveQuery`) :**
+  - Modifier un statut de jeu, ajouter une heure ou modifier une note met à jour le cockpit instantanément sans aucun rechargement ni état asynchrone complexe.
+- **Zéro appel serveur superflu :** Les prochaines sorties affichées proviennent exclusivement de la **Wishlist personnelle** de l'utilisateur (`status === 'wishlist'`), préservant les quotas de l'API IGDB et l'intimité du joueur.
+
+---
+
+## 🧩 Les 3 Modules Clés du Cockpit
+
+### 1. Module « En ce moment » (Now Playing)
+- Répertorie les jeux en statut `playing`.
+- Affiche la jaquette HD, la plateforme, le temps de jeu cumulé et la note si renseignée.
+- **Micro-interaction rapide :** Bouton direct `+1 h` avec retour haptique et toast discret pour incrémenter le compteur sans ouvrir le formulaire complet.
+- **État vide prévenant :** Si aucune partie n'est en cours, propose un accès en un clic au Backlog ou à la Recherche.
+
+### 2. Module « Mon Radar Wishlist » (Prochaines sorties de souhaits)
+- Filtre les jeux en statut `wishlist` disposant d'une date de sortie future (`releaseDateUnix` ou `releaseDateText`).
+- **Jeu Vedette :** Le lancement le plus proche bénéficie d'une carte vedette avec le compte à rebours dynamique (`getReleaseCountdown`).
+- **Suivants imminents :** Liste condensée des 2 sorties suivantes.
+- **État vide :** Invite à explorer le Radar général si la Wishlist ne contient aucune sortie datée.
+
+### 3. Module « Progression & Bilan Annuel »
+- Synthèse des accomplissements de l'année civile en cours (`useCompletedGamesForYear`) : jeux terminés, heures totales, note moyenne.
+- Compteurs de collection globale (taille totale, Backlog, Wishlist).
+- **Accès direct en 1 clic au Bilan Game Wrapped**.
+
+---
+
+## ⚙️ Personnalisation de l'Écran de Démarrage
+
+Pour satisfaire à la fois les joueurs souhaitant un cockpit d'accueil et les puristes préférant un accès immédiat au catalogue complet :
+- Nouveau réglage dans `AppSettings` :
+  ```typescript
+  export type DefaultStartView = 'home' | 'library';
+  ```
+- Sélecteur segmenté dans l'onglet **Paramètres > Préférences** permettant de choisir la vue d'ouverture par défaut.
+- Mémorisation locale dans `stagecleared-settings-v1`.
+
+---
+
+## 📱 Navigation & Bottom Dock Mobile
+
+- Le dock mobile s'articule désormais autour de **5 onglets ergonomiques** :
+  1. 🏠 **Accueil** (`home`)
+  2. 🎮 **Ludothèque** (`library`, avec badge du total de jeux)
+  3. 🧭 **Radar** (`radar`)
+  4. 🏆 **TGA 2026** (`tga`)
+  5. ✨ **Wrapped** (`wrapped`)
+- Sur Desktop, la barre supérieure intègre l'onglet **Accueil** en tête de navigation avec mise en valeur de la couleur primaire active.

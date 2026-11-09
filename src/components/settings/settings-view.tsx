@@ -35,6 +35,7 @@ import {
   Moon,
   Sun,
   Laptop,
+  Home,
 } from 'lucide-react';
 
 interface SettingsViewProps {
@@ -413,6 +414,51 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
                     {plat}
                   </button>
                 ))}
+              </div>
+            </div>
+
+            {/* Écran de Démarrage */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
+              <div>
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <Home className="w-4 h-4 text-brand" />
+                  Écran de Démarrage
+                </h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Choisissez la vue affichée automatiquement à l'ouverture de l'application.
+                </p>
+              </div>
+              <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    updateSettings({ defaultStartView: 'home' });
+                  }}
+                  className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                    (settings.defaultStartView || 'home') === 'home'
+                      ? 'bg-card text-foreground font-semibold shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <Home className="w-3 h-3 text-brand" />
+                  <span>Accueil</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    updateSettings({ defaultStartView: 'library' });
+                  }}
+                  className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                    settings.defaultStartView === 'library'
+                      ? 'bg-card text-foreground font-semibold shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <Gamepad2 className="w-3 h-3 text-brand" />
+                  <span>Ludothèque</span>
+                </button>
               </div>
             </div>
 
