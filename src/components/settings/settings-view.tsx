@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 import { useAppSettings, PRIMARY_PALETTES, type PrimaryColor, type ThemeMode } from '@/lib/theme';
+import { DEFAULT_PLATFORM_OPTIONS } from '@/types/game';
 import { downloadBackupFile, importBackupJson, type ImportResult } from '@/db/backup';
 import { useLibraryStats } from '@/db/hooks';
 import { clearAllLocalData } from '@/db/operations';
@@ -77,16 +78,6 @@ const THEME_OPTIONS: Array<{
     icon: Laptop,
     description: 'Suit automatiquement le réglage clair/sombre de votre appareil.',
   },
-];
-
-const PLATFORM_OPTIONS = [
-  'PC',
-  'PlayStation 5',
-  'Nintendo Switch 2',
-  'Nintendo Switch',
-  'Xbox Series X|S',
-  'Steam Deck',
-  'Rétro',
 ];
 
 export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
@@ -398,12 +389,14 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
                   Plateforme Préférée par Défaut
                 </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Présélectionnée automatiquement lors de l'ajout d'un jeu à la bibliothèque.
+                  {settings.defaultPlatform === 'Aucune'
+                    ? 'Aucune sélection automatique (utilise la première plateforme du catalogue IGDB).'
+                    : `Présélectionne automatiquement « ${settings.defaultPlatform} » lors de l'ajout d'un jeu.`}
                 </p>
               </div>
 
               <div className="flex flex-wrap gap-1.5 pt-2">
-                {PLATFORM_OPTIONS.map((plat) => (
+                {DEFAULT_PLATFORM_OPTIONS.map((plat) => (
                   <button
                     key={plat}
                     type="button"
@@ -450,7 +443,7 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
                 </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
                   {settings.defaultRadarSort === 'hypes'
-                    ? 'Les titres les plus attendus (GTA 6...) apparaissent au sommet.'
+                    ? 'Les titres les plus attendus apparaissent au sommet.'
                     : 'Les sorties des prochains jours apparaissent dans l\'ordre chronologique.'}
                 </p>
               </div>

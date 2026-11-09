@@ -68,7 +68,7 @@ export const PRIMARY_PALETTES: Array<{
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'dark',
   primaryColor: 'indigo',
-  defaultPlatform: 'PC',
+  defaultPlatform: 'Aucune',
   enableHaptics: true,
   showDelta: true,
   defaultRadarSort: 'hypes',

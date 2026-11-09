@@ -13,6 +13,7 @@ import { Search, Loader2, Plus, Check, AlertCircle, Sparkles, Flame, X } from 'l
 import { searchIgdbGames } from '@/services/igdb';
 import { addGame } from '@/db/operations';
 import { useUserGames } from '@/db/hooks';
+import { useAppSettings } from '@/lib/theme';
 import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
 import type { NormalizedGame } from '@/types/igdb';
@@ -60,6 +61,7 @@ export function GameSearchDialog({
   const [isPending, startTransition] = useTransition();
   const [addingId, setAddingId] = useState<number | null>(null);
   const [addedGameId, setAddedGameId] = useState<number | null>(null);
+  const { settings } = useAppSettings();
 
   // Liste des jeux déjà présents en base pour afficher l'indicateur "Déjà ajouté"
   const existingGames = useUserGames();
@@ -106,6 +108,11 @@ export function GameSearchDialog({
   const handleQuickAdd = async (game: NormalizedGame, defaultStatus: GameStatus = 'backlog') => {
     setAddingId(game.igdbId);
     try {
+      const resolvedPlatform =
+        settings.defaultPlatform && settings.defaultPlatform !== 'Aucune'
+          ? settings.defaultPlatform
+          : game.platforms[0] || 'PC';
+
       await addGame({
         igdbId: game.igdbId,
         title: game.title,
@@ -116,7 +123,7 @@ export function GameSearchDialog({
         status: defaultStatus,
         rating: 0,
         criticRating: game.criticRating,
-        platform: game.platforms[0] || 'PC',
+        platform: resolvedPlatform,
         hoursPlayed: 0,
         genres: game.genres,
         isGotyCandidate: false,
@@ -158,7 +165,7 @@ export function GameSearchDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[85vh] flex flex-col p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl">
+      <DialogContent className="w-full sm:max-w-3xl lg:max-w-4xl max-h-[85vh] flex flex-col p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl rounded-3xl">
         <DialogHeader className="p-4 sm:p-6 border-b border-border bg-muted/40">
           <div className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-brand" />

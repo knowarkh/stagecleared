@@ -11,7 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { GameRatingGauge } from './game-rating-gauge';
 import { updateGame, deleteGame } from '@/db/operations';
 import { haptics } from '@/lib/haptics';
-import type { UserGame, GameStatus } from '@/types/game';
+import { APP_PLATFORMS, type UserGame, type GameStatus } from '@/types/game';
 import {
   Calendar,
   Clock,
@@ -21,6 +21,7 @@ import {
   CheckCircle2,
   Gamepad,
   Sparkles,
+  Plus,
 } from 'lucide-react';
 
 interface GameDetailDialogProps {
@@ -39,8 +40,6 @@ const ALL_STATUSES: Array<{ id: GameStatus; label: string }> = [
   { id: 'wishlist', label: 'Wishlist' },
   { id: 'dropped', label: 'Abandonné' },
 ];
-
-const PLATFORM_PRESETS = ['PC', 'PS5', 'Switch', 'Xbox Series', 'Steam Deck', 'Rétro'];
 
 interface GameDetailContentProps {
   game: UserGame;
@@ -115,21 +114,21 @@ function GameDetailContent({
 
   return (
     <>
-      <DialogHeader className="p-4 sm:p-6 border-b border-border bg-muted/40">
+      <DialogHeader className="p-4 sm:p-6 border-b border-border bg-muted/30">
         <div className="flex gap-4 items-start">
           <img
             src={game.coverUrl}
             alt={game.title}
-            className="w-20 h-28 object-cover rounded-xl bg-muted shadow-xl border border-border shrink-0"
+            className="w-18 h-26 sm:w-20 sm:h-28 object-cover rounded-2xl bg-muted shadow-xl border border-border shrink-0"
           />
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <DialogTitle className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
+              <DialogTitle className="text-lg sm:text-xl font-extrabold tracking-tight text-foreground">
                 {game.title}
               </DialogTitle>
               <Badge
                 variant="outline"
-                className="text-xs border-border bg-muted text-muted-foreground"
+                className="text-xs font-mono font-bold border-border bg-muted text-muted-foreground rounded-lg"
               >
                 {game.releaseYear}
               </Badge>
@@ -140,7 +139,7 @@ function GameDetailContent({
                 {game.genres.map((genre) => (
                   <span
                     key={genre}
-                    className="text-[11px] px-2 py-0.5 rounded-md bg-muted border border-border text-muted-foreground"
+                    className="text-[11px] font-medium px-2 py-0.5 rounded-lg bg-muted border border-border text-muted-foreground"
                   >
                     {genre}
                   </span>
@@ -150,194 +149,231 @@ function GameDetailContent({
 
             {game.releaseDateText && (
               <p className="text-xs text-muted-foreground mt-2">
-                Sortie : <span className="text-foreground">{game.releaseDateText}</span>
+                Sortie : <span className="text-foreground font-medium">{game.releaseDateText}</span>
               </p>
             )}
           </div>
         </div>
       </DialogHeader>
 
-      <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 divide-y divide-border">
-        {/* Section 1 : La Double Jauge Comparative & Curseur */}
-        <div>
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
-            Notation Centésimale & Écart Presse
-          </h4>
-          <GameRatingGauge
-            playerRating={rating}
-            criticRating={game.criticRating}
-            isEditable={true}
-            onRatingChange={setRating}
-          />
-        </div>
-
-        {/* Section 2 : Statut du cycle de vie */}
-        <div className="pt-5 space-y-3">
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Statut du jeu
-          </h4>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            {ALL_STATUSES.map((st) => {
-              const isSelected = status === st.id;
-              return (
-                <Button
-                  key={st.id}
-                  type="button"
-                  size="sm"
-                  variant={isSelected ? 'default' : 'outline'}
-                  onClick={() => handleStatusChange(st.id)}
-                  className={`h-9 text-xs justify-start px-3 rounded-xl transition-all ${
-                    isSelected
-                      ? 'bg-brand hover:brightness-110 text-white font-semibold shadow-md shadow-brand/20'
-                      : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted'
-                  }`}
-                >
-                  {st.label}
-                </Button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Section 3 : Plateforme & Horodatage */}
-        <div className="pt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {/* Support / Plateforme */}
-          <div className="space-y-2">
-            <label className="text-xs font-medium text-foreground flex items-center gap-1.5">
-              <Gamepad className="w-3.5 h-3.5 text-muted-foreground" />
-              <span>Plateforme :</span>
-            </label>
-            <div className="flex flex-wrap gap-1.5">
-              {PLATFORM_PRESETS.map((p) => (
-                <button
-                  key={p}
-                  type="button"
-                  onClick={() => {
-                    haptics.selection();
-                    setPlatform(p);
-                  }}
-                  className={`text-xs px-2.5 py-1 rounded-lg border transition-colors ${
-                    platform === p
-                      ? 'bg-foreground text-background font-semibold border-foreground shadow-sm'
-                      : 'bg-card border-border text-muted-foreground hover:text-foreground hover:bg-muted'
-                  }`}
-                >
-                  {p}
-                </button>
-              ))}
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          {/* COLONNE GAUCHE (Desktop) : Notation & Écart Presse + Micro-Critique */}
+          <div className="md:col-span-7 space-y-6">
+            <div>
+              <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
+                <span>Notation Centésimale & Écart Presse</span>
+              </h4>
+              <GameRatingGauge
+                playerRating={rating}
+                criticRating={game.criticRating}
+                isEditable={true}
+                onRatingChange={setRating}
+              />
             </div>
-          </div>
 
-          {/* Heures jouées */}
-          <div className="space-y-2">
-            <label
-              htmlFor="hours-played-input"
-              className="text-xs font-medium text-foreground flex items-center gap-1.5"
-            >
-              <Clock className="w-3.5 h-3.5 text-muted-foreground" />
-              <span>Temps de jeu (heures) :</span>
-            </label>
-            <Input
-              id="hours-played-input"
-              type="number"
-              min={0}
-              value={hoursPlayed || ''}
-              onChange={(e) => setHoursPlayed(parseInt(e.target.value, 10) || 0)}
-              placeholder="Ex: 45"
-              className="bg-muted/50 border-border text-foreground h-9"
-            />
-          </div>
-
-          {/* Date de complétion */}
-          <div className="space-y-2 sm:col-span-2">
-            <label
-              htmlFor="completion-date-input"
-              className="text-xs font-medium text-foreground flex items-center gap-1.5"
-            >
-              <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
-              <span>Date de fin (pivot pour le bilan Wrapped) :</span>
-            </label>
-            <Input
-              id="completion-date-input"
-              type="date"
-              value={completedAt}
-              onChange={(e) => setCompletedAt(e.target.value)}
-              className="bg-muted/50 border-border text-foreground h-9 max-w-xs"
-            />
-          </div>
-        </div>
-
-        {/* Section 4 : Candidat GOTY & Micro-Critique */}
-        <div className="pt-5 space-y-4">
-          <div className="flex items-center justify-between p-3.5 rounded-xl border border-border bg-muted/30">
-            <div className="flex items-center gap-2.5">
-              <div
-                className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                  isGotyCandidate
-                    ? 'bg-amber-500/20 text-amber-500 border border-amber-500/40'
-                    : 'bg-muted text-muted-foreground border border-border'
-                }`}
+            {/* Micro-critique personnelle */}
+            <div className="space-y-2">
+              <label
+                htmlFor="user-review-input"
+                className="text-xs font-semibold text-foreground flex items-center gap-1.5"
               >
-                <Trophy className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="text-xs font-semibold text-foreground">
-                  Candidat à mon GOTY personnel
-                </div>
-                <div className="text-[11px] text-muted-foreground">
-                  Présélectionne ce jeu pour composer votre Top 10 annuel
-                </div>
+                <Sparkles className="w-3.5 h-3.5 text-brand" />
+                <span>Mon avis / Micro-critique personnelle :</span>
+              </label>
+              <textarea
+                id="user-review-input"
+                rows={3}
+                value={userReview}
+                onChange={(e) => setUserReview(e.target.value)}
+                placeholder="Vos impressions à chaud, points forts, coup de cœur..."
+                className="w-full rounded-2xl bg-muted/40 border border-border text-foreground text-xs p-3.5 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand shadow-inner transition-all"
+              />
+            </div>
+          </div>
+
+          {/* COLONNE DROITE (Desktop) : Statut, Plateforme, Temps & Date, GOTY */}
+          <div className="md:col-span-5 space-y-6">
+            {/* Statut du cycle de vie */}
+            <div className="space-y-2.5">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Statut du jeu
+              </h4>
+              <div className="grid grid-cols-2 gap-2">
+                {ALL_STATUSES.map((st) => {
+                  const isSelected = status === st.id;
+                  return (
+                    <Button
+                      key={st.id}
+                      type="button"
+                      size="sm"
+                      variant={isSelected ? 'default' : 'outline'}
+                      onClick={() => handleStatusChange(st.id)}
+                      className={`h-9 text-xs justify-start px-3 rounded-xl transition-all ${
+                        isSelected
+                          ? 'bg-brand hover:brightness-110 text-white font-semibold shadow-md shadow-brand/20'
+                          : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted'
+                      }`}
+                    >
+                      {st.label}
+                    </Button>
+                  );
+                })}
               </div>
             </div>
-            <Button
-              type="button"
-              size="sm"
-              variant={isGotyCandidate ? 'default' : 'outline'}
+
+            {/* Support / Plateforme */}
+            <div className="space-y-2">
+              <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                <Gamepad className="w-3.5 h-3.5 text-muted-foreground" />
+                <span>Plateforme de jeu :</span>
+              </label>
+              <div className="flex flex-wrap gap-1.5">
+                {APP_PLATFORMS.map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => {
+                      haptics.selection();
+                      setPlatform(p);
+                    }}
+                    className={`text-xs px-2.5 py-1.5 rounded-xl border transition-all ${
+                      platform === p
+                        ? 'bg-foreground text-background font-semibold border-foreground shadow-sm'
+                        : 'bg-card border-border text-muted-foreground hover:text-foreground hover:bg-muted'
+                    }`}
+                  >
+                    {p}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Temps de jeu & Date de fin */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="hours-played-input"
+                  className="text-xs font-semibold text-foreground flex items-center gap-1.5"
+                >
+                  <Clock className="w-3.5 h-3.5 text-muted-foreground" />
+                  <span>Temps de jeu (h) :</span>
+                </label>
+                <Input
+                  id="hours-played-input"
+                  type="number"
+                  min={0}
+                  value={hoursPlayed || ''}
+                  onChange={(e) => setHoursPlayed(parseInt(e.target.value, 10) || 0)}
+                  placeholder="Ex: 45"
+                  className="bg-muted/50 border-border text-foreground h-9 rounded-xl"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="completion-date-input"
+                  className="text-xs font-semibold text-foreground flex items-center gap-1.5"
+                >
+                  <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
+                  <span>Date de complétion :</span>
+                </label>
+                <Input
+                  id="completion-date-input"
+                  type="date"
+                  value={completedAt}
+                  onChange={(e) => setCompletedAt(e.target.value)}
+                  className="bg-muted/50 border-border text-foreground h-9 rounded-xl"
+                />
+              </div>
+            </div>
+
+            {/* Carte Candidat GOTY Personnel (Prestigieuse & Compréhensible) */}
+            <div
               onClick={() => {
                 haptics.toggle();
                 setIsGotyCandidate(!isGotyCandidate);
               }}
-              className={`h-8 text-xs font-semibold ${
+              className={`p-4 rounded-2xl border transition-all cursor-pointer select-none flex items-center justify-between gap-3.5 ${
                 isGotyCandidate
-                  ? 'bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold shadow-sm'
-                  : 'border-border text-muted-foreground hover:text-foreground hover:bg-muted'
+                  ? 'bg-gradient-to-br from-amber-500/15 via-amber-500/10 to-yellow-500/15 border-amber-500/50 shadow-md shadow-amber-500/10 ring-1 ring-amber-500/30'
+                  : 'bg-muted/40 border-border hover:border-amber-500/30 hover:bg-muted/60'
               }`}
             >
-              {isGotyCandidate ? 'Présélectionné' : 'Sélectionner'}
-            </Button>
-          </div>
+              <div className="flex items-center gap-3 min-w-0">
+                <div
+                  className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-all ${
+                    isGotyCandidate
+                      ? 'bg-amber-500 text-neutral-950 shadow-lg shadow-amber-500/30 rotate-[-4deg] scale-105'
+                      : 'bg-muted border border-border text-muted-foreground'
+                  }`}
+                >
+                  <Trophy className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs sm:text-sm font-bold text-foreground truncate">
+                      Candidat GOTY
+                    </span>
+                    {isGotyCandidate && (
+                      <Badge className="bg-amber-500 text-neutral-950 font-extrabold text-[10px] px-1.5 py-0 rounded-md">
+                        TOP 10
+                      </Badge>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-muted-foreground leading-tight mt-0.5">
+                    {isGotyCandidate
+                      ? 'Présélectionné pour votre rétrospective & Top 10 annuel.'
+                      : 'Inclure ce titre dans vos prétendants au Top 10 annuel.'}
+                  </p>
+                </div>
+              </div>
 
-          {/* Micro-critique personnelle */}
-          <div className="space-y-2">
-            <label
-              htmlFor="user-review-input"
-              className="text-xs font-medium text-foreground flex items-center gap-1.5"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-muted-foreground" />
-              <span>Mon avis / Micro-critique :</span>
-            </label>
-            <textarea
-              id="user-review-input"
-              rows={3}
-              value={userReview}
-              onChange={(e) => setUserReview(e.target.value)}
-              placeholder="Vos impressions, points forts, coup de cœur..."
-              className="w-full rounded-xl bg-muted/50 border border-border text-foreground text-xs p-3 placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-brand"
-            />
+              {/* Bouton Toggle / Action */}
+              <div className="shrink-0">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={isGotyCandidate ? 'default' : 'outline'}
+                  className={`h-8 px-3 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+                    isGotyCandidate
+                      ? 'bg-amber-500 hover:bg-amber-400 text-neutral-950 shadow-sm'
+                      : 'border-border bg-card text-muted-foreground hover:text-foreground'
+                  }`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    haptics.toggle();
+                    setIsGotyCandidate(!isGotyCandidate);
+                  }}
+                >
+                  {isGotyCandidate ? (
+                    <>
+                      <CheckCircle2 className="w-3.5 h-3.5 text-neutral-950" />
+                      <span>Sélectionné</span>
+                    </>
+                  ) : (
+                    <>
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Ajouter</span>
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Footer avec actions de sauvegarde */}
+      {/* Footer avec actions de sauvegarde (Boutons avec radius moderne) */}
       <div className="p-4 sm:p-5 border-t border-border bg-muted/30 flex items-center justify-between">
         <Button
           type="button"
           variant="ghost"
           size="sm"
           onClick={handleDelete}
-          className="text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 text-xs flex items-center gap-1.5"
+          className="h-10 px-3.5 rounded-xl text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
         >
-          <Trash2 className="w-3.5 h-3.5" />
+          <Trash2 className="w-4 h-4" />
           <span>Retirer de la ludothèque</span>
         </Button>
 
@@ -345,20 +381,19 @@ function GameDetailContent({
           type="button"
           size="sm"
           onClick={handleSave}
-          className={`text-xs font-medium flex items-center gap-1.5 transition-all ${
-            isSaved
-              ? 'bg-emerald-600 text-white'
-              : 'bg-brand hover:brightness-110 text-white shadow-md shadow-brand/20'
+          style={{ background: isSaved ? undefined : 'var(--brand-gradient)' }}
+          className={`h-10 px-5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-md shadow-brand/25 transition-all active:scale-95 cursor-pointer text-white border border-white/10 ${
+            isSaved ? 'bg-emerald-600' : 'bg-primary hover:opacity-95'
           }`}
         >
           {isSaved ? (
             <>
-              <CheckCircle2 className="w-3.5 h-3.5" />
+              <CheckCircle2 className="w-4 h-4" />
               <span>Enregistré !</span>
             </>
           ) : (
             <>
-              <Save className="w-3.5 h-3.5" />
+              <Save className="w-4 h-4" />
               <span>Sauvegarder</span>
             </>
           )}
@@ -379,7 +414,7 @@ export function GameDetailDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] flex flex-col p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl">
+      <DialogContent className="w-full sm:max-w-3xl lg:max-w-4xl max-h-[90vh] flex flex-col p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl rounded-3xl">
         <GameDetailContent
           key={game.id}
           game={game}

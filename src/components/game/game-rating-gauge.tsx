@@ -136,31 +136,101 @@ export function GameRatingGauge({
         )}
       </div>
 
-      {/* Slider interactif si en mode édition */}
+      {/* Slider interactif & saisie manuelle si en mode édition */}
       {isEditable && (
-        <div className="pt-2 border-t border-border space-y-2">
-          <div className="flex items-center justify-between">
-            <label
-              htmlFor={sliderId}
-              className="text-xs font-medium text-foreground flex items-center gap-1.5"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-brand" />
-              <span>Ajuster ma note (0 à 100) :</span>
-            </label>
-            <span className="text-xs font-mono font-bold text-brand">
-              {playerRating} pts
-            </span>
+        <div className="pt-3 border-t border-border space-y-3">
+          <div className="flex items-center justify-between gap-3 flex-wrap">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-xl bg-brand/10 border border-brand/20 flex items-center justify-center text-brand shrink-0 shadow-sm">
+                <Sparkles className="w-4 h-4" />
+              </div>
+              <div>
+                <label
+                  htmlFor={sliderId}
+                  className="text-xs font-bold text-foreground block cursor-pointer"
+                >
+                  Ajuster ma note
+                </label>
+                <span className="text-[11px] text-muted-foreground">
+                  Glissez le curseur ou saisissez directement votre note
+                </span>
+              </div>
+            </div>
+
+            {/* Saisie manuelle de la note avec indicateur / 100 */}
+            <div className="flex items-center gap-1.5">
+              <div className="flex items-center bg-muted/80 border border-border focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/30 rounded-xl px-2.5 py-1 transition-all shadow-inner">
+                <input
+                  type="number"
+                  min={0}
+                  max={100}
+                  step={1}
+                  value={playerRating > 0 ? playerRating : ''}
+                  placeholder="0"
+                  onChange={(e) => {
+                    const raw = parseInt(e.target.value, 10);
+                    const clamped = isNaN(raw) ? 0 : Math.min(100, Math.max(0, raw));
+                    triggerHapticFeedback(10);
+                    onRatingChange?.(clamped);
+                  }}
+                  className="w-11 text-right font-mono font-extrabold text-base bg-transparent text-foreground focus:outline-none"
+                  aria-label="Saisir la note du jeu sur 100"
+                />
+                <span className="text-xs font-bold text-muted-foreground ml-1 select-none">
+                  / 100
+                </span>
+              </div>
+
+              {/* Raccourcis incrémentaux -5 / +5 */}
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = Math.max(0, playerRating - 5);
+                    triggerHapticFeedback(10);
+                    onRatingChange?.(next);
+                  }}
+                  className="w-7 h-7 rounded-lg border border-border bg-card hover:bg-muted text-xs font-bold text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors cursor-pointer select-none"
+                  title="Diminuer de 5"
+                >
+                  -5
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = Math.min(100, playerRating + 5);
+                    triggerHapticFeedback(10);
+                    onRatingChange?.(next);
+                  }}
+                  className="w-7 h-7 rounded-lg border border-border bg-card hover:bg-muted text-xs font-bold text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors cursor-pointer select-none"
+                  title="Augmenter de 5"
+                >
+                  +5
+                </button>
+              </div>
+            </div>
           </div>
 
-          <Slider
-            id={sliderId}
-            value={[playerRating]}
-            min={0}
-            max={100}
-            step={1}
-            onValueChange={handleSliderChange}
-            className="py-1 cursor-pointer"
-          />
+          {/* Slider tactile et haute visibilité */}
+          <div className="pt-1 px-1">
+            <Slider
+              id={sliderId}
+              value={[playerRating]}
+              min={0}
+              max={100}
+              step={1}
+              onValueChange={handleSliderChange}
+              className="py-1 cursor-pointer"
+            />
+            {/* Repères gradués 0, 25, 50, 75, 100 */}
+            <div className="flex justify-between text-[10px] text-muted-foreground font-mono font-medium px-0.5 pt-1.5 select-none">
+              <span>0</span>
+              <span>25</span>
+              <span>50</span>
+              <span>75</span>
+              <span>100</span>
+            </div>
+          </div>
         </div>
       )}
 

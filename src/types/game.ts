@@ -11,15 +11,26 @@ export type GameStatus =
   | 'wishlist'   // Liste de souhaits / Radar de sortie
   | 'dropped';   // Abandonné
 
-export type PlatformPreset =
-  | 'PC'
-  | 'PS5'
-  | 'PS4'
-  | 'Xbox Series'
-  | 'Switch'
-  | 'Steam Deck'
-  | 'Rétro'
-  | string;
+export const APP_PLATFORMS = [
+  'PC',
+  'PlayStation 5',
+  'Nintendo Switch 2',
+  'Nintendo Switch',
+  'Xbox Series X|S',
+  'Steam Deck',
+  'Rétro',
+] as const;
+
+export type AppPlatform = (typeof APP_PLATFORMS)[number];
+
+export const DEFAULT_PLATFORM_OPTIONS = [
+  'Aucune',
+  ...APP_PLATFORMS,
+] as const;
+
+export type DefaultPlatformOption = (typeof DEFAULT_PLATFORM_OPTIONS)[number];
+
+export type PlatformPreset = AppPlatform | string;
 
 export interface UserGame {
   /** Clé primaire auto-incrémentée IndexedDB */
