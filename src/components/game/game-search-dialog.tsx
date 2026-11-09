@@ -22,6 +22,14 @@ import type { GameStatus } from '@/types/game';
 
 const RECENT_SEARCHES_KEY = 'stagecleared-recent-searches-v1';
 
+const TOP_METASCORE_SUGGESTIONS = [
+  { title: 'The Legend of Zelda: Ocarina of Time', display: 'Zelda: Ocarina of Time', score: 99 },
+  { title: "Tony Hawk's Pro Skater 2", display: "Tony Hawk's Pro Skater 2", score: 98 },
+  { title: 'Grand Theft Auto IV', display: 'Grand Theft Auto IV', score: 98 },
+  { title: 'Soulcalibur', display: 'Soulcalibur', score: 98 },
+  { title: 'Super Mario Galaxy', display: 'Super Mario Galaxy', score: 97 },
+] as const;
+
 function getStoredRecentSearches(): string[] {
   try {
     const raw = localStorage.getItem(RECENT_SEARCHES_KEY);
@@ -245,8 +253,8 @@ export function GameSearchDialog({
                   addRecentSearch(query.trim());
                 }
               }}
-              placeholder="Ex: Elden Ring, Zelda, Cyberpunk, Hades..."
-              className="pl-10 pr-12 bg-muted/60 border-border text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
+              placeholder="Ex: Zelda: Ocarina of Time, Tony Hawk's Pro Skater 2, GTA IV, Soulcalibur, Super Mario Galaxy..."
+              className="pl-10 pr-12 bg-muted/60 border-border text-foreground placeholder:text-muted-foreground focus-visible:ring-brand text-xs sm:text-sm"
               autoFocus
             />
             <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
@@ -337,24 +345,33 @@ export function GameSearchDialog({
                 </div>
               )}
 
-              {/* Suggestions de sagas & découvertes rapides */}
+              {/* Suggestions rapides : Top 5 Metascore de l'histoire du jeu vidéo */}
               <div className="space-y-2.5">
-                <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5 uppercase tracking-wider font-mono">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                  Suggestions rapides
-                </span>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5 uppercase tracking-wider font-mono">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                    Top Metascore de l'histoire
+                  </span>
+                  <span className="text-[10px] text-muted-foreground font-mono">
+                    Presse internationale
+                  </span>
+                </div>
+
                 <div className="flex flex-wrap gap-2">
-                  {['Zelda', 'Elden Ring', 'GTA VI', 'Cyberpunk 2077', 'Hades', 'Metaphor', 'Final Fantasy', 'Halo'].map((sug) => (
+                  {TOP_METASCORE_SUGGESTIONS.map((sug) => (
                     <button
-                      key={sug}
+                      key={sug.title}
                       type="button"
                       onClick={() => {
                         haptics.selection();
-                        handleQueryChange(sug);
+                        handleQueryChange(sug.title);
                       }}
-                      className="px-3 py-1.5 rounded-xl bg-muted/60 hover:bg-brand/10 border border-border hover:border-brand/40 text-xs font-medium text-muted-foreground hover:text-brand transition-all shadow-2xs cursor-pointer active:scale-95"
+                      className="px-3 py-1.5 rounded-xl bg-muted/60 hover:bg-brand/10 border border-border hover:border-brand/40 text-xs font-medium text-foreground hover:text-brand transition-all shadow-2xs cursor-pointer active:scale-95 flex items-center gap-2 group"
                     >
-                      {sug}
+                      <span>{sug.display}</span>
+                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                        {sug.score}
+                      </span>
                     </button>
                   ))}
                 </div>

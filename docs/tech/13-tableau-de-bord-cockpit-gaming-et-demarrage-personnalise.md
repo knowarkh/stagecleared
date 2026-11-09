@@ -23,12 +23,11 @@ Le Tableau de Bord respecte scrupuleusement les règles d'or de StageCleared :
 
 ### 🔍 Grand Bouton de Recherche Épuré (Hero Trigger)
 - Hauteur compacte et moderne (`py-3 sm:py-3.5 px-4 sm:px-5 rounded-2xl`) agissant comme une barre de commande centrale.
-- Titre stimulant : *« Rechercher une aventure, une saga ou un studio... »*.
-- **Animation originale Sonar & Target Lock :**
+- Titre sobre et direct : *« Rechercher un titre »*.
+- **Animation originale Sonar Radar :**
   - Anneau d'onde sonar en arrière-plan (`group-hover:scale-125`).
   - Balayage lumineux Shimmer traversant l'icône de recherche.
   - Loupe gaming inclinée à -12° avec zoom dynamique.
-  - Étincelle dorée *Target Lock* (`Sparkles` ambre) qui s'allume au survol.
   - Raccourci clavier `⌘K` / `Ctrl+K` et flèche animée vers la droite.
 
 ### 1. Module « En ce moment » (Now Playing Centré)
@@ -42,10 +41,10 @@ Le Tableau de Bord respecte scrupuleusement les règles d'or de StageCleared :
   - **Action rapide « Terminé 🏆 » :** Ouvre la micro-modale fluide `QuickCompleteModal` pour attribuer sa note centésimale (avec jauge et delta critique), ajuster ses heures finales, choisir son statut GOTY, et clore la partie en 1 clic.
 - **État vide prévenant :** Si aucune partie n'est en cours, conteneur centré proposant un accès au Backlog ou à la Recherche.
 
-### 2. Historique des Recherches Récentes (Modal IGDB)
+### 2. Historique & Suggestions Top Metascore (Modal IGDB)
 - Mémorisation locale (`localStorage: stagecleared-recent-searches-v1`, jusqu'à 6 requêtes sans aucun tracking distant).
 - À l'ouverture de la modale quand le champ est vide, affichage sous forme de tags cliquables avec bouton de suppression individuel ou global.
-- Suggestions rapides de franchises populaires (*Zelda, Elden Ring, GTA VI, Cyberpunk, etc.*) pour démarrer en 1 clic.
+- **Suggestions Top Metascore (Presse Internationale) :** 5 propositions issues des jeux les mieux notés de l'histoire (*Zelda: Ocarina of Time (99), Tony Hawk's Pro Skater 2 (98), GTA IV (98), Soulcalibur (98), Super Mario Galaxy (97)*), également reportées dans le placeholder de l'input.
 
 ### 2. Module « Mon Radar Wishlist » (Prochaines sorties de souhaits)
 - Filtre les jeux en statut `wishlist` disposant d'une date de sortie future (`releaseDateUnix` ou `releaseDateText`).

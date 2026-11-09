@@ -118,7 +118,7 @@ export function HomeView({
         >
           {/* Côté gauche : Icône Sonar Gaming + Textes stimulants */}
           <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
-            {/* Icône Sonar Radar & Target Lock interactive */}
+            {/* Icône Sonar Radar interactive */}
             <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden flex items-center justify-center shrink-0 border border-brand/25 bg-brand/10 transition-all duration-300 group-hover:border-brand/70 group-hover:shadow-md group-hover:shadow-brand/20">
               {/* Sonar pulse ring */}
               <span className="absolute inset-0 rounded-xl bg-brand/10 group-hover:bg-brand/25 transition-colors" />
@@ -129,14 +129,11 @@ export function HomeView({
 
               {/* Loupe gaming avec orientation -12° et zoom */}
               <Search className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-brand transition-all duration-300 group-hover:scale-115 group-hover:-rotate-12" />
-
-              {/* Étincelle dorée "Target Lock" */}
-              <Sparkles className="absolute top-1 right-1 w-2.5 h-2.5 text-amber-400 opacity-0 group-hover:opacity-100 group-hover:scale-125 transition-all duration-300 animate-pulse" />
             </div>
 
             <div className="min-w-0">
               <div className="text-xs sm:text-sm font-bold text-foreground group-hover:text-brand transition-colors truncate">
-                Rechercher une aventure, une saga ou un studio...
+                Rechercher un titre
               </div>
               <p className="text-[11px] text-muted-foreground mt-0.5 hidden sm:block truncate">
                 Catalogue officiel IGDB • Sorties récentes, futurs hits & classiques
