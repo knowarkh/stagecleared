@@ -81,4 +81,9 @@ Pour conjuguer beauté graphique, immersion gaming et ergonomie tactile :
   - L'onglet actif du menu haut desktop est magnifié par le dégradé / couleur primaire `bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40` au lieu d'un simple gris neutre.
 - **Modal de Confirmation de Suppression ([`GameDeleteConfirmDialog`](../../src/components/game/game-delete-confirm-dialog.tsx)) :**
   - Remplacement total des `window.confirm()` intrusifs du navigateur par une vraie boîte de dialogue accessible avec vignette de la jaquette, avertissement explicite et boutons tactiles stylisés.
+- **Double Expérience Visuelle : Grille ↔ Liste ([`GameListItem`](../../src/components/game/game-list-item.tsx)) :**
+  - **Vue Grille (Vitrine) :** Affiches 3:4 spectaculaires, badges flottants et mise en valeur des jaquettes artistiques.
+  - **Vue Liste (Gestionnaire) :** Lignes compactes haute densité affichant les heures de jeu, les tags de genres, la double jauge (Joueur / Presse) et la date de complétion.
+  - **Persistance :** Choix sauvegardé de manière transparente dans `localStorage` via [`useAppSettings`](../../src/lib/theme.ts).
+
 

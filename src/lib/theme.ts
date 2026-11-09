@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import type { LibraryLayoutMode } from '@/types/game';
 
 export type ThemeMode = 'dark' | 'light' | 'system';
 export type PrimaryColor = 'indigo' | 'emerald' | 'blue' | 'rose' | 'amber' | 'fuchsia';
@@ -10,6 +11,7 @@ export interface AppSettings {
   enableHaptics: boolean;
   showDelta: boolean;
   defaultRadarSort: 'hypes' | 'date';
+  libraryLayout: LibraryLayoutMode;
 }
 
 const STORAGE_KEY = 'stagecleared-settings-v1';
@@ -72,6 +74,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   enableHaptics: true,
   showDelta: true,
   defaultRadarSort: 'hypes',
+  libraryLayout: 'grid',
 };
 
 /**

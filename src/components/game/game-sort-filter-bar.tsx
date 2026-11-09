@@ -5,10 +5,12 @@ import {
   Calendar,
   Trophy,
   RotateCcw,
+  LayoutGrid,
+  List,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CustomSelect, type SelectOption } from '@/components/ui/select';
-import { APP_PLATFORMS, type LibrarySortOption } from '@/types/game';
+import { APP_PLATFORMS, type LibrarySortOption, type LibraryLayoutMode } from '@/types/game';
 import { haptics } from '@/lib/haptics';
 
 interface GameSortFilterBarProps {
@@ -25,6 +27,8 @@ interface GameSortFilterBarProps {
   filteredCount: number;
   hasActiveFilters: boolean;
   onResetFilters: () => void;
+  layoutMode: LibraryLayoutMode;
+  onLayoutModeChange: (mode: LibraryLayoutMode) => void;
 }
 
 const SORT_OPTIONS: SelectOption<LibrarySortOption>[] = [
@@ -52,6 +56,8 @@ export function GameSortFilterBar({
   filteredCount,
   hasActiveFilters,
   onResetFilters,
+  layoutMode,
+  onLayoutModeChange,
 }: GameSortFilterBarProps) {
   const platformOptions: SelectOption[] = useMemo(() => {
     return [
@@ -151,15 +157,54 @@ export function GameSortFilterBar({
         )}
       </div>
 
-      {/* Indicateur de jeux affichés vs total */}
-      <div className="text-[11px] text-muted-foreground font-medium ml-auto flex items-center gap-1">
-        {hasActiveFilters ? (
-          <span>
-            <strong className="text-foreground font-semibold">{filteredCount}</strong> sur {totalCount} jeux
-          </span>
-        ) : (
-          <span>{totalCount} jeu{totalCount > 1 ? 'x' : ''}</span>
-        )}
+      {/* Côté Droit : Sélecteur Grille/Liste & Indicateur de comptage */}
+      <div className="flex items-center gap-2.5 ml-auto">
+        {/* Bascule Grille / Liste */}
+        <div className="flex items-center bg-muted/60 dark:bg-neutral-900/70 p-0.5 rounded-xl border border-border shrink-0 shadow-inner">
+          <button
+            type="button"
+            onClick={() => {
+              haptics.selection();
+              onLayoutModeChange('grid');
+            }}
+            className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+              layoutMode === 'grid'
+                ? 'bg-card text-foreground font-semibold shadow-xs'
+                : 'text-muted-foreground hover:text-foreground'
+            }`}
+            title="Affichage en Grille de jaquettes"
+            aria-label="Affichage en Grille de jaquettes"
+          >
+            <LayoutGrid className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              haptics.selection();
+              onLayoutModeChange('list');
+            }}
+            className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+              layoutMode === 'list'
+                ? 'bg-card text-foreground font-semibold shadow-xs'
+                : 'text-muted-foreground hover:text-foreground'
+            }`}
+            title="Affichage en Liste détaillée"
+            aria-label="Affichage en Liste détaillée"
+          >
+            <List className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {/* Indicateur de jeux affichés vs total */}
+        <div className="text-[11px] text-muted-foreground font-medium shrink-0">
+          {hasActiveFilters ? (
+            <span>
+              <strong className="text-foreground font-semibold">{filteredCount}</strong> sur {totalCount} jeux
+            </span>
+          ) : (
+            <span>{totalCount} jeu{totalCount > 1 ? 'x' : ''}</span>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -3,6 +3,7 @@ import { GameSearchDialog } from '@/components/game/game-search-dialog';
 import { GameDetailDialog } from '@/components/game/game-detail-dialog';
 import { GameEmptyState } from '@/components/game/game-empty-state';
 import { GameSortFilterBar } from '@/components/game/game-sort-filter-bar';
+import { GameListItem } from '@/components/game/game-list-item';
 import { GameDeleteConfirmDialog } from '@/components/game/game-delete-confirm-dialog';
 import { SettingsView } from '@/components/settings/settings-view';
 import { Toaster } from '@/components/ui/toast';
@@ -16,6 +17,7 @@ import { useUserGames, useLibraryStats } from '@/db/hooks';
 import { deleteGame } from '@/db/operations';
 import { calculateCriticDelta, getRatingTier } from '@/lib/rating-utils';
 import { formatCompletedDate, getReleaseCountdown } from '@/lib/date-utils';
+import { useAppSettings } from '@/lib/theme';
 import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import {
@@ -59,6 +61,9 @@ export default function App() {
   const [detailOpen, setDetailOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<GameStatus | 'all'>('all');
   const [gameToDelete, setGameToDelete] = useState<UserGame | null>(null);
+
+  const { settings, updateSettings } = useAppSettings();
+  const layoutMode = settings.libraryLayout || 'grid';
 
   const games = useUserGames(selectedStatus === 'all' ? undefined : selectedStatus);
   const allGames = useUserGames();
@@ -459,10 +464,12 @@ export default function App() {
                 filteredCount={displayedGames.length}
                 hasActiveFilters={hasActiveFilters}
                 onResetFilters={handleResetSecondaryFilters}
+                layoutMode={layoutMode}
+                onLayoutModeChange={(mode) => updateSettings({ libraryLayout: mode })}
               />
             </section>
 
-            {/* Grille de jeux */}
+            {/* Grille ou Liste de jeux */}
             <section>
               {!games || games.length === 0 ? (
                 <GameEmptyState
@@ -497,7 +504,22 @@ export default function App() {
                     Réinitialiser les filtres
                   </Button>
                 </div>
+              ) : layoutMode === 'list' ? (
+                /* Vue Liste Détaillée */
+                <div className="flex flex-col gap-2 sm:gap-2.5">
+                  {displayedGames.map((game) => (
+                    <GameListItem
+                      key={game.id}
+                      game={game}
+                      onOpenDetail={handleOpenDetail}
+                      onDeleteClick={handleDeleteGameClick}
+                      statusLabels={STATUS_LABELS}
+                      platformBadgeClass={getCardPlatformBadge(game.platform)}
+                    />
+                  ))}
+                </div>
               ) : (
+                /* Vue Grille de Jaquettes HD */
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
                   {displayedGames.map((game) => {
                     const playerTier = getRatingTier(game.rating);

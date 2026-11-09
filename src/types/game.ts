@@ -32,6 +32,8 @@ export type DefaultPlatformOption = (typeof DEFAULT_PLATFORM_OPTIONS)[number];
 
 export type PlatformPreset = AppPlatform | string;
 
+export type LibraryLayoutMode = 'grid' | 'list';
+
 export type LibrarySortOption =
   | 'updatedAt-desc'       // Dernières modifications (Défaut)
   | 'completedAt-desc'     // Date de fin (Derniers terminés en premier)
