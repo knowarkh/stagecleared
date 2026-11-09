@@ -22,12 +22,14 @@ Le Tableau de Bord respecte scrupuleusement les règles d'or de StageCleared :
 ## 🧩 Les Composants Clés du Cockpit
 
 ### 🔍 Grand Bouton de Recherche Épuré (Hero Trigger)
-- Remplace le bandeau d'en-tête volumineux par un déclencheur de recherche immersif pleine largeur.
-- **Micro-interactions & Hover dynamique :**
-  - Halo lumineux d'arrière-plan avec dégradé primary au survol (`blur-xl`).
-  - Élévation subtile de la carte (`-translate-y-0.5`) et mise en valeur de la bordure (`border-brand/60`).
-  - Animation de rotation et mise à l'échelle de l'icône de recherche (`Search`).
-  - Affichage du raccourci clavier `⌘K` / `Ctrl+K` et flèche animée vers la droite.
+- Hauteur compacte et moderne (`py-3 sm:py-3.5 px-4 sm:px-5 rounded-2xl`) agissant comme une barre de commande centrale.
+- Titre stimulant : *« Rechercher une aventure, une saga ou un studio... »*.
+- **Animation originale Sonar & Target Lock :**
+  - Anneau d'onde sonar en arrière-plan (`group-hover:scale-125`).
+  - Balayage lumineux Shimmer traversant l'icône de recherche.
+  - Loupe gaming inclinée à -12° avec zoom dynamique.
+  - Étincelle dorée *Target Lock* (`Sparkles` ambre) qui s'allume au survol.
+  - Raccourci clavier `⌘K` / `Ctrl+K` et flèche animée vers la droite.
 
 ### 1. Module « En ce moment » (Now Playing Centré)
 - Répertorie les jeux en statut `playing`.
@@ -35,8 +37,15 @@ Le Tableau de Bord respecte scrupuleusement les règles d'or de StageCleared :
   - Si l'utilisateur n'a qu'une seule partie en cours (cas fréquent), la carte est centrée horizontalement avec un gabarit généreux (`max-w-lg`) pour éviter l'effet d'espace vide asymétrique.
   - Si plusieurs jeux sont en cours, ils s'alignent et s'équilibrent au centre (`flex flex-wrap justify-center`).
 - Affiche la jaquette HD, la plateforme, le temps de jeu cumulé et la note si renseignée.
-- **Micro-interaction rapide :** Bouton direct `+1 h` avec retour haptique et toast discret pour incrémenter le compteur sans ouvrir le formulaire complet.
+- **Micro-interactions rapides :**
+  - Bouton direct `+1 h` avec retour haptique et toast discret.
+  - **Action rapide « Terminé 🏆 » :** Ouvre la micro-modale fluide `QuickCompleteModal` pour attribuer sa note centésimale (avec jauge et delta critique), ajuster ses heures finales, choisir son statut GOTY, et clore la partie en 1 clic.
 - **État vide prévenant :** Si aucune partie n'est en cours, conteneur centré proposant un accès au Backlog ou à la Recherche.
+
+### 2. Historique des Recherches Récentes (Modal IGDB)
+- Mémorisation locale (`localStorage: stagecleared-recent-searches-v1`, jusqu'à 6 requêtes sans aucun tracking distant).
+- À l'ouverture de la modale quand le champ est vide, affichage sous forme de tags cliquables avec bouton de suppression individuel ou global.
+- Suggestions rapides de franchises populaires (*Zelda, Elden Ring, GTA VI, Cyberpunk, etc.*) pour démarrer en 1 clic.
 
 ### 2. Module « Mon Radar Wishlist » (Prochaines sorties de souhaits)
 - Filtre les jeux en statut `wishlist` disposant d'une date de sortie future (`releaseDateUnix` ou `releaseDateText`).

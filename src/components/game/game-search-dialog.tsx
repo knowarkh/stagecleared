@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Search, Loader2, Plus, Check, AlertCircle, Sparkles, Flame, X } from 'lucide-react';
+import { Search, Loader2, Plus, Check, AlertCircle, Sparkles, Flame, X, Clock } from 'lucide-react';
 import { searchIgdbGames } from '@/services/igdb';
 import { addGame } from '@/db/operations';
 import { useUserGames } from '@/db/hooks';
@@ -19,6 +19,27 @@ import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
 import type { NormalizedGame } from '@/types/igdb';
 import type { GameStatus } from '@/types/game';
+
+const RECENT_SEARCHES_KEY = 'stagecleared-recent-searches-v1';
+
+function getStoredRecentSearches(): string[] {
+  try {
+    const raw = localStorage.getItem(RECENT_SEARCHES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveStoredRecentSearches(searches: string[]) {
+  try {
+    localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(searches.slice(0, 6)));
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 function getPlatformBadgeStyle(plat: string) {
   const lower = plat.toLowerCase();
@@ -62,7 +83,39 @@ export function GameSearchDialog({
   const [isPending, startTransition] = useTransition();
   const [addingId, setAddingId] = useState<number | null>(null);
   const [addedGameId, setAddedGameId] = useState<number | null>(null);
+  const [recentSearches, setRecentSearches] = useState<string[]>(() => getStoredRecentSearches());
   const { settings } = useAppSettings();
+
+  const addRecentSearch = (term: string) => {
+    const clean = term.trim();
+    if (clean.length < 2) return;
+    setRecentSearches((prev) => {
+      const filtered = prev.filter((s) => s.toLowerCase() !== clean.toLowerCase());
+      const updated = [clean, ...filtered].slice(0, 6);
+      saveStoredRecentSearches(updated);
+      return updated;
+    });
+  };
+
+  const removeRecentSearch = (term: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    haptics.selection();
+    setRecentSearches((prev) => {
+      const updated = prev.filter((s) => s.toLowerCase() !== term.toLowerCase());
+      saveStoredRecentSearches(updated);
+      return updated;
+    });
+  };
+
+  const clearRecentSearches = () => {
+    haptics.selection();
+    setRecentSearches([]);
+    try {
+      localStorage.removeItem(RECENT_SEARCHES_KEY);
+    } catch {
+      // Ignore
+    }
+  };
 
   // Liste des jeux déjà présents en base pour afficher l'indicateur "Déjà ajouté"
   const existingGames = useUserGames();
@@ -99,6 +152,9 @@ export function GameSearchDialog({
         } else {
           setError(null);
           setResults(res.games);
+          if (res.games.length > 0) {
+            addRecentSearch(trimmed);
+          }
         }
       });
     }, 350);
@@ -145,6 +201,7 @@ export function GameSearchDialog({
       // 2. Feedback visuel immédiat dans la carte
       setAddedGameId(game.igdbId);
       haptics.success();
+      addRecentSearch(game.title);
       onGameAdded?.(game.igdbId);
 
       // 3. Fermeture fluide de la modal
@@ -183,6 +240,11 @@ export function GameSearchDialog({
             <Input
               value={query}
               onChange={(e) => handleQueryChange(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && query.trim()) {
+                  addRecentSearch(query.trim());
+                }
+              }}
               placeholder="Ex: Elden Ring, Zelda, Cyberpunk, Hades..."
               className="pl-10 pr-12 bg-muted/60 border-border text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
               autoFocus
@@ -232,8 +294,71 @@ export function GameSearchDialog({
           )}
 
           {!error && !query.trim() && (
-            <div className="text-center py-12 text-muted-foreground text-sm">
-              Saisissez le titre d'un jeu pour explorer le catalogue mondial.
+            <div className="py-6 px-1 space-y-6">
+              {recentSearches.length > 0 && (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5 uppercase tracking-wider font-mono">
+                      <Clock className="w-3.5 h-3.5 text-brand" />
+                      Recherches récentes
+                    </span>
+                    <button
+                      type="button"
+                      onClick={clearRecentSearches}
+                      className="text-xs text-muted-foreground hover:text-foreground hover:underline transition-colors select-none cursor-pointer"
+                    >
+                      Effacer tout
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {recentSearches.map((term) => (
+                      <div
+                        key={term}
+                        onClick={() => {
+                          haptics.selection();
+                          handleQueryChange(term);
+                        }}
+                        className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-card border border-border hover:border-brand/50 hover:bg-muted/80 text-foreground text-xs font-medium cursor-pointer transition-all shadow-2xs hover:scale-102"
+                      >
+                        <Search className="w-3 h-3 text-muted-foreground group-hover:text-brand transition-colors" />
+                        <span>{term}</span>
+                        <button
+                          type="button"
+                          onClick={(e) => removeRecentSearch(term, e)}
+                          className="text-muted-foreground hover:text-foreground p-0.5 rounded-md hover:bg-muted cursor-pointer"
+                          title="Supprimer cette recherche"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Suggestions de sagas & découvertes rapides */}
+              <div className="space-y-2.5">
+                <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5 uppercase tracking-wider font-mono">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                  Suggestions rapides
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {['Zelda', 'Elden Ring', 'GTA VI', 'Cyberpunk 2077', 'Hades', 'Metaphor', 'Final Fantasy', 'Halo'].map((sug) => (
+                    <button
+                      key={sug}
+                      type="button"
+                      onClick={() => {
+                        haptics.selection();
+                        handleQueryChange(sug);
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-muted/60 hover:bg-brand/10 border border-border hover:border-brand/40 text-xs font-medium text-muted-foreground hover:text-brand transition-all shadow-2xs cursor-pointer active:scale-95"
+                    >
+                      {sug}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           )}
 
