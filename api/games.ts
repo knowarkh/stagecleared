@@ -78,7 +78,7 @@ export default async function handler(
   const gameId = parsedUrl.searchParams.get('id') || req.query?.id;
   const type = parsedUrl.searchParams.get('type') || req.query?.type;
   const limitParam = parsedUrl.searchParams.get('limit') || req.query?.limit || (type === 'upcoming' ? '50' : '25');
-  const limit = Math.min(Math.max(parseInt(limitParam, 10) || 25, 1), 50);
+  const limit = Math.min(Math.max(parseInt(limitParam, 10) || 25, 1), 100);
 
   const clientId = process.env.TWITCH_CLIENT_ID;
   if (!clientId) {
@@ -121,18 +121,16 @@ export default async function handler(
       apicalypseBody = `fields ${baseFields}; where id = ${numericId}; limit 1;`;
     } else if (type === 'upcoming') {
       // 2. Radar de sorties : sorties annoncées sur 30 à 180 jours
-      // Par défaut trié par hype décroissante pour mettre en avant les titres majeurs (GTA 6, etc.)
+      // On sélectionne les titres complets (version_parent = null) avec jaquette et ayant un score de hype
+      // pour écarter les milliers d'entrées shovelware / non documentées à la date courante.
       const daysParam = parseInt(parsedUrl.searchParams.get('days') || req.query?.days || '90', 10);
       const days = Math.min(Math.max(isNaN(daysParam) ? 90 : daysParam, 7), 180);
-      const sortParam = parsedUrl.searchParams.get('sort') || req.query?.sort || 'hypes';
-      const sortOrder = sortParam === 'date' ? 'first_release_date asc' : 'hypes desc';
 
       const nowSec = Math.floor(Date.now() / 1000);
       const targetSec = nowSec + days * 24 * 60 * 60;
 
-      // Filtre version_parent = null pour éviter les doublons de packs/DLCs et cibler les jeux complets
-      const hypesFilter = sortParam === 'hypes' ? ' & hypes != null' : '';
-      apicalypseBody = `fields ${baseFields}; where first_release_date >= ${nowSec} & first_release_date <= ${targetSec} & version_parent = null${hypesFilter}; sort ${sortOrder}; limit ${limit};`;
+      // On interroge IGDB sur les 100 jeux les plus attendus sur l'horizon temporel
+      apicalypseBody = `fields ${baseFields}; where first_release_date >= ${nowSec} & first_release_date <= ${targetSec} & version_parent = null & cover != null & hypes != null; sort hypes desc; limit 100;`;
     } else if (query && query.trim().length > 0) {
       // 3. Recherche textuelle avec échappement de chaîne
       const escapedQuery = query.replace(/"/g, '\\"').trim();
@@ -163,7 +161,26 @@ export default async function handler(
       return;
     }
 
-    const games = await igdbRes.json();
+    const rawGames = (await igdbRes.json()) as Array<{
+      first_release_date?: number;
+      hypes?: number;
+    }>;
+
+    let games = rawGames;
+    if (type === 'upcoming' && Array.isArray(rawGames)) {
+      const sortParam = parsedUrl.searchParams.get('sort') || req.query?.sort || 'hypes';
+      if (sortParam === 'date') {
+        // Tri chronologique : dates les plus proches en premier, départage par la popularité (hype)
+        games = [...rawGames].sort((a, b) => {
+          const dateDiff = (a.first_release_date || 0) - (b.first_release_date || 0);
+          if (dateDiff !== 0) return dateDiff;
+          return (b.hypes || 0) - (a.hypes || 0);
+        });
+      }
+      if (games.length > limit) {
+        games = games.slice(0, limit);
+      }
+    }
 
     // Cache HTTP Edge / Browser : 1h de cache, 2h de tolérance stale
     res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=7200');

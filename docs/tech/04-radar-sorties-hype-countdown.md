@@ -110,3 +110,21 @@ Chaque carte de jeu possède des styles tels que `relative`, `overflow-hidden`, 
 - **Barre d'outils / panneau de filtres :** Application de `relative z-20` (au-dessus du flux normal `z-0`, mais en dessous du header sticky `z-30` et du dock mobile `z-40`).
 - **Conteneur `CustomSelect` :** Élévation dynamique à `z-50` lors de l'ouverture (`isOpen ? 'z-50' : 'z-10'`) pour garantir la priorité sur les sélecteurs voisins.
 - **Grille et Liste de jeux :** Encapsulation dans `relative z-0` pour confiner son contexte d'empilement.
+
+---
+
+## 📡 7. Stratégie de Tri Hybride du Radar IGDB (Attente vs Chronologie)
+
+### Diagnostic de l'Anomalie "Tri Date" :
+Lorsque le tri chronologique était activé, IGDB exécutait :
+```
+where first_release_date >= now & first_release_date <= target; sort first_release_date asc; limit 50;
+```
+L'API IGDB indexant des dizaines de milliers d'entrées (démos itch.io, prototypes PC, homebrews sans jaquette ni attente), les **50 résultats de la limite** étaient saturés par des jeux inconnus calés au tout premier jour (`now + 1j`), tous sans hype. Des titres majeurs très attendus comme *Grand Theft Auto VI* (prévu 10 jours plus tard) étaient systématiquement refoulés hors du top 50, donnant l'impression d'un tri inopérant.
+
+### Solution Architecturale (Stratégie Hybride Serveur/Client) :
+1. **Écrémage qualitatif IGDB :** Requête systématique des jeux complets possédant une jaquette et un score de hype (`cover != null & hypes != null & version_parent = null`), avec un pool élargi à 100 titres triés par hype descendante sur la fenêtre [now, now + days].
+2. **Réordonnancement chronologique contextuel :**
+   - Si `sort === 'hypes'` : renvoie les titres les plus attendus classés par attente décroissante.
+   - Si `sort === 'date'` : ordonne ces mêmes titres attendus selon leur **date exacte de lancement** (du plus proche au plus lointain), avec la popularité (*hype*) en critère de départage pour les sorties concomitantes.
+3. **Résultat :** Les jeux phares (GTA 6, Sonic, Tanuki, etc.) apparaissent à leur date réelle respective, répartis harmonieusement sur les 30, 60 ou 90 jours.

@@ -105,9 +105,9 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
     }
   };
 
-  // Filtrage intelligent par plateforme côté client
+  // Filtrage intelligent par plateforme et tri cohérent
   const filteredGlobalGames = useMemo(() => {
-    return globalGames.filter((g) => {
+    const list = globalGames.filter((g) => {
       if (platformFilter === 'all') return true;
       const filterLower = platformFilter.toLowerCase();
 
@@ -131,7 +131,17 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
         return pLower.includes(filterLower);
       });
     });
-  }, [globalGames, platformFilter]);
+
+    if (sortOrder === 'date') {
+      return [...list].sort((a, b) => {
+        const dateDiff = (a.releaseDateUnix || 0) - (b.releaseDateUnix || 0);
+        if (dateDiff !== 0) return dateDiff;
+        return (b.hypes || 0) - (a.hypes || 0);
+      });
+    }
+
+    return [...list].sort((a, b) => (b.hypes || 0) - (a.hypes || 0));
+  }, [globalGames, platformFilter, sortOrder]);
 
   // Heure de référence figée pour le rendu pur
   const [currentTimestamp] = useState(() => Date.now());
@@ -225,7 +235,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                           : 'text-muted-foreground hover:text-foreground hover:bg-muted/70'
                       }`}
                     >
-                      {d}j
+                      {d} j
                     </button>
                   );
                 })}
