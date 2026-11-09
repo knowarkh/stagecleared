@@ -3,8 +3,10 @@ import { GameSearchDialog } from '@/components/game/game-search-dialog';
 import { GameDetailDialog } from '@/components/game/game-detail-dialog';
 import { GameEmptyState } from '@/components/game/game-empty-state';
 import { GameSortFilterBar } from '@/components/game/game-sort-filter-bar';
+import { GameDeleteConfirmDialog } from '@/components/game/game-delete-confirm-dialog';
 import { SettingsView } from '@/components/settings/settings-view';
 import { Toaster } from '@/components/ui/toast';
+import { toast } from '@/lib/toast';
 import { BottomDock, type ActiveView } from '@/components/layout/bottom-dock';
 import { StageClearedLogo } from '@/components/brand/logo';
 import { RadarView } from '@/components/radar/radar-view';
@@ -56,6 +58,7 @@ export default function App() {
   const [selectedGame, setSelectedGame] = useState<UserGame | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<GameStatus | 'all'>('all');
+  const [gameToDelete, setGameToDelete] = useState<UserGame | null>(null);
 
   const games = useUserGames(selectedStatus === 'all' ? undefined : selectedStatus);
   const allGames = useUserGames();
@@ -205,13 +208,24 @@ export default function App() {
     setSelectedStatus(st);
   };
 
-  const handleDeleteGame = async (gameId: number, e: React.MouseEvent) => {
+  const handleDeleteGameClick = (game: UserGame, e: React.MouseEvent) => {
     e.stopPropagation();
-    haptics.warning();
-    const confirmed = window.confirm('Retirer ce jeu de votre ludothèque ?');
-    if (confirmed) {
-      await deleteGame(gameId);
+    haptics.selection();
+    setGameToDelete(game);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!gameToDelete?.id) return;
+    try {
+      await deleteGame(gameToDelete.id);
       haptics.success();
+      toast.info('Jeu retiré de la ludothèque', {
+        description: gameToDelete.title,
+      });
+      setGameToDelete(null);
+    } catch (err) {
+      console.error('Erreur lors de la suppression :', err);
+      toast.error('Erreur lors de la suppression');
     }
   };
 
@@ -229,20 +243,20 @@ export default function App() {
           }}
         />
 
-        {/* Navigation Desktop par onglets (masquée sur smartphone car Dock bas) */}
-        <div className="hidden md:flex items-center gap-1 bg-muted/80 border border-border p-1 rounded-xl">
+        {/* Navigation Desktop par onglets (avec touche de primary et mise en valeur active) */}
+        <div className="hidden md:flex items-center gap-1 bg-muted/60 dark:bg-neutral-900/80 border border-border/80 p-1 rounded-2xl shadow-inner backdrop-blur-md">
           <button
             onClick={() => {
               haptics.selection();
               setActiveView('library');
             }}
-            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
+            className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
               activeView === 'library'
-                ? 'bg-card text-foreground font-semibold shadow-sm'
-                : 'text-muted-foreground hover:text-foreground'
+                ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
+                : 'text-muted-foreground hover:text-foreground hover:bg-card/70'
             }`}
           >
-            <Gamepad2 className="w-3.5 h-3.5" />
+            <Gamepad2 className={`w-3.5 h-3.5 ${activeView === 'library' ? 'text-white' : 'text-brand'}`} />
             <span>Ma Ludothèque</span>
           </button>
           <button
@@ -250,13 +264,13 @@ export default function App() {
               haptics.selection();
               setActiveView('radar');
             }}
-            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
+            className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
               activeView === 'radar'
-                ? 'bg-card text-foreground font-semibold shadow-sm'
-                : 'text-muted-foreground hover:text-foreground'
+                ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
+                : 'text-muted-foreground hover:text-foreground hover:bg-card/70'
             }`}
           >
-            <Compass className="w-3.5 h-3.5" />
+            <Compass className={`w-3.5 h-3.5 ${activeView === 'radar' ? 'text-white' : 'text-muted-foreground'}`} />
             <span>Radar Sorties</span>
           </button>
           <button
@@ -264,13 +278,13 @@ export default function App() {
               haptics.selection();
               setActiveView('tga');
             }}
-            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
+            className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
               activeView === 'tga'
-                ? 'bg-amber-500 text-neutral-950 font-bold shadow-sm'
-                : 'text-muted-foreground hover:text-amber-500'
+                ? 'bg-amber-500 text-neutral-950 font-bold shadow-md shadow-amber-500/25 ring-1 ring-amber-400'
+                : 'text-muted-foreground hover:text-amber-500 hover:bg-amber-500/10'
             }`}
           >
-            <Trophy className="w-3.5 h-3.5 text-amber-500" />
+            <Trophy className={`w-3.5 h-3.5 ${activeView === 'tga' ? 'text-neutral-950' : 'text-amber-500'}`} />
             <span>TGA 2026</span>
           </button>
           <button
@@ -278,13 +292,13 @@ export default function App() {
               haptics.selection();
               setActiveView('wrapped');
             }}
-            className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all flex items-center gap-1.5 shrink-0 ${
+            className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
               activeView === 'wrapped'
-                ? 'bg-brand text-white font-semibold shadow-sm'
-                : 'text-muted-foreground hover:text-brand'
+                ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
+                : 'text-muted-foreground hover:text-brand hover:bg-brand/10'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-brand" />
+            <Sparkles className={`w-3.5 h-3.5 ${activeView === 'wrapped' ? 'text-white' : 'text-brand'}`} />
             <span>Game Wrapped</span>
           </button>
         </div>
@@ -389,44 +403,48 @@ export default function App() {
               </div>
             </section>
 
-            {/* Barre de filtres de statut */}
-            <section className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-border overflow-x-auto">
-              <Button
-                size="sm"
-                variant={selectedStatus === 'all' ? 'default' : 'outline'}
-                onClick={() => handleStatusFilterChange('all')}
-                className={`h-8 text-xs rounded-xl transition-all ${
-                  selectedStatus === 'all'
-                    ? 'bg-foreground text-background font-semibold shadow-sm'
-                    : 'border-border bg-card dark:bg-neutral-900/40 text-muted-foreground hover:text-foreground hover:bg-muted'
-                }`}
-              >
-                Tous ({stats?.totalGames || 0})
-              </Button>
+            {/* Panneau de Contrôle Ludothèque : Statuts (Ligne 1) & Tris/Filtres (Ligne 2) */}
+            <section className="rounded-2xl border border-border/80 bg-card/60 dark:bg-neutral-900/40 p-2.5 sm:p-3 space-y-2.5 backdrop-blur-sm shadow-xs">
+              {/* Ligne 1 : Filtres de statut majeurs */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
+                <Button
+                  size="sm"
+                  variant={selectedStatus === 'all' ? 'default' : 'outline'}
+                  onClick={() => handleStatusFilterChange('all')}
+                  className={`h-7.5 text-xs rounded-xl transition-all shrink-0 select-none ${
+                    selectedStatus === 'all'
+                      ? 'bg-foreground text-background font-semibold shadow-sm'
+                      : 'border-border bg-card/80 dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:bg-muted'
+                  }`}
+                >
+                  Tous ({stats?.totalGames || 0})
+                </Button>
 
-              {(Object.keys(STATUS_LABELS) as GameStatus[]).map((st) => {
-                const count = stats?.counts[st] || 0;
-                const isSelected = selectedStatus === st;
-                return (
-                  <Button
-                    key={st}
-                    size="sm"
-                    variant={isSelected ? 'default' : 'outline'}
-                    onClick={() => handleStatusFilterChange(st)}
-                    className={`h-8 text-xs rounded-xl transition-all ${
-                      isSelected
-                        ? 'bg-foreground text-background font-semibold shadow-sm'
-                        : 'border-border bg-card dark:bg-neutral-900/40 text-muted-foreground hover:text-foreground hover:bg-muted'
-                    }`}
-                  >
-                    {STATUS_LABELS[st].label} ({count})
-                  </Button>
-                );
-              })}
-            </section>
+                {(Object.keys(STATUS_LABELS) as GameStatus[]).map((st) => {
+                  const count = stats?.counts[st] || 0;
+                  const isSelected = selectedStatus === st;
+                  return (
+                    <Button
+                      key={st}
+                      size="sm"
+                      variant={isSelected ? 'default' : 'outline'}
+                      onClick={() => handleStatusFilterChange(st)}
+                      className={`h-7.5 text-xs rounded-xl transition-all shrink-0 select-none ${
+                        isSelected
+                          ? 'bg-foreground text-background font-semibold shadow-sm'
+                          : 'border-border bg-card/80 dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:bg-muted'
+                      }`}
+                    >
+                      {STATUS_LABELS[st].label} ({count})
+                    </Button>
+                  );
+                })}
+              </div>
 
-            {/* Barre d'outils secondaire : Tris et Filtres (Option 1) */}
-            <section>
+              {/* Séparateur discret entre les deux lignes */}
+              <div className="border-t border-border/60" />
+
+              {/* Ligne 2 : Outils de Tri et Filtres secondaires */}
               <GameSortFilterBar
                 sortOption={sortOption}
                 onSortChange={setSortOption}
@@ -615,9 +633,7 @@ export default function App() {
                             </div>
 
                             <button
-                              onClick={(e) => {
-                                if (game.id) handleDeleteGame(game.id, e);
-                              }}
+                              onClick={(e) => handleDeleteGameClick(game, e)}
                               className="text-muted-foreground hover:text-rose-500 transition-colors p-1"
                               title="Supprimer de la ludothèque"
                             >
@@ -657,6 +673,16 @@ export default function App() {
         onUpdated={() => {
           // LiveQuery met automatiquement à jour la liste
         }}
+      />
+
+      {/* Modal de confirmation de suppression */}
+      <GameDeleteConfirmDialog
+        open={!!gameToDelete}
+        onOpenChange={(open) => {
+          if (!open) setGameToDelete(null);
+        }}
+        game={gameToDelete}
+        onConfirm={handleConfirmDelete}
       />
 
       {/* Système de Toasts Gaming global */}

@@ -68,11 +68,17 @@ flowchart LR
 
 ---
 
-## 📱 4. Ergonomie & Sélecteurs Tactiles Hybrides
+## 📱 4. Ergonomie & Sélecteurs Tactiles Modernes
 
-Pour conjuguer beauté graphique sur desktop et ergonomie tactile sur smartphone :
-- La barre d'outils [`GameSortFilterBar`](../../src/components/game/game-sort-filter-bar.tsx) utilise des éléments `<select>` natifs encapsulés dans un conteneur stylisé en Tailwind CSS.
-- **Sur mobile** : le clic ouvre le *picker wheel* natif du système d'exploitation (iOS / Android), parfaitement calibré pour l'usage tactile au pouce.
-- **Sur desktop** : le composant se fond élégamment dans le thème sombre (bordures subtiles, icônes Lucide alignées à gauche, flèche indicative).
-- **Badge GOTY 1-clic** : un bouton tactile dédié permet d'isoler instantanément les prétendants à son Top 10 annuel.
-- **Bouton Reset intelligent** : n'apparaît que si au moins un filtre secondaire est actif, évitant toute surcharge visuelle inutile.
+Pour conjuguer beauté graphique, immersion gaming et ergonomie tactile :
+- **Composant Réutilisable [`CustomSelect<T>`](../../src/components/ui/select.tsx) :**
+  - Remplace les menus déroulants natifs gris du navigateur par un popover flottant moderne (`bg-card/95 dark:bg-neutral-900/95 backdrop-blur-xl border border-border/80 shadow-2xl rounded-2xl`).
+  - Déclencheur tactile avec chevrons animés et surbrillance `brand` lorsque la sélection est active.
+  - Détection automatique des clics extérieurs (`mousedown`/`touchstart`) et touche `Escape`.
+- **Panneau de Commande Unifié :**
+  - Fusion des filtres de statut (Ligne 1) et de la barre de tri/plateforme/année (Ligne 2) au sein d'un conteneur unique avec séparateur fin, réduisant l'espacement vertical superflu et structurant la hiérarchie visuelle.
+- **Header avec Touche de Primary :**
+  - L'onglet actif du menu haut desktop est magnifié par le dégradé / couleur primaire `bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40` au lieu d'un simple gris neutre.
+- **Modal de Confirmation de Suppression ([`GameDeleteConfirmDialog`](../../src/components/game/game-delete-confirm-dialog.tsx)) :**
+  - Remplacement total des `window.confirm()` intrusifs du navigateur par une vraie boîte de dialogue accessible avec vignette de la jaquette, avertissement explicite et boutons tactiles stylisés.
+

@@ -1,4 +1,4 @@
-import React from 'react';
+import { useMemo } from 'react';
 import {
   ArrowUpDown,
   Gamepad2,
@@ -7,6 +7,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { CustomSelect, type SelectOption } from '@/components/ui/select';
 import { APP_PLATFORMS, type LibrarySortOption } from '@/types/game';
 import { haptics } from '@/lib/haptics';
 
@@ -26,16 +27,16 @@ interface GameSortFilterBarProps {
   onResetFilters: () => void;
 }
 
-const SORT_LABELS: Record<LibrarySortOption, string> = {
-  'updatedAt-desc': 'Dernières modifications',
-  'completedAt-desc': 'Date de fin (Derniers finis)',
-  'releaseYear-desc': 'Sortie : Plus récents',
-  'releaseYear-asc': 'Sortie : Plus anciens',
-  'rating-desc': 'Note joueur (100 → 0)',
-  'criticRating-desc': 'Presse IGDB (100 → 0)',
-  'platform-asc': 'Plateforme (A → Z)',
-  'title-asc': 'Titre alphabétique (A → Z)',
-};
+const SORT_OPTIONS: SelectOption<LibrarySortOption>[] = [
+  { value: 'updatedAt-desc', label: 'Dernières modifications', icon: '🕒' },
+  { value: 'completedAt-desc', label: 'Date de fin (Derniers finis)', icon: '🏁' },
+  { value: 'releaseYear-desc', label: 'Sortie : Plus récents', icon: '📅' },
+  { value: 'releaseYear-asc', label: 'Sortie : Plus anciens', icon: '📅' },
+  { value: 'rating-desc', label: 'Note joueur (100 → 0)', icon: '⭐' },
+  { value: 'criticRating-desc', label: 'Presse IGDB (100 → 0)', icon: '🏆' },
+  { value: 'platform-asc', label: 'Plateforme (A → Z)', icon: '🎮' },
+  { value: 'title-asc', label: 'Titre alphabétique (A → Z)', icon: '🔤' },
+];
 
 export function GameSortFilterBar({
   sortOption,
@@ -52,20 +53,26 @@ export function GameSortFilterBar({
   hasActiveFilters,
   onResetFilters,
 }: GameSortFilterBarProps) {
-  const handleSortSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    haptics.selection();
-    onSortChange(e.target.value as LibrarySortOption);
-  };
+  const platformOptions: SelectOption[] = useMemo(() => {
+    return [
+      { value: 'all', label: 'Toutes les plateformes' },
+      ...APP_PLATFORMS.map((plat) => ({
+        value: plat,
+        label: plat,
+      })),
+    ];
+  }, []);
 
-  const handlePlatformSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    haptics.selection();
-    onPlatformFilterChange(e.target.value);
-  };
-
-  const handleYearSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    haptics.selection();
-    onYearFilterChange(e.target.value);
-  };
+  const yearOptions: SelectOption[] = useMemo(() => {
+    return [
+      { value: 'all', label: 'Toutes les années' },
+      ...availableYears.map((year) => ({
+        value: String(year),
+        label: `Année ${year}`,
+        badge: String(year),
+      })),
+    ];
+  }, [availableYears]);
 
   const handleToggleGoty = () => {
     haptics.toggle();
@@ -78,95 +85,46 @@ export function GameSortFilterBar({
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2.5 py-1 text-xs">
-      {/* Groupe de contrôles : Tris & Filtres */}
-      <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+      {/* Contrôles modernes de tri et filtres */}
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
         {/* Sélecteur de Tri */}
-        <div className="relative inline-flex items-center">
-          <div className="absolute left-2.5 pointer-events-none text-muted-foreground flex items-center">
-            <ArrowUpDown className="w-3.5 h-3.5" />
-          </div>
-          <select
-            value={sortOption}
-            onChange={handleSortSelect}
-            className="h-8 pl-8 pr-7 bg-card dark:bg-neutral-900/60 border border-border hover:border-brand/50 rounded-xl text-xs font-medium text-foreground appearance-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-brand shadow-sm transition-all"
-            title="Ordre d'affichage de la ludothèque"
-          >
-            <option value="updatedAt-desc">🕒 {SORT_LABELS['updatedAt-desc']}</option>
-            <option value="completedAt-desc">🏁 {SORT_LABELS['completedAt-desc']}</option>
-            <option value="releaseYear-desc">📅 {SORT_LABELS['releaseYear-desc']}</option>
-            <option value="releaseYear-asc">📅 {SORT_LABELS['releaseYear-asc']}</option>
-            <option value="rating-desc">⭐ {SORT_LABELS['rating-desc']}</option>
-            <option value="criticRating-desc">🏆 {SORT_LABELS['criticRating-desc']}</option>
-            <option value="platform-asc">🎮 {SORT_LABELS['platform-asc']}</option>
-            <option value="title-asc">🔤 {SORT_LABELS['title-asc']}</option>
-          </select>
-          <div className="absolute right-2.5 pointer-events-none text-muted-foreground text-[10px]">
-            ▼
-          </div>
-        </div>
+        <CustomSelect<LibrarySortOption>
+          value={sortOption}
+          onChange={onSortChange}
+          options={SORT_OPTIONS}
+          icon={<ArrowUpDown className="w-3.5 h-3.5" />}
+          isActive={sortOption !== 'updatedAt-desc'}
+          title="Ordre d'affichage de la ludothèque"
+        />
 
         {/* Filtre Plateforme */}
-        <div className="relative inline-flex items-center">
-          <div className="absolute left-2.5 pointer-events-none text-muted-foreground flex items-center">
-            <Gamepad2 className="w-3.5 h-3.5" />
-          </div>
-          <select
-            value={platformFilter}
-            onChange={handlePlatformSelect}
-            className={`h-8 pl-8 pr-7 rounded-xl text-xs font-medium appearance-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-brand shadow-sm transition-all ${
-              platformFilter !== 'all'
-                ? 'bg-brand/10 text-brand border-brand/40 font-semibold'
-                : 'bg-card dark:bg-neutral-900/60 border-border text-foreground hover:border-brand/50'
-            } border`}
-            title="Filtrer par plateforme"
-          >
-            <option value="all">Toutes les plateformes</option>
-            {APP_PLATFORMS.map((plat) => (
-              <option key={plat} value={plat}>
-                {plat}
-              </option>
-            ))}
-          </select>
-          <div className="absolute right-2.5 pointer-events-none text-muted-foreground text-[10px]">
-            ▼
-          </div>
-        </div>
+        <CustomSelect
+          value={platformFilter}
+          onChange={onPlatformFilterChange}
+          options={platformOptions}
+          icon={<Gamepad2 className="w-3.5 h-3.5" />}
+          isActive={platformFilter !== 'all'}
+          title="Filtrer par plateforme"
+        />
 
         {/* Filtre Année */}
-        <div className="relative inline-flex items-center">
-          <div className="absolute left-2.5 pointer-events-none text-muted-foreground flex items-center">
-            <Calendar className="w-3.5 h-3.5" />
-          </div>
-          <select
-            value={yearFilter}
-            onChange={handleYearSelect}
-            className={`h-8 pl-8 pr-7 rounded-xl text-xs font-medium appearance-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-brand shadow-sm transition-all ${
-              yearFilter !== 'all'
-                ? 'bg-brand/10 text-brand border-brand/40 font-semibold'
-                : 'bg-card dark:bg-neutral-900/60 border-border text-foreground hover:border-brand/50'
-            } border`}
-            title="Filtrer par année de sortie ou de fin"
-          >
-            <option value="all">Toutes les années</option>
-            {availableYears.map((year) => (
-              <option key={year} value={String(year)}>
-                {year}
-              </option>
-            ))}
-          </select>
-          <div className="absolute right-2.5 pointer-events-none text-muted-foreground text-[10px]">
-            ▼
-          </div>
-        </div>
+        <CustomSelect
+          value={yearFilter}
+          onChange={onYearFilterChange}
+          options={yearOptions}
+          icon={<Calendar className="w-3.5 h-3.5" />}
+          isActive={yearFilter !== 'all'}
+          title="Filtrer par année de sortie ou de complétion"
+        />
 
-        {/* Toggle Rapide GOTY Top 10 */}
+        {/* Bouton Tactile GOTY Top 10 */}
         <Button
           type="button"
           size="sm"
           variant={gotyOnly ? 'default' : 'outline'}
           onClick={handleToggleGoty}
-          className={`h-8 text-xs rounded-xl px-2.5 flex items-center gap-1.5 transition-all ${
+          className={`h-8 text-xs rounded-xl px-2.5 flex items-center gap-1.5 transition-all select-none ${
             gotyOnly
               ? 'bg-amber-500 text-neutral-950 font-bold border-amber-400 shadow-md shadow-amber-500/20 hover:bg-amber-400'
               : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:border-amber-500/40'

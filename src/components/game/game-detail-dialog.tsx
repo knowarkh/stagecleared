@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { GameRatingGauge } from './game-rating-gauge';
+import { GameDeleteConfirmDialog } from './game-delete-confirm-dialog';
 import { updateGame, deleteGame } from '@/db/operations';
 import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
@@ -64,6 +65,7 @@ function GameDetailContent({
   const [userReview, setUserReview] = useState<string>(game.userReview || '');
   const [isGotyCandidate, setIsGotyCandidate] = useState<boolean>(Boolean(game.isGotyCandidate));
   const [isSaved, setIsSaved] = useState<boolean>(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState<boolean>(false);
 
   const handleStatusChange = (newStatus: GameStatus) => {
     haptics.selection();
@@ -112,14 +114,14 @@ function GameDetailContent({
     }
   };
 
-  const handleDelete = async () => {
+  const handleDeleteClick = () => {
     if (!game.id) return;
-    haptics.warning();
-    const confirmDelete = window.confirm(
-      `Êtes-vous sûr de vouloir retirer « ${game.title} » de votre ludothèque ?`
-    );
-    if (!confirmDelete) return;
+    haptics.selection();
+    setConfirmDeleteOpen(true);
+  };
 
+  const handleExecuteDelete = async () => {
+    if (!game.id) return;
     try {
       await deleteGame(game.id);
       haptics.success();
@@ -392,7 +394,7 @@ function GameDetailContent({
           type="button"
           variant="ghost"
           size="sm"
-          onClick={handleDelete}
+          onClick={handleDeleteClick}
           className="h-10 px-3.5 rounded-xl text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           <Trash2 className="w-4 h-4" />
@@ -421,6 +423,14 @@ function GameDetailContent({
           )}
         </Button>
       </div>
+
+      {/* Modal de confirmation de suppression */}
+      <GameDeleteConfirmDialog
+        open={confirmDeleteOpen}
+        onOpenChange={setConfirmDeleteOpen}
+        game={game}
+        onConfirm={handleExecuteDelete}
+      />
     </>
   );
 }
