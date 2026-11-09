@@ -41,10 +41,10 @@ Le Tableau de Bord respecte scrupuleusement les règles d'or de StageCleared :
   - **Action rapide « Terminé 🏆 » :** Ouvre la micro-modale fluide `QuickCompleteModal` pour attribuer sa note centésimale (avec jauge et delta critique), ajuster ses heures finales, choisir son statut GOTY, et clore la partie en 1 clic.
 - **État vide prévenant :** Si aucune partie n'est en cours, conteneur centré proposant un accès au Backlog ou à la Recherche.
 
-### 2. Historique & Suggestions Top Metascore (Modal IGDB)
+### 2. Historique & Suggestions Rapides (Modal IGDB)
 - Mémorisation locale (`localStorage: stagecleared-recent-searches-v1`, jusqu'à 6 requêtes sans aucun tracking distant).
 - À l'ouverture de la modale quand le champ est vide, affichage sous forme de tags cliquables avec bouton de suppression individuel ou global.
-- **Suggestions Top Metascore (Presse Internationale) :** 5 propositions issues des jeux les mieux notés de l'histoire (*Zelda: Ocarina of Time (99), Tony Hawk's Pro Skater 2 (98), GTA IV (98), Soulcalibur (98), Super Mario Galaxy (97)*), également reportées dans le placeholder de l'input.
+- **Suggestions rapides :** 5 grands noms emblématiques du jeu vidéo (*Zelda, GTA, Half-Life, Halo, Minecraft*), également reportés dans le placeholder de l'input.
 
 ### 2. Module « Mon Radar Wishlist » (Prochaines sorties de souhaits)
 - Filtre les jeux en statut `wishlist` disposant d'une date de sortie future (`releaseDateUnix` ou `releaseDateText`).
