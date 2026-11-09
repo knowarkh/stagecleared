@@ -129,8 +129,8 @@ export default async function handler(
       const nowSec = Math.floor(Date.now() / 1000);
       const targetSec = nowSec + days * 24 * 60 * 60;
 
-      // On interroge IGDB sur les 100 jeux les plus attendus sur l'horizon temporel
-      apicalypseBody = `fields ${baseFields}; where first_release_date >= ${nowSec} & first_release_date <= ${targetSec} & version_parent = null & cover != null & hypes != null; sort hypes desc; limit 100;`;
+      // On interroge IGDB sur les jeux les plus attendus sur l'horizon temporel
+      apicalypseBody = `fields ${baseFields}; where first_release_date >= ${nowSec} & first_release_date <= ${targetSec} & version_parent = null & cover != null & hypes != null; sort hypes desc; limit ${limit};`;
     } else if (query && query.trim().length > 0) {
       // 3. Recherche textuelle avec échappement de chaîne
       const escapedQuery = query.replace(/"/g, '\\"').trim();

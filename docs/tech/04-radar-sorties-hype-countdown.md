@@ -122,9 +122,10 @@ where first_release_date >= now & first_release_date <= target; sort first_relea
 ```
 L'API IGDB indexant des dizaines de milliers d'entrées (démos itch.io, prototypes PC, homebrews sans jaquette ni attente), les **50 résultats de la limite** étaient saturés par des jeux inconnus calés au tout premier jour (`now + 1j`), tous sans hype. Des titres majeurs très attendus comme *Grand Theft Auto VI* (prévu 10 jours plus tard) étaient systématiquement refoulés hors du top 50, donnant l'impression d'un tri inopérant.
 
-### Solution Architecturale (Stratégie Hybride Serveur/Client) :
-1. **Écrémage qualitatif IGDB :** Requête systématique des jeux complets possédant une jaquette et un score de hype (`cover != null & hypes != null & version_parent = null`), avec un pool élargi à 100 titres triés par hype descendante sur la fenêtre [now, now + days].
-2. **Réordonnancement chronologique contextuel :**
-   - Si `sort === 'hypes'` : renvoie les titres les plus attendus classés par attente décroissante.
-   - Si `sort === 'date'` : ordonne ces mêmes titres attendus selon leur **date exacte de lancement** (du plus proche au plus lointain), avec la popularité (*hype*) en critère de départage pour les sorties concomitantes.
-3. **Résultat :** Les jeux phares (GTA 6, Sonic, Tanuki, etc.) apparaissent à leur date réelle respective, répartis harmonieusement sur les 30, 60 ou 90 jours.
+### Solution Architecturale (Dataset Identique & Tri Instantané 0ms) :
+1. **Un Seul Jeu de Données de Référence :** La requête IGDB extrait le top des titres les plus attendus sur la période demandée (`cover != null & hypes != null & version_parent = null`, limite 50).
+2. **Invariant UX fondamental (Filtre vs Tri) :** Un filtre (période 30/60/90j, plateforme) modifie le sous-ensemble de données, mais un **tri** ne doit **jamais** faire apparaître ou disparaître des jeux. Il ne fait que réordonner les mêmes éléments.
+3. **Tri Instantané Côté Client :**
+   - En mode **🔥 Plus attendus (Hype)** : le jeu de données est ordonné par popularité décroissante (*GTA VI* #1, etc.).
+   - En mode **📅 Chronologique (Date)** : **les mêmes 50 jeux** sont instantanément ordonnés selon leur date de sortie (de demain jusqu'à la fin de la fenêtre), avec 0ms de latence et sans réinterrogation réseau.
+4. **Résultat :** L'utilisateur retrouve exactement les mêmes jeux, qu'il les consulte par ordre d'attente ou sur la frise temporelle, avec une fluidité maximale.
