@@ -16,6 +16,7 @@ Les documents de cadrage stratégique et fonctionnel sont archivés dans ce doss
 - 🌐 **[Guide Architecture DNS et Comptes Vercel.pdf](./Guide%20Architecture%20DNS%20et%20Comptes%20Vercel.pdf)** : Analyse d'isolation technique des sous-domaines, Same-Origin Policy (SOP), règles de sécurité des cookies et gestion mono-compte Vercel.
 - 🛒 **[Guide Achat Domaine Vercel - stagecleared.com](./Guide%20Achat%20Domaine%20Vercel%20-%20stagecleared.com)** : Fiche décisionnelle pour la réservation du domaine racine sur Vercel Domains et checklist technique post-achat.
 - 💎 **[Mémo Stratégique : Monétisation Future, Supporter Pass & Badge Donateur](./strategie-monetisation-supporter-pass-et-badge-donateur.md)** : Cadrage éthique Local-First, Sceau Mécène / Badge Donateur, packs cosmétiques artistiques et validation par clé cryptographique hors-ligne.
+- 🏆 **[Spécification : Automatisation TGA, Ingestion des Nominés & Radar Prétendants GOTY](./spec-automatisation-tga-et-pretendants-goty.md)** : Pipeline d'extraction multi-sources (`thegameawards.com` / Wikipedia), réconciliation automatique IGDB et cycle de vie annuel de l'onglet TGA.
 
 ---
 
@@ -38,5 +39,6 @@ Ces fiches détaillent les concepts clés de notre stack, les compromis techniqu
 | **11** | [Barre d'Outils Tri, Filtres & Navigation Hybride](./tech/11-barre-outils-tri-filtres-et-navigation-ludotheque.md) | Ergonomie & Architecture Données | ✅ Terminé |
 | **12** | [Performance Perçue, Skeletons Shimmer & Résilience UX](./tech/12-performance-percue-skeletons-et-resilience-ux.md) | Performance & Ergonomie | ✅ Terminé |
 | **13** | [Tableau de Bord Cockpit Gaming & Démarrage Personnalisé](./tech/13-tableau-de-bord-cockpit-gaming-et-demarrage-personnalise.md) | Dashboard & Ergonomie | ✅ Terminé |
-| **14** | Synchronisation Cloud Souveraine (Google Drive REST & Multi-Appareils) | Souveraineté & Cross-Device | ⏳ Prévu |
+| **14** | Pipeline d'Automatisation TGA & Matching IGDB des Prétendants GOTY | Automatisation & Ingestion | ⏳ Prévu |
+| **15** | Synchronisation Cloud Souveraine (Google Drive REST & Multi-Appareils) | Souveraineté & Cross-Device | ⏳ Prévu |
 

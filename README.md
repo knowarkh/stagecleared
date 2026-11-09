@@ -163,8 +163,9 @@ L'application est accessible sur [http://localhost:5173](http://localhost:5173).
 - [x] **Phase 3 :** Interface Watchlist, cycle de vie des statuts de jeu et slider centésimal à double jauge avec indice $\Delta$.
 - [x] **Phase 4 :** Module Radar de Sorties chronologique (30-90 jours) avec filtres de plateformes et comptes à rebours.
 - [x] **Phase 5 :** Module Pronostics The Game Awards, Bilan Annuel "Game Wrapped" et moteur d'export visuel HD (Stories / Posts).
-- [ ] **Phase 6 :** Finalisation PWA offline, configuration de domaine `stagecleared.com` et déploiement continu sur Vercel.
-- [ ] **Phase 7 :** Synchronisation Cloud Souveraine (Google Drive API client-side, synchronisation multi-appareils & export via Web Share API).
+- [ ] **Phase 6 :** Automatisation TGA, Ingestion des Nominés & Radar Dynamique des Prétendants GOTY (Pipeline de réconciliation IGDB, extraction multi-sources et cycle de vie annuel de l'onglet).
+- [ ] **Phase 7 :** Finalisation PWA offline, configuration de domaine `stagecleared.com` et déploiement continu sur Vercel.
+- [ ] **Phase 8 :** Synchronisation Cloud Souveraine (Google Drive API client-side, synchronisation multi-appareils & export via Web Share API).
 
 ---
 

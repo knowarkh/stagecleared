@@ -104,11 +104,17 @@ L'assistant doit systématiquement s'y référer pour respecter les contrats de 
 - Générateur de Bilan Annuel ("Game Wrapped") basé sur les jeux terminés de l'année.
 - Moteur d'exportation d'images haute résolution (`html-to-image`) aux ratios 9:16 (Story) et 1:1 / 16:9 (Post).
 
-### Phase 6 : Finitions PWA & Déploiement Vercel
+### Phase 6 : Automatisation TGA, Ingestion des Nominés & Prétendants GOTY
+- Pipeline de synchronisation automatique des nominés TGA multi-sources (`thegameawards.com` GraphQL/Next.js + MediaWiki Wikipedia).
+- Script de réconciliation et matching automatique avec l'API IGDB (`igdbId`, jaquette HD Retina `t_cover_big`, métadonnées).
+- Radar dynamique des "Prétendants GOTY" au fil de l'année (requête IGDB `aggregated_rating >= 82`, `aggregated_rating_count >= 5`).
+- Cycle de vie de l'onglet TGA à 3 temps : Prétendants (Jan-Nov), Grille Officielle (Nov-Déc), Palmarès en direct (Soir de cérémonie).
+
+### Phase 7 : Finitions PWA & Déploiement Vercel
 - Configuration finale PWA (`vite-plugin-pwa`, icônes masqueables, offline fallback).
 - Déploiement et routage DNS sur Vercel avec domaine `stagecleared.com`.
 
-### Phase 7 : Synchronisation Cloud Souveraine (Google Drive REST & Multi-Appareils)
+### Phase 8 : Synchronisation Cloud Souveraine (Google Drive REST & Multi-Appareils)
 - Intégration client Google Drive REST via Google Identity Services (GIS) avec scope restreint `drive.appdata` (espace applicatif masqué et sécurisé) ou `drive.file`.
 - Synchronisation multi-appareils (cross-device sync) : détection automatique du snapshot le plus récent au démarrage et restauration en 1 clic.
 - Algorithme de fusion intelligente par horodatage (`updatedAt`) évitant les écrasements accidentels.
