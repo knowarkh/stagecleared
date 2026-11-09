@@ -101,32 +101,45 @@ export function HomeView({
 
   return (
     <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-300">
-      {/* 1. En-tête Cockpit & Barre d'accès rapide */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 rounded-3xl bg-card border border-border shadow-xs">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand font-mono">
-            <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
-            Cockpit Gaming
-          </div>
-          <h2 className="text-xl sm:text-2xl font-black text-foreground tracking-tight mt-1">
-            Tableau de Bord
-          </h2>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            Vos parties en cours, vos sorties attendues et votre progression annuelle en un coup d'œil.
-          </p>
-        </div>
+      {/* 1. Grand Bouton Rechercher avec effet dynamique au survol */}
+      <div className="relative group">
+        {/* Halo lumineux d'arrière-plan avec dégradé brand */}
+        <div className="absolute -inset-0.5 rounded-3xl bg-gradient-to-r from-brand/35 via-brand/15 to-brand/35 opacity-0 group-hover:opacity-100 blur-xl transition-all duration-500 pointer-events-none" />
 
-        {/* Bouton Recherche Rapide IGDB */}
-        <Button
+        <button
+          type="button"
           onClick={() => {
             haptics.selection();
             onOpenSearch();
           }}
-          className="rounded-full bg-brand hover:bg-brand/90 text-white font-semibold text-xs flex items-center gap-2 shadow-sm self-start sm:self-auto shrink-0"
+          className="relative w-full p-4 sm:p-5 rounded-3xl bg-card border border-border group-hover:border-brand/60 shadow-xs group-hover:shadow-xl group-hover:shadow-brand/10 transition-all duration-300 flex items-center justify-between gap-4 text-left cursor-pointer group-hover:-translate-y-0.5 active:translate-y-0 select-none"
         >
-          <Search className="w-4 h-4" />
-          <span>Rechercher un jeu</span>
-        </Button>
+          {/* Côté gauche : Icône animée + Textes */}
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-brand/10 border border-brand/20 flex items-center justify-center text-brand shrink-0 group-hover:bg-brand group-hover:text-white group-hover:scale-105 group-hover:rotate-3 transition-all duration-300 shadow-xs">
+              <Search className="w-5 h-5 sm:w-6 sm:h-6" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-sm sm:text-base font-bold text-foreground group-hover:text-brand transition-colors truncate">
+                Rechercher un jeu dans le catalogue IGDB...
+              </div>
+              <p className="text-xs text-muted-foreground mt-0.5 hidden sm:block truncate">
+                Titres, franchises, studios, sorties à venir ou rétro-gaming
+              </p>
+            </div>
+          </div>
+
+          {/* Côté droit : Badge de raccourci ⌘K & Flèche dynamique */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-muted/80 text-muted-foreground border border-border group-hover:border-brand/30 group-hover:text-foreground transition-all">
+              <kbd className="font-mono text-[10px] bg-background px-1.5 py-0.5 rounded border border-border shadow-2xs">⌘K</kbd>
+              <span className="text-[11px]">Recherche</span>
+            </span>
+            <div className="w-9 h-9 rounded-xl bg-muted/70 group-hover:bg-brand group-hover:text-white flex items-center justify-center text-muted-foreground transition-all duration-300 group-hover:translate-x-1 shadow-2xs">
+              <ArrowRight className="w-4 h-4" />
+            </div>
+          </div>
+        </button>
       </div>
 
       {/* 2. MODULE 1 : En ce moment (Jeux en cours) */}
@@ -163,7 +176,7 @@ export function HomeView({
         </div>
 
         {playingGames && playingGames.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div className="flex flex-wrap justify-center items-stretch gap-3.5 sm:gap-4">
             {playingGames.map((game) => {
               const tier = game.rating > 0 ? getRatingTier(game.rating) : null;
               return (
@@ -173,7 +186,11 @@ export function HomeView({
                     haptics.selection();
                     onSelectGame(game);
                   }}
-                  className="group relative p-3 sm:p-3.5 rounded-2xl border border-border bg-card hover:border-brand/50 hover:shadow-md transition-all cursor-pointer flex gap-3.5 items-center justify-between min-w-0"
+                  className={`group relative p-3.5 sm:p-4 rounded-2xl border border-border bg-card hover:border-brand/50 hover:shadow-lg hover:shadow-brand/5 transition-all cursor-pointer flex gap-3.5 sm:gap-4 items-center justify-between min-w-0 ${
+                    playingGames.length === 1
+                      ? 'w-full max-w-lg shadow-sm'
+                      : 'w-full sm:w-[calc(50%-0.6rem)] lg:w-[calc(33.333%-0.75rem)] max-w-md'
+                  }`}
                 >
                   {/* Jaquette */}
                   <div className="relative w-14 h-19 sm:w-16 sm:h-22 rounded-xl overflow-hidden bg-muted shrink-0 shadow-xs">
@@ -231,7 +248,7 @@ export function HomeView({
           </div>
         ) : (
           /* État vide chaleureux quand aucun jeu n'est en cours */
-          <div className="p-6 sm:p-8 rounded-3xl border border-dashed border-border bg-card/60 flex flex-col items-center text-center">
+          <div className="p-6 sm:p-8 rounded-3xl border border-dashed border-border bg-card/60 flex flex-col items-center text-center max-w-xl mx-auto w-full">
             <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-500 mb-3 shadow-xs">
               <Gamepad2 className="w-6 h-6" />
             </div>

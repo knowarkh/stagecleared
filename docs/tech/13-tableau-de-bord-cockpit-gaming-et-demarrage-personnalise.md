@@ -19,13 +19,24 @@ Le Tableau de Bord respecte scrupuleusement les règles d'or de StageCleared :
 
 ---
 
-## 🧩 Les 3 Modules Clés du Cockpit
+## 🧩 Les Composants Clés du Cockpit
 
-### 1. Module « En ce moment » (Now Playing)
+### 🔍 Grand Bouton de Recherche Épuré (Hero Trigger)
+- Remplace le bandeau d'en-tête volumineux par un déclencheur de recherche immersif pleine largeur.
+- **Micro-interactions & Hover dynamique :**
+  - Halo lumineux d'arrière-plan avec dégradé primary au survol (`blur-xl`).
+  - Élévation subtile de la carte (`-translate-y-0.5`) et mise en valeur de la bordure (`border-brand/60`).
+  - Animation de rotation et mise à l'échelle de l'icône de recherche (`Search`).
+  - Affichage du raccourci clavier `⌘K` / `Ctrl+K` et flèche animée vers la droite.
+
+### 1. Module « En ce moment » (Now Playing Centré)
 - Répertorie les jeux en statut `playing`.
+- **Alignement centré & Équilibrage :**
+  - Si l'utilisateur n'a qu'une seule partie en cours (cas fréquent), la carte est centrée horizontalement avec un gabarit généreux (`max-w-lg`) pour éviter l'effet d'espace vide asymétrique.
+  - Si plusieurs jeux sont en cours, ils s'alignent et s'équilibrent au centre (`flex flex-wrap justify-center`).
 - Affiche la jaquette HD, la plateforme, le temps de jeu cumulé et la note si renseignée.
 - **Micro-interaction rapide :** Bouton direct `+1 h` avec retour haptique et toast discret pour incrémenter le compteur sans ouvrir le formulaire complet.
-- **État vide prévenant :** Si aucune partie n'est en cours, propose un accès en un clic au Backlog ou à la Recherche.
+- **État vide prévenant :** Si aucune partie n'est en cours, conteneur centré proposant un accès au Backlog ou à la Recherche.
 
 ### 2. Module « Mon Radar Wishlist » (Prochaines sorties de souhaits)
 - Filtre les jeux en statut `wishlist` disposant d'une date de sortie future (`releaseDateUnix` ou `releaseDateText`).
