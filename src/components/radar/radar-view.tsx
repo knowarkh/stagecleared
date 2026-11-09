@@ -436,13 +436,13 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                         {/* Badge Compte à Rebours */}
                         <div className="absolute top-2 left-2 right-2 flex items-center justify-between">
                           <span
-                            className={`text-[10px] font-bold px-2 py-0.5 rounded-md border backdrop-blur-md shadow-sm ${countdown.badgeClass}`}
+                            className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border backdrop-blur-md shadow-sm ${countdown.badgeClass}`}
                           >
                             {countdown.text}
                           </span>
 
                           {game.hypes !== undefined && game.hypes > 0 && (
-                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md border backdrop-blur-md bg-amber-500/90 text-neutral-950 border-amber-400 flex items-center gap-1 shadow-sm">
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border backdrop-blur-md bg-amber-500/90 text-neutral-950 border-amber-400 flex items-center gap-1 shadow-sm">
                               <Flame className="w-3 h-3 text-neutral-950" />
                               {game.hypes}
                             </span>
@@ -461,9 +461,9 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                           </p>
                         </div>
 
-                        <div className="mt-3 pt-2 border-t border-border flex items-center justify-between text-xs">
+                        <div className="mt-3 pt-2.5 border-t border-border/80 flex items-center justify-between text-xs gap-2">
                           <span
-                            className="text-[11px] text-muted-foreground font-medium truncate max-w-[100px]"
+                            className="text-[11px] text-muted-foreground font-medium truncate max-w-[95px]"
                             title={game.platforms.join(', ')}
                           >
                             {game.platforms
@@ -482,7 +482,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                           {localGame ? (
                             <Badge
                               variant="outline"
-                              className="text-[10px] px-1.5 py-0.5 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1"
+                              className="text-[10px] px-2.5 py-1 rounded-xl text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1 font-medium shadow-xs"
                             >
                               <Check className="w-3 h-3" /> Dans la ludothèque
                             </Badge>
@@ -492,7 +492,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                               variant="outline"
                               disabled={isAdding}
                               onClick={() => handleAddToWishlist(game)}
-                              className="h-7 text-xs border-brand/30 bg-brand/10 hover:bg-brand/20 text-brand font-medium flex items-center gap-1 px-2 cursor-pointer"
+                              className="h-7 text-xs rounded-xl border-brand/40 bg-brand/10 hover:bg-brand/20 text-brand font-medium flex items-center gap-1.5 px-2.5 cursor-pointer shadow-xs transition-all hover:scale-[1.02] active:scale-95"
                             >
                               {isAdding ? (
                                 <Loader2 className="w-3 h-3 animate-spin" />
@@ -565,7 +565,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                       />
                       <div className="absolute top-2 left-2">
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-md border backdrop-blur-md shadow-sm ${countdown.badgeClass}`}
+                          className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border backdrop-blur-md shadow-sm ${countdown.badgeClass}`}
                         >
                           {countdown.text}
                         </span>
@@ -583,11 +583,14 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                         </p>
                       </div>
 
-                      <div className="mt-3 pt-2 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
-                        <span>{game.platform}</span>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-muted text-foreground border border-border">
+                      <div className="mt-3 pt-2.5 border-t border-border/80 flex items-center justify-between text-xs text-muted-foreground">
+                        <span className="font-medium text-foreground/80">{game.platform}</span>
+                        <Badge
+                          variant="secondary"
+                          className="text-[10px] px-2 py-0.5 rounded-lg bg-muted text-foreground border border-border/80 font-medium"
+                        >
                           {game.status}
-                        </span>
+                        </Badge>
                       </div>
                     </div>
                   </div>

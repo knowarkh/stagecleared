@@ -67,7 +67,7 @@ export function GameListItem({
 
             {/* Badge Statut */}
             <span
-              className={`text-[10px] font-medium px-2 py-0.2 rounded-md border ${
+              className={`text-[10px] font-medium px-2 py-0.5 rounded-lg border ${
                 statusLabels[game.status]?.color || ''
               }`}
             >
@@ -77,7 +77,7 @@ export function GameListItem({
 
           {/* Plateforme, Année & Genres */}
           <div className="flex items-center gap-2 text-xs text-muted-foreground flex-wrap">
-            <span className={`text-[10px] px-1.5 py-0.2 rounded border font-medium ${platformBadgeClass}`}>
+            <span className={`text-[10px] px-2 py-0.5 rounded-md border font-medium ${platformBadgeClass}`}>
               {game.platform}
             </span>
 
