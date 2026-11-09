@@ -33,4 +33,5 @@ Ces fiches détaillent les concepts clés de notre stack, les compromis techniqu
 | **07** | [Ergonomie Mobile-First, Dock Flottant, Retours Haptiques & Restauration JSON](./tech/07-ergonomie-mobile-dock-haptique-et-restauration-json.md) | UX / Ergonomie & Souveraineté | ✅ Terminé |
 | **08** | [Gouvernance des Dépendances & DevSecOps avec Dependabot](./tech/08-gouvernance-dependances-dependabot-devsecops.md) | Sécurité & CI/CD | ✅ Terminé |
 | **09** | [Moteur de Thèmes Bivalent, Switch Joystick & Ergonomie Adaptative](./tech/09-theme-moteur-joystick-et-adaptabilite-claire-sombre.md) | Design System & Accessibilité | ✅ Terminé |
+| **10** | [Micro-Interactions, Toasts Gaming & Ergonomie des Contrôles](./tech/10-micro-interactions-toasts-et-composants-tactiles.md) | Design System & Micro-Interactions | ✅ Terminé |
 

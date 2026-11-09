@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Switch } from '@/components/ui/switch';
 import { useAppSettings, PRIMARY_PALETTES, type PrimaryColor, type ThemeMode } from '@/lib/theme';
 import { downloadBackupFile, importBackupJson, type ImportResult } from '@/db/backup';
 import { useLibraryStats } from '@/db/hooks';
@@ -8,6 +9,7 @@ import { clearAllLocalData } from '@/db/operations';
 import { db } from '@/db';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { haptics } from '@/lib/haptics';
+import { toast } from '@/lib/toast';
 import {
   Palette,
   Sliders,
@@ -109,11 +111,16 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
     haptics.selection();
     try {
       await downloadBackupFile();
-      haptics.success();
+      toast.success('Sauvegarde exportée', {
+        description: 'Le fichier stagecleared-backup.json a été téléchargé avec succès.',
+      });
       setExportNotice(true);
       setTimeout(() => setExportNotice(false), 3000);
     } catch (err) {
       console.error('Erreur export sauvegarde:', err);
+      toast.error('Échec de l\'exportation', {
+        description: 'Impossible de générer le fichier de sauvegarde JSON.',
+      });
     }
   };
 
@@ -162,13 +169,17 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
       const result = await importBackupJson(fileContent, importMode);
       setImportResult(result);
       if (result.success) {
-        haptics.success();
+        toast.success('Données restaurées', {
+          description: result.message,
+        });
         setSelectedFile(null);
         setFileContent(null);
         setPreviewInfo(null);
         if (fileInputRef.current) fileInputRef.current.value = '';
       } else {
-        haptics.warning();
+        toast.error('Échec de l\'import', {
+          description: result.message,
+        });
       }
     } catch (err) {
       setImportResult({
@@ -423,24 +434,11 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
                   Micro-vibrations lors des votes, slider de note et clics de navigation sur mobile.
                 </p>
               </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={settings.enableHaptics}
-                onClick={() => {
-                  haptics.selection();
-                  updateSettings({ enableHaptics: !settings.enableHaptics });
-                }}
-                className={`w-11 h-6 rounded-full transition-colors relative flex items-center p-0.5 ${
-                  settings.enableHaptics ? 'bg-brand' : 'bg-muted-foreground/30'
-                }`}
-              >
-                <span
-                  className={`w-5 h-5 rounded-full bg-white shadow-md transition-transform ${
-                    settings.enableHaptics ? 'translate-x-5' : 'translate-x-0'
-                  }`}
-                />
-              </button>
+              <Switch
+                checked={settings.enableHaptics}
+                onCheckedChange={(checked) => updateSettings({ enableHaptics: checked })}
+                aria-label="Activer ou désactiver les retours haptiques tactiles"
+              />
             </div>
 
             {/* Tri par défaut du Radar */}
@@ -499,24 +497,11 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
                   Compare votre note à la moyenne presse IGDB (+10 coup de cœur, -10 sévérité).
                 </p>
               </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={settings.showDelta}
-                onClick={() => {
-                  haptics.selection();
-                  updateSettings({ showDelta: !settings.showDelta });
-                }}
-                className={`w-11 h-6 rounded-full transition-colors relative flex items-center p-0.5 ${
-                  settings.showDelta ? 'bg-brand' : 'bg-muted-foreground/30'
-                }`}
-              >
-                <span
-                  className={`w-5 h-5 rounded-full bg-white shadow-md transition-transform ${
-                    settings.showDelta ? 'translate-x-5' : 'translate-x-0'
-                  }`}
-                />
-              </button>
+              <Switch
+                checked={settings.showDelta}
+                onCheckedChange={(checked) => updateSettings({ showDelta: checked })}
+                aria-label="Activer ou désactiver l'indice de divergence critique"
+              />
             </div>
           </div>
         )}
@@ -609,14 +594,36 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
 
                 {previewInfo && (
                   <div className="flex items-center gap-2">
-                    <select
-                      value={importMode}
-                      onChange={(e) => setImportMode(e.target.value as 'merge' | 'replace')}
-                      className="text-xs bg-muted border border-border rounded-xl px-2.5 py-2 text-foreground"
-                    >
-                      <option value="merge">Fusionner avec les données actuelles</option>
-                      <option value="replace">Écraser et remplacer</option>
-                    </select>
+                    <div className="inline-flex p-1 bg-muted rounded-xl border border-border">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          haptics.selection();
+                          setImportMode('merge');
+                        }}
+                        className={`text-xs px-2.5 py-1.5 rounded-lg font-medium transition-colors ${
+                          importMode === 'merge'
+                            ? 'bg-card text-foreground font-semibold shadow-sm'
+                            : 'text-muted-foreground hover:text-foreground'
+                        }`}
+                      >
+                        Fusionner
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          haptics.selection();
+                          setImportMode('replace');
+                        }}
+                        className={`text-xs px-2.5 py-1.5 rounded-lg font-medium transition-colors ${
+                          importMode === 'replace'
+                            ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 font-semibold shadow-sm'
+                            : 'text-muted-foreground hover:text-foreground'
+                        }`}
+                      >
+                        Écraser
+                      </button>
+                    </div>
 
                     <Button
                       size="sm"

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { GameSearchDialog } from '@/components/game/game-search-dialog';
 import { GameDetailDialog } from '@/components/game/game-detail-dialog';
 import { SettingsView } from '@/components/settings/settings-view';
+import { Toaster } from '@/components/ui/toast';
 import { BottomDock, type ActiveView } from '@/components/layout/bottom-dock';
 import { StageClearedLogo } from '@/components/brand/logo';
 import { RadarView } from '@/components/radar/radar-view';
@@ -458,7 +459,11 @@ export default function App() {
       />
 
       {/* Dialogue modal de recherche IGDB */}
-      <GameSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+      <GameSearchDialog
+        open={searchOpen}
+        onOpenChange={setSearchOpen}
+        onOpenGameDetail={handleOpenDetailByIgdbId}
+      />
 
       {/* Dialogue modal de fiche détaillée et notation */}
       <GameDetailDialog
@@ -469,6 +474,9 @@ export default function App() {
           // LiveQuery met automatiquement à jour la liste
         }}
       />
+
+      {/* Système de Toasts Gaming global */}
+      <Toaster />
     </div>
   );
 }

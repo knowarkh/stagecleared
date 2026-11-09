@@ -9,11 +9,12 @@ import {
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Search, Loader2, Plus, Check, AlertCircle, Sparkles, Flame } from 'lucide-react';
+import { Search, Loader2, Plus, Check, AlertCircle, Sparkles, Flame, X } from 'lucide-react';
 import { searchIgdbGames } from '@/services/igdb';
 import { addGame } from '@/db/operations';
 import { useUserGames } from '@/db/hooks';
 import { haptics } from '@/lib/haptics';
+import { toast } from '@/lib/toast';
 import type { NormalizedGame } from '@/types/igdb';
 import type { GameStatus } from '@/types/game';
 
@@ -44,14 +45,21 @@ interface GameSearchDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onGameAdded?: (igdbId: number) => void;
+  onOpenGameDetail?: (igdbId: number) => void;
 }
 
-export function GameSearchDialog({ open, onOpenChange, onGameAdded }: GameSearchDialogProps) {
+export function GameSearchDialog({
+  open,
+  onOpenChange,
+  onGameAdded,
+  onOpenGameDetail,
+}: GameSearchDialogProps) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<NormalizedGame[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const [addingId, setAddingId] = useState<number | null>(null);
+  const [addedGameId, setAddedGameId] = useState<number | null>(null);
 
   // Liste des jeux déjà présents en base pour afficher l'indicateur "Déjà ajouté"
   const existingGames = useUserGames();
@@ -113,10 +121,35 @@ export function GameSearchDialog({ open, onOpenChange, onGameAdded }: GameSearch
         genres: game.genres,
         isGotyCandidate: false,
       });
+
+      // Feedback visuel immédiat dans la carte
+      setAddedGameId(game.igdbId);
       haptics.success();
       onGameAdded?.(game.igdbId);
+
+      // Fermeture fluide de la modal avec toast contextuel
+      setTimeout(() => {
+        onOpenChange(false);
+        setAddedGameId(null);
+        setQuery('');
+        setResults([]);
+
+        toast.success(game.title, {
+          description: 'Ajouté à votre Backlog avec succès.',
+          imageUrl: game.coverUrl,
+          action: onOpenGameDetail
+            ? {
+                label: 'Voir la fiche',
+                onClick: () => onOpenGameDetail(game.igdbId),
+              }
+            : undefined,
+        });
+      }, 350);
     } catch (err) {
       console.error('Erreur ajout jeu:', err);
+      toast.error('Erreur lors de l\'ajout', {
+        description: 'Impossible d\'ajouter ce jeu à la base locale.',
+      });
     } finally {
       setAddingId(null);
     }
@@ -137,17 +170,32 @@ export function GameSearchDialog({ open, onOpenChange, onGameAdded }: GameSearch
           </DialogDescription>
 
           <div className="relative mt-3">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
               value={query}
               onChange={(e) => handleQueryChange(e.target.value)}
               placeholder="Ex: Elden Ring, Zelda, Cyberpunk, Hades..."
-              className="pl-9 pr-10 bg-muted/60 border-border text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
+              className="pl-10 pr-12 bg-muted/60 border-border text-foreground placeholder:text-muted-foreground focus-visible:ring-brand"
               autoFocus
             />
-            {isPending && (
-              <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground animate-spin" />
-            )}
+            <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
+              {isPending && (
+                <Loader2 className="w-4 h-4 text-muted-foreground animate-spin" />
+              )}
+              {query.length > 0 && !isPending && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    handleQueryChange('');
+                  }}
+                  className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                  title="Effacer la recherche"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
           </div>
         </DialogHeader>
 
@@ -264,16 +312,25 @@ export function GameSearchDialog({ open, onOpenChange, onGameAdded }: GameSearch
                       {isAlreadyAdded ? (
                         <Badge
                           variant="outline"
-                          className="text-[11px] text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1"
+                          className="text-[11px] text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1 font-medium"
                         >
                           <Check className="w-3 h-3" /> Dans la ludothèque
                         </Badge>
+                      ) : addedGameId === game.igdbId ? (
+                        <Button
+                          size="sm"
+                          disabled
+                          className="h-7 text-xs bg-emerald-600 text-white font-medium flex items-center gap-1 shadow-sm transition-all animate-in zoom-in-95"
+                        >
+                          <Check className="w-3 h-3" />
+                          Ajouté !
+                        </Button>
                       ) : (
                         <Button
                           size="sm"
                           disabled={isAdding}
                           onClick={() => handleQuickAdd(game, 'backlog')}
-                          className="h-7 text-xs bg-brand hover:brightness-110 text-white font-medium flex items-center gap-1 shadow-sm"
+                          className="h-7 text-xs bg-brand hover:brightness-110 text-white font-medium flex items-center gap-1 shadow-sm transition-transform active:scale-95"
                         >
                           {isAdding ? (
                             <Loader2 className="w-3 h-3 animate-spin" />
