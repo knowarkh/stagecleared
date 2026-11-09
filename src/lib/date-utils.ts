@@ -101,3 +101,28 @@ export function formatReadableDate(timestampUnix?: number): string {
     year: 'numeric',
   });
 }
+
+/**
+ * Formate une date ISO (YYYY-MM-DD) en date française concise (ex: "18 nov. 2026" ou "nov. 2026")
+ */
+export function formatCompletedDate(isoDate?: string): string {
+  if (!isoDate) return '';
+  try {
+    const parts = isoDate.split('-');
+    const year = parseInt(parts[0], 10);
+    const month = parseInt(parts[1], 10);
+    const day = parts[2] ? parseInt(parts[2], 10) : undefined;
+
+    if (isNaN(year) || isNaN(month)) return isoDate;
+
+    const date = new Date(year, month - 1, day || 1);
+    return date.toLocaleDateString('fr-FR', {
+      day: day ? 'numeric' : undefined,
+      month: 'short',
+      year: 'numeric',
+    });
+  } catch {
+    return isoDate;
+  }
+}
+

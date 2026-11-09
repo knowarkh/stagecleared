@@ -32,6 +32,16 @@ export type DefaultPlatformOption = (typeof DEFAULT_PLATFORM_OPTIONS)[number];
 
 export type PlatformPreset = AppPlatform | string;
 
+export type LibrarySortOption =
+  | 'updatedAt-desc'       // Dernières modifications (Défaut)
+  | 'completedAt-desc'     // Date de fin (Derniers terminés en premier)
+  | 'releaseYear-desc'     // Année de sortie (Plus récents)
+  | 'releaseYear-asc'      // Année de sortie (Plus anciens)
+  | 'rating-desc'          // Note personnelle (100 -> 0)
+  | 'criticRating-desc'    // Note presse IGDB (100 -> 0)
+  | 'platform-asc'         // Support / Plateforme (A -> Z)
+  | 'title-asc';           // Titre (A -> Z)
+
 export interface UserGame {
   /** Clé primaire auto-incrémentée IndexedDB */
   id?: number;

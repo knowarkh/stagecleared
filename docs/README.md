@@ -34,4 +34,5 @@ Ces fiches détaillent les concepts clés de notre stack, les compromis techniqu
 | **08** | [Gouvernance des Dépendances & DevSecOps avec Dependabot](./tech/08-gouvernance-dependances-dependabot-devsecops.md) | Sécurité & CI/CD | ✅ Terminé |
 | **09** | [Moteur de Thèmes Bivalent, Switch Joystick & Ergonomie Adaptative](./tech/09-theme-moteur-joystick-et-adaptabilite-claire-sombre.md) | Design System & Accessibilité | ✅ Terminé |
 | **10** | [Micro-Interactions, Toasts Gaming & Ergonomie des Contrôles](./tech/10-micro-interactions-toasts-et-composants-tactiles.md) | Design System & Micro-Interactions | ✅ Terminé |
+| **11** | [Barre d'Outils Tri, Filtres & Navigation Hybride](./tech/11-barre-outils-tri-filtres-et-navigation-ludotheque.md) | Ergonomie & Architecture Données | ✅ Terminé |
 

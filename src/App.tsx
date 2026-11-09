@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { GameSearchDialog } from '@/components/game/game-search-dialog';
 import { GameDetailDialog } from '@/components/game/game-detail-dialog';
 import { GameEmptyState } from '@/components/game/game-empty-state';
+import { GameSortFilterBar } from '@/components/game/game-sort-filter-bar';
 import { SettingsView } from '@/components/settings/settings-view';
 import { Toaster } from '@/components/ui/toast';
 import { BottomDock, type ActiveView } from '@/components/layout/bottom-dock';
@@ -12,6 +13,7 @@ import { WrappedView } from '@/components/wrapped/wrapped-view';
 import { useUserGames, useLibraryStats } from '@/db/hooks';
 import { deleteGame } from '@/db/operations';
 import { calculateCriticDelta, getRatingTier } from '@/lib/rating-utils';
+import { formatCompletedDate, getReleaseCountdown } from '@/lib/date-utils';
 import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import {
@@ -26,7 +28,7 @@ import {
   CheckCircle2,
   Compass,
 } from 'lucide-react';
-import type { GameStatus, UserGame } from '@/types/game';
+import type { GameStatus, UserGame, LibrarySortOption } from '@/types/game';
 
 const STATUS_LABELS: Record<GameStatus, { label: string; color: string }> = {
   playing: { label: 'En cours', color: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30' },
@@ -58,6 +60,117 @@ export default function App() {
   const games = useUserGames(selectedStatus === 'all' ? undefined : selectedStatus);
   const allGames = useUserGames();
   const stats = useLibraryStats();
+
+  // États pour le Tri et les Filtres secondaires (Option 1)
+  const [sortOption, setSortOption] = useState<LibrarySortOption>('updatedAt-desc');
+  const [platformFilter, setPlatformFilter] = useState<string>('all');
+  const [yearFilter, setYearFilter] = useState<string>('all');
+  const [gotyOnly, setGotyOnly] = useState<boolean>(false);
+
+  // Années distinctes présentes dans la collection du joueur
+  const availableYears = useMemo(() => {
+    if (!allGames) return [];
+    const set = new Set<number>();
+    for (const g of allGames) {
+      if (g.releaseYear) set.add(g.releaseYear);
+      if (g.completedAt) {
+        const y = parseInt(g.completedAt.slice(0, 4), 10);
+        if (!isNaN(y)) set.add(y);
+      }
+    }
+    return Array.from(set).sort((a, b) => b - a);
+  }, [allGames]);
+
+  // Filtrage et Tri réactifs en mémoire
+  const displayedGames = useMemo(() => {
+    if (!games) return [];
+
+    let list = games;
+
+    // 1. Filtre par plateforme
+    if (platformFilter !== 'all') {
+      const pfLower = platformFilter.toLowerCase();
+      list = list.filter((g) => {
+        const gPlat = (g.platform || '').toLowerCase();
+        if (pfLower === 'switch 2') return gPlat.includes('switch 2');
+        if (pfLower === 'switch') return gPlat.includes('switch') && !gPlat.includes('switch 2');
+        if (pfLower === 'ps5' || pfLower.includes('playstation 5')) {
+          return gPlat.includes('ps5') || gPlat.includes('playstation 5');
+        }
+        if (pfLower === 'xbox') return gPlat.includes('xbox');
+        if (pfLower === 'steam deck') return gPlat.includes('steam deck') || gPlat.includes('deck');
+        if (pfLower === 'pc') return gPlat.includes('pc') || gPlat.includes('windows');
+        if (pfLower === 'rétro') return gPlat.includes('rétro') || gPlat.includes('retro');
+        return gPlat.includes(pfLower);
+      });
+    }
+
+    // 2. Filtre par année (de sortie ou de fin)
+    if (yearFilter !== 'all') {
+      const y = parseInt(yearFilter, 10);
+      if (!isNaN(y)) {
+        list = list.filter((g) => {
+          const matchesRelease = g.releaseYear === y;
+          const matchesCompletion = g.completedAt && g.completedAt.startsWith(`${y}-`);
+          return matchesRelease || matchesCompletion;
+        });
+      }
+    }
+
+    // 3. Filtre Candidats GOTY
+    if (gotyOnly) {
+      list = list.filter((g) => g.isGotyCandidate);
+    }
+
+    // 4. Tri ordonné
+    return [...list].sort((a, b) => {
+      switch (sortOption) {
+        case 'completedAt-desc': {
+          if (a.completedAt && b.completedAt) {
+            return b.completedAt.localeCompare(a.completedAt);
+          }
+          if (a.completedAt) return -1;
+          if (b.completedAt) return 1;
+          return (b.updatedAt || 0) - (a.updatedAt || 0);
+        }
+        case 'releaseYear-desc':
+          return (b.releaseYear || 0) - (a.releaseYear || 0);
+        case 'releaseYear-asc':
+          return (a.releaseYear || 9999) - (b.releaseYear || 9999);
+        case 'rating-desc': {
+          const diff = (b.rating || 0) - (a.rating || 0);
+          if (diff !== 0) return diff;
+          return (b.updatedAt || 0) - (a.updatedAt || 0);
+        }
+        case 'criticRating-desc': {
+          const diff = (b.criticRating || 0) - (a.criticRating || 0);
+          if (diff !== 0) return diff;
+          return (b.updatedAt || 0) - (a.updatedAt || 0);
+        }
+        case 'platform-asc':
+          return (a.platform || '').localeCompare(b.platform || '');
+        case 'title-asc':
+          return a.title.localeCompare(b.title, 'fr', { sensitivity: 'base' });
+        case 'updatedAt-desc':
+        default:
+          return (b.updatedAt || 0) - (a.updatedAt || 0);
+      }
+    });
+  }, [games, platformFilter, yearFilter, gotyOnly, sortOption]);
+
+  const hasActiveFilters =
+    platformFilter !== 'all' ||
+    yearFilter !== 'all' ||
+    gotyOnly ||
+    sortOption !== 'updatedAt-desc';
+
+  const handleResetSecondaryFilters = () => {
+    haptics.selection();
+    setPlatformFilter('all');
+    setYearFilter('all');
+    setGotyOnly(false);
+    setSortOption('updatedAt-desc');
+  };
 
   // Raccourci clavier global ⌘K / Ctrl+K pour ouvrir la recherche
   useEffect(() => {
@@ -312,6 +425,25 @@ export default function App() {
               })}
             </section>
 
+            {/* Barre d'outils secondaire : Tris et Filtres (Option 1) */}
+            <section>
+              <GameSortFilterBar
+                sortOption={sortOption}
+                onSortChange={setSortOption}
+                platformFilter={platformFilter}
+                onPlatformFilterChange={setPlatformFilter}
+                yearFilter={yearFilter}
+                onYearFilterChange={setYearFilter}
+                gotyOnly={gotyOnly}
+                onGotyOnlyToggle={() => setGotyOnly((prev) => !prev)}
+                availableYears={availableYears}
+                totalCount={games?.length || 0}
+                filteredCount={displayedGames.length}
+                hasActiveFilters={hasActiveFilters}
+                onResetFilters={handleResetSecondaryFilters}
+              />
+            </section>
+
             {/* Grille de jeux */}
             <section>
               {!games || games.length === 0 ? (
@@ -327,12 +459,36 @@ export default function App() {
                     setSelectedStatus('all');
                   }}
                 />
+              ) : displayedGames.length === 0 ? (
+                <div className="text-center py-12 px-4 rounded-2xl border border-dashed border-border bg-card/40 flex flex-col items-center justify-center space-y-3">
+                  <Gamepad2 className="w-10 h-10 text-muted-foreground/50" />
+                  <div className="space-y-1">
+                    <p className="text-sm font-medium text-foreground">
+                      Aucun jeu ne correspond à vos filtres actuels.
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      Modifiez ou effacez vos filtres de plateforme, d'année ou de sélection GOTY.
+                    </p>
+                  </div>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={handleResetSecondaryFilters}
+                    className="rounded-xl text-xs"
+                  >
+                    Réinitialiser les filtres
+                  </Button>
+                </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
-                  {games.map((game) => {
+                  {displayedGames.map((game) => {
                     const playerTier = getRatingTier(game.rating);
                     const deltaInfo = calculateCriticDelta(game.rating, game.criticRating);
                     const platformBadgeClass = getCardPlatformBadge(game.platform);
+                    const isWishlist = game.status === 'wishlist';
+                    const showCompletionDate =
+                      game.completedAt &&
+                      (sortOption === 'completedAt-desc' || game.status === 'completed' || game.status === 'mastered');
 
                     return (
                       <div
@@ -383,6 +539,35 @@ export default function App() {
                               </span>
                             </div>
                           )}
+
+                          {/* Badge Date de complétion sur jaquette */}
+                          {showCompletionDate && !game.isGotyCandidate && (
+                            <div className="absolute bottom-2 left-2 max-w-[85%]">
+                              <span
+                                className="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded-md border backdrop-blur-md bg-neutral-950/80 text-blue-300 border-blue-500/30 truncate flex items-center gap-1 shadow-sm"
+                                title={`Terminé le ${formatCompletedDate(game.completedAt)}`}
+                              >
+                                🏁 {formatCompletedDate(game.completedAt)}
+                              </span>
+                            </div>
+                          )}
+
+                          {/* Badge Compte à rebours Wishlist sur jaquette */}
+                          {isWishlist && (
+                            <div className="absolute bottom-2 right-2 max-w-[85%]">
+                              {(() => {
+                                const countdown = getReleaseCountdown(game.releaseDateUnix);
+                                return (
+                                  <span
+                                    className={`text-[9px] font-semibold px-1.5 py-0.5 rounded-md border backdrop-blur-md shadow-sm truncate block ${countdown.badgeClass}`}
+                                    title={game.releaseDateText || countdown.text}
+                                  >
+                                    {countdown.isReleased ? 'Disponible' : countdown.text}
+                                  </span>
+                                );
+                              })()}
+                            </div>
+                          )}
                         </div>
 
                         <div className="p-3 flex-1 flex flex-col justify-between">
@@ -400,6 +585,13 @@ export default function App() {
                                 {game.releaseYear}
                               </span>
                             </div>
+                            {/* Date de fin si renseignée */}
+                            {game.completedAt && (
+                              <div className="text-[10px] text-muted-foreground font-mono mt-1 flex items-center gap-1">
+                                <span className="text-blue-400">🏁</span>
+                                <span>{formatCompletedDate(game.completedAt)}</span>
+                              </div>
+                            )}
                           </div>
 
                           <div className="mt-3 pt-2 border-t border-border flex items-center justify-between text-xs">
