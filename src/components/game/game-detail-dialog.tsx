@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { GameRatingGauge } from './game-rating-gauge';
 import { updateGame, deleteGame } from '@/db/operations';
 import { haptics } from '@/lib/haptics';
+import { toast } from '@/lib/toast';
 import { APP_PLATFORMS, type UserGame, type GameStatus } from '@/types/game';
 import {
   Calendar,
@@ -84,13 +85,30 @@ function GameDetailContent({
         userReview: userReview || undefined,
         isGotyCandidate,
       });
+
+      // Feedback haptique & visuel immédiat sur le bouton
       haptics.success();
       setIsSaved(true);
+
+      // Notification toast immédiate
+      toast.success('Modifications enregistrées', {
+        description: game.title,
+        imageUrl: game.coverUrl,
+      });
+
       onUpdated?.();
-      setTimeout(() => setIsSaved(false), 2000);
+
+      // Fermeture fluide de la modale
+      setTimeout(() => {
+        onOpenChange(false);
+        setIsSaved(false);
+      }, 350);
     } catch (err) {
       console.error('Erreur mise à jour jeu:', err);
       haptics.warning();
+      toast.error('Erreur lors de l\'enregistrement', {
+        description: 'Impossible de sauvegarder les modifications.',
+      });
     }
   };
 
@@ -105,10 +123,14 @@ function GameDetailContent({
     try {
       await deleteGame(game.id);
       haptics.success();
+      toast.info('Jeu retiré de la ludothèque', {
+        description: game.title,
+      });
       onDeleted?.();
       onOpenChange(false);
     } catch (err) {
       console.error('Erreur suppression:', err);
+      toast.error('Erreur lors de la suppression');
     }
   };
 
