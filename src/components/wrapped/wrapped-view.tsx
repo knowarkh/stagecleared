@@ -145,7 +145,6 @@ export function WrappedView() {
       const dataUrl = await captureElementToPng(exportCardRef.current, {
         fileName: `stagecleared-wrapped-${selectedYear}`,
         pixelRatio: 2,
-        backgroundColor: '#09090b',
       });
       downloadDataUrl(dataUrl, `stagecleared-wrapped-${selectedYear}-${format}.png`);
       haptics.success();
@@ -163,7 +162,6 @@ export function WrappedView() {
     try {
       const dataUrl = await captureElementToPng(exportCardRef.current, {
         pixelRatio: 2,
-        backgroundColor: '#09090b',
       });
       const copied = await copyImageToClipboard(dataUrl);
       haptics.success();
@@ -411,9 +409,10 @@ export function WrappedView() {
           <div
             ref={exportCardRef}
             style={{
-              background:
+              backgroundColor: '#09090b',
+              backgroundImage:
                 wrappedTheme === 'brand'
-                  ? `radial-gradient(ellipse at 50% -10%, ${activePalette.colorHex}55 0%, ${activePalette.colorHex}18 45%, #09090b 100%)`
+                  ? `radial-gradient(ellipse at 50% -10%, ${activePalette.colorHex}99 0%, transparent 75%), radial-gradient(circle at 15% 95%, ${activePalette.colorHex}40 0%, transparent 50%), linear-gradient(135deg, #0a0a0f 0%, #111116 100%)`
                   : 'linear-gradient(135deg, #09090b 0%, #121217 50%, #09090b 100%)',
             }}
             className={`relative rounded-3xl bg-[#09090b] ${
