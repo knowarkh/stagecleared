@@ -1,4 +1,4 @@
-import { useState, useRef, useMemo } from 'react';
+import { useState, useRef, useMemo, useEffect } from 'react';
 import { useCompletedGamesForYear } from '@/db/hooks';
 import { captureElementToPng, downloadDataUrl, copyImageToClipboard } from '@/lib/export-image';
 import { getRatingTier } from '@/lib/rating-utils';
@@ -23,6 +23,10 @@ import {
   Palette,
 } from 'lucide-react';
 import type { UserGame } from '@/types/game';
+
+const BASE_POST_SIZE = 540;
+const BASE_STORY_WIDTH = 420;
+const BASE_STORY_HEIGHT = 746;
 
 interface GameWrappedStats {
   completedCount: number;
@@ -54,6 +58,31 @@ export function WrappedView() {
 
   const completedGames = useCompletedGamesForYear(selectedYear);
   const exportCardRef = useRef<HTMLDivElement>(null);
+  const previewContainerRef = useRef<HTMLDivElement>(null);
+
+  const [previewScale, setPreviewScale] = useState<number>(() => {
+    if (typeof window === 'undefined') return 1;
+    const initialWidth = window.innerWidth - 32;
+    const targetWidth = 540;
+    return initialWidth < targetWidth ? Math.min(1, Math.max(0.4, initialWidth / targetWidth)) : 1;
+  });
+
+  useEffect(() => {
+    const updateScale = () => {
+      if (!previewContainerRef.current) return;
+      const containerWidth = previewContainerRef.current.clientWidth;
+      const targetWidth = format === 'post' ? BASE_POST_SIZE : BASE_STORY_WIDTH;
+      if (containerWidth > 0 && containerWidth < targetWidth) {
+        setPreviewScale(Math.min(1, Math.max(0.4, (containerWidth - 8) / targetWidth)));
+      } else {
+        setPreviewScale(1);
+      }
+    };
+
+    updateScale();
+    window.addEventListener('resize', updateScale);
+    return () => window.removeEventListener('resize', updateScale);
+  }, [format]);
 
   // Calcul des métriques statistiques de l'année
   const stats = useMemo<GameWrappedStats>(() => {
@@ -142,9 +171,13 @@ export function WrappedView() {
     if (!exportCardRef.current) return;
     setIsExporting(true);
     try {
+      const exportWidth = format === 'post' ? BASE_POST_SIZE : BASE_STORY_WIDTH;
+      const exportHeight = format === 'post' ? BASE_POST_SIZE : BASE_STORY_HEIGHT;
       const dataUrl = await captureElementToPng(exportCardRef.current, {
         fileName: `stagecleared-wrapped-${selectedYear}`,
         pixelRatio: 2,
+        width: exportWidth,
+        height: exportHeight,
       });
       downloadDataUrl(dataUrl, `stagecleared-wrapped-${selectedYear}-${format}.png`);
       haptics.success();
@@ -160,8 +193,12 @@ export function WrappedView() {
     if (!exportCardRef.current) return;
     setIsExporting(true);
     try {
+      const exportWidth = format === 'post' ? BASE_POST_SIZE : BASE_STORY_WIDTH;
+      const exportHeight = format === 'post' ? BASE_POST_SIZE : BASE_STORY_HEIGHT;
       const dataUrl = await captureElementToPng(exportCardRef.current, {
         pixelRatio: 2,
+        width: exportWidth,
+        height: exportHeight,
       });
       const copied = await copyImageToClipboard(dataUrl);
       haptics.success();
@@ -404,27 +441,42 @@ export function WrappedView() {
           </p>
         </div>
       ) : (
-        /* Conteneur de prévisualisation et d'export */
-        <div className="flex justify-center p-2 sm:p-4">
+        /* Conteneur de prévisualisation et d'export avec mise à l'échelle mobile réactive */
+        <div ref={previewContainerRef} className="w-full flex justify-center p-1 sm:p-4 overflow-hidden">
           <div
-            ref={exportCardRef}
             style={{
-              backgroundColor: '#09090b',
-              backgroundImage:
-                wrappedTheme === 'brand'
-                  ? `radial-gradient(ellipse at 50% -10%, ${activePalette.colorHex}99 0%, transparent 75%), radial-gradient(circle at 15% 95%, ${activePalette.colorHex}40 0%, transparent 50%), linear-gradient(135deg, #0a0a0f 0%, #111116 100%)`
-                  : 'linear-gradient(135deg, #09090b 0%, #121217 50%, #09090b 100%)',
+              width: format === 'post' ? `${BASE_POST_SIZE}px` : `${BASE_STORY_WIDTH}px`,
+              height: format === 'post' ? `${BASE_POST_SIZE}px` : `${BASE_STORY_HEIGHT}px`,
+              transform: previewScale < 1 ? `scale(${previewScale})` : undefined,
+              transformOrigin: 'top center',
+              marginBottom:
+                previewScale < 1
+                  ? `${-(1 - previewScale) * (format === 'post' ? BASE_POST_SIZE : BASE_STORY_HEIGHT)}px`
+                  : undefined,
             }}
-            className={`relative rounded-3xl bg-[#09090b] ${
-              wrappedTheme === 'brand'
-                ? 'border-brand/40 shadow-2xl shadow-brand/15'
-                : 'border-neutral-800 shadow-2xl'
-            } border ${
-              format === 'story'
-                ? 'p-6 sm:p-8 w-full max-w-md aspect-[9/16]'
-                : 'p-4 sm:p-5.5 w-full max-w-xl aspect-square'
-            } overflow-hidden transition-all flex flex-col justify-between`}
+            className="shrink-0 transition-transform duration-200"
           >
+            <div
+              ref={exportCardRef}
+              style={{
+                width: format === 'post' ? `${BASE_POST_SIZE}px` : `${BASE_STORY_WIDTH}px`,
+                height: format === 'post' ? `${BASE_POST_SIZE}px` : `${BASE_STORY_HEIGHT}px`,
+                backgroundColor: '#09090b',
+                backgroundImage:
+                  wrappedTheme === 'brand'
+                    ? `radial-gradient(ellipse at 50% -10%, ${activePalette.colorHex}99 0%, transparent 75%), radial-gradient(circle at 15% 95%, ${activePalette.colorHex}40 0%, transparent 50%), linear-gradient(135deg, #0a0a0f 0%, #111116 100%)`
+                    : 'linear-gradient(135deg, #09090b 0%, #121217 50%, #09090b 100%)',
+              }}
+              className={`relative rounded-3xl bg-[#09090b] ${
+                wrappedTheme === 'brand'
+                  ? 'border-brand/40 shadow-2xl shadow-brand/15'
+                  : 'border-neutral-800 shadow-2xl'
+              } border ${
+                format === 'story'
+                  ? 'p-6 sm:p-7'
+                  : 'p-4 sm:p-5'
+              } overflow-hidden transition-all flex flex-col justify-between`}
+            >
             {/* Effet d'arrière-plan Glowing Aura dynamique */}
             <div
               className="absolute top-0 right-0 w-80 h-80 rounded-full blur-3xl pointer-events-none transition-all duration-300"
@@ -800,6 +852,7 @@ export function WrappedView() {
             </div>
           </div>
         </div>
+      </div>
       )}
     </div>
   );

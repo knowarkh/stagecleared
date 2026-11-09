@@ -5,6 +5,8 @@ export interface ExportImageOptions {
   pixelRatio?: number;
   quality?: number;
   backgroundColor?: string;
+  width?: number;
+  height?: number;
 }
 
 /**
@@ -15,7 +17,7 @@ export async function captureElementToPng(
   element: HTMLElement,
   options: ExportImageOptions = {}
 ): Promise<string> {
-  const { pixelRatio = 2, backgroundColor } = options;
+  const { pixelRatio = 2, backgroundColor, width, height } = options;
 
   // Attendre que les polices web soient totalement chargées dans le DOM
   if (document.fonts) {
@@ -25,6 +27,8 @@ export async function captureElementToPng(
   return await toPng(element, {
     pixelRatio,
     cacheBust: false,
+    ...(width ? { width, canvasWidth: width } : {}),
+    ...(height ? { height, canvasHeight: height } : {}),
     ...(backgroundColor ? { backgroundColor } : {}),
     filter: (node) => {
       // Exclure les éléments marqués avec data-export-ignore (ex: boutons de partage)

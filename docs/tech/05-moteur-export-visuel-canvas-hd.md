@@ -83,10 +83,24 @@ En format carré 1:1 (`aspect-square`), la hauteur disponible est strictement co
 - **Top 10 en grille 2 colonnes :** En format carré, un Top 10 s'affiche sur 2 colonnes (#1 à #5 à gauche, #6 à #10 à droite), occupant la même hauteur qu'un Top 5 standard tout en restant parfaitement net et lisible.
 - **Médailles Podium Top 3 :** Les 3 premiers bénéficient d'icônes médailles (🥇, 🥈, 🥉) pour valoriser le podium annuel.
 
+### 7. Résolution Fixe de Base & Mise à l'Échelle Réactive Mobile (Scale Wrapper)
+Sur smartphone (largeur d'écran de 360 à 390 px), une carte carrée 1:1 restreinte à `w-full` se contracte à seulement $\approx 330\text{ px}$ de hauteur. Malgré toutes les optimisations d'espacement, un bilan complet (4 statistiques + 5 jeux avec jaquettes + bloc totem + filigrane) nécessite un budget vertical incompressible d'environ $420\text{ px}$, entraînant un rognage systématique du bas de la carte par `overflow-hidden`.
+
+**La solution architecturale mise en place :**
+1. **Dimensions de base fixes (Base Canvas) :**
+   - Format 1:1 Post : $540\text{ px} \times 540\text{ px}$
+   - Format 9:16 Story : $420\text{ px} \times 746\text{ px}$
+2. **Conteneur parent avec mise à l'échelle CSS (`transform: scale`) :**
+   - Sur mobile, un conteneur responsive calcule dynamiquement l'échelle $\text{scale} = \frac{\text{largeur écran} - 8}{\text{largeur base}}$ ($\approx 0.62$).
+   - Le wrapper compense la hauteur visuelle via une marge négative dynamique (`marginBottom: -(1 - scale) * height`).
+   - L'utilisateur mobile bénéficie d'une prévisualisation complète, intégrale et sans aucun débordement horizontal.
+3. **Exportation 100% fidèle en 1080×1080 HD :**
+   - Lors de l'exportation, `html-to-image` clone directement le nœud `exportCardRef` qui possède ses dimensions intrinsèques de $540\text{ px}$.
+   - Avec `pixelRatio: 2`, l'image exportée atteint exactement **$1080\text{ px} \times 1080\text{ px}$** (le standard absolu pour Instagram et Twitter), nette et sans aucun rognage.
+
 ---
 
 ## 💡 Leçons Apprises & Pièges Évités
 - **Piège du texte flou :** Un canvas rendu à l'échelle CSS 1:1 paraît flou sur un smartphone Retina. Forcer `pixelRatio: 2` (ou 3) garantit une netteté cristalline.
 - **Piège du bouton d'action capturé :** L'attribut `data-export-ignore="true"` combiné au filtre `html-to-image` masque automatiquement les boutons de vote ou de partage du visuel final.
-- **Piège des variables CSS et fonctions de couleur en Canvas :** `html-to-image` synthétise le DOM en SVG ForeignObject puis en Canvas. L'utilisation directe de codes hexadécimaux précis (via `PRIMARY_PALETTES`) combinée à une classe de fond sombre explicite (`bg-[#09090b]`) et l'option `backgroundColor: '#09090b'` dans `toPng` élimine tout risque de rejet de syntaxe CSS ou de fond transparent capturé en blanc lorsque l'utilisateur navigue en thème clair.
-- **Piège de l'overflow-hidden en aspect-square :** La contrainte `aspect-square` combinée à `overflow-hidden` masque impitoyablement tout contenu vertical excédant la largeur. Tout composant multi-format doit recalculer son budget vertical et adapter ses grilles (1 rangée vs 2 rangées, côte-à-côte vs empilé).
+- **Piège du rognage mobile en aspect-square :** Sur mobile, `aspect-square` comprime la hauteur au format de l'écran étroit. Découpler la taille intrinsèque de capture ($540\text{ px}$) de l'affichage écran via un conteneur scalé résout définitivement tout rognage.
