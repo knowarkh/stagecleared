@@ -86,7 +86,15 @@ export function CustomSelect<T extends string = string>({
   const isSmall = size === 'sm';
 
   return (
-    <div ref={containerRef} className="relative inline-block text-left" title={title}>
+    <div
+      ref={containerRef}
+      className={cn(
+        'relative inline-block text-left',
+        isOpen ? 'z-50' : 'z-10',
+        className
+      )}
+      title={title}
+    >
       {/* Bouton déclencheur (Trigger) */}
       <button
         id={triggerId}
@@ -142,7 +150,7 @@ export function CustomSelect<T extends string = string>({
       {isOpen && (
         <div
           className={cn(
-            'absolute z-50 mt-1.5 min-w-[210px] max-w-[320px] rounded-2xl border border-border/80 bg-card/95 dark:bg-neutral-900/95 backdrop-blur-xl shadow-2xl p-1',
+            'absolute z-50 mt-1.5 min-w-[210px] max-w-[calc(100vw-2rem)] sm:max-w-[320px] rounded-2xl border border-border/80 bg-card/95 dark:bg-neutral-900/95 backdrop-blur-xl shadow-2xl p-1',
             'animate-in fade-in-0 zoom-in-95 duration-150',
             align === 'right' ? 'right-0' : 'left-0',
             dropdownClassName

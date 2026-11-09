@@ -409,7 +409,7 @@ export default function App() {
             </section>
 
             {/* Panneau de Contrôle Ludothèque : Statuts (Ligne 1) & Tris/Filtres (Ligne 2) */}
-            <section className="rounded-2xl border border-border/80 bg-card/60 dark:bg-neutral-900/40 p-2.5 sm:p-3 space-y-2.5 backdrop-blur-sm shadow-xs">
+            <section className="relative z-20 rounded-2xl border border-border/80 bg-card/60 dark:bg-neutral-900/40 p-2.5 sm:p-3 space-y-2.5 backdrop-blur-sm shadow-xs">
               {/* Ligne 1 : Puces de statut majeures */}
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
                 <Button
@@ -470,7 +470,7 @@ export default function App() {
             </section>
 
             {/* Grille ou Liste de jeux */}
-            <section>
+            <section className="relative z-0">
               {!games || games.length === 0 ? (
                 <GameEmptyState
                   statusFilter={selectedStatus}

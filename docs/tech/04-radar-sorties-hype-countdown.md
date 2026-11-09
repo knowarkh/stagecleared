@@ -86,7 +86,7 @@ La barre supérieure du Radar présentait deux défauts majeurs identifiés lors
 1. **Panneau unifié à 2 niveaux (philosophie miroir de la Ludothèque) :**
    - **Niveau 1 (Univers primaire) :** Deux onglets lisibles `Sorties Mondiales (Découverte)` vs `Mon Radar Perso ({count})`.
    - **Niveau 2 (Filtres fins & densité) :**
-     - Sélecteur de période avec libellés complets via `CustomSelect` (`📅 Sorties à 30 jours`, `60 jours`, `90 jours`).
+     - Fenêtre temporelle par **boutons segmentés tactiles 1-clic** `[30j | 60j | 90j]` avec retour haptique et mise en valeur active.
      - Sélecteur de tri explicite (`🔥 Plus attendus (Hype)` vs `📅 Chronologique`).
      - Sélecteur de plateforme unifié (`🎮 Toutes les plateformes`, `PS5`, `Switch 2`, `PC`, `Xbox`, `Switch`).
      - Boutons de bascule **Grille ↔ Liste** avec persistance locale dans `AppSettings.radarLayout`.
@@ -95,3 +95,18 @@ La barre supérieure du Radar présentait deux défauts majeurs identifiés lors
    - Mini-cover ratio 3:4 avec badge Hype ou GOTY.
    - Titre, badge countdown dynamique coloré, date formatée, plateformes abrégées et genres.
    - Bouton d'action directe "Ajouter Wishlist" ou badge "Dans la Wishlist" en un clic.
+
+---
+
+## 🎨 6. Résolution des Contextes d'Empilement CSS (Stacking Context & z-index)
+
+### Problème Identifié :
+Lors de l'ouverture d'un menu déroulant `CustomSelect`, la liste des options passait **sous** les jaquettes des jeux situés sur la rangée immédiatement inférieure.
+
+### Analyse Technique :
+Chaque carte de jeu possède des styles tels que `relative`, `overflow-hidden`, `hover:-translate-y-1` (`transform`) et `backdrop-filter`. En CSS, ces propriétés créent automatiquement un nouveau **Stacking Context**. Comme la grille de cartes est déclarée *après* la barre d'outils dans le flux DOM, elle était peinte *au-dessus* de tout élément débordant de la barre d'outils ne possédant pas de `z-index` supérieur explicite.
+
+### Correctif Appliqué :
+- **Barre d'outils / panneau de filtres :** Application de `relative z-20` (au-dessus du flux normal `z-0`, mais en dessous du header sticky `z-30` et du dock mobile `z-40`).
+- **Conteneur `CustomSelect` :** Élévation dynamique à `z-50` lors de l'ouverture (`isOpen ? 'z-50' : 'z-10'`) pour garantir la priorité sur les sélecteurs voisins.
+- **Grille et Liste de jeux :** Encapsulation dans `relative z-0` pour confiner son contexte d'empilement.

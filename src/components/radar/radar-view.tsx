@@ -31,12 +31,6 @@ interface RadarViewProps {
   onOpenGameDetail?: (igdbId: number) => void;
 }
 
-const PERIOD_OPTIONS: SelectOption<string>[] = [
-  { value: '30', label: 'Sorties à 30 jours', badge: '30j' },
-  { value: '60', label: 'Sorties à 60 jours', badge: '60j' },
-  { value: '90', label: 'Sorties à 90 jours', badge: '90j' },
-];
-
 const SORT_OPTIONS: SelectOption<string>[] = [
   { value: 'hypes', label: 'Plus attendus (Hype)', icon: '🔥' },
   { value: 'date', label: 'Chronologique (Date)', icon: '📅' },
@@ -162,7 +156,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
   return (
     <div className="space-y-6">
       {/* Panneau de Contrôle Radar : Univers (Ligne 1) & Filtres/Tris/Vue (Ligne 2) */}
-      <section className="rounded-2xl border border-border/80 bg-card/60 dark:bg-neutral-900/40 p-2.5 sm:p-3 space-y-2.5 backdrop-blur-sm shadow-xs">
+      <section className="relative z-20 rounded-2xl border border-border/80 bg-card/60 dark:bg-neutral-900/40 p-2.5 sm:p-3 space-y-2.5 backdrop-blur-sm shadow-xs">
         {/* Ligne 1 : Les 2 Univers du Radar */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
           <Button
@@ -210,14 +204,32 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           {subTab === 'global' ? (
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              {/* Sélecteur d'Horizon Temporel (Période) */}
-              <CustomSelect
-                value={String(days)}
-                onChange={(val) => setDays(parseInt(val, 10))}
-                options={PERIOD_OPTIONS}
-                icon={<Calendar className="w-3.5 h-3.5" />}
+              {/* Fenêtre temporelle 30j / 60j / 90j (Pills tactiles rapides) */}
+              <div
+                className="flex items-center gap-0.5 bg-card dark:bg-neutral-900/60 p-0.5 rounded-xl border border-border shadow-xs shrink-0"
                 title="Période des sorties à venir"
-              />
+              >
+                {[30, 60, 90].map((d) => {
+                  const isSelected = days === d;
+                  return (
+                    <button
+                      key={d}
+                      type="button"
+                      onClick={() => {
+                        haptics.selection();
+                        setDays(d);
+                      }}
+                      className={`text-xs font-semibold px-2.5 py-1 rounded-lg transition-all cursor-pointer select-none ${
+                        isSelected
+                          ? 'bg-brand text-white shadow-xs'
+                          : 'text-muted-foreground hover:text-foreground hover:bg-muted/70'
+                      }`}
+                    >
+                      {d}j
+                    </button>
+                  );
+                })}
+              </div>
 
               {/* Sélecteur de Tri */}
               <CustomSelect
@@ -294,7 +306,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
 
       {/* Affichage : Radar Global */}
       {subTab === 'global' && (
-        <div>
+        <div className="relative z-0">
           {isPending && (
             <div className="py-20 text-center flex flex-col items-center justify-center">
               <Loader2 className="w-8 h-8 text-brand animate-spin mb-3" />
@@ -435,7 +447,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
 
       {/* Affichage : Mon Radar Perso */}
       {subTab === 'personal' && (
-        <div>
+        <div className="relative z-0">
           {personalRadarGames.length === 0 ? (
             <div className="py-20 text-center flex flex-col items-center justify-center border border-dashed border-border rounded-3xl p-8 bg-card/60 dark:bg-neutral-900/20">
               <div className="w-16 h-16 rounded-2xl bg-brand/10 border border-brand/25 flex items-center justify-center text-brand mb-4 shadow-sm">

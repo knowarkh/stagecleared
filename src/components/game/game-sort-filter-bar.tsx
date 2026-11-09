@@ -121,6 +121,7 @@ export function GameSortFilterBar({
           options={yearOptions}
           icon={<Calendar className="w-3.5 h-3.5" />}
           isActive={yearFilter !== 'all'}
+          align="right"
           title="Filtrer par année de sortie ou de complétion"
         />
 
