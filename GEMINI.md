@@ -108,3 +108,9 @@ L'assistant doit systématiquement s'y référer pour respecter les contrats de 
 - Configuration finale PWA (`vite-plugin-pwa`, icônes masqueables, offline fallback).
 - Déploiement et routage DNS sur Vercel avec domaine `stagecleared.com`.
 
+### Phase 7 : Synchronisation Cloud Souveraine (Google Drive REST & Multi-Appareils)
+- Intégration client Google Drive REST via Google Identity Services (GIS) avec scope restreint `drive.appdata` (espace applicatif masqué et sécurisé) ou `drive.file`.
+- Synchronisation multi-appareils (cross-device sync) : détection automatique du snapshot le plus récent au démarrage et restauration en 1 clic.
+- Algorithme de fusion intelligente par horodatage (`updatedAt`) évitant les écrasements accidentels.
+- Support complémentaire de la Web Share API (`navigator.share`) pour l'exportation directe vers les applications natives (Fichiers iOS, Google Drive Android).
+
