@@ -405,28 +405,19 @@ export default function App() {
 
             {/* Panneau de Contrôle Ludothèque : Statuts (Ligne 1) & Tris/Filtres (Ligne 2) */}
             <section className="rounded-2xl border border-border/80 bg-card/60 dark:bg-neutral-900/40 p-2.5 sm:p-3 space-y-2.5 backdrop-blur-sm shadow-xs">
-              {/* Ligne 1 : Puces de statut majeures (badges agrandis et tactiles) */}
-              <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 no-scrollbar py-0.5">
+              {/* Ligne 1 : Puces de statut majeures */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
                 <Button
-                  size="default"
+                  size="sm"
                   variant={selectedStatus === 'all' ? 'default' : 'outline'}
                   onClick={() => handleStatusFilterChange('all')}
-                  className={`h-9 px-3.5 sm:px-4 text-xs sm:text-sm rounded-xl transition-all shrink-0 select-none font-medium flex items-center gap-1.5 ${
+                  className={`h-8 text-xs rounded-xl transition-all shrink-0 select-none ${
                     selectedStatus === 'all'
-                      ? 'bg-foreground text-background font-bold shadow-md shadow-black/10 ring-1 ring-foreground/20'
-                      : 'border-border bg-card/90 dark:bg-neutral-900/70 text-muted-foreground hover:text-foreground hover:bg-muted'
+                      ? 'bg-foreground text-background font-semibold shadow-sm'
+                      : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:bg-muted'
                   }`}
                 >
-                  <span>Tous</span>
-                  <span
-                    className={`px-1.5 py-0.2 rounded-md text-[11px] font-mono font-bold ${
-                      selectedStatus === 'all'
-                        ? 'bg-background/25 text-background'
-                        : 'bg-muted text-muted-foreground'
-                    }`}
-                  >
-                    {stats?.totalGames || 0}
-                  </span>
+                  Tous ({stats?.totalGames || 0})
                 </Button>
 
                 {(Object.keys(STATUS_LABELS) as GameStatus[]).map((st) => {
@@ -435,25 +426,16 @@ export default function App() {
                   return (
                     <Button
                       key={st}
-                      size="default"
+                      size="sm"
                       variant={isSelected ? 'default' : 'outline'}
                       onClick={() => handleStatusFilterChange(st)}
-                      className={`h-9 px-3.5 sm:px-4 text-xs sm:text-sm rounded-xl transition-all shrink-0 select-none font-medium flex items-center gap-1.5 ${
+                      className={`h-8 text-xs rounded-xl transition-all shrink-0 select-none ${
                         isSelected
-                          ? 'bg-foreground text-background font-bold shadow-md shadow-black/10 ring-1 ring-foreground/20'
-                          : 'border-border bg-card/90 dark:bg-neutral-900/70 text-muted-foreground hover:text-foreground hover:bg-muted'
+                          ? 'bg-foreground text-background font-semibold shadow-sm'
+                          : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:bg-muted'
                       }`}
                     >
-                      <span>{STATUS_LABELS[st].label}</span>
-                      <span
-                        className={`px-1.5 py-0.2 rounded-md text-[11px] font-mono font-bold ${
-                          isSelected
-                            ? 'bg-background/25 text-background'
-                            : 'bg-muted text-muted-foreground'
-                        }`}
-                      >
-                        {count}
-                      </span>
+                      {STATUS_LABELS[st].label} ({count})
                     </Button>
                   );
                 })}
