@@ -12,6 +12,7 @@ export interface AppSettings {
   showDelta: boolean;
   defaultRadarSort: 'hypes' | 'date';
   libraryLayout: LibraryLayoutMode;
+  radarLayout: LibraryLayoutMode;
 }
 
 const STORAGE_KEY = 'stagecleared-settings-v1';
@@ -75,6 +76,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   showDelta: true,
   defaultRadarSort: 'hypes',
   libraryLayout: 'grid',
+  radarLayout: 'grid',
 };
 
 /**

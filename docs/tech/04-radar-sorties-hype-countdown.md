@@ -72,3 +72,26 @@ this.version(2).stores({
 });
 ```
 Au rechargement de la page, le moteur de migration de Dexie crée automatiquement le nouvel index `updatedAt` dans le navigateur de l'utilisateur, restaurant un affichage fluide et immédiat.
+
+---
+
+## 🎛️ 5. Refonte Ergonomique du Panneau de Contrôle & Double Affichage (Grille ↔ Liste)
+
+### Problématique UX Initiale :
+La barre supérieure du Radar présentait deux défauts majeurs identifiés lors des tests d'usage :
+1. **Contrôles cryptiques et non qualifiés :** Deux groupes de boutons segmentés nus `[30j 60j 90j]` et `[📅 Date | 🔥 Hype]` flottaient sans libellé explicite, côte à côte avec l'onglet principal, tandis que les plateformes formaient une 3e rangée dispersée.
+2. **Absence de densité d'information :** Seul l'affichage en cartes/posters était proposé, limitant la lecture rapide pour les utilisateurs souhaitant auditer de longues listes de sorties futures.
+
+### Solution Appliquée :
+1. **Panneau unifié à 2 niveaux (philosophie miroir de la Ludothèque) :**
+   - **Niveau 1 (Univers primaire) :** Deux onglets lisibles `Sorties Mondiales (Découverte)` vs `Mon Radar Perso ({count})`.
+   - **Niveau 2 (Filtres fins & densité) :**
+     - Sélecteur de période avec libellés complets via `CustomSelect` (`📅 Sorties à 30 jours`, `60 jours`, `90 jours`).
+     - Sélecteur de tri explicite (`🔥 Plus attendus (Hype)` vs `📅 Chronologique`).
+     - Sélecteur de plateforme unifié (`🎮 Toutes les plateformes`, `PS5`, `Switch 2`, `PC`, `Xbox`, `Switch`).
+     - Boutons de bascule **Grille ↔ Liste** avec persistance locale dans `AppSettings.radarLayout`.
+     - Compteur de titres dynamique.
+2. **Composants dédiés `RadarGlobalListItem` et `RadarPersonalListItem` :**
+   - Mini-cover ratio 3:4 avec badge Hype ou GOTY.
+   - Titre, badge countdown dynamique coloré, date formatée, plateformes abrégées et genres.
+   - Bouton d'action directe "Ajouter Wishlist" ou badge "Dans la Wishlist" en un clic.
