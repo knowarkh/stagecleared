@@ -1,6 +1,6 @@
 {
   "year": 2024,
-  "updatedAt": "2026-11-10T12:08:10.860Z",
+  "updatedAt": "2026-11-10T13:44:43.766Z",
   "categories": [
     {
       "slug": "game-of-the-year",
@@ -28,7 +28,7 @@
         },
         {
           "igdbId": 240009,
-          "title": "Elden Ring: Shadow of the Erdtree",
+          "title": "Elden Ring Shadow of the Erdtree",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7sly.jpg",
           "releaseYear": 2024
         },
@@ -72,7 +72,7 @@
         },
         {
           "igdbId": 240009,
-          "title": "Elden Ring: Shadow of the Erdtree",
+          "title": "Elden Ring Shadow of the Erdtree",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7sly.jpg",
           "releaseYear": 2024
         },
@@ -116,7 +116,7 @@
         },
         {
           "igdbId": 127342,
-          "title": "Hellblade II: Senua's Saga",
+          "title": "Senua's Saga: Hellblade II",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co81i4.jpg",
           "releaseYear": 2024
         },
@@ -154,7 +154,7 @@
         },
         {
           "igdbId": 240009,
-          "title": "Elden Ring: Shadow of the Erdtree",
+          "title": "Elden Ring Shadow of the Erdtree",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7sly.jpg",
           "releaseYear": 2024
         },
@@ -211,7 +211,7 @@
       "nominees": [
         {
           "igdbId": 127342,
-          "title": "Hellblade II: Senua's Saga",
+          "title": "Senua's Saga: Hellblade II",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co81i4.jpg",
           "releaseYear": 2024,
           "winner": true
@@ -312,7 +312,7 @@
         },
         {
           "igdbId": 127342,
-          "title": "Hellblade II: Senua's Saga",
+          "title": "Senua's Saga: Hellblade II",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co81i4.jpg",
           "releaseYear": 2024
         },
@@ -407,7 +407,7 @@
       "nominees": [
         {
           "igdbId": 250616,
-          "title": "Helldivers 2",
+          "title": "Helldivers II",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coabbf.jpg",
           "releaseYear": 2024,
           "winner": true
@@ -444,10 +444,10 @@
       "description": "Salue la transparence, l'écoute et l'animation exemplaire de la communauté par les développeurs.",
       "nominees": [
         {
-          "igdbId": 279660,
-          "title": "Baldur's Gate 3: Deluxe Edition",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7h9p.jpg",
-          "releaseYear": 2024,
+          "igdbId": 119171,
+          "title": "Baldur's Gate III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co670h.jpg",
+          "releaseYear": 2023,
           "winner": true
         },
         {
@@ -464,7 +464,7 @@
         },
         {
           "igdbId": 250616,
-          "title": "Helldivers 2",
+          "title": "Helldivers II",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coabbf.jpg",
           "releaseYear": 2024
         },
@@ -528,13 +528,13 @@
         },
         {
           "igdbId": 313768,
-          "title": "Arizona Sunshine VR Remake",
+          "title": "Arizona Sunshine Remake",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8oqh.jpg",
           "releaseYear": 2024
         },
         {
           "igdbId": 251569,
-          "title": "Asgard’s Wrath II",
+          "title": "Asgard's Wrath 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co95kf.jpg",
           "releaseYear": 2023
         },
@@ -546,7 +546,7 @@
         },
         {
           "igdbId": 284720,
-          "title": "Metro Awakening VR",
+          "title": "Metro Awakening",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7paw.jpg",
           "releaseYear": 2024
         }
@@ -572,7 +572,7 @@
         },
         {
           "igdbId": 250616,
-          "title": "Helldivers 2",
+          "title": "Helldivers II",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coabbf.jpg",
           "releaseYear": 2024
         },
@@ -584,7 +584,7 @@
         },
         {
           "igdbId": 185252,
-          "title": "Warhammer 40,000: Space Marine II",
+          "title": "Warhammer 40,000: Space Marine 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5vab.jpg",
           "releaseYear": 2024
         }
@@ -642,7 +642,7 @@
         },
         {
           "igdbId": 115060,
-          "title": "Dragon's Dogma II",
+          "title": "Dragon's Dogma 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co833w.jpg",
           "releaseYear": 2024
         },
@@ -761,9 +761,9 @@
           "releaseYear": 2024
         },
         {
-          "igdbId": 331481,
-          "title": "Okami + Kunitsu-Gami Bundle",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9edt.jpg",
+          "igdbId": 252835,
+          "title": "Kunitsu-Gami: Path of the Goddess",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob1tt.jpg",
           "releaseYear": 2024
         },
         {
@@ -825,7 +825,7 @@
       "nominees": [
         {
           "igdbId": 250616,
-          "title": "Helldivers 2",
+          "title": "Helldivers II",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coabbf.jpg",
           "releaseYear": 2024,
           "winner": true
@@ -850,7 +850,7 @@
         },
         {
           "igdbId": 185252,
-          "title": "Warhammer 40,000: Space Marine II",
+          "title": "Warhammer 40,000: Space Marine 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5vab.jpg",
           "releaseYear": 2024
         }
@@ -900,35 +900,35 @@
       "description": "Honore la meilleure adaptation d'une franchise de jeu vidéo en film, série ou média dérivé.",
       "nominees": [
         {
-          "igdbId": 281700,
-          "title": "Fallout ZX",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7l2j.jpg",
-          "releaseYear": 2023,
+          "igdbId": 859376,
+          "title": "Fallout",
+          "coverUrl": "",
+          "releaseYear": 2024,
           "winner": true
         },
         {
-          "igdbId": 323858,
-          "title": "Arcane Beak",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co93p5.jpg",
+          "igdbId": 846889,
+          "title": "Arcane",
+          "coverUrl": "",
           "releaseYear": 2024
         },
         {
-          "igdbId": 320734,
-          "title": "White Knuckle",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9mws.jpg",
-          "releaseYear": 2025
-        },
-        {
-          "igdbId": 217623,
-          "title": "Like a Dragon: Infinite Wealth",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8356.jpg",
+          "igdbId": 847549,
+          "title": "Knuckles",
+          "coverUrl": "",
           "releaseYear": 2024
         },
         {
-          "igdbId": 248536,
-          "title": "Tomb Raider: Legend",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6gze.jpg",
-          "releaseYear": 2006
+          "igdbId": 897097,
+          "title": "Like a Dragon: Yakuza",
+          "coverUrl": "",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 862049,
+          "title": "Tomb Raider: The Legend of Lara Croft",
+          "coverUrl": "",
+          "releaseYear": 2024
         }
       ]
     },
@@ -952,7 +952,7 @@
         },
         {
           "igdbId": 317627,
-          "title": "Ghost of Yotei",
+          "title": "Ghost of Yōtei",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9coo.jpg",
           "releaseYear": 2025
         },
@@ -1052,40 +1052,40 @@
       "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
-          "igdbId": 588085,
+          "igdbId": 854586,
           "title": "Lee \"Faker\" Sang",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2024,
           "winner": true
         },
         {
-          "igdbId": 339480,
+          "igdbId": 820286,
           "title": "Neta \"33\" Shapira",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2024
         },
         {
-          "igdbId": 957620,
+          "igdbId": 878289,
           "title": "Aleksi \"Aleksib\" Virolainen",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2024
         },
         {
-          "igdbId": 913578,
+          "igdbId": 873262,
           "title": "Jung \"Chovy\" Ji",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2024
         },
         {
-          "igdbId": 418370,
+          "igdbId": 844290,
           "title": "Mathieu \"ZywOo\" Herbaut",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2024
         },
         {
-          "igdbId": 770582,
+          "igdbId": 809585,
           "title": "Zheng \"ZmjjKK\" Yongkang",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2024
         }
       ]
@@ -1096,23 +1096,23 @@
       "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
         {
-          "igdbId": 266687,
-          "title": "Bandle Tale: A League of Legends Story",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co72zy.jpg",
+          "igdbId": 828514,
+          "title": "League of Legends",
+          "coverUrl": "",
           "releaseYear": 2024,
           "winner": true
         },
         {
-          "igdbId": 242408,
-          "title": "Counter-Strike 2",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaczd.jpg",
-          "releaseYear": 2023
+          "igdbId": 880148,
+          "title": "Counter",
+          "coverUrl": "",
+          "releaseYear": 2024
         },
         {
-          "igdbId": 2963,
+          "igdbId": 840986,
           "title": "Dota 2",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod313.jpg",
-          "releaseYear": 2013
+          "coverUrl": "",
+          "releaseYear": 2024
         }
       ]
     },
@@ -1122,34 +1122,34 @@
       "description": "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
       "nominees": [
         {
-          "igdbId": 272200,
+          "igdbId": 884270,
           "title": "CaseOh",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2024,
           "winner": true
         },
         {
-          "igdbId": 302719,
-          "title": "La pesadilla de Illojuan",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co894h.jpg",
+          "igdbId": 854659,
+          "title": "IlloJuan",
+          "coverUrl": "",
           "releaseYear": 2024
         },
         {
-          "igdbId": 606192,
+          "igdbId": 893026,
           "title": "Techno Gamerz",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2024
         },
         {
-          "igdbId": 745396,
+          "igdbId": 810027,
           "title": "Typical Gamer",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2024
         },
         {
-          "igdbId": 658759,
+          "igdbId": 848781,
           "title": "Usada Pekora",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2024
         }
       ]

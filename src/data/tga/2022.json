@@ -1,6 +1,6 @@
 {
   "year": 2022,
-  "updatedAt": "2026-11-10T12:09:30.556Z",
+  "updatedAt": "2026-11-10T13:45:27.530Z",
   "categories": [
     {
       "slug": "game-of-the-year",
@@ -343,10 +343,10 @@
           "releaseYear": 2022
         },
         {
-          "igdbId": 231090,
+          "igdbId": 1905,
           "title": "Fortnite",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ztm.jpg",
-          "releaseYear": 2018
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocxbi.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 257451,
@@ -457,10 +457,10 @@
           "releaseYear": 2022
         },
         {
-          "igdbId": 231090,
+          "igdbId": 1905,
           "title": "Fortnite",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ztm.jpg",
-          "releaseYear": 2018
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocxbi.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 3225,
@@ -680,7 +680,7 @@
         },
         {
           "igdbId": 194208,
-          "title": "JoJo’s Bizarre Adventure: All-Star Battle R",
+          "title": "JoJo's Bizarre Adventure: All Star Battle R",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4w41.jpg",
           "releaseYear": 2022
         },
@@ -837,10 +837,10 @@
           "releaseYear": 2024
         },
         {
-          "igdbId": 220932,
-          "title": "Overwatch 2: Season 1 - Cyberpunk",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5k4a.jpg",
-          "releaseYear": 2022
+          "igdbId": 261335,
+          "title": "Overwatch 2: Hero Collection",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6y2d.jpg",
+          "releaseYear": 2023
         },
         {
           "igdbId": 144465,
@@ -932,35 +932,35 @@
       "description": "Honore la meilleure adaptation d'une franchise de jeu vidéo en film, série ou média dérivé.",
       "nominees": [
         {
-          "igdbId": 200290,
-          "title": "Arcane Vale",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co582h.jpg",
+          "igdbId": 846889,
+          "title": "Arcane",
+          "coverUrl": "",
           "releaseYear": 2022,
           "winner": true
         },
         {
-          "igdbId": 222969,
-          "title": "Cyberpunk 2077: Edgerunners Update",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6h8g.jpg",
+          "igdbId": 845080,
+          "title": "Cyberpunk: Edgerunners",
+          "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 120996,
+          "igdbId": 846896,
           "title": "The Cuphead Show!",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 273286,
+          "igdbId": 882099,
           "title": "Sonic the Hedgehog 2",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co79sv.jpg",
+          "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 231293,
-          "title": "Uncharted Ocean 2",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co61j7.jpg",
-          "releaseYear": 2023
+          "igdbId": 835615,
+          "title": "Uncharted",
+          "coverUrl": "",
+          "releaseYear": 2022
         }
       ]
     },
@@ -1033,10 +1033,10 @@
           "releaseYear": 2022
         },
         {
-          "igdbId": 198279,
-          "title": "Rocket League: Season 6",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4osc.jpg",
-          "releaseYear": 2022
+          "igdbId": 11198,
+          "title": "Rocket League",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocyri.jpg",
+          "releaseYear": 2015
         }
       ]
     },
@@ -1046,23 +1046,23 @@
       "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
-          "igdbId": 126459,
+          "igdbId": 863147,
           "title": "Valorant",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqbp.jpg",
-          "releaseYear": 2020,
+          "coverUrl": "",
+          "releaseYear": 2022,
           "winner": true
         },
         {
-          "igdbId": 279064,
-          "title": "League of Legends: Esports Manager",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7gh1.jpg",
+          "igdbId": 859364,
+          "title": "League of Legends",
+          "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 242408,
-          "title": "Counter-Strike 2",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaczd.jpg",
-          "releaseYear": 2023
+          "igdbId": 864822,
+          "title": "Counter",
+          "coverUrl": "",
+          "releaseYear": 2022
         }
       ]
     },
@@ -1072,34 +1072,34 @@
       "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
         {
-          "igdbId": 126459,
+          "igdbId": 823379,
           "title": "Valorant",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqbp.jpg",
-          "releaseYear": 2020,
+          "coverUrl": "",
+          "releaseYear": 2022,
           "winner": true
         },
         {
-          "igdbId": 114795,
+          "igdbId": 801848,
           "title": "Apex Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqh2.jpg",
-          "releaseYear": 2019
-        },
-        {
-          "igdbId": 242408,
-          "title": "Counter-Strike 2",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaczd.jpg",
-          "releaseYear": 2023
-        },
-        {
-          "igdbId": 279064,
-          "title": "League of Legends: Esports Manager",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7gh1.jpg",
+          "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 217815,
-          "title": "Call of Duty: Warzone",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa8id.jpg",
+          "igdbId": 880148,
+          "title": "Counter",
+          "coverUrl": "",
+          "releaseYear": 2022
+        },
+        {
+          "igdbId": 828514,
+          "title": "League of Legends",
+          "coverUrl": "",
+          "releaseYear": 2022
+        },
+        {
+          "igdbId": 869811,
+          "title": "Call of Duty",
+          "coverUrl": "",
           "releaseYear": 2022
         }
       ]
@@ -1110,22 +1110,22 @@
       "description": "Récompense l’entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.",
       "nominees": [
         {
-          "igdbId": 126459,
+          "igdbId": 888646,
           "title": "Valorant",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqbp.jpg",
-          "releaseYear": 2020,
+          "coverUrl": "",
+          "releaseYear": 2022,
           "winner": true
         },
         {
-          "igdbId": 242408,
-          "title": "Counter-Strike 2",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaczd.jpg",
-          "releaseYear": 2023
+          "igdbId": 874267,
+          "title": "Counter",
+          "coverUrl": "",
+          "releaseYear": 2022
         },
         {
-          "igdbId": 279064,
-          "title": "League of Legends: Esports Manager",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7gh1.jpg",
+          "igdbId": 877655,
+          "title": "League of Legends",
+          "coverUrl": "",
           "releaseYear": 2022
         }
       ]
@@ -1136,35 +1136,35 @@
       "description": "Salue le tournoi ou championnat majeur offrant la production et le spectacle les plus mémorables.",
       "nominees": [
         {
-          "igdbId": 279064,
-          "title": "League of Legends: Esports Manager",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7gh1.jpg",
+          "igdbId": 891095,
+          "title": "League of Legends",
+          "coverUrl": "",
           "releaseYear": 2022,
           "winner": true
         },
         {
-          "igdbId": 210965,
+          "igdbId": 809449,
           "title": "Evo 2022",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 494035,
+          "igdbId": 876948,
           "title": "PGL Major Antwerp 2022",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 517621,
+          "igdbId": 822877,
           "title": "2022 Mid",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 126459,
+          "igdbId": 880698,
           "title": "Valorant",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqbp.jpg",
-          "releaseYear": 2020
+          "coverUrl": "",
+          "releaseYear": 2022
         }
       ]
     },
@@ -1174,34 +1174,34 @@
       "description": "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
       "nominees": [
         {
-          "igdbId": 944391,
+          "igdbId": 819396,
           "title": "Ludwig Ahgren",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2022,
           "winner": true
         },
         {
-          "igdbId": 826731,
+          "igdbId": 805665,
           "title": "Karl Jacobs",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 728479,
+          "igdbId": 838693,
           "title": "Nibellion",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 159270,
+          "igdbId": 812929,
           "title": "Nobru",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 676407,
+          "igdbId": 889811,
           "title": "QTCinderella",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2022
         }
       ]

@@ -202,6 +202,7 @@ export function getCategoryType(slug: string): TgaCategoryType {
 export function isNonGameCategory(slug: string): boolean {
   const catType = getCategoryType(slug);
   return (
+    catType === 'adaptation' ||
     catType === 'esports-athlete' ||
     catType === 'esports-team' ||
     catType === 'esports-coach' ||
@@ -219,10 +220,17 @@ export function getLocalizedCategory(
   englishDescription?: string,
   locale: 'fr' | 'en' = 'fr'
 ): { name: string; description: string } {
+  // Nettoyage de tout résidu de balise ou d'attribut MediaWiki dans englishName
+  const cleanEnglishName = englishName
+    .replace(/^[^{}<>]*?(?:data-mw|i":0|id=['"]mw)[^>]*?>/gi, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/^.*?>/g, '')
+    .trim();
+
   if (locale === 'en') {
     return {
-      name: englishName,
-      description: englishDescription || `Honors outstanding achievements in the ${englishName} category.`,
+      name: cleanEnglishName,
+      description: englishDescription || `Honors outstanding achievements in the ${cleanEnglishName} category.`,
     };
   }
 
@@ -244,7 +252,7 @@ export function getLocalizedCategory(
 
   // Fallback si non trouvé
   return {
-    name: englishName,
-    description: englishDescription || `Récompense l'excellence dans la catégorie ${englishName}.`,
+    name: cleanEnglishName,
+    description: englishDescription || `Récompense l'excellence dans la catégorie ${cleanEnglishName}.`,
   };
 }

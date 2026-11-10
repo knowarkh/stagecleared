@@ -178,7 +178,7 @@ function slugify(name: string): string {
 }
 
 /**
- * Nettoie un nom de catégorie Wikipédia de manière robuste (élimine styles, media queries, refs, data-mw)
+ * Nettoie un nom de catégorie Wikipédia de manière robuste (élimine styles, media queries, refs, data-mw, résidus parsoid)
  */
 function cleanCategoryHeader(raw: string): string {
   let s = raw;
@@ -204,10 +204,45 @@ function cleanCategoryHeader(raw: string): string {
     .replace(/[\r\n\t]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  // 6. Nettoie les résidus MediaWiki éventuels
-  s = s.replace(/^(?:.*?id=['"]mw[a-zA-Z0-9]+['"]\s*\/?\s*>)+/g, '');
-  s = s.replace(/^.*?(?:i":0\}\}\]\}['"]?\s*(?:id=['"][^'"]+['"])?\s*\/?>)/g, '');
+  // 6. Nettoie les résidus MediaWiki éventuels (ex: i":0}}]}' id="mwBVA"/>)
+  s = s.replace(/^[^{}<>]*?(?:data-mw|i":0|id=['"]mw)[^>]*?>/gi, '');
+  s = s.replace(/.*?[}\]"']\s*(?:id=['"][^'"]*['"])?\s*\/?\s*>/gi, '');
+  s = s.replace(/id=['"]mw[a-zA-Z0-9]+['"]\s*\/?\s*>/gi, '');
+  s = s.replace(/^.*?>/g, '');
+  s = s.replace(/^[a-z0-9"'{}:,\]\s\\/=-]*id=['"][^'"]+['"]\s*\/?\s*>/gi, '');
   return s.trim();
+}
+
+/**
+ * Génère un hash numérique déterministe pour les catégories hors-jeu
+ */
+function hashString(str: string): number {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = (hash << 5) - hash + str.charCodeAt(i);
+    hash |= 0;
+  }
+  return hash;
+}
+
+/**
+ * Détecte si une catégorie est hors-jeu (Adaptations, eSport, Créateurs)
+ * et ne doit jamais faire l'objet de requêtes vers le catalogue de jeux vidéo IGDB.
+ */
+function isNonGameCategorySlug(slug: string): boolean {
+  const s = slug.toLowerCase();
+  return (
+    s.includes('adaptation') ||
+    s.includes('esports-athlete') ||
+    s.includes('esports-player') ||
+    s.includes('player-of-the-year') ||
+    s.includes('esports-team') ||
+    s.includes('team-of-the-year') ||
+    s.includes('esports-coach') ||
+    s.includes('esports-event') ||
+    s.includes('creator') ||
+    s.includes('trending-gamer')
+  );
 }
 
 /**
@@ -364,18 +399,45 @@ async function searchIgdbGame(
       for (const g of games) {
         let score = diceCoefficient(queryTitle, g.name);
 
-        // Bonus déterminant si le titre est strictement identique (évite les DLCs/Packs sortis la même année)
+        // Bonus déterminant si le titre est strictement identique
         if (g.name.toLowerCase().trim() === queryTitle.toLowerCase().trim()) {
-          score += 0.8;
+          score += 1.5;
+        }
+
+        // Malus sévère si le candidat contient des mots modificateurs absents de queryTitle
+        // (élimine "Super Mario Odyssey 64", "PlayerUnknown's Battlegrounds: Season 5", romhacks, demakes, packs)
+        const modifierWords = [
+          '64',
+          'romhack',
+          'mod',
+          'demake',
+          'dlc',
+          'pack',
+          'bundle',
+          'season',
+          'expansion',
+          'vr',
+          'ds',
+          'f.l.u.d.d.',
+          'edition',
+        ];
+        const candidateLower = g.name.toLowerCase();
+        const queryLower = queryTitle.toLowerCase();
+        for (const word of modifierWords) {
+          const wordRegex = new RegExp(`\\b${word.replace('.', '\\.')}\\b`, 'i');
+          if (wordRegex.test(candidateLower) && !wordRegex.test(queryLower)) {
+            score -= 1.5;
+          }
         }
 
         // Bonus / Malus selon la proximité de l'année de sortie
         if (g.first_release_date) {
           const gameYear = new Date(g.first_release_date * 1000).getFullYear();
           const yearDiff = Math.abs(gameYear - targetYear);
-          if (yearDiff === 0) score += 0.6; // Année exacte
-          else if (yearDiff === 1) score += 0.35; // N-1 ou N+1
-          else if (yearDiff > 4) score -= 0.6; // Trop éloigné dans le temps
+          if (yearDiff === 0) score += 1.0; // Année exacte
+          else if (yearDiff === 1) score += 0.5; // N-1 ou N+1
+          else if (yearDiff <= 3) score += 0.1;
+          else if (yearDiff > 4) score -= 1.0; // Trop éloigné dans le temps
         }
 
         // Léger bonus si une jaquette est présente
@@ -490,7 +552,11 @@ async function extractFromWikipedia(
 
           if (!catName || catName.length < 3) continue;
 
-          const nomineesList: Array<{ rawTitle: string; winner: boolean }> = [];
+          const parsedChunks: Array<{
+            rawTitle: string;
+            hasDagger: boolean;
+            isBold: boolean;
+          }> = [];
           const isPerformance = catName.toLowerCase().includes('performance');
 
           // Découpage propre des éléments de liste (gère les balises imbriquées <ul><li>)
@@ -503,7 +569,8 @@ async function extractFromWikipedia(
             const cleanedChunk = part.replace(/<\/li>[\s\S]*$/i, '').trim();
             if (!cleanedChunk) continue;
 
-            const isWinner = /<b\b/i.test(cleanedChunk) || /‡/.test(cleanedChunk);
+            const hasDagger = /‡|&#8225;|&Dagger;/i.test(cleanedChunk);
+            const isBold = /<b>/i.test(cleanedChunk);
             let titleToClean = cleanedChunk;
 
             // Pour les catégories normales, on extrait le nom du jeu dans <i>...</i>
@@ -519,20 +586,46 @@ async function extractFromWikipedia(
             if (
               rawTitle &&
               rawTitle.length > 1 &&
-              !nomineesList.some((n) => n.rawTitle.toLowerCase() === rawTitle.toLowerCase())
+              !parsedChunks.some((p) => p.rawTitle.toLowerCase() === rawTitle.toLowerCase())
             ) {
-              nomineesList.push({
+              parsedChunks.push({
                 rawTitle,
-                winner: isWinner,
+                hasDagger,
+                isBold,
               });
             }
           }
 
+          // Détermination déterministe d'un Lauréat UNIQUE par catégorie
+          // 1. Priorité absolue au symbole officiel double dagger ‡
+          const daggerWinnerIdx = parsedChunks.findIndex((p) => p.hasDagger);
+          // 2. Si pas de dagger, le premier élément mis en gras
+          const boldWinnerIdx = parsedChunks.findIndex((p) => p.isBold);
+          const winnerIdx = daggerWinnerIdx !== -1 ? daggerWinnerIdx : boldWinnerIdx;
+
+          const nomineesList: Array<{ rawTitle: string; winner: boolean }> = parsedChunks.map(
+            (p, idx) => ({
+              rawTitle: p.rawTitle,
+              winner: winnerIdx !== -1 && idx === winnerIdx,
+            })
+          );
+
           if (nomineesList.length > 0) {
-            results.push({
-              categoryName: catName,
-              nominees: nomineesList,
-            });
+            const existingCat = results.find(
+              (r) => slugify(r.categoryName) === slugify(catName)
+            );
+            if (existingCat) {
+              for (const nom of nomineesList) {
+                if (!existingCat.nominees.some((n) => diceCoefficient(n.rawTitle, nom.rawTitle) > 0.85)) {
+                  existingCat.nominees.push(nom);
+                }
+              }
+            } else {
+              results.push({
+                categoryName: catName,
+                nominees: nomineesList,
+              });
+            }
           }
         }
         currentHeaders = []; // Réinitialise les en-têtes consommés
@@ -621,9 +714,24 @@ async function syncSingleYear(
 
     const finalizedNominees: NomineeItem[] = [];
     const existingCat = existingData?.categories.find((c) => c.slug === slug);
+    const isNonGame = isNonGameCategorySlug(slug);
 
     for (const nominee of cat.nominees) {
       totalNominees++;
+
+      // Pour les catégories hors-jeu (Adaptations, eSport, Créateurs de contenu) :
+      // Aucun appel IGDB vers des jeux vidéo, assignation d'un ID déterministe et absence de jaquette
+      if (isNonGame) {
+        finalizedNominees.push({
+          igdbId: 800000 + Math.abs(hashString(`${slug}_${nominee.rawTitle}`) % 100000),
+          title: nominee.rawTitle,
+          coverUrl: '',
+          releaseYear: targetYear,
+          winner: nominee.winner ? true : undefined,
+        });
+        resolvedIgdb++;
+        continue;
+      }
 
       // 1. Réutilisation du cache local si non forcé et non-mock
       if (!forceIgdb) {
@@ -631,10 +739,17 @@ async function syncSingleYear(
           (n) => diceCoefficient(n.title, nominee.rawTitle) > 0.85
         );
 
-        // Vérification de cohérence de l'année pour éviter les faux amis (ex: Resident Evil 2 1998 pour édition 2019)
-        const isYearCoherent =
-          !existingNominee?.releaseYear ||
-          Math.abs(existingNominee.releaseYear - targetYear) <= 3;
+        const isExactTitle =
+          existingNominee?.title.toLowerCase().trim() === nominee.rawTitle.toLowerCase().trim();
+        const yearDiff =
+          existingNominee?.releaseYear ? Math.abs(existingNominee.releaseYear - targetYear) : 0;
+        const isYearCoherent = yearDiff <= 1 || (isExactTitle && yearDiff <= 3);
+
+        // Rejeter le cache si le titre contient des mots modificateurs suspects (ex: "Super Mario Odyssey 64")
+        const hasSuspiciousModifier =
+          existingNominee?.title &&
+          /\b(64|romhack|mod|demake|season)\b/i.test(existingNominee.title) &&
+          !/\b(64|romhack|mod|demake|season)\b/i.test(nominee.rawTitle);
 
         // Pour la performance d'acteur, s'assurer que le cache contient bien l'acteur et le rôle
         const isPerformanceTitleValid =
@@ -646,11 +761,12 @@ async function syncSingleYear(
           existingNominee.coverUrl &&
           !existingNominee.coverUrl.includes('nocover') &&
           isYearCoherent &&
+          !hasSuspiciousModifier &&
           isPerformanceTitleValid
         ) {
           finalizedNominees.push({
             igdbId: existingNominee.igdbId,
-            title: existingNominee.title,
+            title: isExactTitle ? existingNominee.title : nominee.rawTitle,
             coverUrl: existingNominee.coverUrl,
             releaseYear: existingNominee.releaseYear,
             winner: nominee.winner ? true : undefined,

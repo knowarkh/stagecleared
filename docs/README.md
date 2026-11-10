@@ -42,4 +42,5 @@ Ces fiches détaillent les concepts clés de notre stack, les compromis techniqu
 | **14** | [Pipeline d'Automatisation TGA, Ingestion des Nominés & Radar Prétendants GOTY](./tech/14-pipeline-automatisation-tga-et-pretendants-goty.md) | Automatisation & Ingestion | ✅ Terminé |
 | **15** | Synchronisation Cloud Souveraine (Google Drive REST & Multi-Appareils) | Souveraineté & Cross-Device | ⏳ Prévu |
 | **16** | [Système d'Internationalisation Bilingue (FR/EN) Type-Safe & Zéro-Dépendance](./tech/16-systeme-internationalisation-bilingue-fr-en.md) | i18n & Architecture Type-Safe | ✅ Terminé |
+| **17** | [Hall of Fame GOTY, Désambiguïsation IGDB & Export Social HD (16:9)](./tech/17-hall-of-fame-goty-desambiguisation-igdb-et-export-social-hd.md) | TGA / IGDB & Partage Social | ✅ Terminé |
 

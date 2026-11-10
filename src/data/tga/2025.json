@@ -1,6 +1,6 @@
 {
   "year": 2025,
-  "updatedAt": "2026-11-10T12:07:56.954Z",
+  "updatedAt": "2026-11-10T13:44:36.784Z",
   "categories": [
     {
       "slug": "game-of-the-year",
@@ -66,7 +66,7 @@
         },
         {
           "igdbId": 317627,
-          "title": "Ghost of Yotei",
+          "title": "Ghost of Yōtei",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9coo.jpg",
           "releaseYear": 2025
         },
@@ -104,7 +104,7 @@
         },
         {
           "igdbId": 317627,
-          "title": "Ghost of Yotei",
+          "title": "Ghost of Yōtei",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9coo.jpg",
           "releaseYear": 2025
         },
@@ -142,7 +142,7 @@
         },
         {
           "igdbId": 317627,
-          "title": "Ghost of Yotei",
+          "title": "Ghost of Yōtei",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9coo.jpg",
           "releaseYear": 2025
         },
@@ -180,7 +180,7 @@
         },
         {
           "igdbId": 317627,
-          "title": "Ghost of Yotei",
+          "title": "Ghost of Yōtei",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9coo.jpg",
           "releaseYear": 2025
         },
@@ -224,7 +224,7 @@
         },
         {
           "igdbId": 317627,
-          "title": "Ghost of Yotei",
+          "title": "Ghost of Yōtei",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9coo.jpg",
           "releaseYear": 2025
         },
@@ -420,13 +420,13 @@
         },
         {
           "igdbId": 324915,
-          "title": "Fortnite OG",
+          "title": "Fortnite",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co94re.jpg",
           "releaseYear": 2024
         },
         {
           "igdbId": 250616,
-          "title": "Helldivers 2",
+          "title": "Helldivers II",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coabbf.jpg",
           "releaseYear": 2024
         },
@@ -444,10 +444,10 @@
       "description": "Salue la transparence, l'écoute et l'animation exemplaire de la communauté par les développeurs.",
       "nominees": [
         {
-          "igdbId": 279660,
-          "title": "Baldur's Gate 3: Deluxe Edition",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7h9p.jpg",
-          "releaseYear": 2024,
+          "igdbId": 119171,
+          "title": "Baldur's Gate III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co670h.jpg",
+          "releaseYear": 2023,
           "winner": true
         },
         {
@@ -458,13 +458,13 @@
         },
         {
           "igdbId": 324915,
-          "title": "Fortnite OG",
+          "title": "Fortnite",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co94re.jpg",
           "releaseYear": 2024
         },
         {
           "igdbId": 250616,
-          "title": "Helldivers 2",
+          "title": "Helldivers II",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coabbf.jpg",
           "releaseYear": 2024
         },
@@ -496,7 +496,7 @@
         },
         {
           "igdbId": 242315,
-          "title": "Persona5: The Phantom X",
+          "title": "Persona 5: The Phantom X",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9t5k.jpg",
           "releaseYear": 2024
         },
@@ -610,7 +610,7 @@
         },
         {
           "igdbId": 317627,
-          "title": "Ghost of Yotei",
+          "title": "Ghost of Yōtei",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9coo.jpg",
           "releaseYear": 2025
         },
@@ -718,7 +718,7 @@
         },
         {
           "igdbId": 347661,
-          "title": "LEGO Party!",
+          "title": "Lego Party",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9xh9.jpg",
           "releaseYear": 2025
         },
@@ -912,35 +912,35 @@
       "description": "Honore la meilleure adaptation d'une franchise de jeu vidéo en film, série ou média dérivé.",
       "nominees": [
         {
-          "igdbId": 340213,
-          "title": "The Last of Us Complete",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9og5.jpg",
+          "igdbId": 879951,
+          "title": "The Last of Us",
+          "coverUrl": "",
           "releaseYear": 2025,
           "winner": true
         },
         {
-          "igdbId": 338668,
+          "igdbId": 886139,
           "title": "A Minecraft Movie",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9mo9.jpg",
+          "coverUrl": "",
           "releaseYear": 2025
         },
         {
-          "igdbId": 338320,
+          "igdbId": 861924,
           "title": "Devil May Cry",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2025
         },
         {
-          "igdbId": 134350,
-          "title": "Tom Clancy's Splinter Cell",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co95r1.jpg",
-          "releaseYear": 2003
+          "igdbId": 826515,
+          "title": "Splinter Cell: Deathwatch",
+          "coverUrl": "",
+          "releaseYear": 2025
         },
         {
-          "igdbId": 284721,
+          "igdbId": 899545,
           "title": "Until Dawn",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9qxt.jpg",
-          "releaseYear": 2024
+          "coverUrl": "",
+          "releaseYear": 2025
         }
       ]
     },
@@ -1026,10 +1026,10 @@
       "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
       "nominees": [
         {
-          "igdbId": 414476,
-          "title": "Parry Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqk9.jpg",
-          "releaseYear": 2026,
+          "igdbId": 217505,
+          "title": "Metal Suits: Counter-Attack",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co92k1.jpg",
+          "releaseYear": 2025,
           "winner": true
         },
         {
@@ -1064,29 +1064,29 @@
       "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
-          "igdbId": 115,
+          "igdbId": 859364,
           "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009,
+          "coverUrl": "",
+          "releaseYear": 2025,
           "winner": true
         },
         {
-          "igdbId": 174596,
-          "title": "Valorant Mobile",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaasc.jpg",
+          "igdbId": 863147,
+          "title": "Valorant",
+          "coverUrl": "",
           "releaseYear": 2025
         },
         {
-          "igdbId": 231006,
-          "title": "Street Fighter II",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co606p.jpg",
-          "releaseYear": 1997
+          "igdbId": 898702,
+          "title": "Street Fighter",
+          "coverUrl": "",
+          "releaseYear": 2025
         },
         {
-          "igdbId": 414476,
-          "title": "Parry Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqk9.jpg",
-          "releaseYear": 2026
+          "igdbId": 864822,
+          "title": "Counter",
+          "coverUrl": "",
+          "releaseYear": 2025
         }
       ]
     },
@@ -1096,35 +1096,35 @@
       "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
         {
-          "igdbId": 414476,
-          "title": "Parry Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqk9.jpg",
-          "releaseYear": 2026,
+          "igdbId": 880148,
+          "title": "Counter",
+          "coverUrl": "",
+          "releaseYear": 2025,
           "winner": true
         },
         {
-          "igdbId": 115,
+          "igdbId": 828514,
           "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009
-        },
-        {
-          "igdbId": 174596,
-          "title": "Valorant Mobile",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaasc.jpg",
+          "coverUrl": "",
           "releaseYear": 2025
         },
         {
-          "igdbId": 79392,
-          "title": "Mobile Legends: Bang Bang",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7lqm.jpg",
-          "releaseYear": 2016
+          "igdbId": 823379,
+          "title": "Valorant",
+          "coverUrl": "",
+          "releaseYear": 2025
         },
         {
-          "igdbId": 2963,
+          "igdbId": 834782,
+          "title": "Mobile Legends: Bang Bang",
+          "coverUrl": "",
+          "releaseYear": 2025
+        },
+        {
+          "igdbId": 840986,
           "title": "Dota 2",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod313.jpg",
-          "releaseYear": 2013
+          "coverUrl": "",
+          "releaseYear": 2025
         }
       ]
     },
@@ -1134,34 +1134,34 @@
       "description": "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
       "nominees": [
         {
-          "igdbId": 207698,
+          "igdbId": 830786,
           "title": "MoistCr1TiKaL",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2025,
           "winner": true
         },
         {
-          "igdbId": 930754,
+          "igdbId": 877495,
           "title": "Caedrel",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2025
         },
         {
-          "igdbId": 992417,
+          "igdbId": 832525,
           "title": "Kai Cenat",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2025
         },
         {
-          "igdbId": 769511,
+          "igdbId": 894356,
           "title": "Sakura Miko",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2025
         },
         {
-          "igdbId": 505896,
+          "igdbId": 800774,
           "title": "TheBurntPeanut",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2025
         }
       ]
