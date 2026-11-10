@@ -283,6 +283,12 @@ async function extractFromWikipedia(year: number): Promise<Array<{ categoryName:
   }
 
   const html = await res.text();
+
+  // Détection des redirections Wikipédia (ex: The_Game_Awards_2026 -> The_Game_Awards)
+  if (html.includes('<title>Redirect</title>') || (html.length < 500 && html.includes('redirect=no'))) {
+    throw new Error(`La page Wikipédia pour ${year} est une redirection. Les nominations officielles ne sont pas encore publiées.`);
+  }
+
   const results: Array<{ categoryName: string; nominees: Array<{ rawTitle: string; winner: boolean }> }> = [];
 
   // Découpage des blocs de tables "wikitable"
@@ -392,11 +398,14 @@ async function main() {
 
   try {
     extractedCategories = await extractFromWikipedia(targetYear);
+    if (extractedCategories.length === 0) {
+      throw new Error(`Aucune table de catégories trouvée sur Wikipédia pour ${targetYear} (les nominations ne sont pas encore publiées).`);
+    }
     console.log(`✅ ${extractedCategories.length} catégories extraites avec succès depuis Wikipédia.\n`);
   } catch (err) {
-    console.warn(`⚠️ Extraction Wikipédia impossible (${(err as Error).message}).`);
+    console.warn(`ℹ️ Extraction Wikipédia impossible (${(err as Error).message}).`);
     if (existingData && existingData.categories.length > 0) {
-      console.log(`🔄 Utilisation des ${existingData.categories.length} catégories du fichier existant.`);
+      console.log(`🔄 Utilisation en repli des ${existingData.categories.length} catégories du fichier local 'src/data/tga-nominees.json'.\n`);
       extractedCategories = existingData.categories.map((c) => ({
         categoryName: c.name,
         nominees: c.nominees.map((n) => ({ rawTitle: n.title, winner: n.winner || false })),
@@ -482,6 +491,11 @@ async function main() {
       description,
       nominees: finalizedNominees,
     });
+  }
+
+  if (finalizedCategories.length === 0) {
+    console.warn(`\n⚠️ Aucune catégorie à enregistrer pour ${targetYear}. Le fichier existant 'src/data/tga-nominees.json' a été préservé intact.`);
+    return;
   }
 
   const finalOutput: TgaNomineesFile = {
