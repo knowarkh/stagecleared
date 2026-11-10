@@ -11,6 +11,7 @@ import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Top3GotyModal } from './top3-goty-modal';
 import {
   Trophy,
   Crown,
@@ -54,17 +55,6 @@ interface NomineeVisualProps {
   isEn?: boolean;
 }
 
-// Catégories majeures sélectionnées pour l'export compact 16:9
-const MAJOR_CATEGORY_SLUGS = [
-  'best-game-direction',
-  'best-narrative',
-  'best-art-direction',
-  'best-score-and-music',
-  'best-performance',
-  'best-independent-game',
-  'best-action-adventure-game',
-  'best-role-playing-game',
-] as const;
 
 function NomineeVisual({
   coverUrl,
@@ -209,7 +199,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   const [ceremonyMode, setCeremonyMode] = useState<boolean>(selectedYear < 2026);
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
-  const [isExportModalOpen, setIsExportModalOpen] = useState<boolean>(false);
+  const [isTop3ModalOpen, setIsTop3ModalOpen] = useState<boolean>(false);
 
   // Bascule de l'édition TGA (année)
   const handleSelectYear = (yr: number) => {
@@ -228,8 +218,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   const [addingWishlistId, setAddingWishlistId] = useState<number | null>(null);
 
   // Références DOM pour export d'images HD
-  const officialExportRef = useRef<HTMLDivElement>(null);
-  const majorAwardsExportRef = useRef<HTMLDivElement>(null);
   const hallOfFameExportRef = useRef<HTMLDivElement>(null);
   const pretendersExportRef = useRef<HTMLDivElement>(null);
 
@@ -253,18 +241,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   const hallOfFameInLibraryCount = useMemo(() => {
     return hallOfFameWinners.filter((e) => userGamesMap.has(e.winner.igdbId)).length;
   }, [hallOfFameWinners, userGamesMap]);
-
-  // GOTY de l'édition sélectionnée pour la carte d'exportation 16:9
-  const gotyWinner = useMemo(() => {
-    const gotyCat = categories.find((c) => c.slug === 'game-of-the-year');
-    return gotyCat?.nominees.find((n) => n.winner) || gotyCat?.nominees[0] || null;
-  }, [categories]);
-
-  const majorAwards = useMemo(() => {
-    return MAJOR_CATEGORY_SLUGS.map((slug) => categories.find((c) => c.slug === slug)).filter(
-      (c): c is CategoryItem => Boolean(c)
-    );
-  }, [categories]);
 
   // Indexation des pronostics par catégorie
   const predictionsMap = useMemo(() => {
@@ -443,7 +419,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   const accuracyPct =
     totalEvaluated > 0 ? Math.round((correctCount / totalEvaluated) * 100) : 0;
 
-  // Export d'image HD Retina vers un élément cible
+  // Export d'image HD Retina vers un élément cible (Hall of Fame)
   const handleExportTarget = async (targetElement: HTMLElement, fileName: string) => {
     setIsExporting(true);
     try {
@@ -453,7 +429,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
       });
       downloadDataUrl(dataUrl, `${fileName}.png`);
       haptics.success();
-      setIsExportModalOpen(false);
     } catch (err) {
       console.error('Erreur export TGA:', err);
       haptics.warning();
@@ -462,14 +437,13 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
     }
   };
 
-  // Copie dans le presse-papier depuis un élément cible
+  // Copie dans le presse-papier depuis un élément cible (Hall of Fame)
   const handleCopyClipboardTarget = async (targetElement: HTMLElement, fileName: string) => {
     setIsExporting(true);
     try {
       const dataUrl = await captureElementToPng(targetElement, { pixelRatio: 2 });
       const copied = await copyImageToClipboard(dataUrl);
       haptics.success();
-      setIsExportModalOpen(false);
       if (copied) {
         setCopyFeedback(
           isEn ? 'Image copied to clipboard!' : 'Image copiée dans le presse-papier !'
@@ -487,46 +461,26 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
     }
   };
 
-  // Export universel selon l'onglet actif
+  // Export selon l'onglet actif
   const handleExportPng = async () => {
-    if (activeSubView === 'official') {
-      setIsExportModalOpen(true);
+    if (activeSubView === 'hall-of-fame') {
+      if (!hallOfFameExportRef.current) return;
+      await handleExportTarget(hallOfFameExportRef.current, 'stagecleared-tga-hall-of-fame-goty');
       return;
     }
-
-    const targetRef =
-      activeSubView === 'hall-of-fame'
-        ? hallOfFameExportRef
-        : pretendersExportRef;
-
-    if (!targetRef.current) return;
-    const fileName =
-      activeSubView === 'hall-of-fame'
-        ? 'stagecleared-tga-hall-of-fame-goty'
-        : `stagecleared-goty-pretenders-${selectedYear}`;
-
-    await handleExportTarget(targetRef.current, fileName);
+    // Pour toutes les autres vues, ouvrir la modale d'exportation du Top 3 GOTY personnel
+    setIsTop3ModalOpen(true);
   };
 
-  // Copie universelle selon l'onglet actif
+  // Copie selon l'onglet actif
   const handleCopyClipboard = async () => {
-    if (activeSubView === 'official') {
-      setIsExportModalOpen(true);
+    if (activeSubView === 'hall-of-fame') {
+      if (!hallOfFameExportRef.current) return;
+      await handleCopyClipboardTarget(hallOfFameExportRef.current, 'stagecleared-tga-hall-of-fame-goty');
       return;
     }
-
-    const targetRef =
-      activeSubView === 'hall-of-fame'
-        ? hallOfFameExportRef
-        : pretendersExportRef;
-
-    if (!targetRef.current) return;
-    const fileName =
-      activeSubView === 'hall-of-fame'
-        ? 'stagecleared-tga-hall-of-fame-goty'
-        : `stagecleared-goty-pretenders-${selectedYear}`;
-
-    await handleCopyClipboardTarget(targetRef.current, fileName);
+    // Pour toutes les autres vues, ouvrir la modale d'exportation du Top 3 GOTY personnel
+    setIsTop3ModalOpen(true);
   };
 
   // Jeu sélectionné comme Prétendant GOTY de cœur
@@ -605,42 +559,53 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
               </Button>
             )}
 
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={handleCopyClipboard}
-              disabled={isExporting}
-              className="h-9 text-xs rounded-xl border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted flex items-center gap-1.5"
-              title={isEn ? 'Copy image to clipboard' : "Copier l'image"}
-            >
-              {isExporting ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <Share2 className="w-3.5 h-3.5" />
-              )}
-              <span>{isEn ? 'Share' : 'Partager'}</span>
-            </Button>
-
-            <Button
-              size="sm"
-              onClick={handleExportPng}
-              disabled={isExporting}
-              className="h-9 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20"
-            >
-              {isExporting ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <Download className="w-3.5 h-3.5" />
-              )}
-              <span>{isEn ? 'HD Export' : 'Export Image HD'}</span>
-            </Button>
+            {/* Boutons d'action : Export Hall of Fame ou Mon Top 3 GOTY */}
+            {activeSubView === 'hall-of-fame' ? (
+              <div className="flex items-center gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={handleCopyClipboard}
+                  disabled={isExporting}
+                  className="h-9 text-xs rounded-xl border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted flex items-center gap-1.5"
+                  title={isEn ? 'Copy image to clipboard' : "Copier l'image"}
+                >
+                  {isExporting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Share2 className="w-3.5 h-3.5" />}
+                  <span>{isEn ? 'Share' : 'Partager'}</span>
+                </Button>
+                <Button
+                  size="sm"
+                  onClick={handleExportPng}
+                  disabled={isExporting}
+                  className="h-9 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20"
+                >
+                  {isExporting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+                  <span>{isEn ? 'HD Export' : 'Export Image HD'}</span>
+                </Button>
+              </div>
+            ) : (
+              <Button
+                size="sm"
+                onClick={() => {
+                  haptics.selection();
+                  setIsTop3ModalOpen(true);
+                }}
+                className="h-9 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20"
+              >
+                <Trophy className="w-3.5 h-3.5" />
+                <span>{isEn ? 'My GOTY Top 3' : 'Mon Top 3 GOTY'}</span>
+              </Button>
+            )}
           </div>
         </div>
 
-        {/* Ligne 2 : Sélecteur d'Édition (Année) & Sous-onglets */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-border/70">
-          {/* Sous-onglets de navigation TGA */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        {/* ========================================================================= */}
+        {/* NAVIGATION STRUCTURÉE SUR 2 LIGNES DISTINCTES (ERGONOMIE MOBILE & DESKTOP) */}
+        {/* ========================================================================= */}
+
+        {/* Ligne 1 : Sous-onglets principaux (Prétendants / Palmarès / Hall of Fame) */}
+        <div className="pt-2.5 border-t border-border/70">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
             {selectedYear === 2026 && (
               <Button
                 size="sm"
@@ -649,7 +614,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                   haptics.selection();
                   setActiveSubView('pretenders');
                 }}
-                className={`h-8 text-xs rounded-xl transition-all flex items-center gap-2 ${
+                className={`h-8 text-xs rounded-xl transition-all flex items-center gap-2 shrink-0 ${
                   activeSubView === 'pretenders'
                     ? 'bg-amber-500 text-neutral-950 font-bold shadow-md shadow-amber-500/20'
                     : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -672,7 +637,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 haptics.selection();
                 setActiveSubView('official');
               }}
-              className={`h-8 text-xs rounded-xl transition-all flex items-center gap-2 ${
+              className={`h-8 text-xs rounded-xl transition-all flex items-center gap-2 shrink-0 ${
                 activeSubView === 'official'
                   ? 'bg-amber-500 text-neutral-950 font-bold shadow-md shadow-amber-500/20'
                   : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -700,7 +665,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 haptics.selection();
                 setActiveSubView('hall-of-fame');
               }}
-              className={`h-8 text-xs rounded-xl transition-all flex items-center gap-2 ${
+              className={`h-8 text-xs rounded-xl transition-all flex items-center gap-2 shrink-0 ${
                 activeSubView === 'hall-of-fame'
                   ? 'bg-amber-500 text-neutral-950 font-bold shadow-md shadow-amber-500/20'
                   : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -713,24 +678,27 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
               </span>
             </Button>
           </div>
+        </div>
 
-          {/* Sélecteur d'Édition / Années disponibles (défilement horizontal fluide) */}
-          <div className="flex items-center gap-1 self-start sm:self-auto bg-muted/60 p-1 rounded-xl border border-border overflow-x-auto no-scrollbar max-w-full">
-            <span className="text-[10px] font-semibold text-muted-foreground px-1.5 flex items-center gap-1 shrink-0">
-              <History className="w-3 h-3" />
-              <span className="hidden sm:inline">{t.tga.editionSelector} :</span>
-            </span>
+        {/* Ligne 2 : Sélecteur d'Édition TGA (2026 à 2014) sur sa propre ligne dédiée */}
+        <div className="flex items-center gap-2 bg-muted/50 p-1.5 rounded-2xl border border-border/70 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold text-muted-foreground shrink-0 border-r border-border/80 pr-3">
+            <History className="w-3.5 h-3.5 text-amber-500" />
+            <span>{t.tga.editionSelector}</span>
+          </div>
+          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
             {AVAILABLE_TGA_YEARS.map((yr) => (
               <button
                 key={yr}
                 onClick={() => handleSelectYear(yr)}
-                className={`px-2 py-0.5 rounded-lg text-xs font-semibold transition-all shrink-0 ${
+                className={`px-2.5 py-1 rounded-xl text-xs font-semibold transition-all shrink-0 flex items-center gap-1 ${
                   selectedYear === yr && activeSubView !== 'hall-of-fame'
-                    ? 'bg-card text-foreground shadow-xs font-bold border border-border'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'bg-amber-500 text-neutral-950 shadow-sm font-bold'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-card'
                 }`}
               >
-                {yr} {yr === 2026 ? '✨' : ''}
+                <span>{yr}</span>
+                {yr === 2026 && <span className="text-[10px]">✨</span>}
               </button>
             ))}
           </div>
@@ -804,9 +772,22 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                     {myGotyGamesForYear.length}
                   </Badge>
                 </div>
-                <p className="text-xs text-muted-foreground hidden sm:block">
-                  {t.tga.myGotyShortlistDesc}
-                </p>
+                <div className="flex items-center gap-3">
+                  <p className="text-xs text-muted-foreground hidden sm:block">
+                    {t.tga.myGotyShortlistDesc}
+                  </p>
+                  <Button
+                    size="sm"
+                    onClick={() => {
+                      haptics.selection();
+                      setIsTop3ModalOpen(true);
+                    }}
+                    className="h-7 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-xs"
+                  >
+                    <Trophy className="w-3 h-3" />
+                    <span>{isEn ? 'Podium Top 3' : 'Exporter mon Top 3'}</span>
+                  </Button>
+                </div>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
@@ -1226,10 +1207,9 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
             </div>
           )}
 
-          {/* Grille des Catégories Officielles (capturable pour export image) */}
+          {/* Grille des Catégories Officielles */}
           {categories.length > 0 && (
             <div
-              ref={officialExportRef}
               className="space-y-10 p-3 sm:p-5 rounded-3xl bg-card border border-border shadow-sm dark:bg-neutral-950/90 dark:border-neutral-800/80"
             >
               {categories.map((category) => {
@@ -1639,286 +1619,15 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
         </div>
       )}
 
-      {/* Carte capturable du Palmarès Majeur HD (Format 16:9) */}
-      <div
-        ref={majorAwardsExportRef}
-        style={{ width: '1200px' }}
-        className="fixed -left-[9999px] top-0 bg-neutral-950 text-neutral-100 p-8 rounded-3xl border border-amber-500/30 shadow-2xl space-y-6 select-none"
-      >
-        {/* Header de la carte */}
-        <div className="flex items-center justify-between border-b border-amber-500/20 pb-4">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500">
-              <Trophy className="w-6 h-6" />
-            </div>
-            <div>
-              <h2 className="text-2xl font-black tracking-tight text-white flex items-center gap-2.5">
-                THE GAME AWARDS {selectedYear}
-                <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30 uppercase font-bold">
-                  {isEn ? 'Official Palmarès' : 'Palmarès Majeur Officiel'}
-                </span>
-              </h2>
-              <p className="text-xs text-neutral-400">
-                {isEn
-                  ? 'The most prestigious gaming honors of the year'
-                  : 'Les distinctions suprêmes de l’industrie du jeu vidéo'}
-              </p>
-            </div>
-          </div>
-          <div className="text-right">
-            <span className="text-sm font-black text-amber-400 tracking-wider">
-              STAGECLEARED.COM
-            </span>
-            <p className="text-[10px] text-neutral-400">
-              {isEn ? 'Personal Gaming Tracker' : 'Tracker Ludique & Palmarès'}
-            </p>
-          </div>
-        </div>
-
-        {/* Corps : Hero GOTY (gauche) + 6 à 8 Catégories majeures (droite) */}
-        <div className="grid grid-cols-12 gap-6 items-stretch">
-          {/* Colonne Hero : GOTY */}
-          <div className="col-span-5 flex flex-col justify-between p-5 rounded-2xl bg-linear-to-b from-amber-500/15 via-neutral-900 to-neutral-900 border border-amber-500/40 shadow-lg">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-black uppercase tracking-widest text-amber-400 flex items-center gap-1.5">
-                  <Crown className="w-4 h-4 fill-amber-400" />
-                  {isEn ? 'Game of the Year (GOTY)' : 'Jeu de l’Année (GOTY)'}
-                </span>
-                <span className="px-2 py-0.5 rounded-md bg-amber-500 text-neutral-950 font-black text-[10px]">
-                  {selectedYear}
-                </span>
-              </div>
-
-              {gotyWinner ? (
-                <div className="space-y-3">
-                  <div className="relative aspect-[3/4] w-full rounded-xl overflow-hidden shadow-2xl border border-white/10">
-                    <img
-                      src={gotyWinner.coverUrl}
-                      alt={gotyWinner.title}
-                      className="w-full h-full object-cover"
-                      crossOrigin="anonymous"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 p-3 bg-linear-to-t from-black/90 via-black/50 to-transparent">
-                      <span className="px-2 py-0.5 rounded bg-amber-500 text-black font-black text-[10px] uppercase tracking-wider">
-                        🏆 {isEn ? 'TGA Winner' : 'Lauréat GOTY'}
-                      </span>
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-black text-white line-clamp-2">
-                      {gotyWinner.title}
-                    </h3>
-                    <p className="text-xs text-neutral-400 font-mono mt-0.5">
-                      {isEn ? 'Official GOTY Winner' : 'Sacre absolu de l’année'} • {gotyWinner.releaseYear}
-                    </p>
-                  </div>
-                </div>
-              ) : (
-                <div className="p-8 text-center text-neutral-400 text-xs">
-                  {isEn ? 'Awaiting GOTY announcement' : 'En attente de l’annonce officielle'}
-                </div>
-              )}
-            </div>
-
-            <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-amber-400/80">
-              <span>The Game Awards Academy</span>
-              <span>★ 100/100 Metacritic Tier</span>
-            </div>
-          </div>
-
-          {/* Colonne droite : Catégories majeures */}
-          <div className="col-span-7 grid grid-cols-2 gap-3">
-            {majorAwards.map((cat) => {
-              const winner = cat.nominees.find((n) => n.winner);
-              const loc = getLocalizedCategory(cat.slug, cat.name, undefined, resolvedLanguage);
-              const isNonGame = isNonGameCategory(cat.slug);
-
-              return (
-                <div
-                  key={cat.slug}
-                  className="p-3 rounded-xl bg-neutral-900/90 border border-neutral-800 flex items-center gap-3 shadow-xs"
-                >
-                  <div className="w-14 h-18 rounded-lg overflow-hidden shrink-0 bg-neutral-800 border border-white/5 relative">
-                    {winner && winner.coverUrl && !winner.coverUrl.includes('nocover') && !isNonGame ? (
-                      <img
-                        src={winner.coverUrl}
-                        alt={winner.title}
-                        className="w-full h-full object-cover"
-                        crossOrigin="anonymous"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center p-1 text-center bg-neutral-800">
-                        <Trophy className="w-5 h-5 text-amber-400" />
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex-1 min-w-0">
-                    <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider block truncate">
-                      {loc.name}
-                    </span>
-                    <h4 className="text-xs font-bold text-white truncate mt-0.5" title={winner?.title}>
-                      {winner ? (
-                        winner.title.includes(' as ') && winner.title.includes(' – ')
-                          ? winner.title.split(' – ')[0]
-                          : winner.title
-                      ) : (
-                        <span className="text-neutral-500 font-normal italic">
-                          {isEn ? 'Nominees announced' : 'En délibération'}
-                        </span>
-                      )}
-                    </h4>
-                    {winner && winner.title.includes(' as ') && winner.title.includes(' – ') && (
-                      <p className="text-[9px] text-amber-300/80 truncate">
-                        {winner.title.split(' – ')[1]}
-                      </p>
-                    )}
-                    {winner && (
-                      <span className="inline-block mt-1 px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-400 text-[9px] font-semibold border border-amber-500/30">
-                        Lauréat {selectedYear}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Footer filigrane */}
-        <div className="pt-3 border-t border-neutral-800 flex items-center justify-between text-[11px] text-neutral-400">
-          <div className="flex items-center gap-2">
-            <Trophy className="w-3.5 h-3.5 text-amber-500" />
-            <span>#TheGameAwards • {selectedYear} Official Grid</span>
-          </div>
-          <span>Généré sur StageCleared.com • 100% Local-First Gaming Tracker</span>
-        </div>
-      </div>
-
-      {/* Modal de Sélection du Format d'Export TGA */}
-      {isExportModalOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200"
-          onClick={() => setIsExportModalOpen(false)}
-        >
-          <div
-            className="bg-card border border-border rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between">
-              <div>
-                <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
-                  <Share2 className="w-5 h-5 text-amber-500" />
-                  {t.tga.exportModalTitle}
-                </h3>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  {t.tga.exportModalSubtitle}
-                </p>
-              </div>
-              <button
-                onClick={() => setIsExportModalOpen(false)}
-                className="text-muted-foreground hover:text-foreground text-sm p-1 rounded-lg"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="space-y-3">
-              {/* Option 1 : Palmarès Majeur 16:9 (Recommandé) */}
-              <div className="p-4 rounded-2xl border-2 border-amber-500/40 bg-amber-500/5 hover:border-amber-500 space-y-3 transition-all">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-black uppercase text-amber-500 flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4" />
-                    {t.tga.exportMajorAwards}
-                  </span>
-                  <Badge variant="outline" className="text-[10px] border-amber-500/50 bg-amber-500/10 text-amber-500 font-bold">
-                    {t.tga.majorAwardsLabel}
-                  </Badge>
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  {t.tga.majorAwardsDesc}
-                </p>
-                <div className="flex items-center gap-2 pt-1">
-                  <Button
-                    size="sm"
-                    onClick={() => {
-                      if (majorAwardsExportRef.current) {
-                        handleExportTarget(majorAwardsExportRef.current, `stagecleared-tga-${selectedYear}-major-awards`);
-                      }
-                    }}
-                    disabled={isExporting}
-                    className="flex-1 h-8 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs"
-                  >
-                    {isExporting ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" /> : <Download className="w-3.5 h-3.5 mr-1.5" />}
-                    {t.tga.downloadImage}
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => {
-                      if (majorAwardsExportRef.current) {
-                        handleCopyClipboardTarget(majorAwardsExportRef.current, `stagecleared-tga-${selectedYear}-major-awards`);
-                      }
-                    }}
-                    disabled={isExporting}
-                    className="h-8 rounded-xl border-border text-xs"
-                  >
-                    <Share2 className="w-3.5 h-3.5 mr-1.5" />
-                    {t.tga.copyImage}
-                  </Button>
-                </div>
-              </div>
-
-              {/* Option 2 : Grille Complète (30+ catégories) */}
-              <div className="p-4 rounded-2xl border border-border bg-card hover:border-border/80 space-y-3 transition-all">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
-                    <History className="w-4 h-4 text-muted-foreground" />
-                    {t.tga.exportFullGrid}
-                  </span>
-                  <Badge variant="outline" className="text-[10px] border-border text-muted-foreground">
-                    {t.tga.fullGridLabel}
-                  </Badge>
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  {t.tga.fullGridDesc}
-                </p>
-                <div className="flex items-center gap-2 pt-1">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => {
-                      if (officialExportRef.current) {
-                        handleExportTarget(officialExportRef.current, `stagecleared-tga-${selectedYear}-full-grid`);
-                      }
-                    }}
-                    disabled={isExporting}
-                    className="flex-1 h-8 rounded-xl border-border text-xs"
-                  >
-                    {isExporting ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" /> : <Download className="w-3.5 h-3.5 mr-1.5" />}
-                    {t.tga.downloadImage}
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => {
-                      if (officialExportRef.current) {
-                        handleCopyClipboardTarget(officialExportRef.current, `stagecleared-tga-${selectedYear}-full-grid`);
-                      }
-                    }}
-                    disabled={isExporting}
-                    className="h-8 rounded-xl border-border text-xs"
-                  >
-                    <Share2 className="w-3.5 h-3.5 mr-1.5" />
-                    {t.tga.copyImage}
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Modale interactive de Sélection, Classement et Export HD du Top 3 GOTY */}
+      <Top3GotyModal
+        isOpen={isTop3ModalOpen}
+        onClose={() => setIsTop3ModalOpen(false)}
+        year={selectedYear}
+        userGames={userGames || []}
+        onToggleGotyCandidate={handleToggleLibraryGotyCandidate}
+        onOpenGameDetail={onOpenGameDetail}
+      />
     </div>
   );
 }

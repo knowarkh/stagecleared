@@ -1,0 +1,790 @@
+import { useState, useMemo, useRef, useEffect } from 'react';
+import {
+  Trophy,
+  Crown,
+  Medal,
+  Download,
+  Share2,
+  Check,
+  X,
+  Star,
+  Loader2,
+  Plus,
+  ArrowUpDown,
+  Sparkles,
+  Gamepad2,
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import type { UserGame } from '@/types/game';
+import { captureElementToPng, downloadDataUrl, copyImageToClipboard } from '@/lib/export-image';
+import { haptics } from '@/lib/haptics';
+
+interface Top3GotyModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  year: number;
+  userGames: UserGame[];
+  onToggleGotyCandidate?: (game: UserGame) => Promise<void>;
+  onOpenGameDetail?: (igdbId: number) => void;
+}
+
+export function Top3GotyModal({
+  isOpen,
+  onClose,
+  year,
+  userGames,
+  onToggleGotyCandidate,
+  onOpenGameDetail,
+}: Top3GotyModalProps) {
+  // Tous les jeux de l'année dans la ludothèque
+  const yearGames = useMemo(() => {
+    return (userGames || [])
+      .filter((g) => g.releaseYear === year)
+      .sort((a, b) => {
+        // Favoriser ceux tagués GOTY, puis par note décroissante
+        if (a.isGotyCandidate && !b.isGotyCandidate) return -1;
+        if (!a.isGotyCandidate && b.isGotyCandidate) return 1;
+        return (b.rating || 0) - (a.rating || 0);
+      });
+  }, [userGames, year]);
+
+  const yearGamesMap = useMemo(() => {
+    return new Map(yearGames.map((g) => [g.igdbId, g]));
+  }, [yearGames]);
+
+  // Podium [1er (0), 2ème (1), 3ème (2)]
+  const [podiumIds, setPodiumIds] = useState<[number | null, number | null, number | null]>(() => {
+    try {
+      const saved = localStorage.getItem(`stagecleared_top3_goty_${year}`);
+      if (saved) {
+        const parsed = JSON.parse(saved) as (number | null)[];
+        if (Array.isArray(parsed) && parsed.length === 3) {
+          return [parsed[0], parsed[1], parsed[2]];
+        }
+      }
+    } catch {
+      // Ignorer
+    }
+
+    // Initialisation intelligente : prendre les candidats GOTY ou les meilleurs notés
+    const candidates = yearGames.filter((g) => g.isGotyCandidate);
+    const pool = candidates.length > 0 ? candidates : yearGames;
+    return [
+      pool[0]?.igdbId || null,
+      pool[1]?.igdbId || null,
+      pool[2]?.igdbId || null,
+    ];
+  });
+
+  // Sauvegarder dans localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem(`stagecleared_top3_goty_${year}`, JSON.stringify(podiumIds));
+    } catch {
+      // Ignorer
+    }
+  }, [podiumIds, year]);
+
+  const [isExporting, setIsExporting] = useState<boolean>(false);
+  const [feedback, setFeedback] = useState<string | null>(null);
+  const podiumCardRef = useRef<HTMLDivElement>(null);
+
+  if (!isOpen) return null;
+
+  const game1 = podiumIds[0] ? yearGamesMap.get(podiumIds[0]) : null;
+  const game2 = podiumIds[1] ? yearGamesMap.get(podiumIds[1]) : null;
+  const game3 = podiumIds[2] ? yearGamesMap.get(podiumIds[2]) : null;
+
+  const handleAssignToSlot = (slotIndex: 0 | 1 | 2, igdbId: number) => {
+    haptics.selection();
+    setPodiumIds((prev) => {
+      const next: [number | null, number | null, number | null] = [...prev];
+      // Si le jeu est déjà ailleurs sur le podium, on inverse
+      const existingIdx = next.indexOf(igdbId);
+      if (existingIdx !== -1) {
+        next[existingIdx] = next[slotIndex];
+      }
+      next[slotIndex] = igdbId;
+      return next;
+    });
+  };
+
+  const handleRemoveFromSlot = (slotIndex: 0 | 1 | 2) => {
+    haptics.selection();
+    setPodiumIds((prev) => {
+      const next: [number | null, number | null, number | null] = [...prev];
+      next[slotIndex] = null;
+      return next;
+    });
+  };
+
+  const handleSwapSlots = (from: 0 | 1 | 2, to: 0 | 1 | 2) => {
+    haptics.selection();
+    setPodiumIds((prev) => {
+      const next: [number | null, number | null, number | null] = [...prev];
+      const temp = next[from];
+      next[from] = next[to];
+      next[to] = temp;
+      return next;
+    });
+  };
+
+  const handleDownloadPng = async () => {
+    if (!podiumCardRef.current) return;
+    setIsExporting(true);
+    try {
+      const fileName = `stagecleared-podium-goty-${year}`;
+      const dataUrl = await captureElementToPng(podiumCardRef.current, {
+        fileName,
+        pixelRatio: 2,
+      });
+      downloadDataUrl(dataUrl, `${fileName}.png`);
+      haptics.success();
+      setFeedback('Image HD téléchargée avec succès !');
+      setTimeout(() => setFeedback(null), 3000);
+    } catch (err) {
+      console.error('Erreur export podium:', err);
+      haptics.warning();
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  const handleCopyPng = async () => {
+    if (!podiumCardRef.current) return;
+    setIsExporting(true);
+    try {
+      const fileName = `stagecleared-podium-goty-${year}`;
+      const dataUrl = await captureElementToPng(podiumCardRef.current, { pixelRatio: 2 });
+      const copied = await copyImageToClipboard(dataUrl);
+      haptics.success();
+      if (copied) {
+        setFeedback('Visuel copié dans le presse-papier !');
+      } else {
+        downloadDataUrl(dataUrl, `${fileName}.png`);
+        setFeedback('Téléchargé en PNG !');
+      }
+      setTimeout(() => setFeedback(null), 3000);
+    } catch (err) {
+      console.error('Erreur copie podium:', err);
+      haptics.warning();
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  // Calcul du Delta Critique pour un jeu donné
+  const getDeltaBadge = (game: UserGame | null | undefined) => {
+    if (!game || game.rating === undefined || game.criticRating === undefined) return null;
+    const delta = game.rating - game.criticRating;
+    if (delta > 10) {
+      return (
+        <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">
+          +{delta} Coup de cœur
+        </span>
+      );
+    }
+    if (delta < -10) {
+      return (
+        <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[10px] font-bold">
+          {delta} Sévère
+        </span>
+      );
+    }
+    return (
+      <span className="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30 text-[10px] font-bold">
+        ±{Math.abs(delta)} Aligné
+      </span>
+    );
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto animate-in fade-in duration-200"
+      onClick={onClose}
+    >
+      <div
+        className="bg-card border border-border rounded-3xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl space-y-6 animate-in zoom-in-95 duration-200 my-auto text-foreground"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* En-tête de la modale */}
+        <div className="flex items-start justify-between border-b border-border pb-4">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="p-2 rounded-xl bg-amber-500/20 text-amber-500">
+                <Trophy className="w-5 h-5" />
+              </span>
+              <div>
+                <h2 className="text-lg sm:text-xl font-bold flex items-center gap-2">
+                  <span>Mon Podium GOTY {year}</span>
+                  <Badge variant="outline" className="border-amber-500/40 text-amber-500 text-xs">
+                    Top 3 Personnel
+                  </Badge>
+                </h2>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Sélectionnez et ordonnez vos 3 prétendants favoris de votre ludothèque pour générer votre visuel à partager.
+                </p>
+              </div>
+            </div>
+          </div>
+          <button
+            onClick={onClose}
+            className="text-muted-foreground hover:text-foreground text-sm p-1.5 rounded-lg border border-transparent hover:border-border transition-all"
+            aria-label="Fermer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Section 1 : Configuration du Podium (3 Marches) */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              Les 3 Marches du Podium
+            </span>
+            <span className="text-[11px] text-muted-foreground">
+              Glissez ou cliquez ci-dessous pour modifier l'ordre
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {/* Marche 1 : 🥇 GOTY SUPRÊME */}
+            <div className="relative rounded-2xl border-2 border-amber-500/60 bg-linear-to-b from-amber-500/10 to-amber-500/5 p-3.5 flex flex-col justify-between shadow-lg shadow-amber-500/5">
+              <div className="flex items-center justify-between mb-2">
+                <span className="px-2 py-0.5 rounded-md bg-amber-500 text-neutral-950 font-black text-[10px] uppercase flex items-center gap-1 shadow-xs">
+                  <Crown className="w-3 h-3 fill-neutral-950" />
+                  1er • GOTY Suprême
+                </span>
+                {game1 && (
+                  <button
+                    onClick={() => handleRemoveFromSlot(0)}
+                    className="text-muted-foreground hover:text-destructive p-1"
+                    title="Retirer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              {game1 ? (
+                <div className="flex gap-3 items-center">
+                  <div className="w-16 h-20 rounded-xl overflow-hidden shrink-0 bg-muted border border-border shadow-md">
+                    <img src={game1.coverUrl} alt={game1.title} className="w-full h-full object-cover" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h4 className="text-xs font-bold text-foreground line-clamp-2" title={game1.title}>
+                      {game1.title}
+                    </h4>
+                    <div className="flex items-center gap-1.5 mt-1">
+                      <span className="px-1.5 py-0.2 rounded bg-amber-500 text-neutral-950 text-[10px] font-black">
+                        ★ {game1.rating}/100
+                      </span>
+                      {getDeltaBadge(game1)}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="h-20 rounded-xl border-2 border-dashed border-amber-500/30 flex flex-col items-center justify-center text-center p-2 text-muted-foreground text-xs">
+                  <Plus className="w-4 h-4 text-amber-500 mb-0.5" />
+                  <span>Emplacement libre #1</span>
+                </div>
+              )}
+
+              <div className="mt-2.5 pt-2 border-t border-amber-500/20 flex items-center justify-between text-[11px]">
+                <span className="text-amber-500/80 font-semibold">Titre Suprême</span>
+                <div className="flex items-center gap-1">
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => handleSwapSlots(0, 1)}
+                    className="h-6 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
+                    title="Échanger avec le 2ème"
+                  >
+                    <ArrowUpDown className="w-3 h-3 mr-1" /> #2
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Marche 2 : 🥈 DAUPHIN */}
+            <div className="relative rounded-2xl border border-neutral-700 bg-linear-to-b from-neutral-800/40 to-neutral-900/40 p-3.5 flex flex-col justify-between">
+              <div className="flex items-center justify-between mb-2">
+                <span className="px-2 py-0.5 rounded-md bg-neutral-300 text-neutral-950 font-bold text-[10px] uppercase flex items-center gap-1">
+                  <Medal className="w-3 h-3 text-neutral-950" />
+                  2ème • Dauphin
+                </span>
+                {game2 && (
+                  <button
+                    onClick={() => handleRemoveFromSlot(1)}
+                    className="text-muted-foreground hover:text-destructive p-1"
+                    title="Retirer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              {game2 ? (
+                <div className="flex gap-3 items-center">
+                  <div className="w-16 h-20 rounded-xl overflow-hidden shrink-0 bg-muted border border-border shadow-md">
+                    <img src={game2.coverUrl} alt={game2.title} className="w-full h-full object-cover" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h4 className="text-xs font-bold text-foreground line-clamp-2" title={game2.title}>
+                      {game2.title}
+                    </h4>
+                    <div className="flex items-center gap-1.5 mt-1">
+                      <span className="px-1.5 py-0.2 rounded bg-neutral-300 text-neutral-950 text-[10px] font-black">
+                        ★ {game2.rating}/100
+                      </span>
+                      {getDeltaBadge(game2)}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="h-20 rounded-xl border-2 border-dashed border-neutral-700 flex flex-col items-center justify-center text-center p-2 text-muted-foreground text-xs">
+                  <Plus className="w-4 h-4 text-neutral-400 mb-0.5" />
+                  <span>Emplacement libre #2</span>
+                </div>
+              )}
+
+              <div className="mt-2.5 pt-2 border-t border-border flex items-center justify-between text-[11px]">
+                <span className="text-muted-foreground font-semibold">Deuxième Place</span>
+                <div className="flex items-center gap-1">
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => handleSwapSlots(1, 0)}
+                    className="h-6 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
+                    title="Promouvoir en 1er"
+                  >
+                    <ArrowUpDown className="w-3 h-3 mr-1" /> #1
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => handleSwapSlots(1, 2)}
+                    className="h-6 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
+                    title="Rétrograder en 3ème"
+                  >
+                    <ArrowUpDown className="w-3 h-3 mr-1" /> #3
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Marche 3 : 🥉 TROISIÈME PLACE */}
+            <div className="relative rounded-2xl border border-amber-800/40 bg-linear-to-b from-amber-900/10 to-neutral-900/40 p-3.5 flex flex-col justify-between">
+              <div className="flex items-center justify-between mb-2">
+                <span className="px-2 py-0.5 rounded-md bg-amber-700 text-neutral-100 font-bold text-[10px] uppercase flex items-center gap-1">
+                  <Medal className="w-3 h-3 text-neutral-100" />
+                  3ème • Bronze
+                </span>
+                {game3 && (
+                  <button
+                    onClick={() => handleRemoveFromSlot(2)}
+                    className="text-muted-foreground hover:text-destructive p-1"
+                    title="Retirer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              {game3 ? (
+                <div className="flex gap-3 items-center">
+                  <div className="w-16 h-20 rounded-xl overflow-hidden shrink-0 bg-muted border border-border shadow-md">
+                    <img src={game3.coverUrl} alt={game3.title} className="w-full h-full object-cover" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h4 className="text-xs font-bold text-foreground line-clamp-2" title={game3.title}>
+                      {game3.title}
+                    </h4>
+                    <div className="flex items-center gap-1.5 mt-1">
+                      <span className="px-1.5 py-0.2 rounded bg-amber-700 text-neutral-100 text-[10px] font-black">
+                        ★ {game3.rating}/100
+                      </span>
+                      {getDeltaBadge(game3)}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="h-20 rounded-xl border-2 border-dashed border-amber-800/30 flex flex-col items-center justify-center text-center p-2 text-muted-foreground text-xs">
+                  <Plus className="w-4 h-4 text-amber-700 mb-0.5" />
+                  <span>Emplacement libre #3</span>
+                </div>
+              )}
+
+              <div className="mt-2.5 pt-2 border-t border-border flex items-center justify-between text-[11px]">
+                <span className="text-amber-700/90 font-semibold">Troisième Place</span>
+                <div className="flex items-center gap-1">
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => handleSwapSlots(2, 1)}
+                    className="h-6 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
+                    title="Promouvoir en 2ème"
+                  >
+                    <ArrowUpDown className="w-3 h-3 mr-1" /> #2
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 2 : Bassin des jeux de l'année dans ma ludothèque */}
+        <div className="space-y-3 pt-2 border-t border-border">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Gamepad2 className="w-4 h-4 text-amber-500" />
+              <h3 className="text-sm font-bold text-foreground">
+                Vos Jeux {year} dans votre Ludothèque
+              </h3>
+              <Badge variant="outline" className="text-xs border-border">
+                {yearGames.length}
+              </Badge>
+            </div>
+            <p className="text-xs text-muted-foreground hidden sm:block">
+              Cliquez pour placer ou remplacer sur le podium
+            </p>
+          </div>
+
+          {yearGames.length > 0 ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 max-h-56 overflow-y-auto pr-1 no-scrollbar">
+              {yearGames.map((game) => {
+                const isSelectedInPodium = podiumIds.includes(game.igdbId);
+                const podiumRank = podiumIds.indexOf(game.igdbId); // 0, 1, 2
+
+                return (
+                  <div
+                    key={game.igdbId}
+                    className={`relative p-2 rounded-xl border transition-all flex flex-col justify-between ${
+                      isSelectedInPodium
+                        ? 'border-amber-500 bg-amber-500/10'
+                        : 'border-border bg-card/60 hover:border-amber-500/50'
+                    }`}
+                  >
+                    <div className="space-y-1.5">
+                      <div className="relative aspect-[3/4] w-full rounded-lg overflow-hidden bg-muted">
+                        <img src={game.coverUrl} alt={game.title} className="w-full h-full object-cover" />
+
+                        {/* Badge de position podium */}
+                        {isSelectedInPodium && (
+                          <div className="absolute top-1 left-1">
+                            <span className="px-1.5 py-0.5 rounded-md bg-amber-500 text-neutral-950 font-black text-[9px] shadow-sm">
+                              #{podiumRank + 1}
+                            </span>
+                          </div>
+                        )}
+
+                        {/* Étoile Candidat GOTY */}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onToggleGotyCandidate?.(game);
+                          }}
+                          className={`absolute top-1 right-1 p-1 rounded-md backdrop-blur-xs transition-all ${
+                            game.isGotyCandidate
+                              ? 'bg-amber-500 text-neutral-950'
+                              : 'bg-black/60 text-white/70 hover:text-white'
+                          }`}
+                          title={game.isGotyCandidate ? 'Retirer des candidats GOTY' : 'Marquer comme candidat GOTY'}
+                        >
+                          <Star className="w-3 h-3 fill-current" />
+                        </button>
+                      </div>
+
+                      <h4
+                        className="text-xs font-bold line-clamp-1 cursor-pointer hover:text-amber-500"
+                        title={game.title}
+                        onClick={() => onOpenGameDetail?.(game.igdbId)}
+                      >
+                        {game.title}
+                      </h4>
+                      <div className="flex items-center justify-between text-[10px] text-muted-foreground">
+                        <span className="font-semibold text-foreground">★ {game.rating}/100</span>
+                        {game.isGotyCandidate && (
+                          <span className="text-[9px] text-amber-500 font-bold">Candidat</span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="mt-2 pt-1.5 border-t border-border flex items-center gap-1">
+                      {isSelectedInPodium ? (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => handleRemoveFromSlot(podiumRank as 0 | 1 | 2)}
+                          className="h-6 w-full text-[10px] text-destructive hover:bg-destructive/10"
+                        >
+                          Retirer
+                        </Button>
+                      ) : (
+                        <div className="grid grid-cols-3 gap-0.5 w-full">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleAssignToSlot(0, game.igdbId)}
+                            className="h-6 p-0 text-[10px] font-bold text-amber-500 hover:bg-amber-500/20"
+                            title="Placer 1er"
+                          >
+                            #1
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleAssignToSlot(1, game.igdbId)}
+                            className="h-6 p-0 text-[10px] font-bold text-neutral-300 hover:bg-neutral-300/20"
+                            title="Placer 2ème"
+                          >
+                            #2
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleAssignToSlot(2, game.igdbId)}
+                            className="h-6 p-0 text-[10px] font-bold text-amber-700 hover:bg-amber-700/20"
+                            title="Placer 3ème"
+                          >
+                            #3
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="p-6 rounded-2xl border border-dashed border-border text-center space-y-2">
+              <Gamepad2 className="w-8 h-8 text-muted-foreground mx-auto opacity-50" />
+              <p className="text-xs font-semibold text-foreground">
+                Aucun jeu sorti en {year} dans votre ludothèque locale.
+              </p>
+              <p className="text-[11px] text-muted-foreground max-w-md mx-auto">
+                Ajoutez des jeux de {year} depuis l'onglet Recherche pour composer votre podium et exporter votre carte personnalisée.
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* Section 3 : Actions d'Export & Feedback */}
+        <div className="pt-2 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="text-xs text-muted-foreground">
+            {feedback ? (
+              <span className="text-emerald-400 font-bold flex items-center gap-1.5">
+                <Check className="w-3.5 h-3.5" /> {feedback}
+              </span>
+            ) : (
+              <span>Carte sociale générée à 100% côté client sans serveur.</span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={handleCopyPng}
+              disabled={isExporting || (!game1 && !game2 && !game3)}
+              className="flex-1 sm:flex-initial h-9 rounded-xl border-border text-xs"
+            >
+              {isExporting ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" /> : <Share2 className="w-3.5 h-3.5 mr-1.5" />}
+              Copier l'image
+            </Button>
+            <Button
+              size="sm"
+              onClick={handleDownloadPng}
+              disabled={isExporting || (!game1 && !game2 && !game3)}
+              className="flex-1 sm:flex-initial h-9 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs shadow-md shadow-amber-500/20"
+            >
+              {isExporting ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" /> : <Download className="w-3.5 h-3.5 mr-1.5" />}
+              Télécharger PNG HD
+            </Button>
+          </div>
+        </div>
+
+        {/* ========================================================================= */}
+        {/* CARTE SOCIALE HD CAPTURÉE (Hors écran ou invisible pour l'export HTML5) */}
+        {/* ========================================================================= */}
+        <div className="fixed left-[-9999px] top-[-9999px] pointer-events-none" aria-hidden="true">
+          <div
+            ref={podiumCardRef}
+            className="w-[1080px] p-10 bg-linear-to-b from-[#0e1017] via-[#090a0e] to-[#040507] text-white flex flex-col justify-between rounded-3xl border-2 border-amber-500/40 shadow-2xl relative overflow-hidden font-sans"
+            style={{ width: '1080px', minHeight: '620px' }}
+          >
+            {/* Lueur dorée d'ambiance en arrière-plan */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-amber-500/10 blur-[120px] rounded-full pointer-events-none" />
+
+            {/* Header de la carte */}
+            <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-5">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-amber-500 flex items-center justify-center text-neutral-950 font-black shadow-lg shadow-amber-500/30">
+                  <Trophy className="w-6 h-6" />
+                </div>
+                <div>
+                  <h1 className="text-2xl font-black uppercase tracking-tight text-white flex items-center gap-2">
+                    <span>Mon Podium GOTY {year}</span>
+                    <span className="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/40 text-xs font-bold">
+                      {year}
+                    </span>
+                  </h1>
+                  <p className="text-xs text-neutral-400 font-medium">
+                    Mes 3 Meilleurs Jeux Vidéo de l'Année • Bilan Ludique Personnel
+                  </p>
+                </div>
+              </div>
+
+              <div className="text-right">
+                <span className="text-[11px] font-black uppercase tracking-widest text-amber-400 block">
+                  StageCleared.com
+                </span>
+                <span className="text-[10px] text-neutral-400 font-mono">
+                  100% Local-First Gaming
+                </span>
+              </div>
+            </div>
+
+            {/* Podium Visuel 3 Marches (Disposition Réseaux Sociaux) */}
+            <div className="relative z-10 grid grid-cols-3 gap-6 my-8 items-end">
+              {/* Marche 2 : 🥈 Dauphin (Gauche) */}
+              <div className="flex flex-col items-center">
+                <div className="w-full p-4 rounded-2xl bg-neutral-900/90 border border-neutral-700/80 shadow-xl flex flex-col items-center text-center space-y-3">
+                  <div className="px-2.5 py-0.5 rounded-full bg-neutral-300 text-neutral-950 text-xs font-black uppercase flex items-center gap-1 shadow-sm">
+                    <Medal className="w-3.5 h-3.5" /> 2ème Place
+                  </div>
+
+                  <div className="relative aspect-[3/4] w-36 rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-neutral-800">
+                    {game2 ? (
+                      <img
+                        src={game2.coverUrl}
+                        alt={game2.title}
+                        className="w-full h-full object-cover"
+                        crossOrigin="anonymous"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-neutral-600 text-xs">
+                        Aucun jeu
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="w-full space-y-1">
+                    <h3 className="text-sm font-bold text-white line-clamp-2 h-10 flex items-center justify-center">
+                      {game2?.title || '—'}
+                    </h3>
+                    {game2 && (
+                      <div className="flex items-center justify-center gap-2 pt-1">
+                        <span className="px-2 py-0.5 rounded bg-neutral-300 text-neutral-950 text-xs font-black">
+                          ★ {game2.rating}/100
+                        </span>
+                        {getDeltaBadge(game2)}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Marche 1 : 🥇 GOTY ULTIME (Centre - Élevé, Bordure Dorée) */}
+              <div className="flex flex-col items-center -translate-y-4">
+                <div className="w-full p-5 rounded-2xl bg-linear-to-b from-amber-500/20 via-neutral-900/95 to-neutral-900/95 border-2 border-amber-500 shadow-2xl shadow-amber-500/20 flex flex-col items-center text-center space-y-3">
+                  <div className="px-3 py-1 rounded-full bg-amber-500 text-neutral-950 text-xs font-black uppercase flex items-center gap-1.5 shadow-md shadow-amber-500/40">
+                    <Crown className="w-4 h-4 fill-neutral-950" /> GOTY {year}
+                  </div>
+
+                  <div className="relative aspect-[3/4] w-44 rounded-xl overflow-hidden shadow-2xl border-2 border-amber-500/60 bg-neutral-800">
+                    {game1 ? (
+                      <img
+                        src={game1.coverUrl}
+                        alt={game1.title}
+                        className="w-full h-full object-cover"
+                        crossOrigin="anonymous"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-amber-500/60 text-xs">
+                        Aucun jeu
+                      </div>
+                    )}
+                    <div className="absolute inset-x-0 bottom-0 p-2 bg-linear-to-t from-black/80 to-transparent">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-amber-400">
+                        👑 Mon Chef-d'Œuvre
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="w-full space-y-1">
+                    <h3 className="text-base font-black text-white line-clamp-2 h-12 flex items-center justify-center">
+                      {game1?.title || '—'}
+                    </h3>
+                    {game1 && (
+                      <div className="flex items-center justify-center gap-2 pt-1">
+                        <span className="px-2.5 py-0.5 rounded bg-amber-500 text-neutral-950 text-xs font-black shadow-xs">
+                          ★ {game1.rating}/100
+                        </span>
+                        {getDeltaBadge(game1)}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Marche 3 : 🥉 Bronze (Droite) */}
+              <div className="flex flex-col items-center">
+                <div className="w-full p-4 rounded-2xl bg-neutral-900/90 border border-amber-900/50 shadow-xl flex flex-col items-center text-center space-y-3">
+                  <div className="px-2.5 py-0.5 rounded-full bg-amber-700 text-neutral-100 text-xs font-black uppercase flex items-center gap-1 shadow-sm">
+                    <Medal className="w-3.5 h-3.5" /> 3ème Place
+                  </div>
+
+                  <div className="relative aspect-[3/4] w-36 rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-neutral-800">
+                    {game3 ? (
+                      <img
+                        src={game3.coverUrl}
+                        alt={game3.title}
+                        className="w-full h-full object-cover"
+                        crossOrigin="anonymous"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-neutral-600 text-xs">
+                        Aucun jeu
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="w-full space-y-1">
+                    <h3 className="text-sm font-bold text-white line-clamp-2 h-10 flex items-center justify-center">
+                      {game3?.title || '—'}
+                    </h3>
+                    {game3 && (
+                      <div className="flex items-center justify-center gap-2 pt-1">
+                        <span className="px-2 py-0.5 rounded bg-amber-700 text-neutral-100 text-xs font-black">
+                          ★ {game3.rating}/100
+                        </span>
+                        {getDeltaBadge(game3)}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Footer filigrane de la carte */}
+            <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-neutral-400">
+              <div className="flex items-center gap-2">
+                <Trophy className="w-4 h-4 text-amber-500" />
+                <span>#TheGameAwards • Mon Podium Personnalisé {year}</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="text-amber-400 font-bold">Échelle Centésimale 0-100</span>
+                <span>•</span>
+                <span>Généré sur StageCleared.com</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

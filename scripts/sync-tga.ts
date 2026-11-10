@@ -256,7 +256,9 @@ function cleanExtractedTitle(rawTitle: string, preserveRole = false): string {
     .replace(/<[^>]+>/g, ''); // Supprime les balises HTML restantes
 
   if (!preserveRole) {
-    s = s.replace(/\s*–\s*.*$/, '').replace(/\s*-\s*.*$/, ''); // Supprime le studio/éditeur après un tiret
+    // Supprime uniquement le studio/éditeur après un tiret entouré d'espaces (ex: "Jeu – Studio")
+    // Préserve scrupuleusement les mots composés à trait d'union (ex: "Spider-Man", "Half-Life", "Pac-Man")
+    s = s.replace(/\s+[-–—]\s+.*$/, '');
   }
 
   return s
@@ -615,9 +617,16 @@ async function extractFromWikipedia(
               (r) => slugify(r.categoryName) === slugify(catName)
             );
             if (existingCat) {
-              for (const nom of nomineesList) {
-                if (!existingCat.nominees.some((n) => diceCoefficient(n.rawTitle, nom.rawTitle) > 0.85)) {
-                  existingCat.nominees.push(nom);
+              // Une catégorie officielle TGA compte au maximum 5 à 6 nommés.
+              // Évite de fusionner des tables récapitulatives ou historiques annexes de Wikipédia.
+              if (existingCat.nominees.length < 6) {
+                for (const nom of nomineesList) {
+                  if (
+                    existingCat.nominees.length < 6 &&
+                    !existingCat.nominees.some((n) => diceCoefficient(n.rawTitle, nom.rawTitle) > 0.8)
+                  ) {
+                    existingCat.nominees.push(nom);
+                  }
                 }
               }
             } else {
