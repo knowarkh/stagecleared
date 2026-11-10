@@ -83,3 +83,30 @@ export async function getUpcomingIgdbGames(
     return { games: [], error: msg };
   }
 }
+
+/**
+ * Récupère le radar des prétendants GOTY de l'année (aggregated_rating >= 82, aggregated_rating_count >= 5)
+ */
+export async function getGotyPretenders(
+  options: { year?: number; limit?: number } = {}
+): Promise<SearchResult> {
+  const { year = new Date().getFullYear(), limit = 30 } = options;
+  try {
+    const res = await fetch(`/api/games?type=pretenders&year=${year}&limit=${limit}`);
+    if (!res.ok) {
+      const errorData = (await res.json().catch(() => ({}))) as { error?: string };
+      return {
+        games: [],
+        error: errorData.error || `Erreur (${res.status})`,
+      };
+    }
+
+    const rawGames = (await res.json()) as IgdbRawGame[];
+    return {
+      games: rawGames.map(normalizeIgdbGame),
+    };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Erreur de connexion au radar GOTY';
+    return { games: [], error: msg };
+  }
+}

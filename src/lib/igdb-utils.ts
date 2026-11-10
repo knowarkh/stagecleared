@@ -56,8 +56,12 @@ export function normalizeIgdbGame(raw: IgdbRawGame): NormalizedGame {
     releaseYear,
     releaseDateUnix: raw.first_release_date ? raw.first_release_date * 1000 : undefined,
     releaseDateText,
-    criticRating: raw.total_rating ? Math.round(raw.total_rating) : undefined,
-    criticRatingCount: raw.total_rating_count,
+    criticRating: raw.aggregated_rating
+      ? Math.round(raw.aggregated_rating)
+      : raw.total_rating
+      ? Math.round(raw.total_rating)
+      : undefined,
+    criticRatingCount: raw.aggregated_rating_count ?? raw.total_rating_count,
     genres: Array.isArray(raw.genres) ? raw.genres.map((g) => g.name) : [],
     platforms: Array.isArray(raw.platforms) ? raw.platforms.map((p) => p.name) : [],
     hypes: raw.hypes,

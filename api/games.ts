@@ -77,7 +77,8 @@ export default async function handler(
   const query = parsedUrl.searchParams.get('q') || req.query?.q;
   const gameId = parsedUrl.searchParams.get('id') || req.query?.id;
   const type = parsedUrl.searchParams.get('type') || req.query?.type;
-  const limitParam = parsedUrl.searchParams.get('limit') || req.query?.limit || (type === 'upcoming' ? '50' : '25');
+  const defaultLimit = type === 'upcoming' ? '50' : type === 'pretenders' ? '30' : '25';
+  const limitParam = parsedUrl.searchParams.get('limit') || req.query?.limit || defaultLimit;
   const limit = Math.min(Math.max(parseInt(limitParam, 10) || 25, 1), 100);
 
   const clientId = process.env.TWITCH_CLIENT_ID;
@@ -107,7 +108,7 @@ export default async function handler(
   try {
     let apicalypseBody = '';
     const baseFields =
-      'id, name, cover.image_id, cover.url, first_release_date, total_rating, total_rating_count, hypes, genres.name, platforms.name, franchises.name, summary';
+      'id, name, cover.image_id, cover.url, first_release_date, total_rating, total_rating_count, aggregated_rating, aggregated_rating_count, hypes, genres.name, platforms.name, franchises.name, summary';
 
     if (gameId) {
       // 1. Recherche par identifiant unique IGDB
@@ -131,14 +132,28 @@ export default async function handler(
 
       // On interroge IGDB sur les jeux les plus attendus sur l'horizon temporel
       apicalypseBody = `fields ${baseFields}; where first_release_date >= ${nowSec} & first_release_date <= ${targetSec} & version_parent = null & cover != null & hypes != null; sort hypes desc; limit ${limit};`;
+    } else if (type === 'pretenders') {
+      // 3. Prétendants GOTY de l'année : jeux sortis depuis le 1er janvier avec aggregated_rating >= 82 et au moins 5 critiques
+      const targetYear = parseInt(parsedUrl.searchParams.get('year') || req.query?.year || `${new Date().getFullYear()}`, 10);
+      const currentYear = new Date().getFullYear();
+      const validYear = isNaN(targetYear) ? currentYear : targetYear;
+
+      const startSec = Math.floor(new Date(`${validYear}-01-01T00:00:00Z`).getTime() / 1000);
+      const endSec =
+        validYear === currentYear
+          ? Math.floor(Date.now() / 1000)
+          : Math.floor(new Date(`${validYear}-12-31T23:59:59Z`).getTime() / 1000);
+
+      // Category (0, 8, 9) = Jeux originaux (0), Remakes (8), Remasters majeurs (9)
+      apicalypseBody = `fields ${baseFields}; where first_release_date >= ${startSec} & first_release_date <= ${endSec} & aggregated_rating >= 82 & aggregated_rating_count >= 5 & category = (0, 8, 9) & cover != null; sort aggregated_rating desc; limit ${limit};`;
     } else if (query && query.trim().length > 0) {
-      // 3. Recherche textuelle avec échappement de chaîne
+      // 4. Recherche textuelle avec échappement de chaîne
       const escapedQuery = query.replace(/"/g, '\\"').trim();
       apicalypseBody = `fields ${baseFields}; search "${escapedQuery}"; limit ${limit};`;
     } else {
       res.statusCode = 400;
       res.setHeader('Content-Type', 'application/json');
-      res.end(JSON.stringify({ error: 'Paramètre manquant : q, id ou type=upcoming est requis.' }));
+      res.end(JSON.stringify({ error: 'Paramètre manquant : q, id, type=upcoming ou type=pretenders est requis.' }));
       return;
     }
 

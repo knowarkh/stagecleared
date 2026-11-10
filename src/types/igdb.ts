@@ -8,8 +8,10 @@ export interface IgdbRawGame {
   name: string;
   summary?: string;
   first_release_date?: number; // Timestamp Unix en secondes
-  total_rating?: number;       // Note moyenne presse/joueurs (0 à 100)
+  total_rating?: number;       // Note moyenne globale presse/joueurs (0 à 100)
   total_rating_count?: number; // Nombre de tests agrégés
+  aggregated_rating?: number;       // Note moyenne presse spécialisée (0 à 100)
+  aggregated_rating_count?: number; // Nombre de critiques de presse
   hypes?: number;              // Score de popularité / attente
   cover?: {
     id: number;
