@@ -14,7 +14,8 @@ Deux axes d'amélioration critiques ont été traités :
    - **Gabarit Post 1:1 (540x540) :** Limitation stricte au **Top 3** pour préserver la lisibilité et éviter tout tassement dans le format carré.
    - **Sélecteur d'années dynamique :** Extraction en temps réel des années réelles de complétion depuis la base IndexedDB locale (`useUserGames()`), éliminant tout tableau statique codé en dur.
    - **Protection Anti-Rognage :** Affichage compact côte-à-côte des divergences critiques (*Totem & Désillusion*) pour garantir que le bas de la carte et le filigrane StageCleared ne soient jamais coupés.
-   - **Gamer Persona & Guide Front :** Attribution d'un titre honorifique dynamique basé sur les statistiques et affichage de la grille de règles directement dans l'interface, avec mise en avant du profil débloqué de l'année.
+   - **Épuration & Sobriété :** Retrait des titres honorifiques pour une présentation centrée strictement sur les jeux et les statistiques tangibles.
+   - **Halo Cinématique :** Projection diffuse floutée de l'artwork du jeu champion en arrière-plan.
 
 ---
 
@@ -87,15 +88,10 @@ Mise en place d'une grille réactive à 2 colonnes (`grid grid-cols-2 gap-2`) d�
 
 ## 🎨 Propositions à Valeur Ajoutée Implémentées
 
-1. **Gamer Persona (Profil Ludique Annuel) :**
-   Calcul heuristique basé sur la rigueur critique et l'investissement horaire :
-   - Moyenne $\ge 85$ $\to$ 💎 *Esthète Exigeant*
-   - Complétions $\ge 8$ $\to$ 🏆 *Finisher d'Élite*
-   - Heures $\ge 80$ $\to$ 🧭 *Grand Aventurier*
-   - Totem $\Delta \ge 10$ $\to$ ❤️ *Dénicheur de Pépites*
-   - Équilibré $\to$ ✨ *Joueur Passionné*
-2. **Halo Cinématique d'Arrière-Plan (Cover Blur Backdrop) :**
+1. **Halo Cinématique d'Arrière-Plan (Cover Blur Backdrop) :**
    L'artwork officiel du jeu classé #1 est projeté en arrière-plan flouté (`blur-3xl opacity-20 scale-125`) pour imprégner la carte de ses teintes chromatiques.
+2. **Sobriété et Focus Jeu :**
+   L'en-tête de la carte exportée et l'interface se concentrent exclusivement sur les métriques authentiques (heures, note moyenne, plateforme reine, sélection des jeux et divergences critiques).
 
 ---
 
