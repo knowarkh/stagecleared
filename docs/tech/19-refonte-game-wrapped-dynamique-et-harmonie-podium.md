@@ -15,6 +15,7 @@ Deux axes d'amélioration critiques ont été traités :
    - **Sélecteur d'années dynamique :** Extraction en temps réel des années réelles de complétion depuis la base IndexedDB locale (`useUserGames()`), éliminant tout tableau statique codé en dur.
    - **Protection Anti-Rognage :** Affichage compact côte-à-côte des divergences critiques (*Totem & Désillusion*) pour garantir que le bas de la carte et le filigrane StageCleared ne soient jamais coupés.
    - **Épuration & Sobriété :** Retrait des titres honorifiques pour une présentation centrée strictement sur les jeux et les statistiques tangibles.
+   - **Épuration des Paramètres :** Suppression de l'option obsolète « Nombre de jeux dans le Top » dans la section Bilan Annuel des Paramètres de l'application.
    - **Halo Cinématique :** Projection diffuse floutée de l'artwork du jeu champion en arrière-plan.
 
 ---

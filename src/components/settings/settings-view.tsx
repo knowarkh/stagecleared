@@ -638,36 +638,6 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
 
                 <div className="flex items-center justify-between pt-1">
                   <div>
-                    <div className="text-xs text-foreground font-medium">
-                      Nombre de jeux dans le Top
-                    </div>
-                    <div className="text-[11px] text-muted-foreground">
-                      Sélectionnez le format du palmarès (Podium Top 3, Standard Top 5 ou Panthéon Top 10)
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
-                    {([3, 5, 10] as const).map((count) => (
-                      <button
-                        key={count}
-                        type="button"
-                        onClick={() => {
-                          haptics.selection();
-                          updateSettings({ wrappedTopCount: count });
-                        }}
-                        className={`text-[11px] px-2.5 py-1 rounded-lg font-medium transition-colors ${
-                          (settings.wrappedTopCount || 5) === count
-                            ? 'bg-card text-foreground font-semibold shadow-xs'
-                            : 'text-muted-foreground hover:text-foreground'
-                        }`}
-                      >
-                        Top {count}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between pt-1">
-                  <div>
                     <div className="text-xs text-foreground font-medium">Afficher le temps de jeu</div>
                     <div className="text-[11px] text-muted-foreground">Inclure le total d'heures estimées dans le bilan</div>
                   </div>
