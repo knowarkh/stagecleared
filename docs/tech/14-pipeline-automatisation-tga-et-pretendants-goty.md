@@ -115,12 +115,23 @@ function cleanExtractedTitle(rawTitle: string): string {
 }
 ```
 
-### Étape 2 : Coefficient de similarité de Sørensen-Dice
-Pour départager les résultats retournés par la recherche textuelle IGDB, nous calculons le coefficient de Dice basé sur les bigrammes de caractères :
+### Étape 2 : Coefficient de Sørensen-Dice, Pondération Temporelle & Désambiguïsation
+Pour départager les résultats retournés par la recherche textuelle IGDB (souvent polluée par des remakes, des DLCs ou des déclinaisons), nous combinons le coefficient de Dice avec une triple pondération :
 
-$$s = \frac{2 |X \cap Y|}{|X| + |Y|}$$
+$$s = \frac{2 |X \cap Y|}{|X| + |Y|} + \text{Bonus}_{\text{Titre}} + \text{Bonus}_{\text{Année}}$$
 
-Où $X$ et $Y$ représentent l'ensemble des paires de lettres consécutives (bigrammes) de chaque chaîne. Ce coefficient est nettement plus performant que la distance de Levenshtein pour les titres de jeux avec inversions ou ponctuations légères.
+1. **Similarité textuelle (Dice) :** Analyse des bigrammes de caractères pour tolérer les variations mineures de ponctuation.
+2. **Priorité au titre exact ($+0.8$) :** Si le nom retourné par IGDB correspond exactement au titre recherché (ex: `Super Smash Bros. Ultimate`), un bonus décisif évite de sélectionner un pack de DLC sorti plus tard (ex: `Challenger Pack 2`).
+3. **Pondération par l'année cible :**
+   - Année exacte ($N$) : $+0.6$
+   - Année adjacente ($N \pm 1$) : $+0.35$
+   - Éloignement critique ($|N - \text{GameYear}| > 4$) : $-0.6$ (élimine le piège des remakes, ex: sélectionner le Resident Evil 2 de 2019 et non le jeu original PS1 de 1998).
+
+### Étape 3 : Gestion Spécifique de la "Meilleure Performance d'Acteur"
+Dans la catégorie *Best Performance*, la structure HTML de Wikipédia imbrique le lauréat et les nommés sous la forme `Acteur as Rôle – Titre du Jeu` (ex: `Jennifer English as Maelle – Clair Obscur: Expedition 33`).
+- **Extraction complète :** Un parser dédié extrait l'acteur, le rôle et le jeu sans tronquer après le tiret cadratin (`–`).
+- **Recherche de la jaquette par le nom du jeu :** Pour interroger IGDB, le script extrait automatiquement la sous-chaîne après `–`, récupère la jaquette HD du jeu en question, et l'associe à l'acteur.
+- **Rendu double-ligne :** L'UI affiche l'acteur et son rôle en titre principal gras, et le nom du jeu en sous-titre ambré, avec raccourci vers la fiche détaillée et ajout en ludothèque.
 
 ### Étape 3 : Respect des quotas d'API
 L'API IGDB impose une limite stricte de **4 requêtes par seconde** en authentification Twitch OAuth. Le script insère systématiquement une temporisation de 260 ms entre chaque requête de réconciliation pour garantir une ingestion 100% stable sans HTTP 429 (*Too Many Requests*).
