@@ -2,11 +2,12 @@
  * StageCleared 🎮 - Pipeline d'Ingestion Automatisé The Game Awards (TGA)
  *
  * Ce script extrait les catégories et jeux nommés depuis l'API publique MediaWiki (Wikipédia)
- * ou thegameawards.com, puis réconcilie chaque jeu avec l'API IGDB pour récupérer
- * son identifiant unique, sa jaquette HD Retina (t_cover_big) et son année de sortie.
+ * pour n'importe quelle édition (2024, 2025, 2026...), réconcilie chaque jeu avec l'API IGDB
+ * pour récupérer son identifiant unique, sa vraie jaquette HD Retina (t_cover_big)
+ * et son année de sortie officielle.
  *
  * Usage :
- *   node scripts/sync-tga.ts [--year=2026] [--dry-run]
+ *   node scripts/sync-tga.ts [--year=2025] [--dry-run] [--force-igdb]
  */
 
 import fs from 'fs';
@@ -27,7 +28,7 @@ interface CategoryItem {
   nominees: NomineeItem[];
 }
 
-interface TgaNomineesFile {
+export interface TgaNomineesFile {
   year: number;
   updatedAt?: string;
   categories: CategoryItem[];
@@ -53,13 +54,21 @@ const CATEGORY_DESCRIPTIONS: Record<string, string> = {
     "Honore le jeu ou la technologie faisant progresser l'accessibilité logicielle et matérielle pour tous.",
   'games-for-impact':
     'Récompense un jeu stimulant la réflexion doté d’un message social ou écologique marquant.',
+  'best-ongoing-game':
+    'Récompense le développement continu remarquable et le renouvellement de contenu au fil des saisons.',
+  'best-community-support':
+    "Salue la transparence, l'écoute et l'animation exemplaire de la communauté par les développeurs.",
   'best-independent-game':
     'Distingue la réalisation créative et technique exceptionnelle d’un studio indépendant.',
   'best-debut-indie-game':
     'Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.',
+  'best-mobile-game':
+    'Célèbre le meilleur jeu conçu prioritairement pour smartphones et tablettes.',
+  'best-vr-ar-game':
+    'Récompense la meilleure expérience en réalité virtuelle ou réalité augmentée.',
   'best-action-game':
     "Célèbre le meilleur jeu d'action centré principalement sur le combat et l'intensité du gameplay.",
-  'best-action-adventure':
+  'best-action-adventure-game':
     "Récompense la combinaison parfaite entre mécaniques d'action, énigmes et exploration d'un monde.",
   'best-role-playing-game':
     "Distingue l'excellence dans la progression du personnage, les quêtes et la richesse de l'univers de jeu de rôle.",
@@ -67,16 +76,18 @@ const CATEGORY_DESCRIPTIONS: Record<string, string> = {
     "Salue le meilleur jeu de combat en un-contre-un compétitif et technique.",
   'best-family-game':
     'Distingue le meilleur jeu accessible, convivial et rassembleur pour tous les âges et en famille.',
-  'best-sim-strategy':
-    'Célèbre le meilleur jeu de réflexion, de gestion économique ou de stratégie tactique en temps réel ou au tour par tour.',
-  'best-sports-racing':
+  'best-sim-strategy-game':
+    'Célèbre le meilleur jeu de réflexion, de gestion économique ou de stratégie tactique.',
+  'best-sports-racing-game':
     'Distingue le meilleur jeu de simulation sportive traditionnelle ou de course automobile.',
-  'best-multiplayer':
+  'best-multiplayer-game':
     'Salue l’excellence du gameplay multijoueur coopératif ou compétitif en ligne.',
   'most-anticipated-game':
     'Récompense le jeu en cours de développement suscitant la plus forte attente auprès du public.',
   'best-adaptation':
     "Honore la meilleure adaptation d'une franchise de jeu vidéo en film, série ou média dérivé.",
+  'players-voice':
+    'Récompense 100% élue par les votes directs des joueurs à travers le monde.',
 };
 
 /**
@@ -143,10 +154,29 @@ function slugify(name: string): string {
 }
 
 /**
+ * Nettoie un nom de catégorie Wikipédia (supprime les styles, annotations [d], etc.)
+ */
+function cleanCategoryHeader(raw: string): string {
+  return raw
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/@media[\s\S]*?\}\}/gi, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\[[a-z0-9]+\]/gi, '') // Supprime les notes [d], [f], [h]
+    .replace(/&amp;/g, '&')
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/^[^a-zA-Z0-9]+/, '')
+    .replace(/[\r\n\t]+/g, ' ')
+    .trim();
+}
+
+/**
  * Nettoie un titre extrait du HTML pour la recherche IGDB
  */
 function cleanExtractedTitle(rawTitle: string): string {
   return rawTitle
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
     .replace(/<[^>]+>/g, '') // Supprime les balises HTML restantes
     .replace(/\s*–\s*.*$/, '') // Supprime le studio/éditeur après un tiret cadratin
     .replace(/\s*-\s*.*$/, '') // Supprime le studio/éditeur après un tiret classique
@@ -202,8 +232,9 @@ async function searchIgdbGame(
 ): Promise<{ igdbId: number; title: string; coverUrl: string; releaseYear: number } | null> {
   const clientId = process.env.TWITCH_CLIENT_ID!;
   const cleanedTitle = cleanExtractedTitle(title);
-  const escapedQuery = cleanedTitle.replace(/"/g, '\\"');
+  if (!cleanedTitle || cleanedTitle.length < 2) return null;
 
+  const escapedQuery = cleanedTitle.replace(/"/g, '\\"');
   const query = `fields id, name, cover.image_id, cover.url, first_release_date; search "${escapedQuery}"; limit 5;`;
 
   try {
@@ -268,7 +299,9 @@ async function searchIgdbGame(
 /**
  * Extraction des catégories et nommés depuis le HTML de Wikipédia (MediaWiki REST API)
  */
-async function extractFromWikipedia(year: number): Promise<Array<{ categoryName: string; nominees: Array<{ rawTitle: string; winner: boolean }> }>> {
+async function extractFromWikipedia(
+  year: number
+): Promise<Array<{ categoryName: string; nominees: Array<{ rawTitle: string; winner: boolean }> }>> {
   const url = `https://en.wikipedia.org/api/rest_v1/page/html/The_Game_Awards_${year}`;
   console.log(`📡 Interrogation Wikipedia REST API : ${url}`);
 
@@ -286,7 +319,9 @@ async function extractFromWikipedia(year: number): Promise<Array<{ categoryName:
 
   // Détection des redirections Wikipédia (ex: The_Game_Awards_2026 -> The_Game_Awards)
   if (html.includes('<title>Redirect</title>') || (html.length < 500 && html.includes('redirect=no'))) {
-    throw new Error(`La page Wikipédia pour ${year} est une redirection. Les nominations officielles ne sont pas encore publiées.`);
+    throw new Error(
+      `La page Wikipédia pour ${year} est une redirection. Les nominations officielles ne sont pas encore publiées.`
+    );
   }
 
   const results: Array<{ categoryName: string; nominees: Array<{ rawTitle: string; winner: boolean }> }> = [];
@@ -295,21 +330,15 @@ async function extractFromWikipedia(year: number): Promise<Array<{ categoryName:
   const tableMatches = html.match(/<table class="wikitable"[^>]*>([\s\S]*?)<\/table>/gi) || [];
 
   for (const tableHtml of tableMatches) {
-    // Les lignes <tr> contiennent alternativement les en-têtes <th> (titres des catégories)
-    // et les cellules <td> (listes des nommés)
     const rows = tableHtml.match(/<tr[^>]*>([\s\S]*?)<\/tr>/gi) || [];
-
     let currentHeaders: string[] = [];
 
     for (const row of rows) {
       const thMatches = row.match(/<th[^>]*>([\s\S]*?)<\/th>/gi);
       if (thMatches && thMatches.length > 0) {
-        currentHeaders = thMatches.map((th) => {
-          return th
-            .replace(/<[^>]+>/g, '') // Supprime les balises HTML
-            .replace(/&amp;/g, '&')
-            .trim();
-        });
+        currentHeaders = thMatches
+          .map(cleanCategoryHeader)
+          .filter((h) => h.length >= 3 && !h.toLowerCase().includes('date') && !h.toLowerCase().includes('venue'));
         continue;
       }
 
@@ -319,13 +348,14 @@ async function extractFromWikipedia(year: number): Promise<Array<{ categoryName:
           const catName = currentHeaders[i];
           const tdContent = tdMatches[i];
 
-          // Ignore les cellules vides ou non-pertinentes
           if (!catName || catName.length < 3) continue;
 
           const nomineesList: Array<{ rawTitle: string; winner: boolean }> = [];
 
           // Détection du vainqueur : balise <b> et/ou symbole ‡
-          const winnerMatch = tdContent.match(/<li[^>]*><b[^>]*>(?:<i[^>]*>)?([\s\S]*?)(?:<\/i>)?<\/b>[\s\S]*?‡/i);
+          const winnerMatch = tdContent.match(
+            /<li[^>]*><b[^>]*>(?:<i[^>]*>)?([\s\S]*?)(?:<\/i>)?<\/b>[\s\S]*?‡/i
+          );
           if (winnerMatch) {
             nomineesList.push({
               rawTitle: cleanExtractedTitle(winnerMatch[1]),
@@ -336,7 +366,6 @@ async function extractFromWikipedia(year: number): Promise<Array<{ categoryName:
           // Détection des autres nommés dans les balises <li><i>...</i>
           const liMatches = tdContent.match(/<li[^>]*>(?:<i[^>]*>)?([\s\S]*?)(?:<\/i>)?<\/li>/gi) || [];
           for (const li of liMatches) {
-            // Extrait le texte dans <i> si présent, ou tout le <li>
             const innerMatch = li.match(/<i[^>]*>([\s\S]*?)<\/i>/i);
             const rawTitle = cleanExtractedTitle(innerMatch ? innerMatch[1] : li);
             if (
@@ -372,6 +401,7 @@ async function main() {
   const args = process.argv.slice(2);
   const yearArg = args.find((a) => a.startsWith('--year='));
   const isDryRun = args.includes('--dry-run');
+  const forceIgdb = args.includes('--force-igdb');
   const targetYear = yearArg ? parseInt(yearArg.split('=')[1], 10) : 2026;
 
   console.log(`\n======================================================`);
@@ -379,16 +409,31 @@ async function main() {
   console.log(`📅 Édition ciblée : ${targetYear} ${isDryRun ? '(Mode Dry-Run)' : ''}`);
   console.log(`======================================================\n`);
 
-  // Chargement des variables d'environnement locales
   const projectRoot = process.cwd();
   loadEnvFile(path.join(projectRoot, '.env.local'));
   loadEnvFile(path.join(projectRoot, '.env'));
 
-  const outputPath = path.join(projectRoot, 'src', 'data', 'tga-nominees.json');
+  const editionDir = path.join(projectRoot, 'src', 'data', 'tga');
+  if (!fs.existsSync(editionDir)) {
+    fs.mkdirSync(editionDir, { recursive: true });
+  }
+
+  const editionFilePath = path.join(editionDir, `${targetYear}.json`);
+  const legacyOutputPath = path.join(projectRoot, 'src', 'data', 'tga-nominees.json');
+
   let existingData: TgaNomineesFile | null = null;
-  if (fs.existsSync(outputPath)) {
+  if (fs.existsSync(editionFilePath)) {
     try {
-      existingData = JSON.parse(fs.readFileSync(outputPath, 'utf-8'));
+      existingData = JSON.parse(fs.readFileSync(editionFilePath, 'utf-8'));
+    } catch {
+      // Ignorer
+    }
+  } else if (fs.existsSync(legacyOutputPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(legacyOutputPath, 'utf-8'));
+      if (parsed.year === targetYear) {
+        existingData = parsed;
+      }
     } catch {
       // Ignorer
     }
@@ -399,26 +444,40 @@ async function main() {
   try {
     extractedCategories = await extractFromWikipedia(targetYear);
     if (extractedCategories.length === 0) {
-      throw new Error(`Aucune table de catégories trouvée sur Wikipédia pour ${targetYear} (les nominations ne sont pas encore publiées).`);
+      throw new Error(
+        `Aucune table de catégories trouvée sur Wikipédia pour ${targetYear} (les nominations ne sont pas encore publiées).`
+      );
     }
     console.log(`✅ ${extractedCategories.length} catégories extraites avec succès depuis Wikipédia.\n`);
   } catch (err) {
-    console.warn(`ℹ️ Extraction Wikipédia impossible (${(err as Error).message}).`);
-    if (existingData && existingData.categories.length > 0) {
-      console.log(`🔄 Utilisation en repli des ${existingData.categories.length} catégories du fichier local 'src/data/tga-nominees.json'.\n`);
+    console.warn(`ℹ️ Extraction Wikipédia : ${(err as Error).message}`);
+    if (existingData && existingData.categories && existingData.categories.length > 0) {
+      console.log(`🔄 Utilisation des ${existingData.categories.length} catégories du fichier local existant.\n`);
       extractedCategories = existingData.categories.map((c) => ({
         categoryName: c.name,
         nominees: c.nominees.map((n) => ({ rawTitle: n.title, winner: n.winner || false })),
       }));
     } else {
-      console.error('❌ Aucune source de données disponible. Abandon.');
-      process.exit(1);
+      console.warn(`⚠️ Aucune catégorie disponible pour l'édition ${targetYear}.`);
+      if (targetYear === 2026) {
+        console.log(`ℹ️ L'édition 2026 n'ayant pas encore de nommés officiels, le fichier d'archives est initialisé en mode pré-cérémonie.`);
+        const emptyOutput: TgaNomineesFile = {
+          year: targetYear,
+          updatedAt: new Date().toISOString(),
+          categories: [],
+        };
+        if (!isDryRun) {
+          fs.writeFileSync(editionFilePath, JSON.stringify(emptyOutput, null, 2), 'utf-8');
+        }
+        return;
+      }
+      process.exit(0);
     }
   }
 
   const twitchToken = await getTwitchToken();
   if (!twitchToken) {
-    console.warn('⚠️ Aucun token Twitch valide. Mode réutilisation des jaquettes ou mock activé.');
+    console.warn('⚠️ Aucun token Twitch valide. Mode réutilisation des jaquettes locales.');
   }
 
   const finalizedCategories: CategoryItem[] = [];
@@ -432,31 +491,31 @@ async function main() {
       `Récompense le meilleur accomplissement de l'année dans la catégorie ${cat.categoryName}.`;
 
     const finalizedNominees: NomineeItem[] = [];
-
-    // Recherche de correspondances existantes pour limiter les requêtes IGDB
     const existingCat = existingData?.categories.find((c) => c.slug === slug);
 
     for (const nominee of cat.nominees) {
       totalNominees++;
 
-      // 1. Vérification dans le fichier existant
-      const existingNominee = existingCat?.nominees.find(
-        (n) => diceCoefficient(n.title, nominee.rawTitle) > 0.85
-      );
+      // 1. Réutilisation du cache local si non forcé et non-mock
+      if (!forceIgdb) {
+        const existingNominee = existingCat?.nominees.find(
+          (n) => diceCoefficient(n.title, nominee.rawTitle) > 0.85
+        );
 
-      if (existingNominee && existingNominee.coverUrl) {
-        finalizedNominees.push({
-          igdbId: existingNominee.igdbId,
-          title: existingNominee.title,
-          coverUrl: existingNominee.coverUrl,
-          releaseYear: existingNominee.releaseYear,
-          winner: nominee.winner ? true : undefined,
-        });
-        resolvedIgdb++;
-        continue;
+        if (existingNominee && existingNominee.coverUrl && !existingNominee.coverUrl.includes('nocover')) {
+          finalizedNominees.push({
+            igdbId: existingNominee.igdbId,
+            title: existingNominee.title,
+            coverUrl: existingNominee.coverUrl,
+            releaseYear: existingNominee.releaseYear,
+            winner: nominee.winner ? true : undefined,
+          });
+          resolvedIgdb++;
+          continue;
+        }
       }
 
-      // 2. Réconciliation IGDB via API si token disponible
+      // 2. Réconciliation IGDB en direct via API
       if (twitchToken) {
         console.log(`🔍 Réconciliation IGDB : "${nominee.rawTitle}"...`);
         const igdbMatch = await searchIgdbGame(nominee.rawTitle, twitchToken);
@@ -469,13 +528,12 @@ async function main() {
             winner: nominee.winner ? true : undefined,
           });
           resolvedIgdb++;
-          // Pause respectueuse du quota IGDB (4 req/sec max)
-          await new Promise((r) => setTimeout(r, 260));
+          await new Promise((r) => setTimeout(r, 260)); // Quota 4 req/sec
           continue;
         }
       }
 
-      // 3. Fallback sans ID IGDB officiel
+      // 3. Fallback sans ID officiel
       finalizedNominees.push({
         igdbId: Math.floor(100000 + Math.random() * 900000),
         title: nominee.rawTitle,
@@ -494,7 +552,7 @@ async function main() {
   }
 
   if (finalizedCategories.length === 0) {
-    console.warn(`\n⚠️ Aucune catégorie à enregistrer pour ${targetYear}. Le fichier existant 'src/data/tga-nominees.json' a été préservé intact.`);
+    console.warn(`\n⚠️ Aucune catégorie à enregistrer pour ${targetYear}. Fichier préservé.`);
     return;
   }
 
@@ -505,13 +563,19 @@ async function main() {
   };
 
   if (!isDryRun) {
-    fs.writeFileSync(outputPath, JSON.stringify(finalOutput, null, 2), 'utf-8');
-    console.log(`\n💾 Fichier mis à jour avec succès : src/data/tga-nominees.json`);
+    fs.writeFileSync(editionFilePath, JSON.stringify(finalOutput, null, 2), 'utf-8');
+    console.log(`\n💾 Édition enregistrée avec succès : ${path.relative(projectRoot, editionFilePath)}`);
+
+    // Synchronisation de la grille courante si 2026 ou cible
+    if (targetYear === 2026 || !fs.existsSync(legacyOutputPath)) {
+      fs.writeFileSync(legacyOutputPath, JSON.stringify(finalOutput, null, 2), 'utf-8');
+      console.log(`💾 Grille courante mise à jour : src/data/tga-nominees.json`);
+    }
   } else {
     console.log(`\n🔎 [Dry-Run] Le fichier n'a pas été modifié.`);
   }
 
-  console.log(`\n📊 RAPPORT D'INGESTION TGA :`);
+  console.log(`\n📊 RAPPORT D'INGESTION TGA ${targetYear} :`);
   console.log(`   - Catégories traitées : ${finalizedCategories.length}`);
   console.log(`   - Nominations totales : ${totalNominees}`);
   console.log(`   - Réconciliation IGDB : ${resolvedIgdb}/${totalNominees} (${Math.round((resolvedIgdb / (totalNominees || 1)) * 100)}%)`);

@@ -1,0 +1,163 @@
+/**
+ * Dictionnaire de traduction et utilitaires pour The Game Awards (TGA)
+ * Assure un affichage français irréprochable des catégories et descriptions officielles
+ */
+
+export const TGA_CATEGORY_TRANSLATIONS_FR: Record<string, { name: string; description: string }> = {
+  'game-of-the-year': {
+    name: "Jeu de l'Année (GOTY)",
+    description: "Récompense le jeu offrant la meilleure expérience absolue dans tous les domaines créatifs et techniques.",
+  },
+  'best-game-direction': {
+    name: "Meilleure Réalisation",
+    description: "Récompense la vision créative exceptionnelle et l'innovation dans la conception et la réalisation du jeu.",
+  },
+  'best-narrative': {
+    name: "Meilleure Narration",
+    description: "Distingue une écriture scénaristique et un développement narratif exceptionnels dans un jeu vidéo.",
+  },
+  'best-art-direction': {
+    name: "Meilleure Direction Artistique",
+    description: "Salue les accomplissements artistiques en matière de design, d'animation et de direction visuelle.",
+  },
+  'best-score-and-music': {
+    name: "Meilleure Musique & Bande-Son",
+    description: "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
+  },
+  'best-audio-design': {
+    name: "Meilleur Design Audio",
+    description: "Récompense l'excellence de la conception sonore, des effets audio ambiants et du mixage immersif.",
+  },
+  'best-performance': {
+    name: "Meilleure Performance d'Acteur",
+    description: "Distingue l'interprétation marquante d'un comédien ou doubleur en motion capture et voix.",
+  },
+  'innovation-in-accessibility': {
+    name: "Innovation en Accessibilité",
+    description: "Honore le jeu ou la technologie faisant progresser l'accessibilité logicielle et matérielle pour tous.",
+  },
+  'games-for-impact': {
+    name: "Jeu à Impact Social",
+    description: "Récompense un jeu stimulant la réflexion doté d’un message social ou écologique marquant.",
+  },
+  'best-ongoing-game': {
+    name: "Meilleur Jeu Évolutif (Live Service)",
+    description: "Récompense le développement continu remarquable et le renouvellement de contenu au fil des saisons.",
+  },
+  'best-community-support': {
+    name: "Meilleur Soutien Communautaire",
+    description: "Salue la transparence, l'écoute et l'animation exemplaire de la communauté par les développeurs.",
+  },
+  'best-independent-game': {
+    name: "Meilleur Jeu Indépendant",
+    description: "Distingue la réalisation créative et technique exceptionnelle d’un studio en dehors du système d'édition traditionnel.",
+  },
+  'best-debut-indie-game': {
+    name: "Meilleur Premier Jeu Indépendant",
+    description: "Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.",
+  },
+  'best-mobile-game': {
+    name: "Meilleur Jeu Mobile",
+    description: "Célèbre le meilleur jeu conçu prioritairement pour smartphones et tablettes.",
+  },
+  'best-vr-ar-game': {
+    name: "Meilleur Jeu VR / AR",
+    description: "Récompense la meilleure expérience en réalité virtuelle ou réalité augmentée.",
+  },
+  'best-action-game': {
+    name: "Meilleur Jeu d'Action",
+    description: "Célèbre le meilleur jeu d'action centré principalement sur le combat et l'intensité du gameplay.",
+  },
+  'best-action-adventure-game': {
+    name: "Meilleur Jeu d'Action / Aventure",
+    description: "Récompense la combinaison parfaite entre mécaniques d'action, énigmes et exploration d'un monde.",
+  },
+  'best-role-playing-game': {
+    name: "Meilleur Jeu de Rôle (RPG)",
+    description: "Distingue l'excellence dans la progression du personnage, les quêtes et la richesse de l'univers de jeu de rôle.",
+  },
+  'best-fighting-game': {
+    name: "Meilleur Jeu de Combat",
+    description: "Salue le meilleur jeu de combat en un-contre-un compétitif et technique.",
+  },
+  'best-family-game': {
+    name: "Meilleur Jeu Familial",
+    description: "Distingue le meilleur jeu accessible, convivial et rassembleur pour tous les âges et en famille.",
+  },
+  'best-sim-strategy-game': {
+    name: "Meilleur Jeu de Simulation / Stratégie",
+    description: "Célèbre le meilleur jeu de réflexion, de gestion économique ou de stratégie tactique.",
+  },
+  'best-sports-racing-game': {
+    name: "Meilleur Jeu de Sport / Course",
+    description: "Distingue le meilleur jeu de simulation sportive traditionnelle ou de course automobile.",
+  },
+  'best-multiplayer-game': {
+    name: "Meilleur Jeu Multijoueur",
+    description: "Salue l’excellence du gameplay multijoueur coopératif ou compétitif en ligne.",
+  },
+  'best-adaptation': {
+    name: "Meilleure Adaptation",
+    description: "Honore la meilleure adaptation d'une franchise de jeu vidéo en film, série ou média dérivé.",
+  },
+  'most-anticipated-game': {
+    name: "Jeu le Plus Attendu",
+    description: "Récompense le jeu en cours de développement suscitant la plus forte attente auprès du public.",
+  },
+  'players-voice': {
+    name: "Prix du Public (Player's Voice)",
+    description: "Récompense 100% élue par les votes directs des joueurs à travers le monde.",
+  },
+  'content-creator-of-the-year': {
+    name: "Créateur de Contenu de l'Année",
+    description: "Salue un streamer ou créateur de contenu ayant eu un impact positif majeur sur la communauté.",
+  },
+  'best-esports-game': {
+    name: "Meilleur Jeu eSport",
+    description: "Distingue le jeu offrant la scène compétitive et l'expérience de tournoi la plus aboutie.",
+  },
+  'best-esports-athlete': {
+    name: "Meilleur Athlète eSport",
+    description: "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l'année.",
+  },
+  'best-esports-team': {
+    name: "Meilleure Équipe eSport",
+    description: "Salue l'organisation ou l'équipe ayant dominé les compétitions mondiales de la saison.",
+  },
+};
+
+/**
+ * Normalise un nom de catégorie brut Wikipédia ou anglais pour retrouver sa traduction française
+ */
+export function getLocalizedCategory(
+  slug: string,
+  englishName: string,
+  englishDescription?: string,
+  locale: 'fr' | 'en' = 'fr'
+): { name: string; description: string } {
+  if (locale === 'en') {
+    return {
+      name: englishName,
+      description: englishDescription || `Honors outstanding achievements in the ${englishName} category.`,
+    };
+  }
+
+  // Recherche directe par slug
+  const directMatch = TGA_CATEGORY_TRANSLATIONS_FR[slug];
+  if (directMatch) {
+    return directMatch;
+  }
+
+  // Recherche par slug approchant
+  const normalizedSlug = slug.replace(/-game$/, '');
+  const altMatch = TGA_CATEGORY_TRANSLATIONS_FR[normalizedSlug] || TGA_CATEGORY_TRANSLATIONS_FR[`${slug}-game`];
+  if (altMatch) {
+    return altMatch;
+  }
+
+  // Fallback si non trouvé
+  return {
+    name: englishName,
+    description: englishDescription || `Récompense l'excellence dans la catégorie ${englishName}.`,
+  };
+}

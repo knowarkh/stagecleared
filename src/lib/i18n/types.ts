@@ -175,6 +175,18 @@ export interface TranslationSchema {
     badgeYear: string;
     tabPretenders: string;
     tabOfficialGrid: string;
+    tabHistory: string;
+    editionSelector: string;
+    officialPendingTitle: string;
+    officialPendingDesc: string;
+    myGotyShortlistTitle: string;
+    myGotyShortlistDesc: string;
+    snubbedTitle: string;
+    snubbedDesc: string;
+    inMyTopGotyBadge: string;
+    addToGotyTop: string;
+    removeFromGotyTop: string;
+    archiveBadge: string;
     pretendersSubtitle: string;
     pretendersEmpty: string;
     myGotyPick: string;

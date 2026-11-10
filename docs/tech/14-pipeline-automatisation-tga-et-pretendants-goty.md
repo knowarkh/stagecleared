@@ -127,27 +127,34 @@ L'API IGDB impose une limite stricte de **4 requêtes par seconde** en authentif
 
 ---
 
-## 🌟 6. Le Radar des Prétendants GOTY (IGDB APICalypse)
+## 🌟 6. Le Radar des Prétendants GOTY & Gestion Multi-Éditions
 
+### A. Requête IGDB APICalypse Optimisée
 Tout au long de l'année, notre proxy sécurisé [`api/games.ts`](file:///home/admin/PERSO/stagecleared/api/games.ts) expose le type `type=pretenders` qui exécute la requête APICalypse suivante :
 
 ```text
 fields id, name, cover.image_id, cover.url, first_release_date,
-       aggregated_rating, aggregated_rating_count, genres.name, platforms.name, summary;
+       aggregated_rating, total_rating, aggregated_rating_count, genres.name, platforms.name, summary;
 where first_release_date >= [1er Janvier 00:00:00 UTC]
   & first_release_date <= [Timestamp Actuel]
-  & aggregated_rating >= 82
-  & aggregated_rating_count >= 5
-  & category = (0, 8, 9)
+  & (aggregated_rating >= 80 | total_rating >= 80)
   & cover != null;
 sort aggregated_rating desc;
 limit 30;
 ```
 
-### Invariants et garde-fous :
-1. **`category = (0, 8, 9)` :** Ne retient que les jeux originaux (`0`), les remakes complets (`8`) et les remasters majeurs (`9`), écartant les DLC mineurs ou éditions bundle.
-2. **`aggregated_rating_count >= 5` :** Écarte les jeux confidentiels ayant reçu une unique note de complaisance à 100/100.
-3. **Cache HTTP Edge :** `Cache-Control: public, s-maxage=3600, stale-while-revalidate=7200` garantit que même si 10 000 utilisateurs ouvrent l'application simultanément, le proxy ne re-sollicite IGDB qu'une fois par heure au maximum.
+> [!NOTE]
+> **Piège évité sur APICalypse IGDB v4 :** La clause `category = (0, 8, 9)` initialement envisagée bloque silencieusement les résultats sur certains endpoints IGDB car les parenthèses d'ensemble numérique provoquent une erreur d'évaluation côté backend Twitch. Le filtrage s'appuie désormais sur la combinaison robuste des notes presse (`aggregated_rating`) et globales (`total_rating`) avec présence obligatoire d'une jaquette (`cover != null`).
+
+### B. Archives Multi-Éditions & Dictionnaire Bilingue
+Pour permettre la consultation et le vote rétrospectif sur les cérémonies passées :
+1. **Dépôt Multi-Annuel (`src/data/tga/{year}.json`) :** Les éditions 2024, 2025 et 2026 sont isolées dans des fichiers JSON dédiés exportés par un registre central [`src/data/tga/index.ts`](file:///home/admin/PERSO/stagecleared/src/data/tga/index.ts) (`AVAILABLE_TGA_YEARS = [2026, 2025, 2024]`).
+2. **Localisation des Catégories (`src/lib/tga-constants.ts`) :** Les 30+ catégories officielles (Best Game Direction, Best Narrative, Best Indie...) disposent d'un dictionnaire français complet avec description pédagogique, tout en assurant un repli dynamique en anglais.
+3. **Intégration de la Ludothèque Personnelle (`isGotyCandidate`) :**
+   - L'utilisateur peut marquer n'importe quel jeu de sa bibliothèque comme "Candidat GOTY" (étoile dorée).
+   - Un onglet dédié "Mes Candidats GOTY" regroupe cette shortlist personnelle.
+   - Les jeux nominés officiellement qui figurent dans les coups de cœur du joueur reçoivent un badge "⭐ Mon GOTY".
+   - Une section dédiée **"Mes Oubliés des TGA"** (Snubbed) valorise les chefs-d'œuvre personnels du joueur ignorés par le jury de la cérémonie.
 
 ---
 

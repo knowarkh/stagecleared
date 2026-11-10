@@ -144,8 +144,8 @@ export default async function handler(
           ? Math.floor(Date.now() / 1000)
           : Math.floor(new Date(`${validYear}-12-31T23:59:59Z`).getTime() / 1000);
 
-      // Category (0, 8, 9) = Jeux originaux (0), Remakes (8), Remasters majeurs (9)
-      apicalypseBody = `fields ${baseFields}; where first_release_date >= ${startSec} & first_release_date <= ${endSec} & aggregated_rating >= 82 & aggregated_rating_count >= 5 & category = (0, 8, 9) & cover != null; sort aggregated_rating desc; limit ${limit};`;
+      // Jeux parus sur la période avec une excellente réception critique (note >= 80)
+      apicalypseBody = `fields ${baseFields}; where first_release_date >= ${startSec} & first_release_date <= ${endSec} & (aggregated_rating >= 80 | total_rating >= 80) & cover != null; sort aggregated_rating desc; limit ${limit};`;
     } else if (query && query.trim().length > 0) {
       // 4. Recherche textuelle avec échappement de chaîne
       const escapedQuery = query.replace(/"/g, '\\"').trim();
