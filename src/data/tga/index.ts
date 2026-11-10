@@ -33,9 +33,14 @@ export interface TgaEditionData {
   categories: CategoryItem[];
 }
 
-// Registre de toutes les éditions TGA disponibles (de la création en 2014 à nos jours)
-export const AVAILABLE_TGA_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014] as const;
-export type TgaYear = (typeof AVAILABLE_TGA_YEARS)[number];
+export {
+  FIRST_TGA_YEAR,
+  CURRENT_YEAR,
+  CURRENT_TGA_YEAR,
+  LAST_COMPLETED_TGA_YEAR,
+  isArchiveTgaYear,
+  isCurrentTgaYear,
+} from '@/lib/tga-constants';
 
 export const TGA_EDITIONS: Record<number, TgaEditionData> = {
   2026: tga2026 as TgaEditionData,
@@ -52,6 +57,13 @@ export const TGA_EDITIONS: Record<number, TgaEditionData> = {
   2015: tga2015 as TgaEditionData,
   2014: tga2014 as TgaEditionData,
 };
+
+// Registre de toutes les éditions TGA disponibles (triées de la plus récente à la plus ancienne)
+export const AVAILABLE_TGA_YEARS = Object.keys(TGA_EDITIONS)
+  .map(Number)
+  .sort((a, b) => b - a);
+
+export type TgaYear = number;
 
 export function getTgaEdition(year: number): TgaEditionData {
   return TGA_EDITIONS[year] || { year, categories: [] };

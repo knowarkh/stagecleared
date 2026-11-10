@@ -1,6 +1,6 @@
 {
   "year": 2022,
-  "updatedAt": "2026-11-10T13:45:27.530Z",
+  "updatedAt": "2026-11-10T15:14:13.351Z",
   "categories": [
     {
       "slug": "game-of-the-year",
@@ -428,7 +428,7 @@
           "igdbId": 256153,
           "title": "Tower of Fantasy",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6q9h.jpg",
-          "releaseYear": 2023
+          "releaseYear": 2022
         }
       ]
     },
@@ -650,7 +650,7 @@
           "igdbId": 318779,
           "title": "Triangle Strategy",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8wc9.jpg",
-          "releaseYear": 2024
+          "releaseYear": 2022
         },
         {
           "igdbId": 191411,
@@ -669,7 +669,7 @@
           "igdbId": 182278,
           "title": "MultiVersus",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7yle.jpg",
-          "releaseYear": 2024,
+          "releaseYear": 2022,
           "winner": true
         },
         {
@@ -790,7 +790,7 @@
           "igdbId": 185253,
           "title": "Dune: Spice Wars",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4a96.jpg",
-          "releaseYear": 2023
+          "releaseYear": 2022
         },
         {
           "igdbId": 143114,
@@ -834,13 +834,13 @@
           "igdbId": 182278,
           "title": "MultiVersus",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7yle.jpg",
-          "releaseYear": 2024
+          "releaseYear": 2022
         },
         {
           "igdbId": 261335,
           "title": "Overwatch 2: Hero Collection",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6y2d.jpg",
-          "releaseYear": 2023
+          "releaseYear": 2022
         },
         {
           "igdbId": 144465,
@@ -1018,7 +1018,7 @@
           "igdbId": 242408,
           "title": "Counter-Strike 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaczd.jpg",
-          "releaseYear": 2023
+          "releaseYear": 2022
         },
         {
           "igdbId": 2963,

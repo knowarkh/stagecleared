@@ -1,7 +1,29 @@
 /**
- * Dictionnaire de traduction et utilitaires pour The Game Awards (TGA)
+ * Dictionnaire de traduction, repères temporels et utilitaires pour The Game Awards (TGA)
  * Assure un affichage français irréprochable des catégories et descriptions officielles
  */
+
+/** Première édition historique The Game Awards (fondée en 2014 par Geoff Keighley) */
+export const FIRST_TGA_YEAR = 2014;
+
+/** Année civile courante (calculée dynamiquement selon l'horloge locale) */
+export const CURRENT_YEAR = new Date().getFullYear();
+
+/** Année de l'édition TGA en cours (ex: 2026) */
+export const CURRENT_TGA_YEAR = CURRENT_YEAR;
+
+/** Dernière édition terminée et archivée (ex: 2025) */
+export const LAST_COMPLETED_TGA_YEAR = CURRENT_TGA_YEAR - 1;
+
+/** Détermine si une année d'édition est une archive historique passée */
+export function isArchiveTgaYear(year: number): boolean {
+  return year < CURRENT_TGA_YEAR;
+}
+
+/** Détermine si une année d'édition est l'édition courante */
+export function isCurrentTgaYear(year: number): boolean {
+  return year === CURRENT_TGA_YEAR;
+}
 
 export const TGA_CATEGORY_TRANSLATIONS_FR: Record<string, { name: string; description: string }> = {
   'game-of-the-year': {

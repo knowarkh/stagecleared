@@ -1,6 +1,6 @@
 {
   "year": 2014,
-  "updatedAt": "2026-11-10T12:13:33.960Z",
+  "updatedAt": "2026-11-10T15:14:13.333Z",
   "categories": [
     {
       "slug": "game-of-the-year",
@@ -49,7 +49,7 @@
           "igdbId": 60431,
           "title": "Amiibo Tap: Nintendo's Greatest Bits",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3d8p.jpg",
-          "releaseYear": 2015,
+          "releaseYear": 2014,
           "winner": true
         },
         {
@@ -144,7 +144,7 @@
           "igdbId": 178316,
           "title": "Super Smash Bros. for Nintendo 3DS: Ryu",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co45qo.jpg",
-          "releaseYear": 2015
+          "releaseYear": 2014
         },
         {
           "igdbId": 9054,
@@ -448,7 +448,7 @@
           "igdbId": 178316,
           "title": "Super Smash Bros. for Nintendo 3DS: Ryu",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co45qo.jpg",
-          "releaseYear": 2015
+          "releaseYear": 2014
         },
         {
           "igdbId": 6656,
@@ -581,7 +581,7 @@
           "igdbId": 239064,
           "title": "Grand Theft Auto V",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9751.jpg",
-          "releaseYear": 2015,
+          "releaseYear": 2014,
           "winner": true
         },
         {
@@ -654,34 +654,34 @@
       "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Esports Player of the Year.",
       "nominees": [
         {
-          "igdbId": 242916,
+          "igdbId": 831500,
           "title": "Matt \"NaDeSHoT\" Haag",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2014,
           "winner": true
         },
         {
           "igdbId": 954735,
           "title": "Christopher \"GeT RiGhT\" Alesund",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2014
         },
         {
           "igdbId": 957474,
           "title": "Martin \"Rekkles\" Larsson",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2014
         },
         {
-          "igdbId": 739613,
+          "igdbId": 899631,
           "title": "James \"Firebat\" Kostesich",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2014
         },
         {
           "igdbId": 901103,
           "title": "Xu \"Fy\" Linsen",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2014
         }
       ]
@@ -692,35 +692,35 @@
       "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Esports Team of the Year.",
       "nominees": [
         {
-          "igdbId": 245195,
+          "igdbId": 875932,
           "title": "Ninjas in Pyjamas",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2014,
           "winner": true
         },
         {
-          "igdbId": 3081,
+          "igdbId": 826732,
           "title": "Evil Genius",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co231o.jpg",
-          "releaseYear": 2004
+          "coverUrl": "",
+          "releaseYear": 2014
         },
         {
-          "igdbId": 714063,
+          "igdbId": 885100,
           "title": "Samsung White",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2014
         },
         {
           "igdbId": 985375,
           "title": "Newbee",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2014
         },
         {
-          "igdbId": 24635,
+          "igdbId": 821131,
           "title": "Mike Edwards' Realm of Impossibility",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9k2k.jpg",
-          "releaseYear": 1984
+          "coverUrl": "",
+          "releaseYear": 2014
         }
       ]
     },
@@ -732,32 +732,32 @@
         {
           "igdbId": 951810,
           "title": "TotalBiscuit",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2014,
           "winner": true
         },
         {
           "igdbId": 800320,
           "title": "VanossGaming",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2014
         },
         {
-          "igdbId": 757971,
+          "igdbId": 867349,
           "title": "Jeff Gerstmann",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2014
         },
         {
-          "igdbId": 200637,
+          "igdbId": 862831,
           "title": "PewDiePie's Paradise Island",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4qjv.jpg",
+          "coverUrl": "",
           "releaseYear": 2014
         },
         {
           "igdbId": 829950,
           "title": "StampyLongHead",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2014
         }
       ]
@@ -790,7 +790,7 @@
           "igdbId": 135400,
           "title": "Minecraft",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
-          "releaseYear": 2016
+          "releaseYear": 2014
         },
         {
           "igdbId": 648770,

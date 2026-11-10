@@ -14,6 +14,9 @@
 import fs from 'fs';
 import path from 'path';
 
+const CURRENT_YEAR = new Date().getFullYear();
+const FIRST_TGA_YEAR = 2014;
+
 export interface NomineeItem {
   igdbId: number;
   title: string;
@@ -706,8 +709,8 @@ async function syncSingleYear(
         nominees: c.nominees.map((n) => ({ rawTitle: n.title, winner: n.winner || false })),
       }));
     } else {
-      if (targetYear === 2026) {
-        console.log(`ℹ️ Initialisation de l'édition 2026 en mode pré-cérémonie.`);
+      if (targetYear >= CURRENT_YEAR) {
+        console.log(`ℹ️ Initialisation de l'édition ${targetYear} en mode pré-cérémonie.`);
         const emptyOutput: TgaNomineesFile = {
           year: targetYear,
           updatedAt: new Date().toISOString(),
@@ -766,7 +769,7 @@ async function syncSingleYear(
         // Un jeu futur par rapport à l'édition est impossible (ex: jeu 2025 en 2022/2023/2024), sauf Jeu le plus attendu
         const isFutureAnomaly =
           slug !== 'most-anticipated-game' &&
-          targetYear < 2026 &&
+          targetYear < CURRENT_YEAR &&
           existingNominee?.releaseYear &&
           existingNominee.releaseYear > targetYear;
         const isYearCoherent = !isFutureAnomaly && (yearDiff <= 1 || (isExactTitle && yearDiff <= 3));
@@ -807,7 +810,7 @@ async function syncSingleYear(
         const igdbMatch = await searchIgdbGame(nominee.rawTitle, twitchToken, targetYear);
         if (igdbMatch) {
           // Élimination stricte des anomalies où un jeu futur est matché sur une ancienne édition (sauf Jeu le plus attendu)
-          if (slug !== 'most-anticipated-game' && targetYear < 2026 && igdbMatch.releaseYear > targetYear) {
+          if (slug !== 'most-anticipated-game' && targetYear < CURRENT_YEAR && igdbMatch.releaseYear > targetYear) {
             console.warn(
               `⚠️ Match IGDB temporellement incohérent pour ${targetYear} : ${igdbMatch.title} (${igdbMatch.releaseYear})`
             );
@@ -865,7 +868,7 @@ async function syncSingleYear(
     console.log(`💾 Édition enregistrée : ${path.relative(projectRoot, editionFilePath)}`);
 
     const legacyOutputPath = path.join(projectRoot, 'src', 'data', 'tga-nominees.json');
-    if (targetYear === 2026 || !fs.existsSync(legacyOutputPath)) {
+    if (targetYear >= CURRENT_YEAR || !fs.existsSync(legacyOutputPath)) {
       fs.writeFileSync(legacyOutputPath, JSON.stringify(finalOutput, null, 2), 'utf-8');
     }
   }
@@ -886,6 +889,14 @@ function updateTgaIndexRegistry(projectRoot: string) {
   const recordEntries = years.map((yr) => `  ${yr}: tga${yr} as TgaEditionData,`).join('\n');
 
   const content = `${imports}
+export {
+  FIRST_TGA_YEAR,
+  CURRENT_YEAR,
+  CURRENT_TGA_YEAR,
+  LAST_COMPLETED_TGA_YEAR,
+  isArchiveTgaYear,
+  isCurrentTgaYear,
+} from '@/lib/tga-constants';
 
 export interface NomineeItem {
   igdbId: number;
@@ -908,13 +919,16 @@ export interface TgaEditionData {
   categories: CategoryItem[];
 }
 
-// Registre de toutes les éditions TGA disponibles (de la création en 2014 à nos jours)
-export const AVAILABLE_TGA_YEARS = [${years.join(', ')}] as const;
-export type TgaYear = (typeof AVAILABLE_TGA_YEARS)[number];
-
 export const TGA_EDITIONS: Record<number, TgaEditionData> = {
 ${recordEntries}
 };
+
+// Registre de toutes les éditions TGA disponibles (triées de la plus récente à la plus ancienne)
+export const AVAILABLE_TGA_YEARS = Object.keys(TGA_EDITIONS)
+  .map(Number)
+  .sort((a, b) => b - a);
+
+export type TgaYear = number;
 
 export function getTgaEdition(year: number): TgaEditionData {
   return TGA_EDITIONS[year] || { year, categories: [] };
@@ -950,13 +964,13 @@ async function main() {
   }
 
   if (isAll) {
-    // Synchronisation de toutes les années depuis 2014 jusqu'à 2025
-    console.log(`🚀 Synchronisation en bloc de toutes les éditions (2014 à 2025)...`);
-    for (let yr = 2025; yr >= 2014; yr--) {
+    // Synchronisation de toutes les années depuis FIRST_TGA_YEAR jusqu'à CURRENT_YEAR - 1
+    console.log(`🚀 Synchronisation en bloc de toutes les éditions (${FIRST_TGA_YEAR} à ${CURRENT_YEAR - 1})...`);
+    for (let yr = CURRENT_YEAR - 1; yr >= FIRST_TGA_YEAR; yr--) {
       await syncSingleYear(yr, { isDryRun, forceIgdb, twitchToken, projectRoot });
     }
   } else {
-    const targetYear = yearArg ? parseInt(yearArg.split('=')[1], 10) : 2026;
+    const targetYear = yearArg ? parseInt(yearArg.split('=')[1], 10) : CURRENT_YEAR;
     await syncSingleYear(targetYear, { isDryRun, forceIgdb, twitchToken, projectRoot });
   }
 

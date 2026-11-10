@@ -1,6 +1,6 @@
 {
   "year": 2019,
-  "updatedAt": "2026-11-10T12:11:07.253Z",
+  "updatedAt": "2026-11-10T15:14:13.345Z",
   "categories": [
     {
       "slug": "game-of-the-year",
@@ -962,28 +962,28 @@
       "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Player.",
       "nominees": [
         {
-          "igdbId": 231090,
+          "igdbId": 850531,
           "title": "Fortnite",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ztm.jpg",
-          "releaseYear": 2018,
+          "coverUrl": "",
+          "releaseYear": 2019,
           "winner": true
         },
         {
-          "igdbId": 346794,
+          "igdbId": 835097,
           "title": "Coin Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9wlv.jpg",
-          "releaseYear": 2018
+          "coverUrl": "",
+          "releaseYear": 2019
         },
         {
-          "igdbId": 115,
+          "igdbId": 857762,
           "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009
+          "coverUrl": "",
+          "releaseYear": 2019
         },
         {
-          "igdbId": 315666,
+          "igdbId": 865952,
           "title": "Jay \"Sinatraa\" Won (San Francisco Shock, Overwatch League)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019
         }
       ]
@@ -994,28 +994,28 @@
       "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
         {
-          "igdbId": 115,
+          "igdbId": 828514,
           "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009,
+          "coverUrl": "",
+          "releaseYear": 2019,
           "winner": true
         },
         {
-          "igdbId": 346794,
+          "igdbId": 868957,
           "title": "Coin Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9wlv.jpg",
-          "releaseYear": 2018
+          "coverUrl": "",
+          "releaseYear": 2019
         },
         {
-          "igdbId": 2963,
+          "igdbId": 840986,
           "title": "Dota 2",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod313.jpg",
-          "releaseYear": 2013
+          "coverUrl": "",
+          "releaseYear": 2019
         },
         {
-          "igdbId": 508586,
+          "igdbId": 895035,
           "title": "San Francisco Shock (Overwatch League)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019
         }
       ]
@@ -1026,23 +1026,23 @@
       "description": "Récompense l’entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.",
       "nominees": [
         {
-          "igdbId": 346794,
+          "igdbId": 889052,
           "title": "Coin Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9wlv.jpg",
-          "releaseYear": 2018,
+          "coverUrl": "",
+          "releaseYear": 2019,
           "winner": true
         },
         {
-          "igdbId": 115,
+          "igdbId": 877655,
           "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009
+          "coverUrl": "",
+          "releaseYear": 2019
         },
         {
-          "igdbId": 2963,
+          "igdbId": 801247,
           "title": "Dota 2",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod313.jpg",
-          "releaseYear": 2013
+          "coverUrl": "",
+          "releaseYear": 2019
         }
       ]
     },
@@ -1052,40 +1052,40 @@
       "description": "Salue le tournoi ou championnat majeur offrant la production et le spectacle les plus mémorables.",
       "nominees": [
         {
-          "igdbId": 320657,
+          "igdbId": 821656,
           "title": "2019 League of Legends World Championship",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019,
           "winner": true
         },
         {
-          "igdbId": 226895,
+          "igdbId": 857894,
           "title": "2019 Overwatch League Grand Finals",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019
         },
         {
-          "igdbId": 737581,
+          "igdbId": 889025,
           "title": "EVO 2019",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019
         },
         {
-          "igdbId": 572945,
+          "igdbId": 880770,
           "title": "Fortnite World Cup",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019
         },
         {
-          "igdbId": 462626,
+          "igdbId": 893115,
           "title": "IEM Katowice 2019",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019
         },
         {
           "igdbId": 836751,
           "title": "The International 2019",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019
         }
       ]
@@ -1134,34 +1134,34 @@
       "description": "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
       "nominees": [
         {
-          "igdbId": 722906,
+          "igdbId": 866187,
           "title": "Michael \"Shroud\" Grzesiek",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019,
           "winner": true
         },
         {
-          "igdbId": 667098,
+          "igdbId": 842786,
           "title": "Jack \"CouRage\" Dunlop",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019
         },
         {
-          "igdbId": 502107,
+          "igdbId": 827091,
           "title": "Benjamin \"DrLupo\" Lupo",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019
         },
         {
-          "igdbId": 638295,
+          "igdbId": 841036,
           "title": "David \"Grefg\" Martínez",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019
         },
         {
-          "igdbId": 500234,
+          "igdbId": 816253,
           "title": "Soleil \"EwOk\" Wheeler",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019
         }
       ]
@@ -1182,29 +1182,25 @@
           "igdbId": 220633,
           "title": "Damon Packwood, Gameheads",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2019,
-          "winner": true
+          "releaseYear": 2019
         },
         {
           "igdbId": 844431,
           "title": "Luke, Let's Be Well",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2019,
-          "winner": true
+          "releaseYear": 2019
         },
         {
           "igdbId": 954911,
           "title": "Vanessa Gill, Social Cipher",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2019,
-          "winner": true
+          "releaseYear": 2019
         },
         {
           "igdbId": 407128,
           "title": "Stephen Machuga and Mat Bergendahl, StackUp",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2019,
-          "winner": true
+          "releaseYear": 2019
         }
       ]
     }

@@ -1,5 +1,15 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
-import { getTgaEdition, AVAILABLE_TGA_YEARS, TGA_EDITIONS, type NomineeItem, type CategoryItem } from '@/data/tga';
+import {
+  getTgaEdition,
+  AVAILABLE_TGA_YEARS,
+  TGA_EDITIONS,
+  CURRENT_TGA_YEAR,
+  LAST_COMPLETED_TGA_YEAR,
+  isArchiveTgaYear,
+  isCurrentTgaYear,
+  type NomineeItem,
+  type CategoryItem,
+} from '@/data/tga';
 import { getLocalizedCategory, getCategoryType, isNonGameCategory } from '@/lib/tga-constants';
 import { useTgaPredictions, useUserGames } from '@/db/hooks';
 import { saveTgaPrediction, addGame, updateGame } from '@/db/operations';
@@ -154,8 +164,8 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   const { t, resolvedLanguage } = useTranslation();
   const isEn = resolvedLanguage === 'en';
 
-  // Année sélectionnée (défaut : 2026, avec historique 2025, 2024 accessible)
-  const [selectedYear, setSelectedYear] = useState<number>(2026);
+  // Année sélectionnée (défaut : édition active courante CURRENT_TGA_YEAR)
+  const [selectedYear, setSelectedYear] = useState<number>(CURRENT_TGA_YEAR);
   const currentEdition = useMemo(() => getTgaEdition(selectedYear), [selectedYear]);
   const categories = currentEdition.categories;
 
@@ -192,10 +202,10 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
 
   // Mode de sous-onglet : 'pretenders' (course en cours), 'official' (palmarès officiel), 'hall-of-fame' (histoire des GOTY)
   const [activeSubView, setActiveSubView] = useState<'pretenders' | 'official' | 'hall-of-fame'>(
-    selectedYear === 2026 ? 'pretenders' : 'official'
+    isCurrentTgaYear(CURRENT_TGA_YEAR) ? 'pretenders' : 'official'
   );
 
-  const [ceremonyMode, setCeremonyMode] = useState<boolean>(selectedYear < 2026);
+  const [ceremonyMode, setCeremonyMode] = useState<boolean>(isArchiveTgaYear(CURRENT_TGA_YEAR));
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
   const [isTop3ModalOpen, setIsTop3ModalOpen] = useState<boolean>(false);
@@ -205,7 +215,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
     haptics.selection();
     setSelectedYear(yr);
     setActiveSubView('official');
-    if (yr < 2026) {
+    if (isArchiveTgaYear(yr)) {
       setCeremonyMode(true);
     }
   };
@@ -224,7 +234,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   const hallOfFameWinners = useMemo(() => {
     const list: Array<{ year: number; winner: NomineeItem; category: CategoryItem }> = [];
     for (const yr of AVAILABLE_TGA_YEARS) {
-      if (yr === 2026) continue;
+      if (yr === CURRENT_TGA_YEAR) continue;
       const ed = TGA_EDITIONS[yr];
       if (!ed || !ed.categories) continue;
       const gotyCat = ed.categories.find((c) => c.slug === 'game-of-the-year');
@@ -248,7 +258,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
 
     async function fetchPretenders() {
       // Les Prétendants GOTY sont exclusifs à l'édition courante en cours
-      if (selectedYear !== 2026) {
+      if (!isCurrentTgaYear(selectedYear)) {
         setPretenders([]);
         return;
       }
@@ -510,7 +520,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                   ? isEn
                     ? '2014 - Present'
                     : '2014 - Aujourd’hui'
-                  : selectedYear === 2026
+                  : isCurrentTgaYear(selectedYear)
                   ? isEn
                     ? 'Race to GOTY'
                     : 'Course au GOTY'
@@ -536,7 +546,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
               onClick={() => {
                 haptics.selection();
                 if (activeSubView === 'hall-of-fame') {
-                  setActiveSubView(selectedYear === 2026 ? 'pretenders' : 'official');
+                  setActiveSubView(isCurrentTgaYear(selectedYear) ? 'pretenders' : 'official');
                 } else {
                   setActiveSubView('hall-of-fame');
                 }
@@ -566,7 +576,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
         {/* Ligne 1 : Sous-onglets de l'édition sélectionnée */}
         <div className="pt-2.5 border-t border-border/70">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-            {selectedYear === 2026 && (
+            {isCurrentTgaYear(selectedYear) && (
               <Button
                 size="sm"
                 variant={activeSubView === 'pretenders' ? 'default' : 'outline'}
@@ -605,7 +615,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
             >
               <Trophy className="w-3.5 h-3.5" />
               <span>
-                {selectedYear === 2026
+                {isCurrentTgaYear(selectedYear)
                   ? t.tga.tabOfficialGrid
                   : isEn
                   ? `Palmarès ${selectedYear}`
@@ -620,7 +630,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
           </div>
         </div>
 
-        {/* Ligne 2 : Sélecteur d'Édition TGA (2026 à 2014) sur sa propre ligne dédiée */}
+        {/* Ligne 2 : Sélecteur d'Édition TGA sur sa propre ligne dédiée */}
         <div className="flex items-center gap-2 bg-muted/50 p-1.5 rounded-2xl border border-border/70 overflow-x-auto no-scrollbar">
           <div className="flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold text-muted-foreground shrink-0 border-r border-border/80 pr-3">
             <History className="w-3.5 h-3.5 text-amber-500" />
@@ -638,7 +648,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 }`}
               >
                 <span>{yr}</span>
-                {yr === 2026 && <span className="text-[10px]">✨</span>}
+                {isCurrentTgaYear(yr) && <span className="text-[10px]">✨</span>}
               </button>
             ))}
           </div>
@@ -1052,23 +1062,23 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                   className="rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold"
                 >
                   <Sparkles className="w-4 h-4 mr-1.5" />
-                  {isEn ? 'View 2026 Pretenders' : 'Voir les Prétendants 2026'}
+                  {isEn ? `View ${CURRENT_TGA_YEAR} Pretenders` : `Voir les Prétendants ${CURRENT_TGA_YEAR}`}
                 </Button>
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={() => handleSelectYear(2025)}
+                  onClick={() => handleSelectYear(LAST_COMPLETED_TGA_YEAR)}
                   className="rounded-xl border-border"
                 >
                   <History className="w-4 h-4 mr-1.5" />
-                  {isEn ? 'Explore 2025 Palmarès' : 'Explorer le Palmarès 2025'}
+                  {isEn ? `Explore ${LAST_COMPLETED_TGA_YEAR} Palmarès` : `Explorer le Palmarès ${LAST_COMPLETED_TGA_YEAR}`}
                 </Button>
               </div>
             </div>
           )}
 
-          {/* Bannière récapitulative Mode Cérémonie (uniquement pour l'édition courante 2026 avec votes évalués) */}
-          {selectedYear === 2026 && categories.length > 0 && ceremonyMode && totalEvaluated > 0 && (
+          {/* Bannière récapitulative Mode Cérémonie (uniquement pour l'édition courante avec votes évalués) */}
+          {isCurrentTgaYear(selectedYear) && categories.length > 0 && ceremonyMode && totalEvaluated > 0 && (
             <div className="p-5 rounded-2xl bg-card border border-amber-500/40 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500">
@@ -1220,7 +1230,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 const isMostAnticipated = category.slug === 'most-anticipated-game';
                 const filteredNominees = category.nominees.filter((nominee) => {
                   // Élimination stricte des anachronismes temporels sur les éditions passées (sauf "Jeu le plus attendu")
-                  if (selectedYear < 2026 && !isMostAnticipated && nominee.releaseYear && nominee.releaseYear > selectedYear) {
+                  if (isArchiveTgaYear(selectedYear) && !isMostAnticipated && nominee.releaseYear && nominee.releaseYear > selectedYear) {
                     return false;
                   }
                   return true;
@@ -1269,7 +1279,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                         const localUserGame = userGamesMap.get(nominee.igdbId);
                         const isInMyGotyTop = localUserGame?.isGotyCandidate === true;
                         const isNonGame = isNonGameCategory(category.slug);
-                        const isArchiveYear = selectedYear < 2026;
+                        const isArchiveYear = isArchiveTgaYear(selectedYear);
 
                         let borderClass =
                           'border-border bg-card dark:border-neutral-800/80 dark:bg-neutral-900/40 shadow-xs';
@@ -1648,8 +1658,8 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
               <Crown className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
               <span>
                 {isEn
-                  ? `The Game Awards • Hall of Fame GOTY (2014 - 2025) • Generated on StageCleared.com`
-                  : `The Game Awards • Hall of Fame GOTY (2014 - 2025) • Généré sur StageCleared.com`}
+                  ? `The Game Awards • Hall of Fame GOTY (2014 - ${LAST_COMPLETED_TGA_YEAR}) • Generated on StageCleared.com`
+                  : `The Game Awards • Hall of Fame GOTY (2014 - ${LAST_COMPLETED_TGA_YEAR}) • Généré sur StageCleared.com`}
               </span>
             </div>
           </div>
