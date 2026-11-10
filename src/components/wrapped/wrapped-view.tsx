@@ -1,7 +1,6 @@
 import { useState, useRef, useMemo, useEffect } from 'react';
-import { useCompletedGamesForYear } from '@/db/hooks';
+import { useCompletedGamesForYear, useUserGames } from '@/db/hooks';
 import { captureElementToPng, downloadDataUrl, copyImageToClipboard } from '@/lib/export-image';
-import { getRatingTier } from '@/lib/rating-utils';
 import { useAppSettings, PRIMARY_PALETTES } from '@/lib/theme';
 import { useTranslation } from '@/lib/i18n';
 import { haptics } from '@/lib/haptics';
@@ -44,7 +43,41 @@ export function WrappedView() {
   const { t, resolvedLanguage } = useTranslation();
   const isEn = resolvedLanguage === 'en';
   const currentYear = new Date().getFullYear();
-  const [selectedYear, setSelectedYear] = useState<number>(currentYear);
+  const allUserGames = useUserGames();
+
+  // Années dynamiques calculées à partir des jeux réels de la ludothèque
+  const availableYears = useMemo(() => {
+    const yearsSet = new Set<number>();
+    yearsSet.add(currentYear);
+
+    if (allUserGames) {
+      for (const g of allUserGames) {
+        if (g.status === 'completed' || g.status === 'mastered') {
+          if (g.completedAt) {
+            const y = new Date(g.completedAt).getFullYear();
+            if (!isNaN(y) && y >= 1990 && y <= currentYear + 1) {
+              yearsSet.add(y);
+            }
+          } else if (g.releaseYear && g.releaseYear >= 1990 && g.releaseYear <= currentYear + 1) {
+            yearsSet.add(g.releaseYear);
+          }
+        }
+      }
+    }
+
+    if (yearsSet.size === 1) {
+      yearsSet.add(currentYear - 1);
+    }
+
+    return Array.from(yearsSet).sort((a, b) => b - a);
+  }, [allUserGames, currentYear]);
+
+  const [userSelectedYear, setUserSelectedYear] = useState<number | null>(null);
+  const selectedYear =
+    userSelectedYear !== null && availableYears.includes(userSelectedYear)
+      ? userSelectedYear
+      : availableYears[0] ?? currentYear;
+
   const [format, setFormat] = useState<'story' | 'post'>('story');
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
@@ -54,7 +87,9 @@ export function WrappedView() {
   const wrappedShowHours = settings.wrappedShowHours !== false;
   const wrappedShowPlatform = settings.wrappedShowPlatform !== false;
   const wrappedShowDelta = settings.wrappedShowDelta !== false;
-  const wrappedTopCount = settings.wrappedTopCount || 5;
+
+  // Règle d'or : Format Story 9:16 = Top 5 centré • Format Post 1:1 = Top 3 carré
+  const effectiveTopCount = format === 'post' ? 3 : 5;
 
   const activePalette = useMemo(() => {
     return PRIMARY_PALETTES.find((p) => p.id === settings.primaryColor) || PRIMARY_PALETTES[0];
@@ -155,9 +190,9 @@ export function WrappedView() {
       }
     }
 
-    // Top ordonné par note joueur (selon le volume configuré : 3, 5 ou 10)
+    // Top ordonné par note joueur (Story: Top 5, Post: Top 3)
     const sortedByScore = [...completedGames].sort((a, b) => (b.rating || 0) - (a.rating || 0));
-    const topGames = sortedByScore.slice(0, wrappedTopCount);
+    const topGames = sortedByScore.slice(0, effectiveTopCount);
 
     return {
       completedCount: completedGames.length,
@@ -169,7 +204,45 @@ export function WrappedView() {
       disillusionGame: disillusionGame && disillusionGame.delta < -5 ? disillusionGame : null,
       gotyCandidates,
     };
-  }, [completedGames, wrappedTopCount]);
+  }, [completedGames, effectiveTopCount]);
+
+  // Profil ludique / Gamer Persona calculé dynamiquement
+  const gamerPersona = useMemo(() => {
+    if (stats.completedCount === 0) return null;
+    if (stats.averageScore >= 85) {
+      return {
+        title: isEn ? 'Demanding Connoisseur' : 'Esthète Exigeant',
+        emoji: '💎',
+        colorClass: 'border-amber-500/40 bg-amber-500/10 text-amber-300',
+      };
+    }
+    if (stats.completedCount >= 8) {
+      return {
+        title: isEn ? 'Elite Finisher' : 'Finisher d’Élite',
+        emoji: '🏆',
+        colorClass: 'border-purple-500/40 bg-purple-500/10 text-purple-300',
+      };
+    }
+    if (stats.totalHours >= 80) {
+      return {
+        title: isEn ? 'Epic Explorer' : 'Grand Aventurier',
+        emoji: '🧭',
+        colorClass: 'border-blue-500/40 bg-blue-500/10 text-blue-300',
+      };
+    }
+    if (stats.totemGame && stats.totemGame.delta >= 10) {
+      return {
+        title: isEn ? 'Sleeper Hit Hunter' : 'Dénicheur de Pépites',
+        emoji: '❤️',
+        colorClass: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300',
+      };
+    }
+    return {
+      title: isEn ? 'Enlightened Gamer' : 'Joueur Passionné',
+      emoji: '✨',
+      colorClass: 'border-indigo-500/40 bg-indigo-500/10 text-indigo-300',
+    };
+  }, [stats, isEn]);
 
   const handleExportPng = async () => {
     if (!exportCardRef.current) return;
@@ -247,15 +320,16 @@ export function WrappedView() {
 
         {/* Sélecteur d'année & format */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
-            {[currentYear, currentYear - 1, currentYear - 2].map((y) => (
+          {/* Sélecteur dynamique d'années issues de la ludothèque */}
+          <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border max-w-[200px] sm:max-w-[260px] overflow-x-auto no-scrollbar">
+            {availableYears.map((y) => (
               <button
                 key={y}
                 onClick={() => {
                   haptics.selection();
-                  setSelectedYear(y);
+                  setUserSelectedYear(y);
                 }}
-                className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
+                className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors shrink-0 ${
                   selectedYear === y
                     ? 'bg-card text-foreground font-semibold shadow-sm'
                     : 'text-muted-foreground hover:text-foreground'
@@ -380,32 +454,14 @@ export function WrappedView() {
             </div>
           </div>
 
-          {/* Nombre de jeux dans le Top */}
-          <div className="flex items-center gap-2 flex-wrap">
-            <div className="text-xs font-semibold text-foreground flex items-center gap-1.5 shrink-0">
-              <Trophy className="w-4 h-4 text-amber-500" />
-              <span>{t.wrapped.topCountTitle}</span>
-            </div>
-
-            <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
-              {([3, 5, 10] as const).map((count) => (
-                <button
-                  key={count}
-                  type="button"
-                  onClick={() => {
-                    haptics.selection();
-                    updateSettings({ wrappedTopCount: count });
-                  }}
-                  className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
-                    wrappedTopCount === count
-                      ? 'bg-foreground text-background font-semibold shadow-xs'
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  Top {count}
-                </button>
-              ))}
-            </div>
+          {/* Indicateur de gabarit automatique selon le format */}
+          <div className="flex items-center gap-2 text-xs text-muted-foreground bg-muted/60 px-3 py-1.5 rounded-xl border border-border/60">
+            <Trophy className="w-4 h-4 text-amber-500 shrink-0" />
+            <span className="font-medium text-foreground">
+              {format === 'story'
+                ? isEn ? 'Story 9:16 : Top 5 Centered' : 'Story 9:16 : Top 5 Centré'
+                : isEn ? 'Post 1:1 : Square Top 3' : 'Post 1:1 : Top 3 Carré'}
+            </span>
           </div>
         </div>
 
@@ -517,17 +573,30 @@ export function WrappedView() {
               }}
             />
 
+            {/* Effet Cinématique : Halo diffus de la jaquette du jeu #1 */}
+            {stats.topGames[0]?.coverUrl && (
+              <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20 transition-opacity duration-300">
+                <img
+                  src={stats.topGames[0].coverUrl}
+                  alt=""
+                  className="w-full h-full object-cover blur-3xl scale-125 saturate-150"
+                  crossOrigin="anonymous"
+                />
+                <div className="absolute inset-0 bg-neutral-950/70" />
+              </div>
+            )}
+
             {/* En-tête de la carte Wrapped */}
             <div
               className={`relative z-10 flex items-center justify-between border-b border-neutral-800/80 ${
-                format === 'post' ? 'pb-2.5 sm:pb-3' : 'pb-4'
+                format === 'post' ? 'pb-2.5' : 'pb-3.5'
               }`}
             >
-              <div className="flex items-center gap-2 sm:gap-2.5">
+              <div className="flex items-center gap-2.5">
                 <div
                   className={`${
-                    format === 'post' ? 'w-7 h-7 sm:w-8 sm:h-8' : 'w-8 h-8'
-                  } rounded-xl flex items-center justify-center shadow-lg text-white`}
+                    format === 'post' ? 'w-8 h-8' : 'w-9 h-9'
+                  } rounded-xl flex items-center justify-center shadow-lg text-white shrink-0`}
                   style={{
                     background:
                       wrappedTheme === 'brand'
@@ -536,7 +605,7 @@ export function WrappedView() {
                   }}
                 >
                   <Gamepad2
-                    className={`${format === 'post' ? 'w-3.5 h-3.5 sm:w-4 sm:h-4' : 'w-4 h-4'} text-white`}
+                    className={`${format === 'post' ? 'w-4 h-4' : 'w-4.5 h-4.5'} text-white`}
                   />
                 </div>
                 <div>
@@ -547,13 +616,21 @@ export function WrappedView() {
                   <div className="text-[9px] sm:text-[10px] text-neutral-400">
                     {isEn ? 'Player Retrospective' : 'Rétrospective Joueur'}
                   </div>
+                  {gamerPersona && (
+                    <div className="mt-1 flex items-center">
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold border ${gamerPersona.colorClass} shadow-xs`}>
+                        <span>{gamerPersona.emoji}</span>
+                        <span>{gamerPersona.title}</span>
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
 
               <div className="text-right">
                 <div
                   className={`${
-                    format === 'post' ? 'text-xl sm:text-2xl' : 'text-2xl'
+                    format === 'post' ? 'text-2xl' : 'text-3xl'
                   } font-black tracking-tight text-transparent bg-clip-text font-mono`}
                   style={{
                     backgroundImage:
@@ -564,6 +641,9 @@ export function WrappedView() {
                 >
                   {selectedYear}
                 </div>
+                <div className="text-[9px] text-neutral-400 font-mono tracking-wider uppercase mt-0.5">
+                  {format === 'story' ? 'Story 9:16' : 'Post 1:1'}
+                </div>
               </div>
             </div>
 
@@ -573,27 +653,27 @@ export function WrappedView() {
               const gridColsClass =
                 format === 'post'
                   ? statsCount === 4
-                    ? 'grid-cols-4 gap-1.5 sm:gap-2 my-2 sm:my-2.5'
+                    ? 'grid-cols-4 gap-1.5 my-2'
                     : statsCount === 3
-                    ? 'grid-cols-3 gap-2 my-2 sm:my-2.5'
-                    : 'grid-cols-2 gap-2.5 my-2 sm:my-2.5'
+                    ? 'grid-cols-3 gap-2 my-2'
+                    : 'grid-cols-2 gap-2 my-2'
                   : statsCount === 4
-                  ? 'grid-cols-2 gap-2.5 sm:gap-3 my-3.5'
+                  ? 'grid-cols-2 gap-2.5 my-3'
                   : statsCount === 3
-                  ? 'grid-cols-3 gap-2 sm:gap-2.5 my-3.5'
-                  : 'grid-cols-2 gap-2.5 sm:gap-3 my-3.5';
+                  ? 'grid-cols-3 gap-2.5 my-3'
+                  : 'grid-cols-2 gap-2.5 my-3';
 
               return (
                 <div className={`relative z-10 grid ${gridColsClass}`}>
                   <div
                     className={`${
-                      format === 'post' || statsCount === 3 ? 'p-2 sm:p-2.5 rounded-xl' : 'p-3.5 rounded-2xl'
+                      format === 'post' || statsCount === 3 ? 'p-2 rounded-xl' : 'p-3 rounded-2xl'
                     } bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md`}
                   >
                     <div
                       className={`${
                         format === 'post' || statsCount === 3 ? 'text-[10px]' : 'text-[11px]'
-                      } text-neutral-400 flex items-center gap-1 sm:gap-1.5`}
+                      } text-neutral-400 flex items-center gap-1`}
                     >
                       <CheckCircle2
                         className={`${format === 'post' || statsCount === 3 ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-blue-400`}
@@ -602,8 +682,8 @@ export function WrappedView() {
                     </div>
                     <div
                       className={`${
-                        format === 'post' || statsCount === 3 ? 'text-lg sm:text-xl' : 'text-2xl'
-                      } font-black text-white mt-0.5 sm:mt-1`}
+                        format === 'post' || statsCount === 3 ? 'text-lg' : 'text-2xl'
+                      } font-black text-white mt-0.5`}
                     >
                       {stats.completedCount}
                     </div>
@@ -612,13 +692,13 @@ export function WrappedView() {
                   {wrappedShowHours && (
                     <div
                       className={`${
-                        format === 'post' || statsCount === 3 ? 'p-2 sm:p-2.5 rounded-xl' : 'p-3.5 rounded-2xl'
+                        format === 'post' || statsCount === 3 ? 'p-2 rounded-xl' : 'p-3 rounded-2xl'
                       } bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md`}
                     >
                       <div
                         className={`${
                           format === 'post' || statsCount === 3 ? 'text-[10px]' : 'text-[11px]'
-                        } text-neutral-400 flex items-center gap-1 sm:gap-1.5`}
+                        } text-neutral-400 flex items-center gap-1`}
                       >
                         <Clock
                           className={`${format === 'post' || statsCount === 3 ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-purple-400`}
@@ -627,8 +707,8 @@ export function WrappedView() {
                       </div>
                       <div
                         className={`${
-                          format === 'post' || statsCount === 3 ? 'text-lg sm:text-xl' : 'text-2xl'
-                        } font-black text-white mt-0.5 sm:mt-1`}
+                          format === 'post' || statsCount === 3 ? 'text-lg' : 'text-2xl'
+                        } font-black text-white mt-0.5`}
                       >
                         {stats.totalHours}{' '}
                         <span
@@ -644,13 +724,13 @@ export function WrappedView() {
 
                   <div
                     className={`${
-                      format === 'post' || statsCount === 3 ? 'p-2 sm:p-2.5 rounded-xl' : 'p-3.5 rounded-2xl'
+                      format === 'post' || statsCount === 3 ? 'p-2 rounded-xl' : 'p-3 rounded-2xl'
                     } bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md`}
                   >
                     <div
                       className={`${
                         format === 'post' || statsCount === 3 ? 'text-[10px]' : 'text-[11px]'
-                      } text-neutral-400 flex items-center gap-1 sm:gap-1.5`}
+                      } text-neutral-400 flex items-center gap-1`}
                     >
                       <Flame
                         className={`${format === 'post' || statsCount === 3 ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-emerald-400`}
@@ -659,8 +739,8 @@ export function WrappedView() {
                     </div>
                     <div
                       className={`${
-                        format === 'post' || statsCount === 3 ? 'text-lg sm:text-xl' : 'text-2xl'
-                      } font-black text-white mt-0.5 sm:mt-1`}
+                        format === 'post' || statsCount === 3 ? 'text-lg' : 'text-2xl'
+                      } font-black text-white mt-0.5`}
                     >
                       {stats.averageScore}{' '}
                       <span
@@ -676,13 +756,13 @@ export function WrappedView() {
                   {wrappedShowPlatform && (
                     <div
                       className={`${
-                        format === 'post' || statsCount === 3 ? 'p-2 sm:p-2.5 rounded-xl' : 'p-3.5 rounded-2xl'
+                        format === 'post' || statsCount === 3 ? 'p-2 rounded-xl' : 'p-3 rounded-2xl'
                       } bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md`}
                     >
                       <div
                         className={`${
                           format === 'post' || statsCount === 3 ? 'text-[10px]' : 'text-[11px]'
-                        } text-neutral-400 flex items-center gap-1 sm:gap-1.5`}
+                        } text-neutral-400 flex items-center gap-1`}
                       >
                         <Gamepad2
                           className={`${format === 'post' || statsCount === 3 ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-amber-400`}
@@ -691,8 +771,8 @@ export function WrappedView() {
                       </div>
                       <div
                         className={`${
-                          format === 'post' || statsCount === 3 ? 'text-xs sm:text-sm' : 'text-base sm:text-lg'
-                        } font-bold text-white mt-0.5 sm:mt-1 truncate`}
+                          format === 'post' || statsCount === 3 ? 'text-xs' : 'text-base sm:text-lg'
+                        } font-bold text-white mt-0.5 truncate`}
                       >
                         {stats.topPlatform}
                       </div>
@@ -702,186 +782,225 @@ export function WrappedView() {
               );
             })()}
 
-            {/* Top Jeux de l'année */}
+            {/* Top Jeux de l'année : Story = Top 5 Centré verticalement • Post = Top 3 Épuré */}
             <div
-              className={`relative z-10 flex-1 ${
-                format === 'post' ? 'my-1 sm:my-1.5' : 'my-2'
-              } space-y-1.5 sm:space-y-2`}
+              className={`relative z-10 flex-1 flex flex-col justify-center my-auto ${
+                format === 'post' ? 'py-1 space-y-1.5' : 'py-2 space-y-2.5'
+              }`}
             >
-              <div className="text-xs font-bold text-neutral-300 tracking-wider uppercase flex items-center gap-1.5">
-                <Trophy className="w-3.5 h-3.5 text-amber-400" />
-                <span>
-                  {isEn
-                    ? `Top ${stats.topGames.length} Games`
-                    : `Top ${stats.topGames.length} ${
-                        stats.topGames.length === 1 ? 'du Jeu' : 'des Jeux'
-                      }`}
+              <div className="flex items-center justify-between text-xs font-bold text-neutral-300 tracking-wider uppercase">
+                <div className="flex items-center gap-1.5">
+                  <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                  <span>
+                    {isEn
+                      ? `Top ${stats.topGames.length} Games`
+                      : `Top ${stats.topGames.length} ${
+                          stats.topGames.length === 1 ? 'du Jeu' : 'des Jeux'
+                        }`}
+                  </span>
+                </div>
+                <span className="text-[10px] text-neutral-400 font-mono font-normal">
+                  {isEn ? 'Centennial Rating' : 'Échelle Centésimale'}
                 </span>
               </div>
 
-              {/* Rendu en grille 2 colonnes pour Top 10 en format carré 1:1 */}
-              {format === 'post' && stats.topGames.length > 5 ? (
-                <div className="grid grid-cols-2 gap-1.5">
-                  {stats.topGames.map((game, idx) => {
-                    const tier = getRatingTier(game.rating);
-                    const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : null;
-                    return (
-                      <div
-                        key={game.id}
-                        className="flex items-center justify-between p-1.5 rounded-xl bg-neutral-900/50 border border-neutral-800/60 min-w-0"
-                      >
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="font-mono text-[10px] sm:text-xs font-bold text-neutral-400 w-4 shrink-0 text-center">
-                            {medal || `#${idx + 1}`}
-                          </span>
-                          <img
-                            src={game.coverUrl}
-                            alt={game.title}
-                            className="w-6 h-8 sm:w-7 sm:h-9 object-cover rounded bg-neutral-800 shrink-0 shadow-xs"
-                          />
-                          <div className="min-w-0">
-                            <h5 className="font-medium text-[11px] sm:text-xs text-white truncate max-w-[85px] sm:max-w-[120px]">
-                              {game.title}
-                            </h5>
-                            <span className="text-[9px] text-neutral-400 block truncate">
-                              {game.platform}
+              <div className={format === 'post' ? 'space-y-1.5' : 'space-y-2.5'}>
+                {stats.topGames.map((game, idx) => {
+                  const isFirst = idx === 0;
+                  const isSecond = idx === 1;
+                  const isThird = idx === 2;
+
+                  return (
+                    <div
+                      key={game.id}
+                      className={`flex items-center justify-between ${
+                        format === 'post' ? 'p-2 rounded-xl' : 'p-2.5 sm:p-3 rounded-2xl'
+                      } border transition-all ${
+                        isFirst
+                          ? 'bg-gradient-to-r from-amber-500/15 via-neutral-900/80 to-neutral-900/60 border-amber-500/50 shadow-md'
+                          : isSecond
+                          ? 'bg-gradient-to-r from-slate-400/15 via-neutral-900/80 to-neutral-900/60 border-slate-400/40 shadow-xs'
+                          : isThird
+                          ? 'bg-gradient-to-r from-amber-700/15 via-neutral-900/80 to-neutral-900/60 border-amber-700/40 shadow-xs'
+                          : 'bg-neutral-900/60 border-neutral-800/80'
+                      } backdrop-blur-md`}
+                    >
+                      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                        {/* Rang / Médaille */}
+                        <div className="w-6 shrink-0 text-center flex items-center justify-center">
+                          {isFirst && (
+                            <span className="w-5 h-5 rounded-full bg-amber-500 text-neutral-950 text-xs font-black flex items-center justify-center shadow-xs">
+                              🥇
                             </span>
-                          </div>
+                          )}
+                          {isSecond && (
+                            <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-950 text-xs font-black flex items-center justify-center border border-slate-300 shadow-xs">
+                              🥈
+                            </span>
+                          )}
+                          {isThird && (
+                            <span className="w-5 h-5 rounded-full bg-amber-700 text-amber-50 text-xs font-black flex items-center justify-center border border-amber-600/70 shadow-xs">
+                              🥉
+                            </span>
+                          )}
+                          {!isFirst && !isSecond && !isThird && (
+                            <span className="font-mono text-xs font-bold text-neutral-400">
+                              #{idx + 1}
+                            </span>
+                          )}
                         </div>
 
-                        <div className="flex items-center shrink-0 ml-1">
-                          <span className={`text-[10px] sm:text-xs font-bold font-mono ${tier.text}`}>
-                            {game.rating}
-                            <span className="text-[8px] sm:text-[9px] opacity-70">/100</span>
-                          </span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                /* Rendu 1 colonne (Story ou Post <= 5 jeux) */
-                <div className={format === 'post' ? 'space-y-1 sm:space-y-1.5' : 'space-y-1.5'}>
-                  {stats.topGames.map((game, idx) => {
-                    const tier = getRatingTier(game.rating);
-                    const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : null;
-                    return (
-                      <div
-                        key={game.id}
-                        className={`flex items-center justify-between ${
-                          format === 'post' ? 'p-1.5 sm:p-2' : 'p-2'
-                        } rounded-xl bg-neutral-900/40 border border-neutral-800/60`}
-                      >
-                        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-                          <span className="font-mono text-xs font-bold text-neutral-400 w-5 shrink-0 text-center">
-                            {medal || `#${idx + 1}`}
-                          </span>
-                          <img
-                            src={game.coverUrl}
-                            alt={game.title}
-                            className={`${
-                              format === 'post' ? 'w-7 h-10' : 'w-8 h-11'
-                            } object-cover rounded bg-neutral-800 shrink-0 shadow-xs`}
-                          />
-                          <div className="min-w-0">
-                            <h5 className="font-medium text-xs text-white truncate max-w-[170px] sm:max-w-[260px]">
-                              {game.title}
-                            </h5>
-                            <span className="text-[10px] text-neutral-400">{game.platform}</span>
-                          </div>
+                        {/* Jaquette du jeu */}
+                        <div
+                          className={`relative ${
+                            format === 'post' ? 'w-8 h-11' : 'w-11 h-15 sm:w-12 sm:h-16'
+                          } rounded-xl overflow-hidden shrink-0 shadow-md border ${
+                            isFirst
+                              ? 'border-amber-500/60'
+                              : isSecond
+                              ? 'border-slate-400/60'
+                              : isThird
+                              ? 'border-amber-700/60'
+                              : 'border-neutral-700/60'
+                          } bg-neutral-800`}
+                        >
+                          {game.coverUrl ? (
+                            <img
+                              src={game.coverUrl}
+                              alt={game.title}
+                              className="w-full h-full object-cover"
+                              crossOrigin="anonymous"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-neutral-500 text-xs">
+                              🎮
+                            </div>
+                          )}
                         </div>
 
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <span className={`text-xs font-bold font-mono ${tier.text}`}>
-                            {game.rating}/100
-                          </span>
+                        {/* Titre & Plateforme */}
+                        <div className="min-w-0 flex-1">
+                          <h5
+                            className={`font-bold ${
+                              format === 'post' ? 'text-xs' : 'text-sm'
+                            } text-white truncate`}
+                          >
+                            {game.title}
+                          </h5>
+                          <div className="flex items-center gap-1.5 mt-0.5">
+                            <span className="text-[10px] text-neutral-400 truncate">
+                              {game.platform || 'Multiplateforme'}
+                            </span>
+                            {game.releaseYear && (
+                              <span className="text-[9px] text-neutral-500">
+                                • {game.releaseYear}
+                              </span>
+                            )}
+                          </div>
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-              )}
+
+                      {/* Note Centésimale */}
+                      <div className="flex items-center shrink-0 ml-2">
+                        <span
+                          className={`px-2 py-0.5 rounded-lg text-xs font-black shadow-xs ${
+                            isFirst
+                              ? 'bg-amber-500 text-neutral-950'
+                              : isSecond
+                              ? 'bg-slate-200 text-slate-950'
+                              : isThird
+                              ? 'bg-amber-700 text-amber-50'
+                              : 'bg-neutral-800 text-neutral-200 border border-neutral-700'
+                          }`}
+                        >
+                          ★ {game.rating}/100
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Jeu Totem & Divergence Critique */}
+            {/* Jeu Totem & Divergence Critique (Anti-Rognage : Toujours côte-à-côte si les deux sont présents) */}
             {wrappedShowDelta && (stats.totemGame || stats.disillusionGame) && (
-              format === 'post' && stats.totemGame && stats.disillusionGame ? (
-                /* Mode compact côte-à-côte pour le format carré 1:1 */
-                <div className="relative z-10 grid grid-cols-2 gap-1.5 sm:gap-2 my-1">
-                  <div className="p-2 sm:p-2.5 rounded-xl bg-gradient-to-r from-emerald-950/40 to-neutral-900/40 border border-emerald-800/50 min-w-0">
-                    <div className="flex items-center justify-between text-[10px]">
-                      <span className="font-bold text-emerald-300 flex items-center gap-1 truncate">
-                        <Heart className="w-2.5 h-2.5 fill-current text-rose-500 shrink-0" />
-                        <span className="truncate">{isEn ? 'Totem' : 'Totem'}</span>
-                      </span>
-                      <span className="font-mono font-bold text-emerald-400 text-[10px] shrink-0">
-                        +{stats.totemGame.delta} {isEn ? 'pts' : 'pts'}
-                      </span>
+              <div className="relative z-10 my-1.5 shrink-0">
+                {stats.totemGame && stats.disillusionGame ? (
+                  <div className="grid grid-cols-2 gap-2">
+                    {/* Totem */}
+                    <div className="p-2 sm:p-2.5 rounded-xl bg-gradient-to-r from-emerald-950/40 via-neutral-900/60 to-neutral-900/40 border border-emerald-800/50 min-w-0">
+                      <div className="flex items-center justify-between text-[10px]">
+                        <span className="font-bold text-emerald-300 flex items-center gap-1 truncate">
+                          <Heart className="w-2.5 h-2.5 fill-current text-rose-500 shrink-0" />
+                          <span className="truncate">{isEn ? 'Totem' : 'Jeu Totem'}</span>
+                        </span>
+                        <span className="font-mono font-bold text-emerald-400 text-[10px] shrink-0">
+                          +{stats.totemGame.delta} {isEn ? 'pts' : 'pts'}
+                        </span>
+                      </div>
+                      <div className="text-[11px] font-semibold text-white mt-0.5 truncate">
+                        « {stats.totemGame.game.title} »
+                      </div>
                     </div>
-                    <div className="text-[11px] font-semibold text-white mt-0.5 truncate">
-                      « {stats.totemGame.game.title} »
-                    </div>
-                  </div>
 
-                  <div className="p-2 sm:p-2.5 rounded-xl bg-gradient-to-r from-rose-950/40 to-neutral-900/40 border border-rose-800/50 min-w-0">
-                    <div className="flex items-center justify-between text-[10px]">
-                      <span className="font-bold text-rose-300 flex items-center gap-1 truncate">
-                        <TrendingDown className="w-2.5 h-2.5 text-rose-400 shrink-0" />
-                        <span className="truncate">{isEn ? 'Letdown' : 'Désillusion'}</span>
-                      </span>
-                      <span className="font-mono font-bold text-rose-400 text-[10px] shrink-0">
-                        {stats.disillusionGame.delta} {isEn ? 'pts' : 'pts'}
-                      </span>
-                    </div>
-                    <div className="text-[11px] font-semibold text-white mt-0.5 truncate">
-                      « {stats.disillusionGame.game.title} »
+                    {/* Désillusion */}
+                    <div className="p-2 sm:p-2.5 rounded-xl bg-gradient-to-r from-rose-950/40 via-neutral-900/60 to-neutral-900/40 border border-rose-800/50 min-w-0">
+                      <div className="flex items-center justify-between text-[10px]">
+                        <span className="font-bold text-rose-300 flex items-center gap-1 truncate">
+                          <TrendingDown className="w-2.5 h-2.5 text-rose-400 shrink-0" />
+                          <span className="truncate">{isEn ? 'Letdown' : 'Désillusion'}</span>
+                        </span>
+                        <span className="font-mono font-bold text-rose-400 text-[10px] shrink-0">
+                          {stats.disillusionGame.delta} {isEn ? 'pts' : 'pts'}
+                        </span>
+                      </div>
+                      <div className="text-[11px] font-semibold text-white mt-0.5 truncate">
+                        « {stats.disillusionGame.game.title} »
+                      </div>
                     </div>
                   </div>
-                </div>
-              ) : (
-                /* Mode standard pour format Story ou si un seul élément est présent */
-                <>
-                  {stats.totemGame && (
-                    <div className="relative z-10 p-2.5 sm:p-3 rounded-2xl bg-gradient-to-r from-emerald-950/40 to-neutral-900/40 border border-emerald-800/50 my-1">
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="font-bold text-emerald-300 flex items-center gap-1">
-                          <Heart className="w-3 h-3 fill-current text-rose-500" />{' '}
+                ) : stats.totemGame ? (
+                  <div className="p-2 sm:p-2.5 rounded-xl bg-gradient-to-r from-emerald-950/40 to-neutral-900/40 border border-emerald-800/50 flex items-center justify-between">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <Heart className="w-3 h-3 fill-current text-rose-500 shrink-0" />
+                      <div className="min-w-0">
+                        <span className="text-[10px] font-bold text-emerald-300 block">
                           {isEn ? 'Totem Game (Sleeper Hit)' : 'Jeu Totem (Coup de cœur marginal)'}
                         </span>
-                        <span className="font-mono font-bold text-emerald-400">
-                          +{stats.totemGame.delta} {isEn ? 'pts vs press' : 'pts vs presse'}
+                        <span className="text-[11px] font-semibold text-white truncate block">
+                          « {stats.totemGame.game.title} » ({stats.totemGame.game.rating}/100)
                         </span>
                       </div>
-                      <div className="text-xs font-semibold text-white mt-0.5 truncate">
-                        « {stats.totemGame.game.title} » ({stats.totemGame.game.rating}/100)
-                      </div>
                     </div>
-                  )}
-
-                  {stats.disillusionGame && (
-                    <div className="relative z-10 p-2.5 sm:p-3 rounded-2xl bg-gradient-to-r from-rose-950/40 to-neutral-900/40 border border-rose-800/50 my-1">
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="font-bold text-rose-300 flex items-center gap-1">
-                          <TrendingDown className="w-3 h-3 text-rose-400" />{' '}
+                    <span className="font-mono font-bold text-emerald-400 text-xs shrink-0 ml-2">
+                      +{stats.totemGame.delta} {isEn ? 'pts vs press' : 'pts vs presse'}
+                    </span>
+                  </div>
+                ) : stats.disillusionGame ? (
+                  <div className="p-2 sm:p-2.5 rounded-xl bg-gradient-to-r from-rose-950/40 to-neutral-900/40 border border-rose-800/50 flex items-center justify-between">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <TrendingDown className="w-3 h-3 text-rose-400 shrink-0" />
+                      <div className="min-w-0">
+                        <span className="text-[10px] font-bold text-rose-300 block">
                           {isEn ? 'Critical Letdown (Harsher Look)' : 'Désillusion (Regard sévère)'}
                         </span>
-                        <span className="font-mono font-bold text-rose-400">
-                          {stats.disillusionGame.delta} {isEn ? 'pts vs press' : 'pts vs presse'}
+                        <span className="text-[11px] font-semibold text-white truncate block">
+                          « {stats.disillusionGame.game.title} » ({stats.disillusionGame.game.rating}/100)
                         </span>
                       </div>
-                      <div className="text-xs font-semibold text-white mt-0.5 truncate">
-                        « {stats.disillusionGame.game.title} » ({stats.disillusionGame.game.rating}/100)
-                      </div>
                     </div>
-                  )}
-                </>
-              )
+                    <span className="font-mono font-bold text-rose-400 text-xs shrink-0 ml-2">
+                      {stats.disillusionGame.delta} {isEn ? 'pts vs press' : 'pts vs presse'}
+                    </span>
+                  </div>
+                ) : null}
+              </div>
             )}
 
             {/* Filigrane officiel StageCleared */}
             <div
-              className={`relative z-10 border-t border-neutral-800/80 flex items-center justify-between text-neutral-500 ${
-                format === 'post' ? 'pt-2 text-[10px]' : 'pt-3 text-[11px]'
+              className={`relative z-10 border-t border-neutral-800/80 flex items-center justify-between text-neutral-500 shrink-0 ${
+                format === 'post' ? 'pt-1.5 text-[9px]' : 'pt-2.5 text-[10px]'
               }`}
             >
               <span>{isEn ? 'Generated on StageCleared.com' : 'Généré sur StageCleared.com'}</span>
