@@ -13,6 +13,7 @@ import {
   ArrowUpDown,
   Sparkles,
   Gamepad2,
+  GripVertical,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -88,6 +89,7 @@ export function Top3GotyModal({
 
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [dragOverSlot, setDragOverSlot] = useState<0 | 1 | 2 | null>(null);
   const podiumCardRef = useRef<HTMLDivElement>(null);
 
   if (!isOpen) return null;
@@ -95,6 +97,9 @@ export function Top3GotyModal({
   const game1 = podiumIds[0] ? yearGamesMap.get(podiumIds[0]) : null;
   const game2 = podiumIds[1] ? yearGamesMap.get(podiumIds[1]) : null;
   const game3 = podiumIds[2] ? yearGamesMap.get(podiumIds[2]) : null;
+
+  // Jeux présents sur le podium (1, 2 ou 3)
+  const activePodiumGames = [game1, game2, game3].filter(Boolean) as UserGame[];
 
   const handleAssignToSlot = (slotIndex: 0 | 1 | 2, igdbId: number) => {
     haptics.selection();
@@ -130,11 +135,80 @@ export function Top3GotyModal({
     });
   };
 
+  const handleQuickAssign = (igdbId: number) => {
+    haptics.selection();
+    const emptyIndex = podiumIds.findIndex((id) => id === null);
+    if (emptyIndex !== -1) {
+      handleAssignToSlot(emptyIndex as 0 | 1 | 2, igdbId);
+    } else {
+      handleAssignToSlot(0, igdbId);
+    }
+  };
+
+  // Gestion du Drag-and-Drop HTML5 infaillible (cross-browser)
+  const handleSlotDragOver = (e: React.DragEvent, slotIdx: 0 | 1 | 2) => {
+    e.preventDefault();
+    e.stopPropagation();
+    e.dataTransfer.dropEffect = 'copy';
+    if (dragOverSlot !== slotIdx) {
+      setDragOverSlot(slotIdx);
+    }
+  };
+
+  const handleSlotDragEnter = (e: React.DragEvent, slotIdx: 0 | 1 | 2) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragOverSlot(slotIdx);
+  };
+
+  const handleSlotDragLeave = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.currentTarget.contains(e.relatedTarget as Node)) return;
+    setDragOverSlot(null);
+  };
+
+  const handleSlotDrop = (e: React.DragEvent, targetSlotIdx: 0 | 1 | 2) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragOverSlot(null);
+
+    let payload: { type: string; id: number } | null = null;
+    try {
+      const rawJson = e.dataTransfer.getData('application/json');
+      const rawText = e.dataTransfer.getData('text/plain');
+
+      if (rawJson && rawJson.startsWith('{')) {
+        payload = JSON.parse(rawJson);
+      } else if (rawText && rawText.startsWith('{')) {
+        payload = JSON.parse(rawText);
+      } else if (rawText) {
+        const idNum = parseInt(rawText, 10);
+        if (!isNaN(idNum)) {
+          payload = { type: 'library', id: idNum };
+        }
+      }
+    } catch {
+      // ignore
+    }
+
+    if (!payload) return;
+
+    if (payload.type === 'slot') {
+      const fromSlot = payload.id as 0 | 1 | 2;
+      if (fromSlot !== targetSlotIdx) {
+        handleSwapSlots(fromSlot, targetSlotIdx);
+      }
+    } else {
+      handleAssignToSlot(targetSlotIdx, payload.id);
+    }
+  };
+
   const handleDownloadPng = async () => {
     if (!podiumCardRef.current) return;
     setIsExporting(true);
     try {
-      const fileName = `stagecleared-podium-goty-${year}`;
+      const fileName = `stagecleared-goty-${year}`;
       const dataUrl = await captureElementToPng(podiumCardRef.current, {
         fileName,
         pixelRatio: 2,
@@ -155,7 +229,7 @@ export function Top3GotyModal({
     if (!podiumCardRef.current) return;
     setIsExporting(true);
     try {
-      const fileName = `stagecleared-podium-goty-${year}`;
+      const fileName = `stagecleared-goty-${year}`;
       const dataUrl = await captureElementToPng(podiumCardRef.current, { pixelRatio: 2 });
       const copied = await copyImageToClipboard(dataUrl);
       haptics.success();
@@ -217,13 +291,13 @@ export function Top3GotyModal({
               </span>
               <div>
                 <h2 className="text-lg sm:text-xl font-bold flex items-center gap-2">
-                  <span>Mon Podium GOTY {year}</span>
+                  <span>Mon Palmarès GOTY {year}</span>
                   <Badge variant="outline" className="border-amber-500/40 text-amber-500 text-xs">
-                    Top 3 Personnel
+                    {activePodiumGames.length} sélectionné{activePodiumGames.length > 1 ? 's' : ''} (1 à 3)
                   </Badge>
                 </h2>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Sélectionnez et ordonnez vos 3 prétendants favoris de votre ludothèque pour générer votre visuel à partager.
+                  Glissez-déposez ou cliquez sur vos jeux favoris pour composer votre carte d'export personnalisée.
                 </p>
               </div>
             </div>
@@ -237,35 +311,61 @@ export function Top3GotyModal({
           </button>
         </div>
 
-        {/* Section 1 : Configuration du Podium (3 Marches) */}
+        {/* Section 1 : Configuration du Podium (1 à 3 Marches avec Drag-and-Drop) */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              Les 3 Marches du Podium
+              Marches du Podium (Glissez-déposez les jeux)
             </span>
             <span className="text-[11px] text-muted-foreground">
-              Glissez ou cliquez ci-dessous pour modifier l'ordre
+              {activePodiumGames.length === 0
+                ? 'Sélectionnez au moins 1 jeu'
+                : activePodiumGames.length === 1
+                ? 'Mode Solo (1 seul jeu exporté)'
+                : activePodiumGames.length === 2
+                ? 'Mode Duo (Top 2 exporté)'
+                : 'Mode Podium (Top 3 complet)'}
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {/* Marche 1 : 🥇 GOTY SUPRÊME */}
-            <div className="relative rounded-2xl border-2 border-amber-500/60 bg-linear-to-b from-amber-500/10 to-amber-500/5 p-3.5 flex flex-col justify-between shadow-lg shadow-amber-500/5">
+            <div
+              onDragOver={(e) => handleSlotDragOver(e, 0)}
+              onDragEnter={(e) => handleSlotDragEnter(e, 0)}
+              onDragLeave={handleSlotDragLeave}
+              onDrop={(e) => handleSlotDrop(e, 0)}
+              draggable={!!game1}
+              onDragStart={(e) => {
+                e.stopPropagation();
+                e.dataTransfer.setData('application/json', JSON.stringify({ type: 'slot', id: 0 }));
+                e.dataTransfer.setData('text/plain', JSON.stringify({ type: 'slot', id: 0 }));
+                e.dataTransfer.effectAllowed = 'all';
+              }}
+              className={`relative rounded-2xl border-2 p-3.5 flex flex-col justify-between transition-all cursor-grab active:cursor-grabbing ${
+                dragOverSlot === 0
+                  ? 'border-amber-400 bg-amber-500/20 scale-[1.02] ring-2 ring-amber-400/50'
+                  : 'border-amber-500/60 bg-linear-to-b from-amber-500/10 to-amber-500/5 shadow-lg shadow-amber-500/5'
+              }`}
+            >
               <div className="flex items-center justify-between mb-2">
                 <span className="px-2 py-0.5 rounded-md bg-amber-500 text-neutral-950 font-black text-[10px] uppercase flex items-center gap-1 shadow-xs">
                   <Crown className="w-3 h-3 fill-neutral-950" />
                   1er • GOTY Suprême
                 </span>
-                {game1 && (
-                  <button
-                    onClick={() => handleRemoveFromSlot(0)}
-                    className="text-muted-foreground hover:text-destructive p-1"
-                    title="Retirer"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
+                <div className="flex items-center gap-1">
+                  {game1 && (
+                    <button
+                      onClick={() => handleRemoveFromSlot(0)}
+                      className="text-muted-foreground hover:text-destructive p-1 rounded hover:bg-muted"
+                      title="Retirer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                  <GripVertical className="w-3.5 h-3.5 text-amber-500/60" />
+                </div>
               </div>
 
               {game1 ? (
@@ -277,7 +377,7 @@ export function Top3GotyModal({
                     <h4 className="text-xs font-bold text-foreground line-clamp-2" title={game1.title}>
                       {game1.title}
                     </h4>
-                    <div className="flex items-center gap-1.5 mt-1">
+                    <div className="flex items-center gap-1.5 mt-1 flex-wrap">
                       <span className="px-1.5 py-0.2 rounded bg-amber-500 text-neutral-950 text-[10px] font-black">
                         ★ {game1.rating}/100
                       </span>
@@ -288,7 +388,7 @@ export function Top3GotyModal({
               ) : (
                 <div className="h-20 rounded-xl border-2 border-dashed border-amber-500/30 flex flex-col items-center justify-center text-center p-2 text-muted-foreground text-xs">
                   <Plus className="w-4 h-4 text-amber-500 mb-0.5" />
-                  <span>Emplacement libre #1</span>
+                  <span>Glissez un jeu ici (#1)</span>
                 </div>
               )}
 
@@ -309,21 +409,41 @@ export function Top3GotyModal({
             </div>
 
             {/* Marche 2 : 🥈 DAUPHIN */}
-            <div className="relative rounded-2xl border border-neutral-700 bg-linear-to-b from-neutral-800/40 to-neutral-900/40 p-3.5 flex flex-col justify-between">
+            <div
+              onDragOver={(e) => handleSlotDragOver(e, 1)}
+              onDragEnter={(e) => handleSlotDragEnter(e, 1)}
+              onDragLeave={handleSlotDragLeave}
+              onDrop={(e) => handleSlotDrop(e, 1)}
+              draggable={!!game2}
+              onDragStart={(e) => {
+                e.stopPropagation();
+                e.dataTransfer.setData('application/json', JSON.stringify({ type: 'slot', id: 1 }));
+                e.dataTransfer.setData('text/plain', JSON.stringify({ type: 'slot', id: 1 }));
+                e.dataTransfer.effectAllowed = 'all';
+              }}
+              className={`relative rounded-2xl border p-3.5 flex flex-col justify-between transition-all cursor-grab active:cursor-grabbing ${
+                dragOverSlot === 1
+                  ? 'border-neutral-300 bg-neutral-700/30 scale-[1.02] ring-2 ring-neutral-300/50'
+                  : 'border-neutral-700 bg-linear-to-b from-neutral-800/40 to-neutral-900/40'
+              }`}
+            >
               <div className="flex items-center justify-between mb-2">
                 <span className="px-2 py-0.5 rounded-md bg-neutral-300 text-neutral-950 font-bold text-[10px] uppercase flex items-center gap-1">
                   <Medal className="w-3 h-3 text-neutral-950" />
                   2ème • Dauphin
                 </span>
-                {game2 && (
-                  <button
-                    onClick={() => handleRemoveFromSlot(1)}
-                    className="text-muted-foreground hover:text-destructive p-1"
-                    title="Retirer"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
+                <div className="flex items-center gap-1">
+                  {game2 && (
+                    <button
+                      onClick={() => handleRemoveFromSlot(1)}
+                      className="text-muted-foreground hover:text-destructive p-1 rounded hover:bg-muted"
+                      title="Retirer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                  <GripVertical className="w-3.5 h-3.5 text-neutral-500" />
+                </div>
               </div>
 
               {game2 ? (
@@ -335,7 +455,7 @@ export function Top3GotyModal({
                     <h4 className="text-xs font-bold text-foreground line-clamp-2" title={game2.title}>
                       {game2.title}
                     </h4>
-                    <div className="flex items-center gap-1.5 mt-1">
+                    <div className="flex items-center gap-1.5 mt-1 flex-wrap">
                       <span className="px-1.5 py-0.2 rounded bg-neutral-300 text-neutral-950 text-[10px] font-black">
                         ★ {game2.rating}/100
                       </span>
@@ -346,7 +466,7 @@ export function Top3GotyModal({
               ) : (
                 <div className="h-20 rounded-xl border-2 border-dashed border-neutral-700 flex flex-col items-center justify-center text-center p-2 text-muted-foreground text-xs">
                   <Plus className="w-4 h-4 text-neutral-400 mb-0.5" />
-                  <span>Emplacement libre #2</span>
+                  <span>Glissez un jeu ici (#2)</span>
                 </div>
               )}
 
@@ -376,21 +496,41 @@ export function Top3GotyModal({
             </div>
 
             {/* Marche 3 : 🥉 TROISIÈME PLACE */}
-            <div className="relative rounded-2xl border border-amber-800/40 bg-linear-to-b from-amber-900/10 to-neutral-900/40 p-3.5 flex flex-col justify-between">
+            <div
+              onDragOver={(e) => handleSlotDragOver(e, 2)}
+              onDragEnter={(e) => handleSlotDragEnter(e, 2)}
+              onDragLeave={handleSlotDragLeave}
+              onDrop={(e) => handleSlotDrop(e, 2)}
+              draggable={!!game3}
+              onDragStart={(e) => {
+                e.stopPropagation();
+                e.dataTransfer.setData('application/json', JSON.stringify({ type: 'slot', id: 2 }));
+                e.dataTransfer.setData('text/plain', JSON.stringify({ type: 'slot', id: 2 }));
+                e.dataTransfer.effectAllowed = 'all';
+              }}
+              className={`relative rounded-2xl border p-3.5 flex flex-col justify-between transition-all cursor-grab active:cursor-grabbing ${
+                dragOverSlot === 2
+                  ? 'border-amber-700 bg-amber-900/30 scale-[1.02] ring-2 ring-amber-700/50'
+                  : 'border-amber-800/40 bg-linear-to-b from-amber-900/10 to-neutral-900/40'
+              }`}
+            >
               <div className="flex items-center justify-between mb-2">
                 <span className="px-2 py-0.5 rounded-md bg-amber-700 text-neutral-100 font-bold text-[10px] uppercase flex items-center gap-1">
                   <Medal className="w-3 h-3 text-neutral-100" />
                   3ème • Bronze
                 </span>
-                {game3 && (
-                  <button
-                    onClick={() => handleRemoveFromSlot(2)}
-                    className="text-muted-foreground hover:text-destructive p-1"
-                    title="Retirer"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
+                <div className="flex items-center gap-1">
+                  {game3 && (
+                    <button
+                      onClick={() => handleRemoveFromSlot(2)}
+                      className="text-muted-foreground hover:text-destructive p-1 rounded hover:bg-muted"
+                      title="Retirer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                  <GripVertical className="w-3.5 h-3.5 text-amber-700/70" />
+                </div>
               </div>
 
               {game3 ? (
@@ -402,7 +542,7 @@ export function Top3GotyModal({
                     <h4 className="text-xs font-bold text-foreground line-clamp-2" title={game3.title}>
                       {game3.title}
                     </h4>
-                    <div className="flex items-center gap-1.5 mt-1">
+                    <div className="flex items-center gap-1.5 mt-1 flex-wrap">
                       <span className="px-1.5 py-0.2 rounded bg-amber-700 text-neutral-100 text-[10px] font-black">
                         ★ {game3.rating}/100
                       </span>
@@ -413,7 +553,7 @@ export function Top3GotyModal({
               ) : (
                 <div className="h-20 rounded-xl border-2 border-dashed border-amber-800/30 flex flex-col items-center justify-center text-center p-2 text-muted-foreground text-xs">
                   <Plus className="w-4 h-4 text-amber-700 mb-0.5" />
-                  <span>Emplacement libre #3</span>
+                  <span>Glissez un jeu ici (#3)</span>
                 </div>
               )}
 
@@ -448,7 +588,7 @@ export function Top3GotyModal({
               </Badge>
             </div>
             <p className="text-xs text-muted-foreground hidden sm:block">
-              Cliquez pour placer ou remplacer sur le podium
+              Glissez directement une jaquette sur une marche ou cliquez sur #1, #2, #3
             </p>
           </div>
 
@@ -461,15 +601,38 @@ export function Top3GotyModal({
                 return (
                   <div
                     key={game.igdbId}
-                    className={`relative p-2 rounded-xl border transition-all flex flex-col justify-between ${
+                    draggable={true}
+                    onDragStart={(e) => {
+                      e.stopPropagation();
+                      e.dataTransfer.setData('application/json', JSON.stringify({ type: 'library', id: game.igdbId }));
+                      e.dataTransfer.setData('text/plain', String(game.igdbId));
+                      e.dataTransfer.effectAllowed = 'all';
+                    }}
+                    className={`relative p-2 rounded-xl border transition-all flex flex-col justify-between cursor-grab active:cursor-grabbing select-none ${
                       isSelectedInPodium
                         ? 'border-amber-500 bg-amber-500/10'
                         : 'border-border bg-card/60 hover:border-amber-500/50'
                     }`}
                   >
                     <div className="space-y-1.5">
-                      <div className="relative aspect-[3/4] w-full rounded-lg overflow-hidden bg-muted">
-                        <img src={game.coverUrl} alt={game.title} className="w-full h-full object-cover" />
+                      <div
+                        className="relative aspect-[3/4] w-full rounded-lg overflow-hidden bg-muted cursor-pointer group"
+                        onClick={() => {
+                          if (!isSelectedInPodium) {
+                            handleQuickAssign(game.igdbId);
+                          }
+                        }}
+                        title={
+                          isSelectedInPodium
+                            ? `Sur le podium (#${podiumRank + 1})`
+                            : 'Cliquez pour placer sur le podium'
+                        }
+                      >
+                        <img
+                          src={game.coverUrl}
+                          alt={game.title}
+                          className="w-full h-full object-cover pointer-events-none group-hover:scale-105 transition-transform duration-200"
+                        />
 
                         {/* Badge de position podium */}
                         {isSelectedInPodium && (
@@ -580,7 +743,7 @@ export function Top3GotyModal({
                 <Check className="w-3.5 h-3.5" /> {feedback}
               </span>
             ) : (
-              <span>Carte sociale générée à 100% côté client sans serveur.</span>
+              <span>Carte sociale générée à 100% côté client (1 à 3 jeux).</span>
             )}
           </div>
 
@@ -589,7 +752,7 @@ export function Top3GotyModal({
               size="sm"
               variant="outline"
               onClick={handleCopyPng}
-              disabled={isExporting || (!game1 && !game2 && !game3)}
+              disabled={isExporting || activePodiumGames.length === 0}
               className="flex-1 sm:flex-initial h-9 rounded-xl border-border text-xs"
             >
               {isExporting ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" /> : <Share2 className="w-3.5 h-3.5 mr-1.5" />}
@@ -598,7 +761,7 @@ export function Top3GotyModal({
             <Button
               size="sm"
               onClick={handleDownloadPng}
-              disabled={isExporting || (!game1 && !game2 && !game3)}
+              disabled={isExporting || activePodiumGames.length === 0}
               className="flex-1 sm:flex-initial h-9 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs shadow-md shadow-amber-500/20"
             >
               {isExporting ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" /> : <Download className="w-3.5 h-3.5 mr-1.5" />}
@@ -608,7 +771,7 @@ export function Top3GotyModal({
         </div>
 
         {/* ========================================================================= */}
-        {/* CARTE SOCIALE HD CAPTURÉE (Hors écran ou invisible pour l'export HTML5) */}
+        {/* CARTE SOCIALE HD CAPTURÉE (Disposition Dynamique Adaptative : 1, 2 ou 3 jeux) */}
         {/* ========================================================================= */}
         <div className="fixed left-[-9999px] top-[-9999px] pointer-events-none" aria-hidden="true">
           <div
@@ -627,13 +790,23 @@ export function Top3GotyModal({
                 </div>
                 <div>
                   <h1 className="text-2xl font-black uppercase tracking-tight text-white flex items-center gap-2">
-                    <span>Mon Podium GOTY {year}</span>
+                    <span>
+                      {activePodiumGames.length === 1
+                        ? `Mon Jeu de l'Année ${year}`
+                        : activePodiumGames.length === 2
+                        ? `Mon Top 2 GOTY ${year}`
+                        : `Mon Podium GOTY ${year}`}
+                    </span>
                     <span className="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/40 text-xs font-bold">
                       {year}
                     </span>
                   </h1>
                   <p className="text-xs text-neutral-400 font-medium">
-                    Mes 3 Meilleurs Jeux Vidéo de l'Année • Bilan Ludique Personnel
+                    {activePodiumGames.length === 1
+                      ? "Mon Sacre Suprême • Bilan Ludique Personnel"
+                      : activePodiumGames.length === 2
+                      ? "Mes 2 Meilleurs Jeux Vidéo de l'Année • Bilan Ludique Personnel"
+                      : "Mes 3 Meilleurs Jeux Vidéo de l'Année • Bilan Ludique Personnel"}
                   </p>
                 </div>
               </div>
@@ -648,133 +821,242 @@ export function Top3GotyModal({
               </div>
             </div>
 
-            {/* Podium Visuel 3 Marches (Disposition Réseaux Sociaux) */}
-            <div className="relative z-10 grid grid-cols-3 gap-6 my-8 items-end">
-              {/* Marche 2 : 🥈 Dauphin (Gauche) */}
-              <div className="flex flex-col items-center">
-                <div className="w-full p-4 rounded-2xl bg-neutral-900/90 border border-neutral-700/80 shadow-xl flex flex-col items-center text-center space-y-3">
-                  <div className="px-2.5 py-0.5 rounded-full bg-neutral-300 text-neutral-950 text-xs font-black uppercase flex items-center gap-1 shadow-sm">
-                    <Medal className="w-3.5 h-3.5" /> 2ème Place
-                  </div>
-
-                  <div className="relative aspect-[3/4] w-36 rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-neutral-800">
-                    {game2 ? (
-                      <img
-                        src={game2.coverUrl}
-                        alt={game2.title}
-                        className="w-full h-full object-cover"
-                        crossOrigin="anonymous"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-neutral-600 text-xs">
-                        Aucun jeu
+            {/* Disposition Dynamique selon le nombre de jeux (1, 2 ou 3) */}
+            {/* CAS 1 : UN SEUL JEU (Hero Ultime Centré) */}
+            {activePodiumGames.length === 1 && (
+              <div className="relative z-10 flex flex-col items-center justify-center my-8">
+                {(() => {
+                  const heroGame = game1 || game2 || game3 || activePodiumGames[0];
+                  return (
+                    <div className="w-[420px] p-6 rounded-3xl bg-linear-to-b from-amber-500/20 via-neutral-900/95 to-neutral-900/95 border-2 border-amber-500 shadow-2xl shadow-amber-500/20 flex flex-col items-center text-center space-y-4">
+                      <div className="px-4 py-1.5 rounded-full bg-amber-500 text-neutral-950 text-sm font-black uppercase flex items-center gap-2 shadow-md shadow-amber-500/40">
+                        <Crown className="w-4 h-4 fill-neutral-950" /> GOTY ULTIME {year}
                       </div>
-                    )}
-                  </div>
 
-                  <div className="w-full space-y-1">
-                    <h3 className="text-sm font-bold text-white line-clamp-2 h-10 flex items-center justify-center">
-                      {game2?.title || '—'}
-                    </h3>
-                    {game2 && (
-                      <div className="flex items-center justify-center gap-2 pt-1">
-                        <span className="px-2 py-0.5 rounded bg-neutral-300 text-neutral-950 text-xs font-black">
-                          ★ {game2.rating}/100
-                        </span>
-                        {getDeltaBadge(game2)}
+                      <div className="relative aspect-[3/4] w-56 rounded-2xl overflow-hidden shadow-2xl border-2 border-amber-500/60 bg-neutral-800">
+                        <img
+                          src={heroGame.coverUrl}
+                          alt={heroGame.title}
+                          className="w-full h-full object-cover"
+                          crossOrigin="anonymous"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 p-3 bg-linear-to-t from-black/90 to-transparent">
+                          <span className="text-xs font-black uppercase tracking-wider text-amber-400">
+                            👑 Mon Chef-d'Œuvre {year}
+                          </span>
+                        </div>
                       </div>
-                    )}
-                  </div>
-                </div>
+
+                      <div className="w-full space-y-2">
+                        <h3 className="text-xl font-black text-white line-clamp-2">
+                          {heroGame.title}
+                        </h3>
+                        <div className="flex items-center justify-center gap-3 pt-1">
+                          <span className="px-3 py-1 rounded-xl bg-amber-500 text-neutral-950 text-sm font-black shadow-xs">
+                            ★ {heroGame.rating}/100
+                          </span>
+                          {getDeltaBadge(heroGame)}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
+            )}
 
-              {/* Marche 1 : 🥇 GOTY ULTIME (Centre - Élevé, Bordure Dorée) */}
-              <div className="flex flex-col items-center -translate-y-4">
-                <div className="w-full p-5 rounded-2xl bg-linear-to-b from-amber-500/20 via-neutral-900/95 to-neutral-900/95 border-2 border-amber-500 shadow-2xl shadow-amber-500/20 flex flex-col items-center text-center space-y-3">
-                  <div className="px-3 py-1 rounded-full bg-amber-500 text-neutral-950 text-xs font-black uppercase flex items-center gap-1.5 shadow-md shadow-amber-500/40">
-                    <Crown className="w-4 h-4 fill-neutral-950" /> GOTY {year}
-                  </div>
-
-                  <div className="relative aspect-[3/4] w-44 rounded-xl overflow-hidden shadow-2xl border-2 border-amber-500/60 bg-neutral-800">
-                    {game1 ? (
-                      <img
-                        src={game1.coverUrl}
-                        alt={game1.title}
-                        className="w-full h-full object-cover"
-                        crossOrigin="anonymous"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-amber-500/60 text-xs">
-                        Aucun jeu
+            {/* CAS 2 : DEUX JEUX (Duo 1er & 2ème) */}
+            {activePodiumGames.length === 2 && (
+              <div className="relative z-10 grid grid-cols-2 gap-8 my-8 max-w-3xl mx-auto items-end w-full">
+                {/* 1er (Gauche) */}
+                {(() => {
+                  const firstGame = game1 || activePodiumGames[0];
+                  return (
+                    <div className="p-6 rounded-2xl bg-linear-to-b from-amber-500/20 via-neutral-900/95 to-neutral-900/95 border-2 border-amber-500 shadow-2xl shadow-amber-500/20 flex flex-col items-center text-center space-y-3">
+                      <div className="px-3.5 py-1 rounded-full bg-amber-500 text-neutral-950 text-xs font-black uppercase flex items-center gap-1.5 shadow-md shadow-amber-500/40">
+                        <Crown className="w-4 h-4 fill-neutral-950" /> 1er • GOTY {year}
                       </div>
-                    )}
-                    <div className="absolute inset-x-0 bottom-0 p-2 bg-linear-to-t from-black/80 to-transparent">
-                      <span className="text-[10px] font-black uppercase tracking-wider text-amber-400">
-                        👑 Mon Chef-d'Œuvre
-                      </span>
+
+                      <div className="relative aspect-[3/4] w-48 rounded-xl overflow-hidden shadow-2xl border-2 border-amber-500/60 bg-neutral-800">
+                        <img
+                          src={firstGame.coverUrl}
+                          alt={firstGame.title}
+                          className="w-full h-full object-cover"
+                          crossOrigin="anonymous"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 p-2 bg-linear-to-t from-black/80 to-transparent">
+                          <span className="text-[10px] font-black uppercase tracking-wider text-amber-400">
+                            👑 Mon Chef-d'Œuvre
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="w-full space-y-1">
+                        <h3 className="text-base font-black text-white line-clamp-2 h-12 flex items-center justify-center">
+                          {firstGame.title}
+                        </h3>
+                        <div className="flex items-center justify-center gap-2 pt-1">
+                          <span className="px-2.5 py-0.5 rounded bg-amber-500 text-neutral-950 text-xs font-black">
+                            ★ {firstGame.rating}/100
+                          </span>
+                          {getDeltaBadge(firstGame)}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                {/* 2ème (Droite) */}
+                {(() => {
+                  const secondGame = game2 || activePodiumGames[1];
+                  return (
+                    <div className="p-5 rounded-2xl bg-neutral-900/90 border border-neutral-700/80 shadow-xl flex flex-col items-center text-center space-y-3">
+                      <div className="px-3 py-1 rounded-full bg-neutral-300 text-neutral-950 text-xs font-black uppercase flex items-center gap-1 shadow-sm">
+                        <Medal className="w-3.5 h-3.5" /> 2ème Place • Dauphin
+                      </div>
+
+                      <div className="relative aspect-[3/4] w-44 rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-neutral-800">
+                        <img
+                          src={secondGame.coverUrl}
+                          alt={secondGame.title}
+                          className="w-full h-full object-cover"
+                          crossOrigin="anonymous"
+                        />
+                      </div>
+
+                      <div className="w-full space-y-1">
+                        <h3 className="text-sm font-bold text-white line-clamp-2 h-12 flex items-center justify-center">
+                          {secondGame.title}
+                        </h3>
+                        <div className="flex items-center justify-center gap-2 pt-1">
+                          <span className="px-2 py-0.5 rounded bg-neutral-300 text-neutral-950 text-xs font-black">
+                            ★ {secondGame.rating}/100
+                          </span>
+                          {getDeltaBadge(secondGame)}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
+            )}
+
+            {/* CAS 3 : TROIS JEUX (Podium Complet 3 Marches) */}
+            {activePodiumGames.length >= 3 && (
+              <div className="relative z-10 grid grid-cols-3 gap-6 my-8 items-end">
+                {/* Marche 2 : 🥈 Dauphin (Gauche) */}
+                <div className="flex flex-col items-center">
+                  <div className="w-full p-4 rounded-2xl bg-neutral-900/90 border border-neutral-700/80 shadow-xl flex flex-col items-center text-center space-y-3">
+                    <div className="px-2.5 py-0.5 rounded-full bg-neutral-300 text-neutral-950 text-xs font-black uppercase flex items-center gap-1 shadow-sm">
+                      <Medal className="w-3.5 h-3.5" /> 2ème Place
+                    </div>
+
+                    <div className="relative aspect-[3/4] w-36 rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-neutral-800">
+                      {game2 && (
+                        <img
+                          src={game2.coverUrl}
+                          alt={game2.title}
+                          className="w-full h-full object-cover"
+                          crossOrigin="anonymous"
+                        />
+                      )}
+                    </div>
+
+                    <div className="w-full space-y-1">
+                      <h3 className="text-sm font-bold text-white line-clamp-2 h-10 flex items-center justify-center">
+                        {game2?.title || '—'}
+                      </h3>
+                      {game2 && (
+                        <div className="flex items-center justify-center gap-2 pt-1">
+                          <span className="px-2 py-0.5 rounded bg-neutral-300 text-neutral-950 text-xs font-black">
+                            ★ {game2.rating}/100
+                          </span>
+                          {getDeltaBadge(game2)}
+                        </div>
+                      )}
                     </div>
                   </div>
+                </div>
 
-                  <div className="w-full space-y-1">
-                    <h3 className="text-base font-black text-white line-clamp-2 h-12 flex items-center justify-center">
-                      {game1?.title || '—'}
-                    </h3>
-                    {game1 && (
-                      <div className="flex items-center justify-center gap-2 pt-1">
-                        <span className="px-2.5 py-0.5 rounded bg-amber-500 text-neutral-950 text-xs font-black shadow-xs">
-                          ★ {game1.rating}/100
+                {/* Marche 1 : 🥇 GOTY ULTIME (Centre - Élevé, Bordure Dorée) */}
+                <div className="flex flex-col items-center -translate-y-4">
+                  <div className="w-full p-5 rounded-2xl bg-linear-to-b from-amber-500/20 via-neutral-900/95 to-neutral-900/95 border-2 border-amber-500 shadow-2xl shadow-amber-500/20 flex flex-col items-center text-center space-y-3">
+                    <div className="px-3 py-1 rounded-full bg-amber-500 text-neutral-950 text-xs font-black uppercase flex items-center gap-1.5 shadow-md shadow-amber-500/40">
+                      <Crown className="w-4 h-4 fill-neutral-950" /> GOTY {year}
+                    </div>
+
+                    <div className="relative aspect-[3/4] w-44 rounded-xl overflow-hidden shadow-2xl border-2 border-amber-500/60 bg-neutral-800">
+                      {game1 && (
+                        <img
+                          src={game1.coverUrl}
+                          alt={game1.title}
+                          className="w-full h-full object-cover"
+                          crossOrigin="anonymous"
+                        />
+                      )}
+                      <div className="absolute inset-x-0 bottom-0 p-2 bg-linear-to-t from-black/80 to-transparent">
+                        <span className="text-[10px] font-black uppercase tracking-wider text-amber-400">
+                          👑 Mon Chef-d'Œuvre
                         </span>
-                        {getDeltaBadge(game1)}
                       </div>
-                    )}
+                    </div>
+
+                    <div className="w-full space-y-1">
+                      <h3 className="text-base font-black text-white line-clamp-2 h-12 flex items-center justify-center">
+                        {game1?.title || '—'}
+                      </h3>
+                      {game1 && (
+                        <div className="flex items-center justify-center gap-2 pt-1">
+                          <span className="px-2.5 py-0.5 rounded bg-amber-500 text-neutral-950 text-xs font-black shadow-xs">
+                            ★ {game1.rating}/100
+                          </span>
+                          {getDeltaBadge(game1)}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Marche 3 : 🥉 Bronze (Droite) */}
+                <div className="flex flex-col items-center">
+                  <div className="w-full p-4 rounded-2xl bg-neutral-900/90 border border-amber-900/50 shadow-xl flex flex-col items-center text-center space-y-3">
+                    <div className="px-2.5 py-0.5 rounded-full bg-amber-700 text-neutral-100 text-xs font-black uppercase flex items-center gap-1 shadow-sm">
+                      <Medal className="w-3.5 h-3.5" /> 3ème Place
+                    </div>
+
+                    <div className="relative aspect-[3/4] w-36 rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-neutral-800">
+                      {game3 && (
+                        <img
+                          src={game3.coverUrl}
+                          alt={game3.title}
+                          className="w-full h-full object-cover"
+                          crossOrigin="anonymous"
+                        />
+                      )}
+                    </div>
+
+                    <div className="w-full space-y-1">
+                      <h3 className="text-sm font-bold text-white line-clamp-2 h-10 flex items-center justify-center">
+                        {game3?.title || '—'}
+                      </h3>
+                      {game3 && (
+                        <div className="flex items-center justify-center gap-2 pt-1">
+                          <span className="px-2 py-0.5 rounded bg-amber-700 text-neutral-100 text-xs font-black">
+                            ★ {game3.rating}/100
+                          </span>
+                          {getDeltaBadge(game3)}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
-
-              {/* Marche 3 : 🥉 Bronze (Droite) */}
-              <div className="flex flex-col items-center">
-                <div className="w-full p-4 rounded-2xl bg-neutral-900/90 border border-amber-900/50 shadow-xl flex flex-col items-center text-center space-y-3">
-                  <div className="px-2.5 py-0.5 rounded-full bg-amber-700 text-neutral-100 text-xs font-black uppercase flex items-center gap-1 shadow-sm">
-                    <Medal className="w-3.5 h-3.5" /> 3ème Place
-                  </div>
-
-                  <div className="relative aspect-[3/4] w-36 rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-neutral-800">
-                    {game3 ? (
-                      <img
-                        src={game3.coverUrl}
-                        alt={game3.title}
-                        className="w-full h-full object-cover"
-                        crossOrigin="anonymous"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-neutral-600 text-xs">
-                        Aucun jeu
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="w-full space-y-1">
-                    <h3 className="text-sm font-bold text-white line-clamp-2 h-10 flex items-center justify-center">
-                      {game3?.title || '—'}
-                    </h3>
-                    {game3 && (
-                      <div className="flex items-center justify-center gap-2 pt-1">
-                        <span className="px-2 py-0.5 rounded bg-amber-700 text-neutral-100 text-xs font-black">
-                          ★ {game3.rating}/100
-                        </span>
-                        {getDeltaBadge(game3)}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
+            )}
 
             {/* Footer filigrane de la carte */}
             <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-neutral-400">
               <div className="flex items-center gap-2">
                 <Trophy className="w-4 h-4 text-amber-500" />
-                <span>#TheGameAwards • Mon Podium Personnalisé {year}</span>
+                <span>#TheGameAwards • Mon Palmarès Personnalisé {year}</span>
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-amber-400 font-bold">Échelle Centésimale 0-100</span>

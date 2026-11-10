@@ -46,32 +46,44 @@ La structure a été refondue en **2 lignes indépendantes, aérées et fluides*
 
 ---
 
-### C. Modale Interactive & Moteur d'Export "Mon Top 3 GOTY" (`Top3GotyModal`)
+### C. Drag-and-Drop HTML5 & Modale Adaptative 1 à 3 Jeux (`Top3GotyModal`)
 
-Plutôt que d'obliger le joueur à exporter une grille massive de 30 catégories qu'il n'a pas toutes jouées, le système propose désormais un **Podium GOTY personnalisé** :
+La modale de composition du palmarès personnel propose une ergonomie tactile et souris complète :
+1. **Drag-and-Drop HTML5 Infaillible :**
+   - Glisser depuis la ludothèque vers n'importe quelle marche (#1, #2, #3).
+   - Glisser d'une marche à l'autre pour intervertir ou promouvoir des titres.
+   - Types MIME `application/json` et `text/plain` avec `effectAllowed = 'all'`, éliminant les blocages cross-navigateurs (Chromium/Firefox/WebKit).
+   - États de survol visuels dynamiques (`ring-2 ring-amber-400 scale-[1.02]`).
+2. **Assignation Directe en 1 Clic (Ergonomie Mobile) :**
+   - Clic sur la jaquette d'un jeu pour l'assigner instantanément au premier slot libre.
+   - Boutons `#1`, `#2`, `#3` pour une attribution déterministe immédiate sans nécessiter de geste de glissement.
+3. **Mise en Page Sociale Adaptative (1, 2 ou 3 jeux) :**
+   - **1 seul jeu (Hero Ultime) :** Présentation majestueuse centrée (`w-[420px]`), grande jaquette, couronne dorée, note centésimale et delta critique, sans aucune case vide inesthétique sur les côtés.
+   - **2 jeux (Duo 1er & Dauphin) :** Mise en page 2 colonnes équilibrée.
+   - **3 jeux (Podium 3 Marches) :** Marches surélevées avec vainqueur central rehaussé.
 
-```mermaid
-flowchart TD
-    A["Clic sur 'Mon Top 3 GOTY'"] --> B["Modale Top3GotyModal"]
-    B --> C["Chargement des jeux de l'année (Dexie userGames)"]
-    C --> D{"Nombre de candidats"}
-    D -->|Jeux tagués isGotyCandidate| E["Pré-remplissage automatique des slots 1, 2, 3"]
-    D -->|Aucun tagué| F["Suggestion des jeux les mieux notés de l'année"]
-    E --> G["Interface d'ordonnancement (Interversion #1, #2, #3, Retrait)"]
-    F --> G
-    G --> H["Génération instantanée de la Carte Sociale HD (html-to-image)"]
-    H --> I["Téléchargement PNG ou Copie Presse-Papier"]
-```
+---
 
-#### Caractéristiques Clés du Moteur de Podium :
-1. **Élévation Visuelle Hiérarchisée (16:9 / Retina 2x) :**
-   - **Marche #1 (Centre) :** Tête de podium surélevée, lueur et bordure dorée, icône couronne `👑`, grande jaquette 3:4, note personnelle centésimale `★ 95/100`, badge Delta Critique $\Delta$ (+12 Coup de cœur).
-   - **Marche #2 (Gauche) :** Médaille d'argent `🥈`, bordure argentée, note et delta critique.
-   - **Marche #3 (Droite) :** Médaille de bronze `🥉`, bordure bronze, note et delta critique.
-2. **Performance & Fiabilité Absolue :**
-   - En réduisant la capture à seulement 3 jaquettes optimisées avec `crossOrigin="anonymous"`, le temps de rendu passe sous les 300 ms, sans dépassement mémoire ni timeout de rendu DOM.
-3. **Persistance Locale :**
-   - L'ordonnancement du podium de chaque année est conservé dans `localStorage` (`stagecleared_top3_goty_${year}`), assurant une reprise fluide sans ressaisie.
+### D. Réorganisation de la Navigation & Boutons TGA
+
+1. **Header Principal TGA (En Haut à Droite) :**
+   - Remplacement du bouton `Mon Top 3 GOTY` par le bouton `👑 Hall of Fame` offrant une bascule instantanée entre la grille de l'année et l'histoire des grands vainqueurs depuis 2014.
+2. **Carte "Mes Candidats GOTY (Ma Ludothèque)" :**
+   - Reste la porte d'entrée de composition et d'export du palmarès personnel, avec le bouton `🏆 Exporter mon Top 3`.
+   - Présente sur toutes les éditions (course 2026 et archives historiques 2014-2025).
+3. **Vue Hall of Fame :**
+   - Le badge statistique passif a été retiré pour céder la place aux boutons d'action concrets : `Exporter le Hall of Fame HD` et `Copier l'image`.
+
+---
+
+### E. Cohérence Temporelle & Unicité du Lauréat TGA
+
+1. **Suppression des Limites Arbitraires :**
+   - Suppression du plafond `nominees.length < 6` dans le script d'ingestion Wikipédia, garantissant l'évolutivité si l'académie venait à élargir le nombre de nommés.
+2. **Filtrage des Faux Positifs Temporels :**
+   - Rejet systématique de tout nominé dont la date de sortie est postérieure à l'année de la cérémonie (`releaseYear > targetYear`), à l'exception légitime de la catégorie "Jeu le plus attendu" (*Most Anticipated Game*).
+3. **Unicité Inviolable du Lauréat :**
+   - L'interface et le script garantissent qu'une catégorie officielle ne peut posséder qu'un seul et unique lauréat (`winner: true`), éliminant tout doublon de badges "LAURÉAT TGA".
 
 ---
 
@@ -81,3 +93,4 @@ flowchart TD
 - **Analyse Statique ESLint :** `npm run lint` validé avec 0 warning et 0 erreur.
 - **Étanchéité des Secrets :** Aucun secret Twitch/IGDB présent côté client.
 - **Local-First & Souveraineté :** Toutes les données proviennent d'IndexedDB via Dexie.js sans dépendance à un serveur cloud.
+

@@ -530,6 +530,16 @@ async function extractFromWikipedia(
   ];
 
   for (const tableHtml of tableMatches) {
+    // Élimination stricte des tables annexes Wikipedia (navbox, boîtes de navigation de bas de page)
+    if (
+      tableHtml.includes('class="navbox') ||
+      tableHtml.includes('navbox-inner') ||
+      tableHtml.includes('navbox-group') ||
+      tableHtml.includes('class="nowraplinks')
+    ) {
+      continue;
+    }
+
     const rows = tableHtml.match(/<tr[^>]*>([\s\S]*?)<\/tr>/gi) || [];
     let currentHeaders: string[] = [];
 
@@ -617,16 +627,17 @@ async function extractFromWikipedia(
               (r) => slugify(r.categoryName) === slugify(catName)
             );
             if (existingCat) {
-              // Une catégorie officielle TGA compte au maximum 5 à 6 nommés.
-              // Évite de fusionner des tables récapitulatives ou historiques annexes de Wikipédia.
-              if (existingCat.nominees.length < 6) {
-                for (const nom of nomineesList) {
-                  if (
-                    existingCat.nominees.length < 6 &&
-                    !existingCat.nominees.some((n) => diceCoefficient(n.rawTitle, nom.rawTitle) > 0.8)
-                  ) {
-                    existingCat.nominees.push(nom);
-                  }
+              const hasExistingWinner = existingCat.nominees.some((n) => n.winner);
+              for (const nom of nomineesList) {
+                if (
+                  !existingCat.nominees.some(
+                    (n) => diceCoefficient(n.rawTitle, nom.rawTitle) > 0.85
+                  )
+                ) {
+                  existingCat.nominees.push({
+                    rawTitle: nom.rawTitle,
+                    winner: hasExistingWinner ? false : nom.winner,
+                  });
                 }
               }
             } else {
@@ -752,7 +763,13 @@ async function syncSingleYear(
           existingNominee?.title.toLowerCase().trim() === nominee.rawTitle.toLowerCase().trim();
         const yearDiff =
           existingNominee?.releaseYear ? Math.abs(existingNominee.releaseYear - targetYear) : 0;
-        const isYearCoherent = yearDiff <= 1 || (isExactTitle && yearDiff <= 3);
+        // Un jeu futur par rapport à l'édition est impossible (ex: jeu 2025 en 2022/2023/2024), sauf Jeu le plus attendu
+        const isFutureAnomaly =
+          slug !== 'most-anticipated-game' &&
+          targetYear < 2026 &&
+          existingNominee?.releaseYear &&
+          existingNominee.releaseYear > targetYear;
+        const isYearCoherent = !isFutureAnomaly && (yearDiff <= 1 || (isExactTitle && yearDiff <= 3));
 
         // Rejeter le cache si le titre contient des mots modificateurs suspects (ex: "Super Mario Odyssey 64")
         const hasSuspiciousModifier =
@@ -789,6 +806,13 @@ async function syncSingleYear(
       if (twitchToken) {
         const igdbMatch = await searchIgdbGame(nominee.rawTitle, twitchToken, targetYear);
         if (igdbMatch) {
+          // Élimination stricte des anomalies où un jeu futur est matché sur une ancienne édition (sauf Jeu le plus attendu)
+          if (slug !== 'most-anticipated-game' && targetYear < 2026 && igdbMatch.releaseYear > targetYear) {
+            console.warn(
+              `⚠️ Match IGDB temporellement incohérent pour ${targetYear} : ${igdbMatch.title} (${igdbMatch.releaseYear})`
+            );
+            continue;
+          }
           const finalTitle =
             cat.categoryName.toLowerCase().includes('performance') || nominee.rawTitle.includes(' as ')
               ? nominee.rawTitle
