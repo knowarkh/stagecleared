@@ -39,7 +39,7 @@ Ces fiches détaillent les concepts clés de notre stack, les compromis techniqu
 | **11** | [Barre d'Outils Tri, Filtres & Navigation Hybride](./tech/11-barre-outils-tri-filtres-et-navigation-ludotheque.md) | Ergonomie & Architecture Données | ✅ Terminé |
 | **12** | [Performance Perçue, Skeletons Shimmer & Résilience UX](./tech/12-performance-percue-skeletons-et-resilience-ux.md) | Performance & Ergonomie | ✅ Terminé |
 | **13** | [Tableau de Bord Cockpit Gaming & Démarrage Personnalisé](./tech/13-tableau-de-bord-cockpit-gaming-et-demarrage-personnalise.md) | Dashboard & Ergonomie | ✅ Terminé |
-| **14** | Pipeline d'Automatisation TGA & Matching IGDB des Prétendants GOTY | Automatisation & Ingestion | ⏳ Prévu |
+| **14** | [Pipeline d'Automatisation TGA, Ingestion des Nominés & Radar Prétendants GOTY](./tech/14-pipeline-automatisation-tga-et-pretendants-goty.md) | Automatisation & Ingestion | ✅ Terminé |
 | **15** | Synchronisation Cloud Souveraine (Google Drive REST & Multi-Appareils) | Souveraineté & Cross-Device | ⏳ Prévu |
 | **16** | [Système d'Internationalisation Bilingue (FR/EN) Type-Safe & Zéro-Dépendance](./tech/16-systeme-internationalisation-bilingue-fr-en.md) | i18n & Architecture Type-Safe | ✅ Terminé |
 
