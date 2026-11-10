@@ -398,7 +398,9 @@ export default function App() {
           <RadarView onOpenGameDetail={handleOpenDetailByIgdbId} />
         )}
 
-        {activeView === 'tga' && <TgaView />}
+        {activeView === 'tga' && (
+          <TgaView onOpenGameDetail={handleOpenDetailByIgdbId} />
+        )}
 
         {activeView === 'wrapped' && <WrappedView />}
 

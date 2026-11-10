@@ -1,12 +1,15 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import tgaData from '@/data/tga-nominees.json';
-import { useTgaPredictions } from '@/db/hooks';
-import { saveTgaPrediction } from '@/db/operations';
+import { useTgaPredictions, useUserGames } from '@/db/hooks';
+import { saveTgaPrediction, addGame } from '@/db/operations';
+import { getGotyPretenders } from '@/services/igdb';
 import { captureElementToPng, downloadDataUrl, copyImageToClipboard } from '@/lib/export-image';
+import { calculateCriticDelta, getRatingTier } from '@/lib/rating-utils';
 import { useTranslation } from '@/lib/i18n';
 import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
 import {
   Trophy,
   Sparkles,
@@ -18,7 +21,11 @@ import {
   XCircle,
   Loader2,
   Flame,
+  Plus,
+  AlertCircle,
+  ExternalLink,
 } from 'lucide-react';
+import type { NormalizedGame } from '@/types/igdb';
 
 interface TgaCategory {
   slug: string;
@@ -33,31 +40,111 @@ interface TgaCategory {
   }>;
 }
 
-export function TgaView() {
+interface TgaViewProps {
+  onOpenGameDetail?: (igdbId: number) => void;
+}
+
+export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   const { t, resolvedLanguage } = useTranslation();
   const isEn = resolvedLanguage === 'en';
-  const currentYear = tgaData.year || 2026;
-  const categories = tgaData.categories as TgaCategory[];
-  const predictions = useTgaPredictions(currentYear);
+  const currentYear = tgaData.year || new Date().getFullYear();
+  const categories = (tgaData.categories || []) as TgaCategory[];
 
+  // Données réactives IndexedDB (Local-First)
+  const predictions = useTgaPredictions(currentYear);
+  const userGames = useUserGames();
+
+  // Indexation des jeux de la ludothèque par igdbId pour calcul du Delta en O(1)
+  const userGamesMap = useMemo(() => {
+    return new Map(userGames?.map((g) => [g.igdbId, g]) || []);
+  }, [userGames]);
+
+  // Détection du mode initial par défaut basé sur le calendrier
+  // De Janvier à Mi-Novembre : 'pretenders'
+  // À partir de Mi-Novembre : 'official'
+  const initialSubView = useMemo<'pretenders' | 'official'>(() => {
+    const now = new Date();
+    const month = now.getMonth(); // 0-11 (10 = Novembre)
+    const day = now.getDate();
+    if (month < 10 || (month === 10 && day < 15)) {
+      return 'pretenders';
+    }
+    return 'official';
+  }, []);
+
+  const [activeSubView, setActiveSubView] = useState<'pretenders' | 'official'>(initialSubView);
   const [ceremonyMode, setCeremonyMode] = useState<boolean>(false);
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
 
-  // Référence DOM pour l'export HD de la grille
-  const exportRef = useRef<HTMLDivElement>(null);
+  // État du flux dynamique des Prétendants GOTY
+  const [pretenders, setPretenders] = useState<NormalizedGame[]>([]);
+  const [isLoadingPretenders, setIsLoadingPretenders] = useState<boolean>(false);
+  const [pretendersError, setPretendersError] = useState<string | null>(null);
+  const [addingWishlistId, setAddingWishlistId] = useState<number | null>(null);
 
-  // Transformation des pronostics en map par slug de catégorie
-  const predictionsMap = new Map(
-    predictions?.map((p) => [p.categorySlug, p]) || []
-  );
+  // Références DOM pour export d'images HD
+  const officialExportRef = useRef<HTMLDivElement>(null);
+  const pretendersExportRef = useRef<HTMLDivElement>(null);
 
-  const handleVote = async (
+  // Indexation des pronostics par catégorie
+  const predictionsMap = useMemo(() => {
+    return new Map(predictions?.map((p) => [p.categorySlug, p]) || []);
+  }, [predictions]);
+
+  // Chargement du radar des Prétendants GOTY depuis le proxy IGDB
+  useEffect(() => {
+    let isCancelled = false;
+
+    async function fetchPretenders() {
+      setIsLoadingPretenders(true);
+      setPretendersError(null);
+      try {
+        const res = await getGotyPretenders({ year: currentYear, limit: 30 });
+        if (isCancelled) return;
+
+        if (res.error) {
+          setPretendersError(res.error);
+        } else {
+          setPretenders(res.games);
+        }
+      } catch (err) {
+        if (!isCancelled) {
+          setPretendersError(err instanceof Error ? err.message : 'Erreur de connexion');
+        }
+      } finally {
+        if (!isCancelled) {
+          setIsLoadingPretenders(false);
+        }
+      }
+    }
+
+    fetchPretenders();
+    return () => {
+      isCancelled = true;
+    };
+  }, [currentYear]);
+
+  // Vote anticipé : "Mon GOTY de cœur" parmi les prétendants
+  const handleVotePretenderGoty = async (igdbId: number) => {
+    const currentFavorite = predictionsMap.get('goty-pretender')?.favoriteGameId;
+    const newFavorite = currentFavorite === igdbId ? undefined : igdbId;
+
+    await saveTgaPrediction({
+      categorySlug: 'goty-pretender',
+      year: currentYear,
+      favoriteGameId: newFavorite,
+    });
+
+    haptics.vote();
+  };
+
+  // Vote dans la grille officielle
+  const handleVoteOfficial = async (
     categorySlug: string,
     type: 'favorite' | 'prediction',
     gameId: number
   ) => {
-    // Si la même option est déjà cochée, on peut désélectionner
     const current = predictionsMap.get(categorySlug);
     const newFavorite =
       type === 'favorite'
@@ -83,6 +170,33 @@ export function TgaView() {
     haptics.vote();
   };
 
+  // Ajout rapide en Wishlist depuis le radar des prétendants
+  const handleAddPretenderToWishlist = async (game: NormalizedGame) => {
+    setAddingWishlistId(game.igdbId);
+    try {
+      await addGame({
+        igdbId: game.igdbId,
+        title: game.title,
+        coverUrl: game.coverUrl,
+        releaseYear: game.releaseYear,
+        releaseDateUnix: game.releaseDateUnix,
+        releaseDateText: game.releaseDateText,
+        status: 'wishlist',
+        rating: 0,
+        criticRating: game.criticRating,
+        platform: game.platforms[0] || 'PC',
+        hoursPlayed: 0,
+        genres: game.genres,
+        isGotyCandidate: false,
+      });
+      haptics.success();
+    } catch (err) {
+      console.error('Erreur ajout Wishlist:', err);
+    } finally {
+      setAddingWishlistId(null);
+    }
+  };
+
   // Calcul du score en mode cérémonie
   let correctCount = 0;
   let totalEvaluated = 0;
@@ -101,15 +215,22 @@ export function TgaView() {
   const accuracyPct =
     totalEvaluated > 0 ? Math.round((correctCount / totalEvaluated) * 100) : 0;
 
+  // Export d'image HD Retina
   const handleExportPng = async () => {
-    if (!exportRef.current) return;
+    const targetRef = activeSubView === 'official' ? officialExportRef : pretendersExportRef;
+    if (!targetRef.current) return;
     setIsExporting(true);
     try {
-      const dataUrl = await captureElementToPng(exportRef.current, {
-        fileName: `stagecleared-tga-${currentYear}`,
+      const fileName =
+        activeSubView === 'official'
+          ? `stagecleared-tga-${currentYear}-grid`
+          : `stagecleared-goty-pretenders-${currentYear}`;
+
+      const dataUrl = await captureElementToPng(targetRef.current, {
+        fileName,
         pixelRatio: 2,
       });
-      downloadDataUrl(dataUrl, `stagecleared-tga-${currentYear}.png`);
+      downloadDataUrl(dataUrl, `${fileName}.png`);
       haptics.success();
     } catch (err) {
       console.error('Erreur export TGA:', err);
@@ -119,17 +240,26 @@ export function TgaView() {
     }
   };
 
+  // Copie dans le presse-papier
   const handleCopyClipboard = async () => {
-    if (!exportRef.current) return;
+    const targetRef = activeSubView === 'official' ? officialExportRef : pretendersExportRef;
+    if (!targetRef.current) return;
     setIsExporting(true);
     try {
-      const dataUrl = await captureElementToPng(exportRef.current, { pixelRatio: 2 });
+      const fileName =
+        activeSubView === 'official'
+          ? `stagecleared-tga-${currentYear}-grid`
+          : `stagecleared-goty-pretenders-${currentYear}`;
+
+      const dataUrl = await captureElementToPng(targetRef.current, { pixelRatio: 2 });
       const copied = await copyImageToClipboard(dataUrl);
       haptics.success();
       if (copied) {
-        setCopyFeedback(isEn ? 'Image copied to clipboard!' : 'Image copiée dans le presse-papier !');
+        setCopyFeedback(
+          isEn ? 'Image copied to clipboard!' : 'Image copiée dans le presse-papier !'
+        );
       } else {
-        downloadDataUrl(dataUrl, `stagecleared-tga-${currentYear}.png`);
+        downloadDataUrl(dataUrl, `${fileName}.png`);
         setCopyFeedback(isEn ? 'Downloaded as PNG!' : 'Téléchargé en PNG !');
       }
       setTimeout(() => setCopyFeedback(null), 3000);
@@ -141,91 +271,148 @@ export function TgaView() {
     }
   };
 
+  // Jeu sélectionné comme Prétendant GOTY de cœur
+  const currentPretenderGotyId = predictionsMap.get('goty-pretender')?.favoriteGameId;
+  const currentPretenderGotyGame = useMemo(() => {
+    if (!currentPretenderGotyId) return null;
+    return (
+      pretenders.find((p) => p.igdbId === currentPretenderGotyId) ||
+      userGamesMap.get(currentPretenderGotyId) ||
+      null
+    );
+  }, [currentPretenderGotyId, pretenders, userGamesMap]);
+
   return (
-    <div className="space-y-8 max-w-6xl mx-auto">
-      {/* En-tête de section TGA */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-card border border-border shadow-sm">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <Trophy className="w-6 h-6 text-amber-500" />
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-              The Game Awards {currentYear}
-            </h2>
-            <Badge
-              variant="outline"
-              className="text-xs border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold"
-            >
-              {isEn ? 'Official Voting' : 'Élection Officielle'}
-            </Badge>
+    <div className="space-y-6 max-w-6xl mx-auto">
+      {/* Panneau de Contrôle Supérieur TGA */}
+      <div className="p-4 sm:p-6 rounded-3xl bg-card border border-border shadow-sm space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <Trophy className="w-6 h-6 text-amber-500" />
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+                The Game Awards {currentYear}
+              </h2>
+              <Badge
+                variant="outline"
+                className="text-xs border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold"
+              >
+                {activeSubView === 'pretenders'
+                  ? isEn
+                    ? 'Annual Race'
+                    : 'Course au GOTY'
+                  : isEn
+                  ? 'Official Grid'
+                  : 'Grille Officielle'}
+              </Badge>
+            </div>
+            <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl">
+              {activeSubView === 'pretenders'
+                ? t.tga.pretendersSubtitle
+                : t.tga.subtitle}
+            </p>
           </div>
-          <p className="text-sm text-muted-foreground max-w-xl">
-            {isEn ? (
-              <>
-                Vote on two axes: your <strong>Heart Pick</strong> (your personal favorite) and your{' '}
-                <strong>Predicted Winner</strong> (who will take the trophy).
-              </>
-            ) : (
-              <>
-                Votez selon deux axes : votre <strong>Coup de Cœur</strong> (votre jeu préféré) et votre{' '}
-                <strong>Pronostic Vainqueur</strong> (qui remportera la statuette).
-              </>
+
+          {/* Actions d'export et Mode Cérémonie */}
+          <div className="flex flex-wrap items-center gap-2">
+            {activeSubView === 'official' && (
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setCeremonyMode((prev) => !prev)}
+                className={`h-9 text-xs rounded-xl flex items-center gap-2 transition-all ${
+                  ceremonyMode
+                    ? 'bg-amber-500 text-neutral-950 font-bold border-amber-400 shadow-md shadow-amber-500/20'
+                    : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted'
+                }`}
+              >
+                <Eye className="w-4 h-4" />
+                <span>
+                  {ceremonyMode
+                    ? isEn
+                      ? 'Ceremony Active'
+                      : 'Mode Cérémonie Actif'
+                    : isEn
+                    ? 'Ceremony Mode'
+                    : 'Mode Cérémonie'}
+                </span>
+              </Button>
             )}
-          </p>
+
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={handleCopyClipboard}
+              disabled={isExporting}
+              className="h-9 text-xs rounded-xl border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted flex items-center gap-1.5"
+              title={isEn ? 'Copy image to clipboard' : "Copier l'image"}
+            >
+              {isExporting ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Share2 className="w-3.5 h-3.5" />
+              )}
+              <span>{isEn ? 'Share' : 'Partager'}</span>
+            </Button>
+
+            <Button
+              size="sm"
+              onClick={handleExportPng}
+              disabled={isExporting}
+              className="h-9 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20"
+            >
+              {isExporting ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Download className="w-3.5 h-3.5" />
+              )}
+              <span>{isEn ? 'HD Export' : 'Export Image HD'}</span>
+            </Button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Toggle Mode Cérémonie */}
+        {/* Sélecteur de sous-onglets : Prétendants GOTY vs Grille Officielle */}
+        <div className="flex items-center gap-1.5 pt-2 border-t border-border/70">
           <Button
             size="sm"
-            variant="outline"
-            onClick={() => setCeremonyMode((prev) => !prev)}
-            className={`h-9 text-xs rounded-xl flex items-center gap-2 transition-all ${
-              ceremonyMode
-                ? 'bg-amber-500 text-neutral-950 font-bold border-amber-400 shadow-md shadow-amber-500/20'
+            variant={activeSubView === 'pretenders' ? 'default' : 'outline'}
+            onClick={() => {
+              haptics.selection();
+              setActiveSubView('pretenders');
+            }}
+            className={`h-8 text-xs rounded-xl transition-all flex items-center gap-2 ${
+              activeSubView === 'pretenders'
+                ? 'bg-amber-500 text-neutral-950 font-bold shadow-md shadow-amber-500/20'
                 : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted'
             }`}
           >
-            <Eye className="w-4 h-4" />
-            <span>
-              {ceremonyMode
-                ? isEn
-                  ? 'Ceremony Mode Active'
-                  : 'Mode Cérémonie Actif'
-                : isEn
-                ? 'Enable Ceremony Mode'
-                : 'Activer Mode Cérémonie'}
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>{t.tga.tabPretenders}</span>
+            {pretenders.length > 0 && (
+              <span className="px-1.5 py-0.2 rounded-md text-[10px] bg-neutral-950/20 font-mono font-bold">
+                {pretenders.length}
+              </span>
+            )}
+          </Button>
+
+          <Button
+            size="sm"
+            variant={activeSubView === 'official' ? 'default' : 'outline'}
+            onClick={() => {
+              haptics.selection();
+              setActiveSubView('official');
+            }}
+            className={`h-8 text-xs rounded-xl transition-all flex items-center gap-2 ${
+              activeSubView === 'official'
+                ? 'bg-amber-500 text-neutral-950 font-bold shadow-md shadow-amber-500/20'
+                : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted'
+            }`}
+          >
+            <Trophy className="w-3.5 h-3.5" />
+            <span>{t.tga.tabOfficialGrid}</span>
+            <span className="px-1.5 py-0.2 rounded-md text-[10px] bg-neutral-950/20 font-mono font-bold">
+              {categories.length}
             </span>
-          </Button>
-
-          {/* Export Graphique HD */}
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={handleCopyClipboard}
-            disabled={isExporting}
-            className="h-9 text-xs rounded-xl border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted flex items-center gap-1.5"
-            title={isEn ? 'Copy image to clipboard' : 'Copier l\'image dans le presse-papier'}
-          >
-            {isExporting ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <Share2 className="w-3.5 h-3.5" />
-            )}
-            <span>{isEn ? 'Share' : 'Partager'}</span>
-          </Button>
-
-          <Button
-            size="sm"
-            onClick={handleExportPng}
-            disabled={isExporting}
-            className="h-9 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20"
-          >
-            {isExporting ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <Download className="w-3.5 h-3.5" />
-            )}
-            <span>{isEn ? 'HD Grid Export' : 'Export Image HD'}</span>
           </Button>
         </div>
       </div>
@@ -236,194 +423,511 @@ export function TgaView() {
         </div>
       )}
 
-      {/* Bannière récapitulative Mode Cérémonie */}
-      {ceremonyMode && (
-        <div className="p-5 rounded-2xl bg-card border border-amber-500/40 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500">
-              <Trophy className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="text-base font-bold text-foreground flex items-center gap-2">
-                {t.tga.accuracyRate(accuracyPct)}
-              </div>
-              <p className="text-xs text-muted-foreground">
-                {t.tga.scoreSummary(correctCount, totalEvaluated)}
-              </p>
-            </div>
-          </div>
-
-          <div className="text-xs text-muted-foreground flex items-center gap-4">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
-              <span>{isEn ? 'Correct prediction' : 'Pronostic gagnant'}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block" />
-              <span>{isEn ? 'Missed prediction' : 'Pronostic manqué'}</span>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Grille des Catégories (capturable pour export image) */}
-      <div
-        ref={exportRef}
-        className="space-y-10 p-3 sm:p-5 rounded-3xl bg-card border border-border shadow-sm dark:bg-neutral-950/90 dark:border-neutral-800/80"
-      >
-        {categories.map((category) => {
-          const userPred = predictionsMap.get(category.slug);
-          const officialWinner = category.nominees.find((n) => n.winner);
-
-          return (
-            <div
-              key={category.slug}
-              className="p-5 sm:p-6 rounded-3xl border border-border bg-muted/40 dark:bg-neutral-900/30 dark:border-neutral-800/80 space-y-4"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border dark:border-neutral-800/80 pb-3">
-                <div>
-                  <h3 className="text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-amber-500 dark:text-amber-400" />
-                    {category.name}
-                  </h3>
-                  <p className="text-xs text-muted-foreground mt-0.5">{category.description}</p>
+      {/* ======================================================== */}
+      {/* VUE 1 : RADAR DES PRÉTENDANTS GOTY (Janvier - Novembre) */}
+      {/* ======================================================== */}
+      {activeSubView === 'pretenders' && (
+        <div className="space-y-6">
+          {/* Bannière du favori présélectionné par le joueur */}
+          {currentPretenderGotyGame && (
+            <div className="p-4 sm:p-5 rounded-3xl bg-linear-to-r from-amber-500/15 via-rose-500/10 to-transparent border border-amber-500/30 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5">
+                <div className="relative w-12 h-16 rounded-xl overflow-hidden border border-amber-500/40 shrink-0 shadow-md">
+                  <img
+                    src={currentPretenderGotyGame.coverUrl}
+                    alt={currentPretenderGotyGame.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-1 left-1 p-0.5 rounded-full bg-rose-600 text-white shadow-xs">
+                    <Heart className="w-2.5 h-2.5 fill-current" />
+                  </div>
                 </div>
-
-                {ceremonyMode && officialWinner && (
-                  <Badge
-                    variant="outline"
-                    className="text-xs border-amber-500/50 bg-amber-500/10 text-amber-600 dark:bg-amber-950/40 dark:text-amber-300 flex items-center gap-1 self-start sm:self-auto font-semibold"
-                  >
-                    <Trophy className="w-3.5 h-3.5 text-amber-500" /> {isEn ? 'Winner' : 'Vainqueur'} : {officialWinner.title}
-                  </Badge>
-                )}
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-amber-500 text-neutral-950">
+                      {t.tga.gotyPickBadge}
+                    </span>
+                    <span className="text-xs text-muted-foreground">{currentYear}</span>
+                  </div>
+                  <h3 className="text-base font-bold text-foreground mt-0.5">
+                    {currentPretenderGotyGame.title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    {isEn
+                      ? 'Your anticipation pick for the ultimate Game of the Year trophy.'
+                      : 'Votre pronostic de cœur pour la statuette suprême du Game of the Year.'}
+                  </p>
+                </div>
               </div>
 
-              {/* Liste des Nommés */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
-                {category.nominees.map((nominee) => {
-                  const isFavorite = userPred?.favoriteGameId === nominee.igdbId;
-                  const isPredicted = userPred?.predictedGameId === nominee.igdbId;
-                  const isWinner = nominee.winner === true;
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => currentPretenderGotyId && handleVotePretenderGoty(currentPretenderGotyId)}
+                className="h-8 text-xs rounded-xl border-amber-500/40 text-muted-foreground hover:text-foreground self-start sm:self-auto"
+              >
+                {isEn ? 'Change selection' : 'Modifier mon choix'}
+              </Button>
+            </div>
+          )}
 
-                  let borderClass = 'border-border bg-card dark:border-neutral-800/80 dark:bg-neutral-900/40 shadow-xs';
-                  if (ceremonyMode) {
-                    if (isWinner) {
-                      borderClass = 'border-amber-500/80 bg-amber-500/15 dark:bg-amber-950/20 shadow-md shadow-amber-500/10';
-                    } else if (isPredicted && !isWinner) {
-                      borderClass = 'border-rose-500/50 bg-rose-500/5 dark:border-rose-900/80 dark:bg-rose-950/10 opacity-75';
-                    }
-                  } else if (isFavorite || isPredicted) {
-                    borderClass = 'border-brand/70 bg-brand/5 dark:border-indigo-500/60 dark:bg-neutral-900/80 shadow-xs';
-                  }
+          {/* Zone capturable pour export image HD des Prétendants */}
+          <div
+            ref={pretendersExportRef}
+            className="space-y-6 p-4 sm:p-6 rounded-3xl bg-card border border-border shadow-sm dark:bg-neutral-950/90 dark:border-neutral-800/80"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border dark:border-neutral-800/80 pb-4">
+              <div>
+                <h3 className="text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
+                  <Flame className="w-5 h-5 text-amber-500" />
+                  {isEn
+                    ? `Top Rated Contenders of ${currentYear}`
+                    : `Meilleures Évaluations Presse ${currentYear}`}
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  {isEn
+                    ? 'Original games, remakes and major remasters with aggregated critic score ≥ 82.'
+                    : 'Jeux originaux, remakes et remasters majeurs affichant une moyenne presse ≥ 82.'}
+                </p>
+              </div>
+
+              <Badge
+                variant="outline"
+                className="text-xs border-border bg-muted/40 font-mono self-start sm:self-auto"
+              >
+                {pretenders.length} {isEn ? 'pretenders' : 'prétendants'}
+              </Badge>
+            </div>
+
+            {/* État de chargement */}
+            {isLoadingPretenders && (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+                {Array.from({ length: 12 }).map((_, i) => (
+                  <div key={i} className="rounded-2xl border border-border bg-card p-2 space-y-2">
+                    <Skeleton className="aspect-[3/4] w-full rounded-xl" />
+                    <Skeleton className="h-3 w-3/4" />
+                    <Skeleton className="h-3 w-1/2" />
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* État d'erreur */}
+            {!isLoadingPretenders && pretendersError && (
+              <div className="p-8 rounded-2xl border border-dashed border-rose-500/30 bg-rose-500/5 text-center space-y-2">
+                <AlertCircle className="w-8 h-8 text-rose-500 mx-auto" />
+                <p className="text-sm font-semibold text-foreground">{pretendersError}</p>
+                <p className="text-xs text-muted-foreground">
+                  {isEn
+                    ? 'Check your network connection or serverless proxy settings.'
+                    : 'Vérifiez la connexion réseau ou la configuration du proxy IGDB.'}
+                </p>
+              </div>
+            )}
+
+            {/* Liste vide */}
+            {!isLoadingPretenders && !pretendersError && pretenders.length === 0 && (
+              <div className="p-12 text-center text-muted-foreground text-sm space-y-2">
+                <Trophy className="w-10 h-10 text-muted-foreground/40 mx-auto" />
+                <p className="font-semibold text-foreground">{t.tga.pretendersEmpty}</p>
+              </div>
+            )}
+
+            {/* Grille des Prétendants */}
+            {!isLoadingPretenders && !pretendersError && pretenders.length > 0 && (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+                {pretenders.map((game) => {
+                  const localUserGame = userGamesMap.get(game.igdbId);
+                  const isFavoritePick = currentPretenderGotyId === game.igdbId;
+                  const isAddingWishlist = addingWishlistId === game.igdbId;
+
+                  // Calcul du Delta critique personnel si le jeu est noté par l'utilisateur
+                  const deltaInfo =
+                    localUserGame && localUserGame.rating > 0 && game.criticRating
+                      ? calculateCriticDelta(localUserGame.rating, game.criticRating, resolvedLanguage)
+                      : null;
+
+                  const criticTier = game.criticRating
+                    ? getRatingTier(game.criticRating, resolvedLanguage)
+                    : null;
 
                   return (
                     <div
-                      key={nominee.igdbId}
-                      className={`relative flex flex-col rounded-2xl border ${borderClass} overflow-hidden transition-all`}
+                      key={game.igdbId}
+                      className={`group relative flex flex-col rounded-2xl border overflow-hidden transition-all shadow-xs ${
+                        isFavoritePick
+                          ? 'border-rose-500/80 bg-rose-500/5 shadow-md shadow-rose-500/10 ring-1 ring-rose-500/40'
+                          : 'border-border bg-card dark:border-neutral-800/80 dark:bg-neutral-900/40 hover:border-amber-500/50'
+                      }`}
                     >
-                      {/* Image de jaquette */}
+                      {/* Jaquette du jeu */}
                       <div className="relative aspect-[3/4] w-full bg-muted dark:bg-neutral-900 overflow-hidden">
                         <img
-                          src={nominee.coverUrl}
-                          alt={nominee.title}
-                          className="w-full h-full object-cover"
+                          src={game.coverUrl}
+                          alt={game.title}
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                           loading="lazy"
                         />
 
-                        {/* Badges de vote actif */}
-                        <div className="absolute top-1.5 left-1.5 right-1.5 flex items-center justify-between pointer-events-none">
-                          {isFavorite && (
-                            <span className="p-1 rounded-md bg-rose-600/90 text-white shadow-md">
-                              <Heart className="w-3 h-3 fill-current" />
+                        {/* Note Presse IGDB */}
+                        {game.criticRating && (
+                          <div className="absolute top-1.5 right-1.5 pointer-events-none">
+                            <span
+                              className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md border backdrop-blur-md shadow-sm ${
+                                criticTier?.badgeClass || 'bg-amber-500/90 text-neutral-950'
+                              }`}
+                            >
+                              {game.criticRating}
                             </span>
-                          )}
-                          {isPredicted && (
-                            <span className="p-1 rounded-md bg-amber-500/90 text-neutral-950 font-bold shadow-md ml-auto">
-                              <Trophy className="w-3 h-3 fill-current" />
-                            </span>
-                          )}
-                        </div>
+                          </div>
+                        )}
 
-                        {/* Badge Gagnant en Mode Cérémonie */}
-                        {ceremonyMode && isWinner && (
-                          <div className="absolute inset-x-0 bottom-0 py-1 bg-amber-500 text-neutral-950 text-[10px] font-bold text-center tracking-wider uppercase flex items-center justify-center gap-1 shadow-sm">
-                            <Trophy className="w-3 h-3" /> {isEn ? 'TGA Winner' : 'Lauréat TGA'}
+                        {/* Badge Favori Actif */}
+                        {isFavoritePick && (
+                          <div className="absolute top-1.5 left-1.5 pointer-events-none">
+                            <span className="p-1 rounded-md bg-rose-600 text-white shadow-md flex items-center gap-1 text-[10px] font-bold">
+                              <Heart className="w-3 h-3 fill-current" />
+                              <span className="hidden sm:inline">GOTY</span>
+                            </span>
+                          </div>
+                        )}
+
+                        {/* Nombre de tests presse en bas de l'image */}
+                        {game.criticRatingCount && (
+                          <div className="absolute inset-x-0 bottom-0 py-0.5 bg-neutral-950/75 backdrop-blur-xs text-[9px] text-neutral-300 text-center font-mono">
+                            {t.tga.pressReviewsCount(game.criticRatingCount)}
                           </div>
                         )}
                       </div>
 
-                      {/* Infos et boutons de vote */}
-                      <div className="p-2.5 flex-1 flex flex-col justify-between">
+                      {/* Informations et Métadonnées */}
+                      <div className="p-2.5 flex-1 flex flex-col justify-between space-y-2">
                         <div>
-                          <h4 className="font-semibold text-xs text-foreground line-clamp-1" title={nominee.title}>
-                            {nominee.title}
+                          <h4
+                            className="font-bold text-xs text-foreground line-clamp-1 group-hover:text-amber-500 transition-colors cursor-pointer"
+                            title={game.title}
+                            onClick={() => onOpenGameDetail?.(game.igdbId)}
+                          >
+                            {game.title}
                           </h4>
-                          <span className="text-[10px] text-muted-foreground">{nominee.releaseYear}</span>
-                        </div>
+                          <span className="text-[10px] text-muted-foreground font-mono">
+                            {game.releaseYear}
+                          </span>
 
-                        {/* Boutons Double-Vote (masqués en export si souhaité) */}
-                        <div className="mt-2.5 pt-2 border-t border-border/70 dark:border-neutral-800/60 flex items-center gap-1" data-export-ignore="true">
-                          <button
-                            onClick={() => handleVote(category.slug, 'favorite', nominee.igdbId)}
-                            className={`flex-1 py-1 rounded-lg text-[10px] font-semibold flex items-center justify-center gap-1 transition-all ${
-                              isFavorite
-                                ? 'bg-rose-600 text-white shadow-xs'
-                                : 'bg-muted text-muted-foreground hover:text-rose-600 dark:hover:text-rose-300 hover:bg-muted/80'
-                            }`}
-                            title={t.tga.heartPick}
-                          >
-                            <Heart className={`w-3 h-3 ${isFavorite ? 'fill-current' : ''}`} />
-                            <span className="hidden sm:inline">{isEn ? 'Heart' : 'Cœur'}</span>
-                          </button>
+                          {/* Statut ou Note dans la collection locale */}
+                          <div className="mt-1.5 pt-1.5 border-t border-border/60 flex items-center justify-between text-[10px]">
+                            {localUserGame ? (
+                              <div className="flex items-center gap-1">
+                                {localUserGame.rating > 0 ? (
+                                  <span className="font-bold text-foreground">
+                                    ★ {localUserGame.rating}
+                                  </span>
+                                ) : (
+                                  <span className="text-muted-foreground text-[9px]">
+                                    {isEn ? 'In Library' : 'En collection'}
+                                  </span>
+                                )}
 
-                          <button
-                            onClick={() => handleVote(category.slug, 'prediction', nominee.igdbId)}
-                            className={`flex-1 py-1 rounded-lg text-[10px] font-semibold flex items-center justify-center gap-1 transition-all ${
-                              isPredicted
-                                ? 'bg-amber-500 text-neutral-950 shadow-xs font-bold'
-                                : 'bg-muted text-muted-foreground hover:text-amber-600 dark:hover:text-amber-300 hover:bg-muted/80'
-                            }`}
-                            title={t.tga.predictionPick}
-                          >
-                            <Trophy className={`w-3 h-3 ${isPredicted ? 'fill-current' : ''}`} />
-                            <span className="hidden sm:inline">{isEn ? 'Bet' : 'Pari'}</span>
-                          </button>
-                        </div>
-
-                        {/* Indicateur résultat en mode cérémonie */}
-                        {ceremonyMode && isPredicted && (
-                          <div className="mt-2 pt-1 text-[10px] font-bold flex items-center justify-center gap-1">
-                            {isWinner ? (
-                              <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                                <CheckCircle2 className="w-3 h-3" /> {isEn ? 'Correct (+1)' : 'Exact (+1)'}
-                              </span>
+                                {deltaInfo && (
+                                  <span
+                                    className={`px-1 py-0.2 rounded border font-mono font-bold text-[9px] ${deltaInfo.badgeClass}`}
+                                    title={deltaInfo.description}
+                                  >
+                                    {deltaInfo.formattedDelta}
+                                  </span>
+                                )}
+                              </div>
                             ) : (
-                              <span className="text-rose-600 dark:text-rose-400 flex items-center gap-1">
-                                <XCircle className="w-3 h-3" /> {isEn ? 'Missed' : 'Manqué'}
+                              <span className="text-muted-foreground text-[9px]">
+                                {isEn ? 'Not owned' : 'Non possédé'}
                               </span>
                             )}
+
+                            {onOpenGameDetail && (
+                              <button
+                                onClick={() => onOpenGameDetail(game.igdbId)}
+                                className="text-muted-foreground hover:text-foreground transition-colors p-0.5"
+                                title={isEn ? 'View Game Sheet' : 'Accéder à la fiche'}
+                              >
+                                <ExternalLink className="w-3 h-3" />
+                              </button>
+                            )}
                           </div>
-                        )}
+                        </div>
+
+                        {/* Boutons d'Action (Vote Cœur GOTY + Ajout) */}
+                        <div className="pt-2 border-t border-border/70 flex items-center gap-1" data-export-ignore="true">
+                          <button
+                            onClick={() => handleVotePretenderGoty(game.igdbId)}
+                            className={`flex-1 py-1 rounded-lg text-[10px] font-semibold flex items-center justify-center gap-1 transition-all ${
+                              isFavoritePick
+                                ? 'bg-rose-600 text-white shadow-xs'
+                                : 'bg-muted text-muted-foreground hover:text-rose-600 hover:bg-muted/80'
+                            }`}
+                            title={t.tga.myGotyPick}
+                          >
+                            <Heart className={`w-3 h-3 ${isFavoritePick ? 'fill-current' : ''}`} />
+                            <span>{isEn ? 'GOTY Pick' : 'Cœur GOTY'}</span>
+                          </button>
+
+                          {!localUserGame && (
+                            <button
+                              onClick={() => handleAddPretenderToWishlist(game)}
+                              disabled={isAddingWishlist}
+                              className="px-2 py-1 rounded-lg text-[10px] font-semibold bg-muted text-muted-foreground hover:text-foreground hover:bg-muted/80 flex items-center justify-center transition-all"
+                              title={t.tga.addQuick}
+                            >
+                              {isAddingWishlist ? (
+                                <Loader2 className="w-3 h-3 animate-spin text-brand" />
+                              ) : (
+                                <Plus className="w-3 h-3" />
+                              )}
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </div>
                   );
                 })}
               </div>
-            </div>
-          );
-        })}
+            )}
 
-        {/* Filigrane d'exportation officiel */}
-        <div className="pt-4 border-t border-border dark:border-neutral-900 text-center text-xs text-muted-foreground flex items-center justify-center gap-2">
-          <Flame className="w-3.5 h-3.5 text-amber-500" />
-          <span>
-            {isEn
-              ? `TGA ${currentYear} Prediction Grid • Generated on StageCleared.com`
-              : `Grille pronostics TGA ${currentYear} • Généré sur StageCleared.com`}
-          </span>
+            {/* Filigrane d'exportation */}
+            <div className="pt-4 border-t border-border dark:border-neutral-900 text-center text-xs text-muted-foreground flex items-center justify-center gap-2">
+              <Flame className="w-3.5 h-3.5 text-amber-500" />
+              <span>
+                {isEn
+                  ? `GOTY Pretenders Radar ${currentYear} • Generated on StageCleared.com`
+                  : `Radar des Prétendants GOTY ${currentYear} • Généré sur StageCleared.com`}
+              </span>
+            </div>
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* ======================================================== */}
+      {/* VUE 2 : GRILLE OFFICIELLE & PRONOSTICS (Novembre - Décembre) */}
+      {/* ======================================================== */}
+      {activeSubView === 'official' && (
+        <div className="space-y-6">
+          {/* Bannière récapitulative Mode Cérémonie */}
+          {ceremonyMode && (
+            <div className="p-5 rounded-2xl bg-card border border-amber-500/40 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500">
+                  <Trophy className="w-6 h-6" />
+                </div>
+                <div>
+                  <div className="text-base font-bold text-foreground flex items-center gap-2">
+                    {t.tga.accuracyRate(accuracyPct)}
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    {t.tga.scoreSummary(correctCount, totalEvaluated)}
+                  </p>
+                </div>
+              </div>
+
+              <div className="text-xs text-muted-foreground flex items-center gap-4">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
+                  <span>{isEn ? 'Correct prediction' : 'Pronostic gagnant'}</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block" />
+                  <span>{isEn ? 'Missed prediction' : 'Pronostic manqué'}</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Grille des Catégories Officielles (capturable pour export image) */}
+          <div
+            ref={officialExportRef}
+            className="space-y-10 p-3 sm:p-5 rounded-3xl bg-card border border-border shadow-sm dark:bg-neutral-950/90 dark:border-neutral-800/80"
+          >
+            {categories.map((category) => {
+              const userPred = predictionsMap.get(category.slug);
+              const officialWinner = category.nominees.find((n) => n.winner);
+
+              return (
+                <div
+                  key={category.slug}
+                  className="p-5 sm:p-6 rounded-3xl border border-border bg-muted/40 dark:bg-neutral-900/30 dark:border-neutral-800/80 space-y-4"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border dark:border-neutral-800/80 pb-3">
+                    <div>
+                      <h3 className="text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
+                        <Sparkles className="w-4 h-4 text-amber-500 dark:text-amber-400" />
+                        {category.name}
+                      </h3>
+                      <p className="text-xs text-muted-foreground mt-0.5">{category.description}</p>
+                    </div>
+
+                    {ceremonyMode && officialWinner && (
+                      <Badge
+                        variant="outline"
+                        className="text-xs border-amber-500/50 bg-amber-500/10 text-amber-600 dark:bg-amber-950/40 dark:text-amber-300 flex items-center gap-1 self-start sm:self-auto font-semibold"
+                      >
+                        <Trophy className="w-3.5 h-3.5 text-amber-500" />{' '}
+                        {isEn ? 'Winner' : 'Vainqueur'} : {officialWinner.title}
+                      </Badge>
+                    )}
+                  </div>
+
+                  {/* Liste des Nommés */}
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+                    {category.nominees.map((nominee) => {
+                      const isFavorite = userPred?.favoriteGameId === nominee.igdbId;
+                      const isPredicted = userPred?.predictedGameId === nominee.igdbId;
+                      const isWinner = nominee.winner === true;
+
+                      let borderClass =
+                        'border-border bg-card dark:border-neutral-800/80 dark:bg-neutral-900/40 shadow-xs';
+                      if (ceremonyMode) {
+                        if (isWinner) {
+                          borderClass =
+                            'border-amber-500/80 bg-amber-500/15 dark:bg-amber-950/20 shadow-md shadow-amber-500/10';
+                        } else if (isPredicted && !isWinner) {
+                          borderClass =
+                            'border-rose-500/50 bg-rose-500/5 dark:border-rose-900/80 dark:bg-rose-950/10 opacity-75';
+                        }
+                      } else if (isFavorite || isPredicted) {
+                        borderClass =
+                          'border-brand/70 bg-brand/5 dark:border-indigo-500/60 dark:bg-neutral-900/80 shadow-xs';
+                      }
+
+                      return (
+                        <div
+                          key={nominee.igdbId}
+                          className={`relative flex flex-col rounded-2xl border ${borderClass} overflow-hidden transition-all`}
+                        >
+                          {/* Image de jaquette */}
+                          <div className="relative aspect-[3/4] w-full bg-muted dark:bg-neutral-900 overflow-hidden">
+                            <img
+                              src={nominee.coverUrl}
+                              alt={nominee.title}
+                              className="w-full h-full object-cover"
+                              loading="lazy"
+                            />
+
+                            {/* Badges de vote actif */}
+                            <div className="absolute top-1.5 left-1.5 right-1.5 flex items-center justify-between pointer-events-none">
+                              {isFavorite && (
+                                <span className="p-1 rounded-md bg-rose-600/90 text-white shadow-md">
+                                  <Heart className="w-3 h-3 fill-current" />
+                                </span>
+                              )}
+                              {isPredicted && (
+                                <span className="p-1 rounded-md bg-amber-500/90 text-neutral-950 font-bold shadow-md ml-auto">
+                                  <Trophy className="w-3 h-3 fill-current" />
+                                </span>
+                              )}
+                            </div>
+
+                            {/* Badge Gagnant en Mode Cérémonie */}
+                            {ceremonyMode && isWinner && (
+                              <div className="absolute inset-x-0 bottom-0 py-1 bg-amber-500 text-neutral-950 text-[10px] font-bold text-center tracking-wider uppercase flex items-center justify-center gap-1 shadow-sm">
+                                <Trophy className="w-3 h-3" /> {isEn ? 'TGA Winner' : 'Lauréat TGA'}
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Infos et boutons de vote */}
+                          <div className="p-2.5 flex-1 flex flex-col justify-between">
+                            <div>
+                              <h4
+                                className="font-semibold text-xs text-foreground line-clamp-1 cursor-pointer hover:text-amber-500 transition-colors"
+                                title={nominee.title}
+                                onClick={() => onOpenGameDetail?.(nominee.igdbId)}
+                              >
+                                {nominee.title}
+                              </h4>
+                              <span className="text-[10px] text-muted-foreground font-mono">
+                                {nominee.releaseYear}
+                              </span>
+                            </div>
+
+                            {/* Boutons Double-Vote */}
+                            <div
+                              className="mt-2.5 pt-2 border-t border-border/70 dark:border-neutral-800/60 flex items-center gap-1"
+                              data-export-ignore="true"
+                            >
+                              <button
+                                onClick={() =>
+                                  handleVoteOfficial(category.slug, 'favorite', nominee.igdbId)
+                                }
+                                className={`flex-1 py-1 rounded-lg text-[10px] font-semibold flex items-center justify-center gap-1 transition-all ${
+                                  isFavorite
+                                    ? 'bg-rose-600 text-white shadow-xs'
+                                    : 'bg-muted text-muted-foreground hover:text-rose-600 dark:hover:text-rose-300 hover:bg-muted/80'
+                                }`}
+                                title={t.tga.heartPick}
+                              >
+                                <Heart
+                                  className={`w-3 h-3 ${isFavorite ? 'fill-current' : ''}`}
+                                />
+                                <span className="hidden sm:inline">
+                                  {isEn ? 'Heart' : 'Cœur'}
+                                </span>
+                              </button>
+
+                              <button
+                                onClick={() =>
+                                  handleVoteOfficial(category.slug, 'prediction', nominee.igdbId)
+                                }
+                                className={`flex-1 py-1 rounded-lg text-[10px] font-semibold flex items-center justify-center gap-1 transition-all ${
+                                  isPredicted
+                                    ? 'bg-amber-500 text-neutral-950 shadow-xs font-bold'
+                                    : 'bg-muted text-muted-foreground hover:text-amber-600 dark:hover:text-amber-300 hover:bg-muted/80'
+                                }`}
+                                title={t.tga.predictionPick}
+                              >
+                                <Trophy
+                                  className={`w-3 h-3 ${isPredicted ? 'fill-current' : ''}`}
+                                />
+                                <span className="hidden sm:inline">
+                                  {isEn ? 'Bet' : 'Pari'}
+                                </span>
+                              </button>
+                            </div>
+
+                            {/* Indicateur résultat en mode cérémonie */}
+                            {ceremonyMode && isPredicted && (
+                              <div className="mt-2 pt-1 text-[10px] font-bold flex items-center justify-center gap-1">
+                                {isWinner ? (
+                                  <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                                    <CheckCircle2 className="w-3 h-3" />{' '}
+                                    {isEn ? 'Correct (+1)' : 'Exact (+1)'}
+                                  </span>
+                                ) : (
+                                  <span className="text-rose-600 dark:text-rose-400 flex items-center gap-1">
+                                    <XCircle className="w-3 h-3" />{' '}
+                                    {isEn ? 'Missed' : 'Manqué'}
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* Filigrane d'exportation officiel */}
+            <div className="pt-4 border-t border-border dark:border-neutral-900 text-center text-xs text-muted-foreground flex items-center justify-center gap-2">
+              <Flame className="w-3.5 h-3.5 text-amber-500" />
+              <span>
+                {isEn
+                  ? `TGA ${currentYear} Prediction Grid • Generated on StageCleared.com`
+                  : `Grille pronostics TGA ${currentYear} • Généré sur StageCleared.com`}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
