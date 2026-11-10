@@ -20,6 +20,7 @@ export interface AppSettings {
   radarLayout: LibraryLayoutMode;
   wrappedTheme: WrappedTheme;
   wrappedShowHours: boolean;
+  wrappedShowPlatform: boolean;
   wrappedShowDelta: boolean;
   wrappedTopCount: WrappedTopCount;
   defaultStartView: DefaultStartView;
@@ -90,6 +91,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   radarLayout: 'grid',
   wrappedTheme: 'dark',
   wrappedShowHours: true,
+  wrappedShowPlatform: true,
   wrappedShowDelta: true,
   wrappedTopCount: 5,
   defaultStartView: 'home',

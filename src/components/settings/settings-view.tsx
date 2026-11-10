@@ -680,6 +680,18 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
 
                 <div className="flex items-center justify-between pt-1">
                   <div>
+                    <div className="text-xs text-foreground font-medium">Afficher la plateforme reine</div>
+                    <div className="text-[11px] text-muted-foreground">Mettre en avant la console ou machine dominante</div>
+                  </div>
+                  <Switch
+                    checked={settings.wrappedShowPlatform !== false}
+                    onCheckedChange={(checked) => updateSettings({ wrappedShowPlatform: checked })}
+                    aria-label="Afficher la plateforme reine sur le Wrapped"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between pt-1">
+                  <div>
                     <div className="text-xs text-foreground font-medium">Afficher les divergences critiques</div>
                     <div className="text-[11px] text-muted-foreground">Mettre en avant le Jeu Totem et la Désillusion</div>
                   </div>

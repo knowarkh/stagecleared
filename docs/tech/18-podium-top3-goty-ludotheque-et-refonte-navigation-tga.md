@@ -108,6 +108,30 @@ Une question architecturale clé s'est posée : *Pourquoi avoir créé un script
 
 ---
 
+### G. Mutualisation de la Carte "Mes Candidats GOTY (Ma Ludothèque)"
+
+Afin de supprimer les doublons et les sauts d'interface lors de la navigation entre les sous-onglets :
+- La carte **"Mes Candidats GOTY (Ma Ludothèque)"** a été extraite de l'intérieur de `Prétendants GOTY` et de `Grille & Pronostics` pour devenir un **composant mutualisé unique**.
+- Elle se positionne directement sous le panneau de navigation principal dès qu'une édition annuelle est active (`activeSubView !== 'hall-of-fame'`).
+- La bascule entre le flux dynamique des prétendants et la grille de pronostics conserve donc la sélection personnelle du joueur parfaitement stable au sommet.
+
+---
+
+### H. Harmonisation Esthétique du Podium GOTY & Rétrospective Wrapped
+
+1. **Unification Visuelle du Podium GOTY (Export & Modale) :**
+   - Élimination des fonds disparates argent (gris terne) et bronze (marron) sur les 2ème et 3ème places.
+   - Les 3 cartes bénéficient du même dégradé sombre et ambré signature StageCleared (`from-amber-500/15 via-neutral-900/95 to-neutral-900/95 border border-amber-500/40`), avec les badges et notes en or ambré unifié (`bg-amber-500 text-neutral-950 font-black`).
+   - La 1ère place conserve son élévation verticale (`-translate-y-4`) et sa bordure dorée renforcée pour marquer le chef-d'œuvre suprême.
+2. **Résolution du Rognage Bas du Bilan Annuel (Wrapped Story) :**
+   - **Dimensions Retina HD 9:16 :** Ajustement des dimensions de base de la carte Story de `420 x 746` à **`540 x 960`** (export natif en `1080 x 1920` avec `pixelRatio: 2`).
+   - Gain de plus de 214 px de hauteur évitant tout débordement ou coupure du jeu totem, de la désillusion critique ou du filigrane de bas de page.
+3. **Contrôle Granulaire de la « Plateforme Reine » :**
+   - Ajout du paramètre `wrappedShowPlatform` dans `AppSettings` (`src/lib/theme.ts`) et dans les paramètres globaux.
+   - Nouveau Switch de bascule dans le ruban de filtres du Wrapped permettant d'afficher ou masquer la plateforme dominante selon les préférences du joueur, avec réorganisation automatique de la grille en 2, 3 ou 4 colonnes.
+
+---
+
 ## 🛡️ 2. Revue Qualité & DevSecOps
 
 - **Compilation TypeScript Strict :** `tsc -b && vite build` validé avec succès (0 erreur).

@@ -26,8 +26,8 @@ import {
 import type { UserGame } from '@/types/game';
 
 const BASE_POST_SIZE = 540;
-const BASE_STORY_WIDTH = 420;
-const BASE_STORY_HEIGHT = 746;
+const BASE_STORY_WIDTH = 540;
+const BASE_STORY_HEIGHT = 960;
 
 interface GameWrappedStats {
   completedCount: number;
@@ -52,6 +52,7 @@ export function WrappedView() {
   const { settings, updateSettings } = useAppSettings();
   const wrappedTheme = settings.wrappedTheme || 'dark';
   const wrappedShowHours = settings.wrappedShowHours !== false;
+  const wrappedShowPlatform = settings.wrappedShowPlatform !== false;
   const wrappedShowDelta = settings.wrappedShowDelta !== false;
   const wrappedTopCount = settings.wrappedTopCount || 5;
 
@@ -413,7 +414,7 @@ export function WrappedView() {
           <div className="text-[11px] text-muted-foreground">
             {isEn ? 'Card display filters:' : 'Filtres d\'affichage sur la carte :'}
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 flex-wrap">
             <label className="flex items-center gap-2 cursor-pointer select-none text-muted-foreground hover:text-foreground">
               <Switch
                 size="sm"
@@ -422,6 +423,16 @@ export function WrappedView() {
                 aria-label="Afficher ou masquer les heures de jeu"
               />
               <span>{isEn ? 'Playtime' : 'Temps de jeu'}</span>
+            </label>
+
+            <label className="flex items-center gap-2 cursor-pointer select-none text-muted-foreground hover:text-foreground">
+              <Switch
+                size="sm"
+                checked={wrappedShowPlatform}
+                onCheckedChange={(checked) => updateSettings({ wrappedShowPlatform: checked })}
+                aria-label="Afficher ou masquer la plateforme reine"
+              />
+              <span>{isEn ? 'Top Platform' : 'Plateforme Reine'}</span>
             </label>
 
             <label className="flex items-center gap-2 cursor-pointer select-none text-muted-foreground hover:text-foreground">
@@ -557,129 +568,139 @@ export function WrappedView() {
             </div>
 
             {/* Grille de statistiques clés adaptative */}
-            <div
-              className={`relative z-10 grid ${
+            {(() => {
+              const statsCount = 2 + (wrappedShowHours ? 1 : 0) + (wrappedShowPlatform ? 1 : 0);
+              const gridColsClass =
                 format === 'post'
-                  ? wrappedShowHours
+                  ? statsCount === 4
                     ? 'grid-cols-4 gap-1.5 sm:gap-2 my-2 sm:my-2.5'
-                    : 'grid-cols-3 gap-2 my-2 sm:my-2.5'
-                  : wrappedShowHours
-                  ? 'grid-cols-2 gap-2.5 sm:gap-3 my-4'
-                  : 'grid-cols-3 gap-2.5 sm:gap-3 my-4'
-              }`}
-            >
-              <div
-                className={`${
-                  format === 'post' ? 'p-2 sm:p-2.5 rounded-xl' : 'p-3.5 rounded-2xl'
-                } bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md`}
-              >
-                <div
-                  className={`${
-                    format === 'post' ? 'text-[10px]' : 'text-[11px]'
-                  } text-neutral-400 flex items-center gap-1 sm:gap-1.5`}
-                >
-                  <CheckCircle2
-                    className={`${format === 'post' ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-blue-400`}
-                  />
-                  <span className="truncate">{t.wrapped.statsCompleted}</span>
-                </div>
-                <div
-                  className={`${
-                    format === 'post' ? 'text-lg sm:text-xl' : 'text-2xl'
-                  } font-black text-white mt-0.5 sm:mt-1`}
-                >
-                  {stats.completedCount}
-                </div>
-              </div>
+                    : statsCount === 3
+                    ? 'grid-cols-3 gap-2 my-2 sm:my-2.5'
+                    : 'grid-cols-2 gap-2.5 my-2 sm:my-2.5'
+                  : statsCount === 4
+                  ? 'grid-cols-2 gap-2.5 sm:gap-3 my-3.5'
+                  : statsCount === 3
+                  ? 'grid-cols-3 gap-2 sm:gap-2.5 my-3.5'
+                  : 'grid-cols-2 gap-2.5 sm:gap-3 my-3.5';
 
-              {wrappedShowHours && (
-                <div
-                  className={`${
-                    format === 'post' ? 'p-2 sm:p-2.5 rounded-xl' : 'p-3.5 rounded-2xl'
-                  } bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md`}
-                >
+              return (
+                <div className={`relative z-10 grid ${gridColsClass}`}>
                   <div
                     className={`${
-                      format === 'post' ? 'text-[10px]' : 'text-[11px]'
-                    } text-neutral-400 flex items-center gap-1 sm:gap-1.5`}
+                      format === 'post' || statsCount === 3 ? 'p-2 sm:p-2.5 rounded-xl' : 'p-3.5 rounded-2xl'
+                    } bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md`}
                   >
-                    <Clock
-                      className={`${format === 'post' ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-purple-400`}
-                    />
-                    <span className="truncate">{t.wrapped.statsHours}</span>
-                  </div>
-                  <div
-                    className={`${
-                      format === 'post' ? 'text-lg sm:text-xl' : 'text-2xl'
-                    } font-black text-white mt-0.5 sm:mt-1`}
-                  >
-                    {stats.totalHours}{' '}
-                    <span
+                    <div
                       className={`${
-                        format === 'post' ? 'text-xs' : 'text-sm'
-                      } font-normal text-neutral-400`}
+                        format === 'post' || statsCount === 3 ? 'text-[10px]' : 'text-[11px]'
+                      } text-neutral-400 flex items-center gap-1 sm:gap-1.5`}
                     >
-                      h
-                    </span>
+                      <CheckCircle2
+                        className={`${format === 'post' || statsCount === 3 ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-blue-400`}
+                      />
+                      <span className="truncate">{t.wrapped.statsCompleted}</span>
+                    </div>
+                    <div
+                      className={`${
+                        format === 'post' || statsCount === 3 ? 'text-lg sm:text-xl' : 'text-2xl'
+                      } font-black text-white mt-0.5 sm:mt-1`}
+                    >
+                      {stats.completedCount}
+                    </div>
                   </div>
-                </div>
-              )}
 
-              <div
-                className={`${
-                  format === 'post' ? 'p-2 sm:p-2.5 rounded-xl' : 'p-3.5 rounded-2xl'
-                } bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md`}
-              >
-                <div
-                  className={`${
-                    format === 'post' ? 'text-[10px]' : 'text-[11px]'
-                  } text-neutral-400 flex items-center gap-1 sm:gap-1.5`}
-                >
-                  <Flame
-                    className={`${format === 'post' ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-emerald-400`}
-                  />
-                  <span className="truncate">{t.wrapped.statsAvgRating}</span>
-                </div>
-                <div
-                  className={`${
-                    format === 'post' ? 'text-lg sm:text-xl' : 'text-2xl'
-                  } font-black text-white mt-0.5 sm:mt-1`}
-                >
-                  {stats.averageScore}{' '}
-                  <span
+                  {wrappedShowHours && (
+                    <div
+                      className={`${
+                        format === 'post' || statsCount === 3 ? 'p-2 sm:p-2.5 rounded-xl' : 'p-3.5 rounded-2xl'
+                      } bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md`}
+                    >
+                      <div
+                        className={`${
+                          format === 'post' || statsCount === 3 ? 'text-[10px]' : 'text-[11px]'
+                        } text-neutral-400 flex items-center gap-1 sm:gap-1.5`}
+                      >
+                        <Clock
+                          className={`${format === 'post' || statsCount === 3 ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-purple-400`}
+                        />
+                        <span className="truncate">{t.wrapped.statsHours}</span>
+                      </div>
+                      <div
+                        className={`${
+                          format === 'post' || statsCount === 3 ? 'text-lg sm:text-xl' : 'text-2xl'
+                        } font-black text-white mt-0.5 sm:mt-1`}
+                      >
+                        {stats.totalHours}{' '}
+                        <span
+                          className={`${
+                            format === 'post' || statsCount === 3 ? 'text-xs' : 'text-sm'
+                          } font-normal text-neutral-400`}
+                        >
+                          h
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  <div
                     className={`${
-                      format === 'post' ? 'text-xs' : 'text-sm'
-                    } font-normal text-neutral-400`}
+                      format === 'post' || statsCount === 3 ? 'p-2 sm:p-2.5 rounded-xl' : 'p-3.5 rounded-2xl'
+                    } bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md`}
                   >
-                    /100
-                  </span>
-                </div>
-              </div>
+                    <div
+                      className={`${
+                        format === 'post' || statsCount === 3 ? 'text-[10px]' : 'text-[11px]'
+                      } text-neutral-400 flex items-center gap-1 sm:gap-1.5`}
+                    >
+                      <Flame
+                        className={`${format === 'post' || statsCount === 3 ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-emerald-400`}
+                      />
+                      <span className="truncate">{t.wrapped.statsAvgRating}</span>
+                    </div>
+                    <div
+                      className={`${
+                        format === 'post' || statsCount === 3 ? 'text-lg sm:text-xl' : 'text-2xl'
+                      } font-black text-white mt-0.5 sm:mt-1`}
+                    >
+                      {stats.averageScore}{' '}
+                      <span
+                        className={`${
+                          format === 'post' || statsCount === 3 ? 'text-xs' : 'text-sm'
+                        } font-normal text-neutral-400`}
+                      >
+                        /100
+                      </span>
+                    </div>
+                  </div>
 
-              <div
-                className={`${
-                  format === 'post' ? 'p-2 sm:p-2.5 rounded-xl' : 'p-3.5 rounded-2xl'
-                } bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md`}
-              >
-                <div
-                  className={`${
-                    format === 'post' ? 'text-[10px]' : 'text-[11px]'
-                  } text-neutral-400 flex items-center gap-1 sm:gap-1.5`}
-                >
-                  <Gamepad2
-                    className={`${format === 'post' ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-amber-400`}
-                  />
-                  <span className="truncate">{t.wrapped.queenPlatformTitle}</span>
+                  {wrappedShowPlatform && (
+                    <div
+                      className={`${
+                        format === 'post' || statsCount === 3 ? 'p-2 sm:p-2.5 rounded-xl' : 'p-3.5 rounded-2xl'
+                      } bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md`}
+                    >
+                      <div
+                        className={`${
+                          format === 'post' || statsCount === 3 ? 'text-[10px]' : 'text-[11px]'
+                        } text-neutral-400 flex items-center gap-1 sm:gap-1.5`}
+                      >
+                        <Gamepad2
+                          className={`${format === 'post' || statsCount === 3 ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-amber-400`}
+                        />
+                        <span className="truncate">{t.wrapped.queenPlatformTitle}</span>
+                      </div>
+                      <div
+                        className={`${
+                          format === 'post' || statsCount === 3 ? 'text-xs sm:text-sm' : 'text-base sm:text-lg'
+                        } font-bold text-white mt-0.5 sm:mt-1 truncate`}
+                      >
+                        {stats.topPlatform}
+                      </div>
+                    </div>
+                  )}
                 </div>
-                <div
-                  className={`${
-                    format === 'post' ? 'text-xs sm:text-sm' : 'text-base sm:text-lg'
-                  } font-bold text-white mt-0.5 sm:mt-1 truncate`}
-                >
-                  {stats.topPlatform}
-                </div>
-              </div>
-            </div>
+              );
+            })()}
 
             {/* Top Jeux de l'année */}
             <div

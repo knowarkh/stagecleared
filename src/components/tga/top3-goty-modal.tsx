@@ -423,12 +423,12 @@ export function Top3GotyModal({
               }}
               className={`relative rounded-2xl border p-3.5 flex flex-col justify-between transition-all cursor-grab active:cursor-grabbing ${
                 dragOverSlot === 1
-                  ? 'border-neutral-300 bg-neutral-700/30 scale-[1.02] ring-2 ring-neutral-300/50'
-                  : 'border-neutral-700 bg-linear-to-b from-neutral-800/40 to-neutral-900/40'
+                  ? 'border-amber-500 bg-amber-500/20 scale-[1.02] ring-2 ring-amber-500/50'
+                  : 'border-amber-500/40 bg-linear-to-b from-amber-500/10 to-neutral-900/40'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="px-2 py-0.5 rounded-md bg-neutral-300 text-neutral-950 font-bold text-[10px] uppercase flex items-center gap-1">
+                <span className="px-2 py-0.5 rounded-md bg-amber-500 text-neutral-950 font-bold text-[10px] uppercase flex items-center gap-1 shadow-xs">
                   <Medal className="w-3 h-3 text-neutral-950" />
                   2ème • Dauphin
                 </span>
@@ -448,7 +448,7 @@ export function Top3GotyModal({
 
               {game2 ? (
                 <div className="flex gap-3 items-center">
-                  <div className="w-16 h-20 rounded-xl overflow-hidden shrink-0 bg-muted border border-border shadow-md">
+                  <div className="w-16 h-20 rounded-xl overflow-hidden shrink-0 bg-muted border border-amber-500/40 shadow-md">
                     <img src={game2.coverUrl} alt={game2.title} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -456,7 +456,7 @@ export function Top3GotyModal({
                       {game2.title}
                     </h4>
                     <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-                      <span className="px-1.5 py-0.2 rounded bg-neutral-300 text-neutral-950 text-[10px] font-black">
+                      <span className="px-1.5 py-0.2 rounded bg-amber-500 text-neutral-950 text-[10px] font-black">
                         ★ {game2.rating}/100
                       </span>
                       {getDeltaBadge(game2)}
@@ -510,14 +510,14 @@ export function Top3GotyModal({
               }}
               className={`relative rounded-2xl border p-3.5 flex flex-col justify-between transition-all cursor-grab active:cursor-grabbing ${
                 dragOverSlot === 2
-                  ? 'border-amber-700 bg-amber-900/30 scale-[1.02] ring-2 ring-amber-700/50'
-                  : 'border-amber-800/40 bg-linear-to-b from-amber-900/10 to-neutral-900/40'
+                  ? 'border-amber-500 bg-amber-500/20 scale-[1.02] ring-2 ring-amber-500/50'
+                  : 'border-amber-500/40 bg-linear-to-b from-amber-500/10 to-neutral-900/40'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="px-2 py-0.5 rounded-md bg-amber-700 text-neutral-100 font-bold text-[10px] uppercase flex items-center gap-1">
-                  <Medal className="w-3 h-3 text-neutral-100" />
-                  3ème • Bronze
+                <span className="px-2 py-0.5 rounded-md bg-amber-500 text-neutral-950 font-bold text-[10px] uppercase flex items-center gap-1 shadow-xs">
+                  <Medal className="w-3 h-3 text-neutral-950" />
+                  3ème Place
                 </span>
                 <div className="flex items-center gap-1">
                   {game3 && (
@@ -535,7 +535,7 @@ export function Top3GotyModal({
 
               {game3 ? (
                 <div className="flex gap-3 items-center">
-                  <div className="w-16 h-20 rounded-xl overflow-hidden shrink-0 bg-muted border border-border shadow-md">
+                  <div className="w-16 h-20 rounded-xl overflow-hidden shrink-0 bg-muted border border-amber-500/40 shadow-md">
                     <img src={game3.coverUrl} alt={game3.title} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -543,7 +543,7 @@ export function Top3GotyModal({
                       {game3.title}
                     </h4>
                     <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-                      <span className="px-1.5 py-0.2 rounded bg-amber-700 text-neutral-100 text-[10px] font-black">
+                      <span className="px-1.5 py-0.2 rounded bg-amber-500 text-neutral-950 text-[10px] font-black">
                         ★ {game3.rating}/100
                       </span>
                       {getDeltaBadge(game3)}
@@ -551,14 +551,14 @@ export function Top3GotyModal({
                   </div>
                 </div>
               ) : (
-                <div className="h-20 rounded-xl border-2 border-dashed border-amber-800/30 flex flex-col items-center justify-center text-center p-2 text-muted-foreground text-xs">
-                  <Plus className="w-4 h-4 text-amber-700 mb-0.5" />
+                <div className="h-20 rounded-xl border-2 border-dashed border-amber-500/30 flex flex-col items-center justify-center text-center p-2 text-muted-foreground text-xs">
+                  <Plus className="w-4 h-4 text-amber-500 mb-0.5" />
                   <span>Glissez un jeu ici (#3)</span>
                 </div>
               )}
 
               <div className="mt-2.5 pt-2 border-t border-border flex items-center justify-between text-[11px]">
-                <span className="text-amber-700/90 font-semibold">Troisième Place</span>
+                <span className="text-muted-foreground font-semibold">Troisième Place</span>
                 <div className="flex items-center gap-1">
                   <Button
                     size="sm"
@@ -701,7 +701,7 @@ export function Top3GotyModal({
                             size="sm"
                             variant="outline"
                             onClick={() => handleAssignToSlot(1, game.igdbId)}
-                            className="h-6 p-0 text-[10px] font-bold text-neutral-300 hover:bg-neutral-300/20"
+                            className="h-6 p-0 text-[10px] font-bold text-amber-500 hover:bg-amber-500/20"
                             title="Placer 2ème"
                           >
                             #2
@@ -710,7 +710,7 @@ export function Top3GotyModal({
                             size="sm"
                             variant="outline"
                             onClick={() => handleAssignToSlot(2, game.igdbId)}
-                            className="h-6 p-0 text-[10px] font-bold text-amber-700 hover:bg-amber-700/20"
+                            className="h-6 p-0 text-[10px] font-bold text-amber-500 hover:bg-amber-500/20"
                             title="Placer 3ème"
                           >
                             #3
@@ -909,12 +909,12 @@ export function Top3GotyModal({
                 {(() => {
                   const secondGame = game2 || activePodiumGames[1];
                   return (
-                    <div className="p-5 rounded-2xl bg-neutral-900/90 border border-neutral-700/80 shadow-xl flex flex-col items-center text-center space-y-3">
-                      <div className="px-3 py-1 rounded-full bg-neutral-300 text-neutral-950 text-xs font-black uppercase flex items-center gap-1 shadow-sm">
-                        <Medal className="w-3.5 h-3.5" /> 2ème Place • Dauphin
+                    <div className="p-5 rounded-2xl bg-linear-to-b from-amber-500/15 via-neutral-900/95 to-neutral-900/95 border border-amber-500/40 shadow-xl flex flex-col items-center text-center space-y-3">
+                      <div className="px-3 py-1 rounded-full bg-amber-500 text-neutral-950 text-xs font-black uppercase flex items-center gap-1 shadow-md shadow-amber-500/20">
+                        <Medal className="w-3.5 h-3.5 text-neutral-950" /> 2ème Place • Dauphin
                       </div>
 
-                      <div className="relative aspect-[3/4] w-44 rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-neutral-800">
+                      <div className="relative aspect-[3/4] w-44 rounded-xl overflow-hidden shadow-2xl border border-amber-500/40 bg-neutral-800">
                         <img
                           src={secondGame.coverUrl}
                           alt={secondGame.title}
@@ -928,7 +928,7 @@ export function Top3GotyModal({
                           {secondGame.title}
                         </h3>
                         <div className="flex items-center justify-center gap-2 pt-1">
-                          <span className="px-2 py-0.5 rounded bg-neutral-300 text-neutral-950 text-xs font-black">
+                          <span className="px-2 py-0.5 rounded bg-amber-500 text-neutral-950 text-xs font-black shadow-xs">
                             ★ {secondGame.rating}/100
                           </span>
                           {getDeltaBadge(secondGame)}
@@ -945,12 +945,12 @@ export function Top3GotyModal({
               <div className="relative z-10 grid grid-cols-3 gap-6 my-8 items-end">
                 {/* Marche 2 : 🥈 Dauphin (Gauche) */}
                 <div className="flex flex-col items-center">
-                  <div className="w-full p-4 rounded-2xl bg-neutral-900/90 border border-neutral-700/80 shadow-xl flex flex-col items-center text-center space-y-3">
-                    <div className="px-2.5 py-0.5 rounded-full bg-neutral-300 text-neutral-950 text-xs font-black uppercase flex items-center gap-1 shadow-sm">
-                      <Medal className="w-3.5 h-3.5" /> 2ème Place
+                  <div className="w-full p-4 rounded-2xl bg-linear-to-b from-amber-500/15 via-neutral-900/95 to-neutral-900/95 border border-amber-500/40 shadow-xl flex flex-col items-center text-center space-y-3">
+                    <div className="px-2.5 py-0.5 rounded-full bg-amber-500 text-neutral-950 text-xs font-black uppercase flex items-center gap-1 shadow-md shadow-amber-500/20">
+                      <Medal className="w-3.5 h-3.5 text-neutral-950" /> 2ème Place
                     </div>
 
-                    <div className="relative aspect-[3/4] w-36 rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-neutral-800">
+                    <div className="relative aspect-[3/4] w-36 rounded-xl overflow-hidden shadow-2xl border border-amber-500/40 bg-neutral-800">
                       {game2 && (
                         <img
                           src={game2.coverUrl}
@@ -967,7 +967,7 @@ export function Top3GotyModal({
                       </h3>
                       {game2 && (
                         <div className="flex items-center justify-center gap-2 pt-1">
-                          <span className="px-2 py-0.5 rounded bg-neutral-300 text-neutral-950 text-xs font-black">
+                          <span className="px-2 py-0.5 rounded bg-amber-500 text-neutral-950 text-xs font-black shadow-xs">
                             ★ {game2.rating}/100
                           </span>
                           {getDeltaBadge(game2)}
@@ -1016,14 +1016,14 @@ export function Top3GotyModal({
                   </div>
                 </div>
 
-                {/* Marche 3 : 🥉 Bronze (Droite) */}
+                {/* Marche 3 : 🥉 Troisième (Droite - Même Visuel Doré Harmonisé) */}
                 <div className="flex flex-col items-center">
-                  <div className="w-full p-4 rounded-2xl bg-neutral-900/90 border border-amber-900/50 shadow-xl flex flex-col items-center text-center space-y-3">
-                    <div className="px-2.5 py-0.5 rounded-full bg-amber-700 text-neutral-100 text-xs font-black uppercase flex items-center gap-1 shadow-sm">
-                      <Medal className="w-3.5 h-3.5" /> 3ème Place
+                  <div className="w-full p-4 rounded-2xl bg-linear-to-b from-amber-500/15 via-neutral-900/95 to-neutral-900/95 border border-amber-500/40 shadow-xl flex flex-col items-center text-center space-y-3">
+                    <div className="px-2.5 py-0.5 rounded-full bg-amber-500 text-neutral-950 text-xs font-black uppercase flex items-center gap-1 shadow-md shadow-amber-500/20">
+                      <Medal className="w-3.5 h-3.5 text-neutral-950" /> 3ème Place
                     </div>
 
-                    <div className="relative aspect-[3/4] w-36 rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-neutral-800">
+                    <div className="relative aspect-[3/4] w-36 rounded-xl overflow-hidden shadow-2xl border border-amber-500/40 bg-neutral-800">
                       {game3 && (
                         <img
                           src={game3.coverUrl}
@@ -1040,7 +1040,7 @@ export function Top3GotyModal({
                       </h3>
                       {game3 && (
                         <div className="flex items-center justify-center gap-2 pt-1">
-                          <span className="px-2 py-0.5 rounded bg-amber-700 text-neutral-100 text-xs font-black">
+                          <span className="px-2 py-0.5 rounded bg-amber-500 text-neutral-950 text-xs font-black shadow-xs">
                             ★ {game3.rating}/100
                           </span>
                           {getDeltaBadge(game3)}

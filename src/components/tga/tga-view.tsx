@@ -675,6 +675,112 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
         </div>
       )}
 
+      {/* ========================================================================= */}
+      {/* CARTE MUTUALISÉE : MES CANDIDATS GOTY (MA LUDOTHÈQUE)                      */}
+      {/* Affichée une seule fois au sommet pour toutes les éditions (hors Hall of Fame) */}
+      {/* ========================================================================= */}
+      {activeSubView !== 'hall-of-fame' && (
+        myGotyGamesForYear.length > 0 ? (
+          <div className="p-4 sm:p-5 rounded-3xl bg-card border border-amber-500/30 shadow-sm space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-2.5">
+              <div className="flex items-center gap-2">
+                <BookmarkCheck className="w-5 h-5 text-amber-500" />
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-sm sm:text-base font-bold text-foreground">
+                      {t.tga.myGotyShortlistTitle} ({selectedYear})
+                    </h3>
+                    <Badge variant="outline" className="text-[10px] border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold">
+                      {myGotyGamesForYear.length}
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    {t.tga.myGotyShortlistDesc}
+                  </p>
+                </div>
+              </div>
+              <Button
+                size="sm"
+                onClick={() => {
+                  haptics.selection();
+                  setIsTop3ModalOpen(true);
+                }}
+                className="h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-sm shrink-0"
+              >
+                <Trophy className="w-3.5 h-3.5" />
+                <span>{isEn ? 'Export My GOTY Top 3' : 'Exporter mon Top 3'}</span>
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
+              {myGotyGamesForYear.map((g) => (
+                <div
+                  key={g.igdbId}
+                  className="relative flex flex-col rounded-xl border border-amber-500/30 bg-card p-2 space-y-1.5 transition-all hover:border-amber-500/60"
+                >
+                  <div className="relative aspect-[3/4] w-full rounded-lg overflow-hidden bg-muted">
+                    <img src={g.coverUrl} alt={g.title} className="w-full h-full object-cover" />
+                    <div className="absolute top-1 right-1">
+                      <span className="p-1 rounded-md bg-amber-500 text-neutral-950 font-bold text-[9px] shadow-xs flex items-center gap-0.5">
+                        <Trophy className="w-2.5 h-2.5" /> GOTY
+                      </span>
+                    </div>
+                  </div>
+                  <div>
+                    <h4
+                      className="text-xs font-bold line-clamp-1 cursor-pointer hover:text-amber-500"
+                      title={g.title}
+                      onClick={() => onOpenGameDetail?.(g.igdbId)}
+                    >
+                      {g.title}
+                    </h4>
+                    <div className="flex items-center justify-between text-[10px] text-muted-foreground mt-0.5">
+                      <span className="font-mono">★ {g.rating > 0 ? `${g.rating}/100` : (isEn ? 'Unrated' : 'Non noté')}</span>
+                      <button
+                        onClick={() => handleToggleLibraryGotyCandidate(g)}
+                        className="text-muted-foreground hover:text-rose-500 ml-1"
+                        title={t.tga.removeFromGotyTop}
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : isCurrentTgaYear(selectedYear) ? (
+          <div className="p-4 sm:p-5 rounded-3xl bg-linear-to-r from-amber-500/10 via-card to-card border border-amber-500/20 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-500 shrink-0">
+                <BookmarkCheck className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-sm sm:text-base font-bold text-foreground">
+                  {t.tga.myGotyShortlistTitle} ({selectedYear})
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  {isEn
+                    ? 'Tag games from your library as GOTY candidates or assemble your personal Top 3 podium.'
+                    : 'Taguez des jeux de votre ludothèque en candidats GOTY ou composez votre Top 3 personnel.'}
+                </p>
+              </div>
+            </div>
+            <Button
+              size="sm"
+              onClick={() => {
+                haptics.selection();
+                setIsTop3ModalOpen(true);
+              }}
+              className="h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-sm shrink-0"
+            >
+              <Trophy className="w-3.5 h-3.5" />
+              <span>{isEn ? `Assemble Top 3 (${selectedYear})` : `Composer mon Podium (${selectedYear})`}</span>
+            </Button>
+          </div>
+        ) : null
+      )}
+
       {/* ======================================================== */}
       {/* VUE 1 : RADAR DES PRÉTENDANTS GOTY (Janvier - Novembre) */}
       {/* ======================================================== */}
@@ -720,76 +826,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
               >
                 {isEn ? 'Change selection' : 'Modifier mon choix'}
               </Button>
-            </div>
-          )}
-
-          {/* Section : Candidats GOTY tagués dans ma collection */}
-          {myGotyGamesForYear.length > 0 && (
-            <div className="p-4 sm:p-5 rounded-3xl bg-card border border-border shadow-sm space-y-3">
-              <div className="flex items-center justify-between gap-2 border-b border-border pb-2.5">
-                <div className="flex items-center gap-2">
-                  <BookmarkCheck className="w-4 h-4 text-amber-500" />
-                  <h3 className="text-sm font-bold text-foreground">
-                    {t.tga.myGotyShortlistTitle}
-                  </h3>
-                  <Badge variant="outline" className="text-[10px] border-amber-500/30 text-amber-600 dark:text-amber-400">
-                    {myGotyGamesForYear.length}
-                  </Badge>
-                </div>
-                <div className="flex items-center gap-3">
-                  <p className="text-xs text-muted-foreground hidden sm:block">
-                    {t.tga.myGotyShortlistDesc}
-                  </p>
-                  <Button
-                    size="sm"
-                    onClick={() => {
-                      haptics.selection();
-                      setIsTop3ModalOpen(true);
-                    }}
-                    className="h-7 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-xs"
-                  >
-                    <Trophy className="w-3 h-3" />
-                    <span>{isEn ? 'Podium Top 3' : 'Exporter mon Top 3'}</span>
-                  </Button>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
-                {myGotyGamesForYear.map((g) => (
-                  <div
-                    key={g.igdbId}
-                    className="relative flex flex-col rounded-xl border border-amber-500/40 bg-amber-500/5 p-2 space-y-1.5"
-                  >
-                    <div className="relative aspect-[3/4] w-full rounded-lg overflow-hidden bg-muted">
-                      <img src={g.coverUrl} alt={g.title} className="w-full h-full object-cover" />
-                      <div className="absolute top-1 right-1">
-                        <span className="p-1 rounded-md bg-amber-500 text-neutral-950 font-bold text-[9px] shadow-xs flex items-center gap-0.5">
-                          <Trophy className="w-2.5 h-2.5" /> GOTY
-                        </span>
-                      </div>
-                    </div>
-                    <div>
-                      <h4
-                        className="text-xs font-bold line-clamp-1 cursor-pointer hover:text-amber-500"
-                        title={g.title}
-                        onClick={() => onOpenGameDetail?.(g.igdbId)}
-                      >
-                        {g.title}
-                      </h4>
-                      <div className="flex items-center justify-between text-[10px] text-muted-foreground mt-0.5">
-                        <span>★ {g.rating > 0 ? `${g.rating}/100` : 'Non noté'}</span>
-                        <button
-                          onClick={() => handleToggleLibraryGotyCandidate(g)}
-                          className="text-muted-foreground hover:text-rose-500"
-                          title={t.tga.removeFromGotyTop}
-                        >
-                          ✕
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
           )}
 
@@ -1053,102 +1089,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
       {/* ======================================================== */}
       {activeSubView === 'official' && (
         <div className="space-y-6">
-          {/* ========================================================================= */}
-          {/* SECTION 1 : MES CANDIDATS GOTY (MA LUDOTHÈQUE) - EN PREMIÈRE POSITION     */}
-          {/* ========================================================================= */}
-          {myGotyGamesForYear.length > 0 ? (
-            <div className="p-4 sm:p-5 rounded-3xl bg-card border border-amber-500/30 shadow-sm space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-2.5">
-                <div className="flex items-center gap-2">
-                  <BookmarkCheck className="w-5 h-5 text-amber-500" />
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="text-sm sm:text-base font-bold text-foreground">
-                        {t.tga.myGotyShortlistTitle} ({selectedYear})
-                      </h3>
-                      <Badge variant="outline" className="text-[10px] border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold">
-                        {myGotyGamesForYear.length}
-                      </Badge>
-                    </div>
-                    <p className="text-xs text-muted-foreground">
-                      {t.tga.myGotyShortlistDesc}
-                    </p>
-                  </div>
-                </div>
-                <Button
-                  size="sm"
-                  onClick={() => {
-                    haptics.selection();
-                    setIsTop3ModalOpen(true);
-                  }}
-                  className="h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-sm shrink-0"
-                >
-                  <Trophy className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'Export My GOTY Top 3' : 'Exporter mon Top 3'}</span>
-                </Button>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
-                {myGotyGamesForYear.map((g) => (
-                  <div
-                    key={g.igdbId}
-                    className="relative flex flex-col rounded-xl border border-amber-500/30 bg-card p-2 space-y-1.5 transition-all hover:border-amber-500/60"
-                  >
-                    <div className="relative aspect-[3/4] w-full rounded-lg overflow-hidden bg-muted">
-                      <img src={g.coverUrl} alt={g.title} className="w-full h-full object-cover" />
-                      <div className="absolute top-1 right-1">
-                        <span className="p-1 rounded-md bg-amber-500 text-neutral-950 font-bold text-[9px] shadow-xs flex items-center gap-0.5">
-                          <Trophy className="w-2.5 h-2.5" /> GOTY
-                        </span>
-                      </div>
-                    </div>
-                    <div>
-                      <h4
-                        className="text-xs font-bold line-clamp-1 cursor-pointer hover:text-amber-500"
-                        title={g.title}
-                        onClick={() => onOpenGameDetail?.(g.igdbId)}
-                      >
-                        {g.title}
-                      </h4>
-                      <span className="text-[10px] text-muted-foreground font-mono">
-                        ★ {g.rating > 0 ? `${g.rating}/100` : (isEn ? 'Unrated' : 'Non noté')}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : isCurrentTgaYear(selectedYear) ? (
-            <div className="p-4 sm:p-5 rounded-3xl bg-linear-to-r from-amber-500/10 via-card to-card border border-amber-500/20 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-500 shrink-0">
-                  <BookmarkCheck className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-sm sm:text-base font-bold text-foreground">
-                    {t.tga.myGotyShortlistTitle} ({selectedYear})
-                  </h3>
-                  <p className="text-xs text-muted-foreground">
-                    {isEn
-                      ? 'Tag games from your library as GOTY candidates or assemble your personal Top 3 podium.'
-                      : 'Taguez des jeux de votre ludothèque en candidats GOTY ou composez votre Top 3 personnel.'}
-                  </p>
-                </div>
-              </div>
-              <Button
-                size="sm"
-                onClick={() => {
-                  haptics.selection();
-                  setIsTop3ModalOpen(true);
-                }}
-                className="h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-sm shrink-0"
-              >
-                <Trophy className="w-3.5 h-3.5" />
-                <span>{isEn ? `Assemble Top 3 (${selectedYear})` : `Composer mon Podium (${selectedYear})`}</span>
-              </Button>
-            </div>
-          ) : null}
-
           {/* Cas de l'édition 2026 : Nominations officielles non encore publiées */}
           {categories.length === 0 && (
             <div className="p-8 sm:p-12 rounded-3xl bg-card border border-border shadow-sm text-center space-y-4">
