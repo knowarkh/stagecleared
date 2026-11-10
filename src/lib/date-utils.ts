@@ -14,10 +14,12 @@ export interface CountdownInfo {
 /**
  * Calcule le compte à rebours dynamique jusqu'à la date de sortie
  */
-export function getReleaseCountdown(releaseDateUnix?: number): CountdownInfo {
+export function getReleaseCountdown(releaseDateUnix?: number, locale: 'fr' | 'en' = 'fr'): CountdownInfo {
+  const isEn = locale === 'en';
+
   if (!releaseDateUnix) {
     return {
-      text: 'Date TBD',
+      text: isEn ? 'TBD Date' : 'Date TBD',
       diffDays: 9999,
       isUrgent: false,
       isReleased: false,
@@ -31,7 +33,7 @@ export function getReleaseCountdown(releaseDateUnix?: number): CountdownInfo {
 
   if (diffDays < 0) {
     return {
-      text: 'Disponible',
+      text: isEn ? 'Available' : 'Disponible',
       diffDays,
       isUrgent: false,
       isReleased: true,
@@ -41,7 +43,7 @@ export function getReleaseCountdown(releaseDateUnix?: number): CountdownInfo {
 
   if (diffDays === 0) {
     return {
-      text: 'Sortie aujourd’hui !',
+      text: isEn ? 'Out today!' : 'Sortie aujourd’hui !',
       diffDays: 0,
       isUrgent: true,
       isReleased: true,
@@ -51,7 +53,7 @@ export function getReleaseCountdown(releaseDateUnix?: number): CountdownInfo {
 
   if (diffDays === 1) {
     return {
-      text: 'Sortie demain !',
+      text: isEn ? 'Out tomorrow!' : 'Sortie demain !',
       diffDays: 1,
       isUrgent: true,
       isReleased: false,
@@ -61,7 +63,7 @@ export function getReleaseCountdown(releaseDateUnix?: number): CountdownInfo {
 
   if (diffDays <= 7) {
     return {
-      text: `Dans ${diffDays} jours`,
+      text: isEn ? `In ${diffDays} days` : `Dans ${diffDays} jours`,
       diffDays,
       isUrgent: true,
       isReleased: false,
@@ -71,7 +73,7 @@ export function getReleaseCountdown(releaseDateUnix?: number): CountdownInfo {
 
   if (diffDays <= 30) {
     return {
-      text: `Dans ${diffDays} jours`,
+      text: isEn ? `In ${diffDays} days` : `Dans ${diffDays} jours`,
       diffDays,
       isUrgent: false,
       isReleased: false,
@@ -81,7 +83,7 @@ export function getReleaseCountdown(releaseDateUnix?: number): CountdownInfo {
 
   const months = Math.floor(diffDays / 30);
   return {
-    text: `Dans ~${months} mois`,
+    text: isEn ? `In ~${months} mo.` : `Dans ~${months} mois`,
     diffDays,
     isUrgent: false,
     isReleased: false,
@@ -90,12 +92,12 @@ export function getReleaseCountdown(releaseDateUnix?: number): CountdownInfo {
 }
 
 /**
- * Formate un timestamp Unix en date française lisible (ex: "18 novembre 2026")
+ * Formate un timestamp Unix en date lisible (ex: "18 novembre 2026" ou "November 18, 2026")
  */
-export function formatReadableDate(timestampUnix?: number): string {
-  if (!timestampUnix) return 'Date non précisée';
+export function formatReadableDate(timestampUnix?: number, locale: 'fr' | 'en' = 'fr'): string {
+  if (!timestampUnix) return locale === 'en' ? 'Unspecified date' : 'Date non précisée';
   const date = new Date(timestampUnix);
-  return date.toLocaleDateString('fr-FR', {
+  return date.toLocaleDateString(locale === 'en' ? 'en-US' : 'fr-FR', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -103,9 +105,9 @@ export function formatReadableDate(timestampUnix?: number): string {
 }
 
 /**
- * Formate une date ISO (YYYY-MM-DD) en date française concise (ex: "18 nov. 2026" ou "nov. 2026")
+ * Formate une date ISO (YYYY-MM-DD) en date concise (ex: "18 nov. 2026" ou "Nov 18, 2026")
  */
-export function formatCompletedDate(isoDate?: string): string {
+export function formatCompletedDate(isoDate?: string, locale: 'fr' | 'en' = 'fr'): string {
   if (!isoDate) return '';
   try {
     const parts = isoDate.split('-');
@@ -116,7 +118,7 @@ export function formatCompletedDate(isoDate?: string): string {
     if (isNaN(year) || isNaN(month)) return isoDate;
 
     const date = new Date(year, month - 1, day || 1);
-    return date.toLocaleDateString('fr-FR', {
+    return date.toLocaleDateString(locale === 'en' ? 'en-US' : 'fr-FR', {
       day: day ? 'numeric' : undefined,
       month: 'short',
       year: 'numeric',

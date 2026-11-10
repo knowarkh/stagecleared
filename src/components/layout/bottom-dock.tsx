@@ -1,5 +1,6 @@
 import { Home, Gamepad2, Compass, Trophy, Sparkles } from 'lucide-react';
 import { haptics } from '@/lib/haptics';
+import { useTranslation } from '@/lib/i18n';
 
 export type ActiveView = 'home' | 'library' | 'radar' | 'tga' | 'wrapped' | 'settings';
 
@@ -10,6 +11,8 @@ interface BottomDockProps {
 }
 
 export function BottomDock({ activeView, onViewChange, gamesCount }: BottomDockProps) {
+  const { t } = useTranslation();
+
   const handleTabClick = (view: ActiveView) => {
     if (activeView !== view) {
       haptics.selection();
@@ -20,28 +23,28 @@ export function BottomDock({ activeView, onViewChange, gamesCount }: BottomDockP
   const navItems = [
     {
       id: 'home' as const,
-      label: 'Accueil',
+      label: t.nav.home,
       icon: Home,
     },
     {
       id: 'library' as const,
-      label: 'Ludothèque',
+      label: t.nav.library,
       icon: Gamepad2,
       badge: gamesCount !== undefined && gamesCount > 0 ? gamesCount : undefined,
     },
     {
       id: 'radar' as const,
-      label: 'Radar',
+      label: t.nav.radar,
       icon: Compass,
     },
     {
       id: 'tga' as const,
-      label: 'TGA 2026',
+      label: t.nav.tga,
       icon: Trophy,
     },
     {
       id: 'wrapped' as const,
-      label: 'Wrapped',
+      label: t.nav.wrapped,
       icon: Sparkles,
     },
   ];

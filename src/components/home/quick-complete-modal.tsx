@@ -12,6 +12,7 @@ import { GameRatingGauge } from '@/components/game/game-rating-gauge';
 import { updateGame } from '@/db/operations';
 import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
+import { useTranslation } from '@/lib/i18n';
 import { Trophy, Clock, CheckCircle2, Plus, Minus, Sparkles } from 'lucide-react';
 import type { UserGame } from '@/types/game';
 
@@ -53,6 +54,8 @@ function QuickCompleteContent({
   onClose,
   onGameCompleted,
 }: QuickCompleteContentProps) {
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
   const [rating, setRating] = useState<number>(() => (game.rating > 0 ? game.rating : 80));
   const [hours, setHours] = useState<number>(() => game.hoursPlayed || 0);
   const [isGoty, setIsGoty] = useState<boolean>(() => Boolean(game.isGotyCandidate));
@@ -72,16 +75,23 @@ function QuickCompleteContent({
       });
 
       haptics.success();
-      toast.success(`Félicitations ! « ${game.title} » terminé (${rating}/100) 🏆`, {
-        description: `Inscrit avec succès dans votre bilan Game Wrapped ${currentYear}.`,
-        imageUrl: game.coverUrl,
-      });
+      toast.success(
+        isEn
+          ? `Stage Cleared! "${game.title}" completed (${rating}/100) 🏆`
+          : `Félicitations ! « ${game.title} » terminé (${rating}/100) 🏆`,
+        {
+          description: isEn
+            ? `Successfully logged into your ${currentYear} Game Wrapped retrospective.`
+            : `Inscrit avec succès dans votre bilan Game Wrapped ${currentYear}.`,
+          imageUrl: game.coverUrl,
+        }
+      );
 
       onGameCompleted?.();
       onClose();
     } catch (err) {
       console.error('Erreur lors de la complétion du jeu :', err);
-      toast.error('Erreur lors de l\'enregistrement');
+      toast.error(t.common.error);
     } finally {
       setIsSubmitting(false);
     }
@@ -107,7 +117,7 @@ function QuickCompleteContent({
             <div className="flex items-center gap-1.5">
               <Badge className="bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 text-[10px] font-bold px-2 py-0.5 rounded-lg">
                 <Trophy className="w-3 h-3 mr-1 text-emerald-600 dark:text-emerald-400" />
-                Terminer la partie
+                {t.home.completeAction}
               </Badge>
               <Badge variant="outline" className="text-[10px] text-muted-foreground border-border">
                 {game.platform}
@@ -117,7 +127,7 @@ function QuickCompleteContent({
               {game.title}
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground mt-0.5">
-              Attribuez votre note finale pour inscrire ce titre dans votre bilan annuel.
+              {t.quickComplete.subtitle}
             </DialogDescription>
           </div>
         </div>
@@ -129,7 +139,7 @@ function QuickCompleteContent({
         <div className="space-y-1.5">
           <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider font-mono flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-brand" />
-            <span>Votre Note Finale (0 à 100) :</span>
+            <span>{t.quickComplete.ratingScore} :</span>
           </label>
           <GameRatingGauge
             playerRating={rating}
@@ -144,8 +154,10 @@ function QuickCompleteContent({
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-brand" />
             <div>
-              <span className="text-xs font-semibold text-foreground block">Temps de jeu final</span>
-              <span className="text-[10px] text-muted-foreground">Heures passées sur l'aventure</span>
+              <span className="text-xs font-semibold text-foreground block">{t.quickComplete.hoursPlayed}</span>
+              <span className="text-[10px] text-muted-foreground">
+                {isEn ? 'Time spent playing this adventure' : 'Heures passées sur l\'aventure'}
+              </span>
             </div>
           </div>
 
@@ -157,12 +169,12 @@ function QuickCompleteContent({
                 setHours((h) => Math.max(0, h - 1));
               }}
               className="w-7 h-7 rounded-lg bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors active:scale-95 cursor-pointer"
-              title="-1 heure"
+              title="-1"
             >
               <Minus className="w-3 h-3" />
             </button>
             <span className="font-mono font-bold text-xs text-foreground px-2 min-w-[36px] text-center">
-              {hours} h
+              {hours} {t.common.hoursAbbr}
             </span>
             <button
               type="button"
@@ -171,7 +183,7 @@ function QuickCompleteContent({
                 setHours((h) => h + 1);
               }}
               className="w-7 h-7 rounded-lg bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors active:scale-95 cursor-pointer"
-              title="+1 heure"
+              title="+1"
             >
               <Plus className="w-3 h-3" />
             </button>
@@ -197,15 +209,19 @@ function QuickCompleteContent({
               <Trophy className="w-3.5 h-3.5" />
             </div>
             <div>
-              <span className="font-bold block text-foreground">Candidat GOTY {currentYear}</span>
-              <span className="text-[10px] text-muted-foreground">Présélectionner pour le Top 10 annuel</span>
+              <span className="font-bold block text-foreground">
+                {isEn ? `GOTY Candidate ${currentYear}` : `Candidat GOTY ${currentYear}`}
+              </span>
+              <span className="text-[10px] text-muted-foreground">
+                {isEn ? 'Preselect for annual Top 10' : 'Présélectionner pour le Top 10 annuel'}
+              </span>
             </div>
           </div>
 
           <span className={`text-[10px] px-2 py-0.5 rounded-md font-bold uppercase ${
             isGoty ? 'bg-amber-500 text-neutral-950' : 'bg-muted text-muted-foreground'
           }`}>
-            {isGoty ? 'Retenu' : 'Non'}
+            {isGoty ? (isEn ? 'Selected' : 'Retenu') : (isEn ? 'No' : 'Non')}
           </span>
         </div>
       </div>
@@ -220,7 +236,7 @@ function QuickCompleteContent({
           className="text-xs rounded-xl cursor-pointer"
           disabled={isSubmitting}
         >
-          Annuler
+          {t.common.cancel}
         </Button>
 
         <Button
@@ -231,7 +247,7 @@ function QuickCompleteContent({
           className="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-emerald-600/20 active:scale-95 transition-all cursor-pointer"
         >
           <CheckCircle2 className="w-3.5 h-3.5" />
-          <span>Valider et terminer la partie 🏆</span>
+          <span>{t.quickComplete.confirmButton} 🏆</span>
         </Button>
       </div>
     </DialogContent>

@@ -4,6 +4,7 @@ import { useUserGames } from '@/db/hooks';
 import { addGame } from '@/db/operations';
 import { getReleaseCountdown, formatReadableDate } from '@/lib/date-utils';
 import { useAppSettings } from '@/lib/theme';
+import { useTranslation } from '@/lib/i18n';
 import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -32,20 +33,6 @@ interface RadarViewProps {
   onOpenGameDetail?: (igdbId: number) => void;
 }
 
-const SORT_OPTIONS: SelectOption<string>[] = [
-  { value: 'hypes', label: 'Plus attendus (Hype)', icon: '🔥' },
-  { value: 'date', label: 'Chronologique (Date)', icon: '📅' },
-];
-
-const RADAR_PLATFORMS: SelectOption<string>[] = [
-  { value: 'all', label: 'Toutes les plateformes' },
-  { value: 'PS5', label: 'PlayStation 5' },
-  { value: 'Switch 2', label: 'Nintendo Switch 2' },
-  { value: 'PC', label: 'PC (Windows)' },
-  { value: 'Xbox', label: 'Xbox Series' },
-  { value: 'Switch', label: 'Nintendo Switch' },
-];
-
 export function RadarView({ onOpenGameDetail }: RadarViewProps) {
   const [subTab, setSubTab] = useState<'global' | 'personal'>('global');
   const [days, setDays] = useState<number>(90);
@@ -53,7 +40,29 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
   const [platformFilter, setPlatformFilter] = useState<string>('all');
 
   const { settings, updateSettings } = useAppSettings();
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
   const layoutMode: LibraryLayoutMode = settings.radarLayout || 'grid';
+
+  const sortOptions: SelectOption<string>[] = useMemo(
+    () => [
+      { value: 'hypes', label: t.radar.sortHypes, icon: '🔥' },
+      { value: 'date', label: t.radar.sortDate, icon: '📅' },
+    ],
+    [t]
+  );
+
+  const radarPlatforms: SelectOption<string>[] = useMemo(
+    () => [
+      { value: 'all', label: t.radar.allPlatforms },
+      { value: 'PS5', label: 'PlayStation 5' },
+      { value: 'Switch 2', label: 'Nintendo Switch 2' },
+      { value: 'PC', label: 'PC (Windows)' },
+      { value: 'Xbox', label: 'Xbox Series' },
+      { value: 'Switch', label: 'Nintendo Switch' },
+    ],
+    [t]
+  );
 
   const [globalGames, setGlobalGames] = useState<NormalizedGame[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -181,7 +190,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
             }`}
           >
             <Compass className={`w-3.5 h-3.5 ${subTab === 'global' ? 'text-white' : 'text-brand'}`} />
-            <span>Sorties Mondiales (Découverte)</span>
+            <span>{isEn ? 'Global Releases (Discover)' : 'Sorties Mondiales (Découverte)'}</span>
           </Button>
 
           <Button
@@ -195,7 +204,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
             }`}
           >
             <Bookmark className={`w-3.5 h-3.5 ${subTab === 'personal' ? 'text-white' : 'text-brand'}`} />
-            <span>Mon Radar Perso</span>
+            <span>{t.radar.tabPersonal}</span>
             <span
               className={`px-1.5 py-0.2 rounded-md text-[11px] font-mono font-bold ${
                 subTab === 'personal'
@@ -218,7 +227,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
               {/* Fenêtre temporelle 30j / 60j / 90j (Pills tactiles rapides) */}
               <div
                 className="flex items-center gap-0.5 bg-card dark:bg-neutral-900/60 p-0.5 rounded-xl border border-border shadow-xs shrink-0"
-                title="Période des sorties à venir"
+                title={isEn ? 'Upcoming releases window' : 'Période des sorties à venir'}
               >
                 {[30, 60, 90].map((d) => {
                   const isSelected = days === d;
@@ -236,7 +245,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                           : 'text-muted-foreground hover:text-foreground hover:bg-muted/70'
                       }`}
                     >
-                      {d} j
+                      {d} {isEn ? 'd' : 'j'}
                     </button>
                   );
                 })}
@@ -246,24 +255,26 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
               <CustomSelect
                 value={sortOrder}
                 onChange={(val) => setSortOrder(val as 'date' | 'hypes')}
-                options={SORT_OPTIONS}
+                options={sortOptions}
                 icon={<ArrowUpDown className="w-3.5 h-3.5" />}
-                title="Ordre de classement des sorties"
+                title={isEn ? 'Sort releases by' : 'Ordre de classement des sorties'}
               />
 
               {/* Sélecteur de Plateforme */}
               <CustomSelect
                 value={platformFilter}
                 onChange={setPlatformFilter}
-                options={RADAR_PLATFORMS}
+                options={radarPlatforms}
                 icon={<Gamepad2 className="w-3.5 h-3.5" />}
                 isActive={platformFilter !== 'all'}
-                title="Filtrer par plateforme de jeu"
+                title={isEn ? 'Filter by gaming platform' : 'Filtrer par plateforme de jeu'}
               />
             </div>
           ) : (
             <div className="text-xs text-muted-foreground">
-              Comptes à rebours personnalisés issus de votre Wishlist locale.
+              {isEn
+                ? 'Personal countdowns from your local Wishlist.'
+                : 'Comptes à rebours personnalisés issus de votre Wishlist locale.'}
             </div>
           )}
 
@@ -279,8 +290,8 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                     ? 'bg-card text-foreground font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
-                title="Affichage en Grille de jaquettes"
-                aria-label="Affichage en Grille de jaquettes"
+                title={isEn ? 'Grid cover view' : 'Affichage en Grille de jaquettes'}
+                aria-label={isEn ? 'Grid cover view' : 'Affichage en Grille de jaquettes'}
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
               </button>
@@ -292,8 +303,8 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                     ? 'bg-card text-foreground font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
-                title="Affichage en Liste détaillée"
-                aria-label="Affichage en Liste détaillée"
+                title={isEn ? 'Detailed list view' : 'Affichage en Liste détaillée'}
+                aria-label={isEn ? 'Detailed list view' : 'Affichage en Liste détaillée'}
               >
                 <List className="w-3.5 h-3.5" />
               </button>
@@ -304,16 +315,28 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
               {subTab === 'global' ? (
                 isPending ? (
                   <span className="flex items-center gap-1.5 text-muted-foreground">
-                    <Loader2 className="w-3 h-3 animate-spin text-brand" /> Scan...
+                    <Loader2 className="w-3 h-3 animate-spin text-brand" /> {isEn ? 'Scanning...' : 'Scan...'}
                   </span>
                 ) : (
                   <span>
-                    <strong className="text-foreground font-semibold">{filteredGlobalGames.length}</strong> sorties
+                    <strong className="text-foreground font-semibold">{filteredGlobalGames.length}</strong>{' '}
+                    {isEn
+                      ? filteredGlobalGames.length > 1
+                        ? 'releases'
+                        : 'release'
+                      : 'sorties'}
                   </span>
                 )
               ) : (
                 <span>
-                  <strong className="text-foreground font-semibold">{personalRadarGames.length}</strong> jeu{personalRadarGames.length > 1 ? 'x' : ''}
+                  <strong className="text-foreground font-semibold">{personalRadarGames.length}</strong>{' '}
+                  {isEn
+                    ? personalRadarGames.length > 1
+                      ? 'games'
+                      : 'game'
+                    : personalRadarGames.length > 1
+                    ? 'jeux'
+                    : 'jeu'}
                 </span>
               )}
             </div>
@@ -328,7 +351,11 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
             <div className="space-y-4">
               <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-brand/20 bg-brand/5 text-xs text-brand font-medium">
                 <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
-                <span>Scan des sorties mondiales IGDB sur {days} jours en cours...</span>
+                <span>
+                  {isEn
+                    ? `Scanning IGDB global releases over ${days} days...`
+                    : `Scan des sorties mondiales IGDB sur ${days} jours en cours...`}
+                </span>
               </div>
 
               {layoutMode === 'list' ? (
@@ -386,7 +413,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
             <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300 flex items-start gap-3">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-sm">Impossible de charger le Radar</p>
+                <p className="font-medium text-sm">{isEn ? 'Unable to load Radar' : 'Impossible de charger le Radar'}</p>
                 <p className="text-muted-foreground text-xs mt-1">{error}</p>
               </div>
             </div>
@@ -394,7 +421,9 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
 
           {!isPending && !error && filteredGlobalGames.length === 0 && (
             <div className="py-20 text-center text-muted-foreground text-sm">
-              Aucun lancement trouvé pour cette période et ce filtre.
+              {isEn
+                ? 'No releases found for this time window and filter.'
+                : 'Aucun lancement trouvé pour cette période et ce filtre.'}
             </div>
           )}
 
@@ -417,7 +446,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
               /* Vue Grille de Jaquettes HD Radar Global */
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
                 {filteredGlobalGames.map((game) => {
-                  const countdown = getReleaseCountdown(game.releaseDateUnix);
+                  const countdown = getReleaseCountdown(game.releaseDateUnix, resolvedLanguage);
                   const localGame = localIgdbMap.get(game.igdbId);
                   const isAdding = addingId === game.igdbId;
 
@@ -457,7 +486,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                           </h4>
                           <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1">
                             <Clock className="w-3 h-3 text-brand" />
-                            <span>{formatReadableDate(game.releaseDateUnix)}</span>
+                            <span>{formatReadableDate(game.releaseDateUnix, resolvedLanguage)}</span>
                           </p>
                         </div>
 
@@ -484,7 +513,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                               variant="outline"
                               className="text-[10px] px-2.5 py-1 rounded-xl text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1 font-medium shadow-xs"
                             >
-                              <Check className="w-3 h-3" /> Dans la ludothèque
+                              <Check className="w-3.5 h-3.5" /> {t.radar.alreadyInLibrary}
                             </Badge>
                           ) : (
                             <Button
@@ -521,16 +550,16 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
               <div className="w-16 h-16 rounded-2xl bg-brand/10 border border-brand/25 flex items-center justify-center text-brand mb-4 shadow-sm">
                 <Bookmark className="w-8 h-8" />
               </div>
-              <h3 className="text-lg font-semibold text-foreground">Aucun jeu dans votre Radar Perso</h3>
+              <h3 className="text-lg font-semibold text-foreground">{t.radar.emptyWishlistTitle}</h3>
               <p className="text-sm text-muted-foreground max-w-md mt-1 mb-6">
-                Ajoutez des jeux à venir en Wishlist depuis le Radar Global pour suivre vos comptes à rebours personnels.
+                {t.radar.emptyWishlistDesc}
               </p>
               <Button
                 onClick={() => setSubTab('global')}
                 className="bg-brand hover:brightness-110 text-white flex items-center gap-2 shadow-md shadow-brand/25"
               >
                 <Compass className="w-4 h-4" />
-                <span>Explorer le Radar Global</span>
+                <span>{isEn ? 'Explore Global Radar' : 'Explorer le Radar Global'}</span>
               </Button>
             </div>
           ) : layoutMode === 'list' ? (
@@ -548,7 +577,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
             /* Vue Grille Mon Radar Perso */
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
               {personalRadarGames.map((game) => {
-                const countdown = getReleaseCountdown(game.releaseDateUnix);
+                const countdown = getReleaseCountdown(game.releaseDateUnix, resolvedLanguage);
 
                 return (
                   <div
@@ -579,7 +608,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                         </h4>
                         <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1">
                           <Calendar className="w-3 h-3 text-brand" />
-                          <span>{game.releaseDateText || formatReadableDate(game.releaseDateUnix)}</span>
+                          <span>{game.releaseDateText || formatReadableDate(game.releaseDateUnix, resolvedLanguage)}</span>
                         </p>
                       </div>
 
@@ -589,7 +618,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                           variant="secondary"
                           className="text-[10px] px-2 py-0.5 rounded-lg bg-muted text-foreground border border-border/80 font-medium"
                         >
-                          {game.status}
+                          {t.status[game.status] || game.status}
                         </Badge>
                       </div>
                     </div>

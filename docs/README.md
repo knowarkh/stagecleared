@@ -41,4 +41,5 @@ Ces fiches détaillent les concepts clés de notre stack, les compromis techniqu
 | **13** | [Tableau de Bord Cockpit Gaming & Démarrage Personnalisé](./tech/13-tableau-de-bord-cockpit-gaming-et-demarrage-personnalise.md) | Dashboard & Ergonomie | ✅ Terminé |
 | **14** | Pipeline d'Automatisation TGA & Matching IGDB des Prétendants GOTY | Automatisation & Ingestion | ⏳ Prévu |
 | **15** | Synchronisation Cloud Souveraine (Google Drive REST & Multi-Appareils) | Souveraineté & Cross-Device | ⏳ Prévu |
+| **16** | [Système d'Internationalisation Bilingue (FR/EN) Type-Safe & Zéro-Dépendance](./tech/16-systeme-internationalisation-bilingue-fr-en.md) | i18n & Architecture Type-Safe | ✅ Terminé |
 

@@ -8,6 +8,7 @@ import {
 import type { UserGame, GameStatus } from '@/types/game';
 import { calculateCriticDelta, getRatingTier } from '@/lib/rating-utils';
 import { formatCompletedDate, getReleaseCountdown } from '@/lib/date-utils';
+import { useTranslation } from '@/lib/i18n';
 
 interface GameListItemProps {
   game: UserGame;
@@ -24,8 +25,10 @@ export function GameListItem({
   statusLabels,
   platformBadgeClass,
 }: GameListItemProps) {
-  const playerTier = getRatingTier(game.rating);
-  const deltaInfo = calculateCriticDelta(game.rating, game.criticRating);
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
+  const playerTier = getRatingTier(game.rating, resolvedLanguage);
+  const deltaInfo = calculateCriticDelta(game.rating, game.criticRating, resolvedLanguage);
   const isWishlist = game.status === 'wishlist';
   const hasHours = game.hoursPlayed && game.hoursPlayed > 0;
 
@@ -96,17 +99,17 @@ export function GameListItem({
           {game.completedAt && (game.status === 'completed' || game.status === 'mastered') && (
             <div className="text-[10px] text-muted-foreground font-mono flex items-center gap-1">
               <CheckCircle2 className="w-3 h-3 text-blue-400" />
-              <span>Terminé le {formatCompletedDate(game.completedAt)}</span>
+              <span>{isEn ? 'Completed on' : 'Terminé le'} {formatCompletedDate(game.completedAt, resolvedLanguage)}</span>
             </div>
           )}
 
           {isWishlist && (
             <div className="text-[10px] flex items-center gap-1">
               {(() => {
-                const countdown = getReleaseCountdown(game.releaseDateUnix);
+                const countdown = getReleaseCountdown(game.releaseDateUnix, resolvedLanguage);
                 return (
                   <span className={`px-1.5 py-0.2 rounded font-medium border ${countdown.badgeClass}`}>
-                    {countdown.isReleased ? 'Disponible' : countdown.text}
+                    {countdown.isReleased ? t.common.available : countdown.text}
                   </span>
                 );
               })()}
@@ -124,7 +127,9 @@ export function GameListItem({
               <Clock className="w-3 h-3 text-purple-400" />
               <span>{game.hoursPlayed} h</span>
             </div>
-            <span className="text-[10px] text-muted-foreground">Temps passé</span>
+            <span className="text-[10px] text-muted-foreground">
+              {isEn ? 'Time played' : 'Temps passé'}
+            </span>
           </div>
         )}
 
@@ -136,7 +141,9 @@ export function GameListItem({
                 {game.rating}/100
               </span>
             ) : (
-              <span className="text-muted-foreground text-[11px]">Non noté</span>
+              <span className="text-muted-foreground text-[11px]">
+                {isEn ? 'Unrated' : 'Non noté'}
+              </span>
             )}
 
             {deltaInfo && (
@@ -151,7 +158,7 @@ export function GameListItem({
 
           {game.criticRating !== undefined && (
             <div className="text-[10px] text-muted-foreground flex items-center gap-1">
-              <span>Presse :</span>
+              <span>{isEn ? 'Critic:' : 'Presse :'}</span>
               <span className="font-semibold text-foreground font-mono">{game.criticRating}</span>
             </div>
           )}
@@ -161,7 +168,7 @@ export function GameListItem({
         <button
           onClick={(e) => onDeleteClick(game, e)}
           className="text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 p-1.5 rounded-lg transition-colors cursor-pointer"
-          title="Supprimer de la ludothèque"
+          title={isEn ? 'Remove from library' : 'Supprimer de la ludothèque'}
         >
           <Trash2 className="w-4 h-4" />
         </button>

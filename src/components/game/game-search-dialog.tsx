@@ -15,6 +15,7 @@ import { searchIgdbGames } from '@/services/igdb';
 import { addGame } from '@/db/operations';
 import { useUserGames } from '@/db/hooks';
 import { useAppSettings } from '@/lib/theme';
+import { useTranslation } from '@/lib/i18n';
 import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
 import type { NormalizedGame } from '@/types/igdb';
@@ -87,6 +88,8 @@ export function GameSearchDialog({
   const [addedGameId, setAddedGameId] = useState<number | null>(null);
   const [recentSearches, setRecentSearches] = useState<string[]>(() => getStoredRecentSearches());
   const { settings } = useAppSettings();
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
 
   const addRecentSearch = (term: string) => {
     const clean = term.trim();
@@ -190,11 +193,11 @@ export function GameSearchDialog({
 
       // 1. Déclenchement du Toast Gaming immédiat (haute visibilité au premier plan)
       toast.success(game.title, {
-        description: 'Ajouté à votre Backlog avec succès.',
+        description: isEn ? 'Added to your Backlog successfully.' : 'Ajouté à votre Backlog avec succès.',
         imageUrl: game.coverUrl,
         action: onOpenGameDetail
           ? {
-              label: 'Voir la fiche',
+              label: isEn ? 'View game' : 'Voir la fiche',
               onClick: () => onOpenGameDetail(game.igdbId),
             }
           : undefined,
@@ -215,8 +218,8 @@ export function GameSearchDialog({
       }, 400);
     } catch (err) {
       console.error('Erreur ajout jeu:', err);
-      toast.error('Erreur lors de l\'ajout', {
-        description: 'Impossible d\'ajouter ce jeu à la base locale.',
+      toast.error(isEn ? 'Error adding game' : 'Erreur lors de l\'ajout', {
+        description: isEn ? 'Unable to add this game to the local database.' : 'Impossible d\'ajouter ce jeu à la base locale.',
       });
     } finally {
       setAddingId(null);
@@ -230,11 +233,13 @@ export function GameSearchDialog({
           <div className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-brand" />
             <DialogTitle className="text-lg font-semibold tracking-tight text-foreground">
-              Rechercher un jeu vidéo
+              {isEn ? 'Search video games' : 'Rechercher un jeu vidéo'}
             </DialogTitle>
           </div>
           <DialogDescription className="text-sm text-muted-foreground">
-            Catalogue officiel Twitch / IGDB v4 avec jaquettes haute définition et notes presse.
+            {isEn
+              ? 'Twitch / IGDB v4 official catalog with HD covers and critic scores.'
+              : 'Catalogue officiel Twitch / IGDB v4 avec jaquettes haute définition et notes presse.'}
           </DialogDescription>
 
           <div className="relative mt-3">
@@ -247,7 +252,7 @@ export function GameSearchDialog({
                   addRecentSearch(query.trim());
                 }
               }}
-              placeholder="Ex: Zelda, GTA, Half-Life, Halo, Minecraft..."
+              placeholder={t.home.searchPlaceholder}
               className="pl-10 pr-12 bg-muted/60 border-border text-foreground placeholder:text-muted-foreground focus-visible:ring-brand text-xs sm:text-sm"
               autoFocus
             />
@@ -263,7 +268,7 @@ export function GameSearchDialog({
                     handleQueryChange('');
                   }}
                   className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-                  title="Effacer la recherche"
+                  title={isEn ? 'Clear search' : 'Effacer la recherche'}
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -277,12 +282,13 @@ export function GameSearchDialog({
             <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300 flex items-start gap-3">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
               <div className="text-sm">
-                <p className="font-medium">Échec de la recherche</p>
+                <p className="font-medium">{isEn ? 'Search failed' : 'Échec de la recherche'}</p>
                 <p className="text-muted-foreground text-xs mt-1">{error}</p>
                 {error.includes('TWITCH') && (
                   <p className="text-xs text-muted-foreground mt-2">
-                    💡 Assurez-vous d'avoir configuré vos clés <code>TWITCH_CLIENT_ID</code> et{' '}
-                    <code>TWITCH_CLIENT_SECRET</code> dans votre fichier <code>.env.local</code>.
+                    {isEn
+                      ? '💡 Make sure your TWITCH_CLIENT_ID and TWITCH_CLIENT_SECRET keys are set in your .env.local file.'
+                      : '💡 Assurez-vous d\'avoir configuré vos clés TWITCH_CLIENT_ID et TWITCH_CLIENT_SECRET dans votre fichier .env.local.'}
                   </p>
                 )}
               </div>
@@ -291,7 +297,7 @@ export function GameSearchDialog({
 
           {!error && query.trim() && !isPending && results.length === 0 && (
             <div className="text-center py-12 text-muted-foreground text-sm">
-              Aucun résultat trouvé pour « {query} ».
+              {isEn ? `No results found for "${query}".` : `Aucun résultat trouvé pour « ${query} ».`}
             </div>
           )}
 
@@ -302,14 +308,14 @@ export function GameSearchDialog({
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5 uppercase tracking-wider font-mono">
                       <Clock className="w-3.5 h-3.5 text-brand" />
-                      Recherches récentes
+                      {t.home.recentSearches}
                     </span>
                     <button
                       type="button"
                       onClick={clearRecentSearches}
                       className="text-xs text-muted-foreground hover:text-foreground hover:underline transition-colors select-none cursor-pointer"
                     >
-                      Effacer tout
+                      {t.home.clearRecentSearches}
                     </button>
                   </div>
 
@@ -343,7 +349,7 @@ export function GameSearchDialog({
               <div className="space-y-2.5">
                 <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5 uppercase tracking-wider font-mono">
                   <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                  Suggestions rapides
+                  {t.home.quickSuggestions}
                 </span>
 
                 <div className="flex flex-wrap gap-2">
@@ -489,7 +495,7 @@ export function GameSearchDialog({
                             variant="outline"
                             className="text-[11px] px-2.5 py-1 rounded-xl text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1.5 font-medium shadow-xs"
                           >
-                            <Check className="w-3.5 h-3.5" /> Dans la ludothèque
+                            <Check className="w-3.5 h-3.5" /> {t.radar.alreadyInLibrary}
                           </Badge>
                         ) : addedGameId === game.igdbId ? (
                           <Button
@@ -498,7 +504,7 @@ export function GameSearchDialog({
                             className="h-7 text-xs rounded-xl bg-emerald-600 text-white font-medium flex items-center gap-1.5 px-3 shadow-xs transition-all animate-in zoom-in-95"
                           >
                             <Check className="w-3.5 h-3.5" />
-                            Ajouté !
+                            {isEn ? 'Added!' : 'Ajouté !'}
                           </Button>
                         ) : (
                           <Button
@@ -512,7 +518,7 @@ export function GameSearchDialog({
                             ) : (
                               <Plus className="w-3.5 h-3.5" />
                             )}
-                            Ajouter
+                            {isEn ? 'Add' : 'Ajouter'}
                           </Button>
                         )}
                       </div>

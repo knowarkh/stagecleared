@@ -20,6 +20,7 @@ import { calculateCriticDelta, getRatingTier } from '@/lib/rating-utils';
 import { formatCompletedDate, getReleaseCountdown } from '@/lib/date-utils';
 import { useAppSettings } from '@/lib/theme';
 import { haptics } from '@/lib/haptics';
+import { useTranslation } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
@@ -37,15 +38,6 @@ import {
 } from 'lucide-react';
 import type { GameStatus, UserGame, LibrarySortOption } from '@/types/game';
 
-const STATUS_LABELS: Record<GameStatus, { label: string; color: string }> = {
-  playing: { label: 'En cours', color: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30' },
-  completed: { label: 'Terminé', color: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30' },
-  mastered: { label: '100% / Platine', color: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30' },
-  backlog: { label: 'Backlog', color: 'bg-neutral-500/15 text-neutral-700 dark:text-neutral-300 border-neutral-500/30' },
-  wishlist: { label: 'Wishlist', color: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30' },
-  dropped: { label: 'Abandonné', color: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30' },
-};
-
 function getCardPlatformBadge(platform: string) {
   const p = platform.toLowerCase();
   if (p.includes('switch 2')) return 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30';
@@ -59,12 +51,23 @@ function getCardPlatformBadge(platform: string) {
 
 export default function App() {
   const { settings, updateSettings } = useAppSettings();
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
   const [activeView, setActiveView] = useState<ActiveView>(() => settings.defaultStartView || 'home');
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedGame, setSelectedGame] = useState<UserGame | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<GameStatus | 'all'>('all');
   const [gameToDelete, setGameToDelete] = useState<UserGame | null>(null);
+
+  const statusLabels: Record<GameStatus, { label: string; color: string }> = useMemo(() => ({
+    playing: { label: t.status.playing, color: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30' },
+    completed: { label: t.status.completed, color: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30' },
+    mastered: { label: t.status.mastered, color: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30' },
+    backlog: { label: t.status.backlog, color: 'bg-neutral-500/15 text-neutral-700 dark:text-neutral-300 border-neutral-500/30' },
+    wishlist: { label: t.status.wishlist, color: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30' },
+    dropped: { label: t.status.dropped, color: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30' },
+  }), [t]);
 
   const layoutMode = settings.libraryLayout || 'grid';
 
@@ -227,13 +230,13 @@ export default function App() {
     try {
       await deleteGame(gameToDelete.id);
       haptics.success();
-      toast.info('Jeu retiré de la ludothèque', {
+      toast.info(t.library.deleteSuccessToast, {
         description: gameToDelete.title,
       });
       setGameToDelete(null);
     } catch (err) {
       console.error('Erreur lors de la suppression :', err);
-      toast.error('Erreur lors de la suppression');
+      toast.error(t.common.error);
     }
   };
 
@@ -265,7 +268,7 @@ export default function App() {
             }`}
           >
             <Home className={`w-3.5 h-3.5 ${activeView === 'home' ? 'text-white' : 'text-brand'}`} />
-            <span>Accueil</span>
+            <span>{t.nav.home}</span>
           </button>
           <button
             onClick={() => {
@@ -279,7 +282,7 @@ export default function App() {
             }`}
           >
             <Gamepad2 className={`w-3.5 h-3.5 ${activeView === 'library' ? 'text-white' : 'text-brand'}`} />
-            <span>Ma Ludothèque</span>
+            <span>{t.nav.library}</span>
           </button>
           <button
             onClick={() => {
@@ -293,7 +296,7 @@ export default function App() {
             }`}
           >
             <Compass className={`w-3.5 h-3.5 ${activeView === 'radar' ? 'text-white' : 'text-muted-foreground'}`} />
-            <span>Radar Sorties</span>
+            <span>{t.nav.radar}</span>
           </button>
           <button
             onClick={() => {
@@ -307,7 +310,7 @@ export default function App() {
             }`}
           >
             <Trophy className={`w-3.5 h-3.5 ${activeView === 'tga' ? 'text-neutral-950' : 'text-amber-500'}`} />
-            <span>TGA 2026</span>
+            <span>{t.nav.tga}</span>
           </button>
           <button
             onClick={() => {
@@ -321,7 +324,7 @@ export default function App() {
             }`}
           >
             <Sparkles className={`w-3.5 h-3.5 ${activeView === 'wrapped' ? 'text-white' : 'text-brand'}`} />
-            <span>Game Wrapped</span>
+            <span>{t.nav.wrapped}</span>
           </button>
         </div>
 
@@ -340,10 +343,10 @@ export default function App() {
                 ? 'bg-foreground text-background font-semibold border-foreground shadow-sm'
                 : 'border-border bg-card hover:bg-muted text-foreground'
             }`}
-            title="Paramètres de l'application"
+            title={t.nav.settings}
           >
             <Settings className={`w-4 h-4 ${activeView === 'settings' ? 'text-background' : 'text-brand'}`} />
-            <span className="hidden sm:inline">Paramètres</span>
+            <span className="hidden sm:inline">{t.nav.settings}</span>
           </Button>
 
           {/* Bouton Recherche Principal (Primary CTA) */}
@@ -358,7 +361,7 @@ export default function App() {
             className="h-9 px-2.5 sm:px-3 bg-primary hover:opacity-95 text-primary-foreground font-semibold flex items-center gap-1.5 text-xs rounded-xl shadow-md shadow-brand/25 shrink-0 transition-all border border-white/10"
           >
             <Search className="w-3.5 h-3.5 text-white" />
-            <span className="hidden sm:inline text-white">Rechercher</span>
+            <span className="hidden sm:inline text-white">{t.common.search}</span>
             <kbd className="hidden lg:inline-flex items-center text-[10px] bg-black/25 border border-white/20 px-1 rounded font-mono text-white/90">
               ⌘K
             </kbd>
@@ -409,7 +412,7 @@ export default function App() {
                   ) : (
                     <div className="text-xl font-bold tracking-tight text-card-foreground">{stats.totalGames}</div>
                   )}
-                  <div className="text-xs text-muted-foreground">Total jeux</div>
+                  <div className="text-xs text-muted-foreground">{t.home.totalGames}</div>
                 </div>
               </div>
 
@@ -423,7 +426,7 @@ export default function App() {
                   ) : (
                     <div className="text-xl font-bold tracking-tight text-card-foreground">{stats.counts.playing}</div>
                   )}
-                  <div className="text-xs text-muted-foreground">En cours</div>
+                  <div className="text-xs text-muted-foreground">{t.status.playing}</div>
                 </div>
               </div>
 
@@ -437,7 +440,7 @@ export default function App() {
                   ) : (
                     <div className="text-xl font-bold tracking-tight text-card-foreground">{stats.counts.completed}</div>
                   )}
-                  <div className="text-xs text-muted-foreground">Terminés</div>
+                  <div className="text-xs text-muted-foreground">{t.status.completed}</div>
                 </div>
               </div>
 
@@ -449,9 +452,9 @@ export default function App() {
                   {stats === undefined ? (
                     <Skeleton className="h-7 w-14 rounded-lg mb-1" />
                   ) : (
-                    <div className="text-xl font-bold tracking-tight text-card-foreground">{stats.totalHours} h</div>
+                    <div className="text-xl font-bold tracking-tight text-card-foreground">{stats.totalHours} {t.common.hoursAbbr}</div>
                   )}
-                  <div className="text-xs text-muted-foreground">Temps estimé</div>
+                  <div className="text-xs text-muted-foreground">{t.home.hoursEstimated}</div>
                 </div>
               </div>
             </section>
@@ -470,10 +473,10 @@ export default function App() {
                       : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:bg-muted'
                   }`}
                 >
-                  Tous ({stats?.totalGames || 0})
+                  {t.common.all} ({stats?.totalGames || 0})
                 </Button>
 
-                {(Object.keys(STATUS_LABELS) as GameStatus[]).map((st) => {
+                {(Object.keys(statusLabels) as GameStatus[]).map((st) => {
                   const count = stats?.counts[st] || 0;
                   const isSelected = selectedStatus === st;
                   return (
@@ -488,7 +491,7 @@ export default function App() {
                           : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:bg-muted'
                       }`}
                     >
-                      {STATUS_LABELS[st].label} ({count})
+                      {statusLabels[st].label} ({count})
                     </Button>
                   );
                 })}
@@ -567,7 +570,7 @@ export default function App() {
               ) : games.length === 0 ? (
                 <GameEmptyState
                   statusFilter={selectedStatus}
-                  statusLabel={selectedStatus !== 'all' ? STATUS_LABELS[selectedStatus]?.label : undefined}
+                  statusLabel={selectedStatus !== 'all' ? statusLabels[selectedStatus]?.label : undefined}
                   onOpenSearch={() => {
                     haptics.selection();
                     setSearchOpen(true);
@@ -582,10 +585,10 @@ export default function App() {
                   <Gamepad2 className="w-10 h-10 text-muted-foreground/50" />
                   <div className="space-y-1">
                     <p className="text-sm font-medium text-foreground">
-                      Aucun jeu ne correspond à vos filtres actuels.
+                      {t.library.emptyFilteredTitle}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      Modifiez ou effacez vos filtres de plateforme, d'année ou de sélection GOTY.
+                      {t.library.emptyFilteredSubtitle}
                     </p>
                   </div>
                   <Button
@@ -594,7 +597,7 @@ export default function App() {
                     onClick={handleResetSecondaryFilters}
                     className="rounded-xl text-xs"
                   >
-                    Réinitialiser les filtres
+                    {t.library.resetFilters}
                   </Button>
                 </div>
               ) : layoutMode === 'list' ? (
@@ -606,7 +609,7 @@ export default function App() {
                       game={game}
                       onOpenDetail={handleOpenDetail}
                       onDeleteClick={handleDeleteGameClick}
-                      statusLabels={STATUS_LABELS}
+                      statusLabels={statusLabels}
                       platformBadgeClass={getCardPlatformBadge(game.platform)}
                     />
                   ))}
@@ -615,8 +618,8 @@ export default function App() {
                 /* Vue Grille de Jaquettes HD */
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
                   {displayedGames.map((game) => {
-                    const playerTier = getRatingTier(game.rating);
-                    const deltaInfo = calculateCriticDelta(game.rating, game.criticRating);
+                    const playerTier = getRatingTier(game.rating, resolvedLanguage);
+                    const deltaInfo = calculateCriticDelta(game.rating, game.criticRating, resolvedLanguage);
                     const platformBadgeClass = getCardPlatformBadge(game.platform);
                     const isWishlist = game.status === 'wishlist';
                     const showCompletionDate =
@@ -640,10 +643,10 @@ export default function App() {
                           <div className="absolute top-2 left-2">
                             <span
                               className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border backdrop-blur-md shadow-sm ${
-                                STATUS_LABELS[game.status].color
+                                statusLabels[game.status].color
                               }`}
                             >
-                              {STATUS_LABELS[game.status].label}
+                              {statusLabels[game.status].label}
                             </span>
                           </div>
 
@@ -678,9 +681,9 @@ export default function App() {
                             <div className="absolute bottom-2 left-2 max-w-[85%]">
                               <span
                                 className="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded-md border backdrop-blur-md bg-neutral-950/80 text-blue-300 border-blue-500/30 truncate flex items-center gap-1 shadow-sm"
-                                title={`Terminé le ${formatCompletedDate(game.completedAt)}`}
+                                title={isEn ? `Completed on ${formatCompletedDate(game.completedAt, 'en')}` : `Terminé le ${formatCompletedDate(game.completedAt, 'fr')}`}
                               >
-                                🏁 {formatCompletedDate(game.completedAt)}
+                                🏁 {formatCompletedDate(game.completedAt, resolvedLanguage)}
                               </span>
                             </div>
                           )}
@@ -689,13 +692,13 @@ export default function App() {
                           {isWishlist && (
                             <div className="absolute bottom-2 right-2 max-w-[85%]">
                               {(() => {
-                                const countdown = getReleaseCountdown(game.releaseDateUnix);
+                                const countdown = getReleaseCountdown(game.releaseDateUnix, resolvedLanguage);
                                 return (
                                   <span
                                     className={`text-[9px] font-semibold px-1.5 py-0.5 rounded-md border backdrop-blur-md shadow-sm truncate block ${countdown.badgeClass}`}
                                     title={game.releaseDateText || countdown.text}
                                   >
-                                    {countdown.isReleased ? 'Disponible' : countdown.text}
+                                    {countdown.isReleased ? t.common.available : countdown.text}
                                   </span>
                                 );
                               })()}
@@ -722,7 +725,7 @@ export default function App() {
                             {game.completedAt && (
                               <div className="text-[10px] text-muted-foreground font-mono mt-1 flex items-center gap-1">
                                 <span className="text-blue-400">🏁</span>
-                                <span>{formatCompletedDate(game.completedAt)}</span>
+                                <span>{formatCompletedDate(game.completedAt, resolvedLanguage)}</span>
                               </div>
                             )}
                           </div>
@@ -734,7 +737,7 @@ export default function App() {
                                   {game.rating}/100
                                 </span>
                               ) : (
-                                <span className="text-muted-foreground text-[11px]">Non noté</span>
+                                <span className="text-muted-foreground text-[11px]">{isEn ? 'Unrated' : 'Non noté'}</span>
                               )}
 
                               {deltaInfo && (
@@ -750,7 +753,7 @@ export default function App() {
                             <button
                               onClick={(e) => handleDeleteGameClick(game, e)}
                               className="text-muted-foreground hover:text-rose-500 transition-colors p-1"
-                              title="Supprimer de la ludothèque"
+                              title={isEn ? 'Remove from library' : 'Supprimer de la ludothèque'}
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>

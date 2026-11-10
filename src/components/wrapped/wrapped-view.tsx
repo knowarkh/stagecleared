@@ -3,6 +3,7 @@ import { useCompletedGamesForYear } from '@/db/hooks';
 import { captureElementToPng, downloadDataUrl, copyImageToClipboard } from '@/lib/export-image';
 import { getRatingTier } from '@/lib/rating-utils';
 import { useAppSettings, PRIMARY_PALETTES } from '@/lib/theme';
+import { useTranslation } from '@/lib/i18n';
 import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -40,6 +41,8 @@ interface GameWrappedStats {
 }
 
 export function WrappedView() {
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
   const currentYear = new Date().getFullYear();
   const [selectedYear, setSelectedYear] = useState<number>(currentYear);
   const [format, setFormat] = useState<'story' | 'post'>('story');
@@ -203,10 +206,10 @@ export function WrappedView() {
       const copied = await copyImageToClipboard(dataUrl);
       haptics.success();
       if (copied) {
-        setCopyFeedback('Image HD copiée dans le presse-papier !');
+        setCopyFeedback(isEn ? 'HD image copied to clipboard!' : 'Image HD copiée dans le presse-papier !');
       } else {
         downloadDataUrl(dataUrl, `stagecleared-wrapped-${selectedYear}-${format}.png`);
-        setCopyFeedback('Téléchargé en PNG !');
+        setCopyFeedback(isEn ? 'Downloaded as PNG!' : 'Téléchargé en PNG !');
       }
       setTimeout(() => setCopyFeedback(null), 3000);
     } catch (err) {
@@ -225,17 +228,19 @@ export function WrappedView() {
           <div className="flex items-center gap-2">
             <Sparkles className="w-6 h-6 text-brand" />
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-              Bilan Annuel Game Wrapped
+              {t.wrapped.title}
             </h2>
             <Badge
               variant="outline"
               className="text-xs border-brand/30 bg-brand/10 text-brand font-semibold"
             >
-              Rétrospective {selectedYear}
+              {isEn ? `Retrospective ${selectedYear}` : `Rétrospective ${selectedYear}`}
             </Badge>
           </div>
           <p className="text-sm text-muted-foreground mt-1">
-            Générez et exportez vos statistiques ludiques sous forme de carte visuelle ultra-haute résolution.
+            {isEn
+              ? 'Generate and export your gaming stats as an ultra-high resolution visual card.'
+              : 'Générez et exportez vos statistiques ludiques sous forme de carte visuelle ultra-haute résolution.'}
           </p>
         </div>
 
@@ -295,14 +300,14 @@ export function WrappedView() {
             onClick={handleCopyClipboard}
             disabled={isExporting || stats.completedCount === 0}
             className="h-9 text-xs rounded-xl border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted flex items-center gap-1.5"
-            title="Copier l'image"
+            title={isEn ? 'Copy image' : 'Copier l\'image'}
           >
             {isExporting ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
             ) : (
               <Share2 className="w-3.5 h-3.5" />
             )}
-            <span>Partager</span>
+            <span>{isEn ? 'Share' : 'Partager'}</span>
           </Button>
 
           <Button
@@ -316,7 +321,7 @@ export function WrappedView() {
             ) : (
               <Download className="w-3.5 h-3.5" />
             )}
-            <span>Export PNG HD</span>
+            <span>{isEn ? 'HD PNG Export' : 'Export PNG HD'}</span>
           </Button>
         </div>
       </div>
@@ -334,7 +339,7 @@ export function WrappedView() {
           <div className="flex items-center gap-2 flex-wrap">
             <div className="text-xs font-semibold text-foreground flex items-center gap-1.5 shrink-0">
               <Palette className="w-4 h-4 text-brand" />
-              <span>Fond :</span>
+              <span>{t.wrapped.themeTitle}</span>
             </div>
 
             <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
@@ -350,7 +355,7 @@ export function WrappedView() {
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                Obsidian Sombre
+                {t.wrapped.themeDark}
               </button>
               <button
                 type="button"
@@ -365,7 +370,11 @@ export function WrappedView() {
                 }`}
               >
                 <span className="w-2 h-2 rounded-full bg-current shadow-xs" />
-                <span>Couleur Thème ({settings.primaryColor})</span>
+                <span>
+                  {isEn
+                    ? `Theme Color (${settings.primaryColor})`
+                    : `Couleur Thème (${settings.primaryColor})`}
+                </span>
               </button>
             </div>
           </div>
@@ -374,7 +383,7 @@ export function WrappedView() {
           <div className="flex items-center gap-2 flex-wrap">
             <div className="text-xs font-semibold text-foreground flex items-center gap-1.5 shrink-0">
               <Trophy className="w-4 h-4 text-amber-500" />
-              <span>Palmarès :</span>
+              <span>{t.wrapped.topCountTitle}</span>
             </div>
 
             <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
@@ -402,7 +411,7 @@ export function WrappedView() {
         {/* Filtres de contenu */}
         <div className="flex items-center justify-between gap-4 pt-2.5 border-t border-border/60 text-xs flex-wrap">
           <div className="text-[11px] text-muted-foreground">
-            Filtres d'affichage sur la carte :
+            {isEn ? 'Card display filters:' : 'Filtres d\'affichage sur la carte :'}
           </div>
           <div className="flex items-center gap-4">
             <label className="flex items-center gap-2 cursor-pointer select-none text-muted-foreground hover:text-foreground">
@@ -412,7 +421,7 @@ export function WrappedView() {
                 onCheckedChange={(checked) => updateSettings({ wrappedShowHours: checked })}
                 aria-label="Afficher ou masquer les heures de jeu"
               />
-              <span>Temps de jeu</span>
+              <span>{isEn ? 'Playtime' : 'Temps de jeu'}</span>
             </label>
 
             <label className="flex items-center gap-2 cursor-pointer select-none text-muted-foreground hover:text-foreground">
@@ -422,7 +431,7 @@ export function WrappedView() {
                 onCheckedChange={(checked) => updateSettings({ wrappedShowDelta: checked })}
                 aria-label="Afficher ou masquer les divergences totem et désillusion"
               />
-              <span>Totem & Désillusion</span>
+              <span>{isEn ? 'Totem & Letdown' : 'Totem & Désillusion'}</span>
             </label>
           </div>
         </div>
@@ -434,10 +443,10 @@ export function WrappedView() {
             <Calendar className="w-8 h-8" />
           </div>
           <h3 className="text-lg font-semibold text-foreground">
-            Aucun jeu terminé en {selectedYear}
+            {t.wrapped.noGamesCompleted(selectedYear)}
           </h3>
           <p className="text-sm text-muted-foreground max-w-md mt-1 mb-6">
-            Marquez des jeux en statut « Terminé » ou « 100% / Platine » avec une date de complétion en {selectedYear} dans votre ludothèque pour générer votre rétrospective.
+            {t.wrapped.noGamesDesc}
           </p>
         </div>
       ) : (
@@ -524,7 +533,9 @@ export function WrappedView() {
                     <span>StageCleared</span>
                     <span className="text-[9px] sm:text-[10px] text-indigo-400 font-mono">WRAPPED</span>
                   </div>
-                  <div className="text-[9px] sm:text-[10px] text-neutral-400">Rétrospective Joueur</div>
+                  <div className="text-[9px] sm:text-[10px] text-neutral-400">
+                    {isEn ? 'Player Retrospective' : 'Rétrospective Joueur'}
+                  </div>
                 </div>
               </div>
 
@@ -570,7 +581,7 @@ export function WrappedView() {
                   <CheckCircle2
                     className={`${format === 'post' ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-blue-400`}
                   />
-                  <span className="truncate">Jeux terminés</span>
+                  <span className="truncate">{t.wrapped.statsCompleted}</span>
                 </div>
                 <div
                   className={`${
@@ -595,7 +606,7 @@ export function WrappedView() {
                     <Clock
                       className={`${format === 'post' ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-purple-400`}
                     />
-                    <span className="truncate">Temps de jeu</span>
+                    <span className="truncate">{t.wrapped.statsHours}</span>
                   </div>
                   <div
                     className={`${
@@ -627,7 +638,7 @@ export function WrappedView() {
                   <Flame
                     className={`${format === 'post' ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-emerald-400`}
                   />
-                  <span className="truncate">Note moyenne</span>
+                  <span className="truncate">{t.wrapped.statsAvgRating}</span>
                 </div>
                 <div
                   className={`${
@@ -658,7 +669,7 @@ export function WrappedView() {
                   <Gamepad2
                     className={`${format === 'post' ? 'w-3 h-3' : 'w-3.5 h-3.5'} text-amber-400`}
                   />
-                  <span className="truncate">Top Plateforme</span>
+                  <span className="truncate">{t.wrapped.queenPlatformTitle}</span>
                 </div>
                 <div
                   className={`${
@@ -679,8 +690,11 @@ export function WrappedView() {
               <div className="text-xs font-bold text-neutral-300 tracking-wider uppercase flex items-center gap-1.5">
                 <Trophy className="w-3.5 h-3.5 text-amber-400" />
                 <span>
-                  Top {stats.topGames.length}{' '}
-                  {stats.topGames.length === 1 ? 'du Jeu' : 'des Jeux'}
+                  {isEn
+                    ? `Top ${stats.topGames.length} Games`
+                    : `Top ${stats.topGames.length} ${
+                        stats.topGames.length === 1 ? 'du Jeu' : 'des Jeux'
+                      }`}
                 </span>
               </div>
 
@@ -777,10 +791,10 @@ export function WrappedView() {
                     <div className="flex items-center justify-between text-[10px]">
                       <span className="font-bold text-emerald-300 flex items-center gap-1 truncate">
                         <Heart className="w-2.5 h-2.5 fill-current text-rose-500 shrink-0" />
-                        <span className="truncate">Totem</span>
+                        <span className="truncate">{isEn ? 'Totem' : 'Totem'}</span>
                       </span>
                       <span className="font-mono font-bold text-emerald-400 text-[10px] shrink-0">
-                        +{stats.totemGame.delta} pts
+                        +{stats.totemGame.delta} {isEn ? 'pts' : 'pts'}
                       </span>
                     </div>
                     <div className="text-[11px] font-semibold text-white mt-0.5 truncate">
@@ -792,10 +806,10 @@ export function WrappedView() {
                     <div className="flex items-center justify-between text-[10px]">
                       <span className="font-bold text-rose-300 flex items-center gap-1 truncate">
                         <TrendingDown className="w-2.5 h-2.5 text-rose-400 shrink-0" />
-                        <span className="truncate">Désillusion</span>
+                        <span className="truncate">{isEn ? 'Letdown' : 'Désillusion'}</span>
                       </span>
                       <span className="font-mono font-bold text-rose-400 text-[10px] shrink-0">
-                        {stats.disillusionGame.delta} pts
+                        {stats.disillusionGame.delta} {isEn ? 'pts' : 'pts'}
                       </span>
                     </div>
                     <div className="text-[11px] font-semibold text-white mt-0.5 truncate">
@@ -810,10 +824,11 @@ export function WrappedView() {
                     <div className="relative z-10 p-2.5 sm:p-3 rounded-2xl bg-gradient-to-r from-emerald-950/40 to-neutral-900/40 border border-emerald-800/50 my-1">
                       <div className="flex items-center justify-between text-[11px]">
                         <span className="font-bold text-emerald-300 flex items-center gap-1">
-                          <Heart className="w-3 h-3 fill-current text-rose-500" /> Jeu Totem (Coup de cœur marginal)
+                          <Heart className="w-3 h-3 fill-current text-rose-500" />{' '}
+                          {isEn ? 'Totem Game (Sleeper Hit)' : 'Jeu Totem (Coup de cœur marginal)'}
                         </span>
                         <span className="font-mono font-bold text-emerald-400">
-                          +{stats.totemGame.delta} pts vs presse
+                          +{stats.totemGame.delta} {isEn ? 'pts vs press' : 'pts vs presse'}
                         </span>
                       </div>
                       <div className="text-xs font-semibold text-white mt-0.5 truncate">
@@ -826,10 +841,11 @@ export function WrappedView() {
                     <div className="relative z-10 p-2.5 sm:p-3 rounded-2xl bg-gradient-to-r from-rose-950/40 to-neutral-900/40 border border-rose-800/50 my-1">
                       <div className="flex items-center justify-between text-[11px]">
                         <span className="font-bold text-rose-300 flex items-center gap-1">
-                          <TrendingDown className="w-3 h-3 text-rose-400" /> Désillusion (Regard sévère)
+                          <TrendingDown className="w-3 h-3 text-rose-400" />{' '}
+                          {isEn ? 'Critical Letdown (Harsher Look)' : 'Désillusion (Regard sévère)'}
                         </span>
                         <span className="font-mono font-bold text-rose-400">
-                          {stats.disillusionGame.delta} pts vs presse
+                          {stats.disillusionGame.delta} {isEn ? 'pts vs press' : 'pts vs presse'}
                         </span>
                       </div>
                       <div className="text-xs font-semibold text-white mt-0.5 truncate">
@@ -847,7 +863,7 @@ export function WrappedView() {
                 format === 'post' ? 'pt-2 text-[10px]' : 'pt-3 text-[11px]'
               }`}
             >
-              <span>Généré sur StageCleared.com</span>
+              <span>{isEn ? 'Generated on StageCleared.com' : 'Généré sur StageCleared.com'}</span>
               <span className="font-mono">Local-First Gaming</span>
             </div>
           </div>

@@ -13,6 +13,7 @@ import { GameDeleteConfirmDialog } from './game-delete-confirm-dialog';
 import { updateGame, deleteGame } from '@/db/operations';
 import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
+import { useTranslation } from '@/lib/i18n';
 import { APP_PLATFORMS, type UserGame, type GameStatus } from '@/types/game';
 import {
   Calendar,
@@ -34,15 +35,6 @@ interface GameDetailDialogProps {
   onDeleted?: () => void;
 }
 
-const ALL_STATUSES: Array<{ id: GameStatus; label: string }> = [
-  { id: 'playing', label: 'En cours' },
-  { id: 'completed', label: 'Terminé' },
-  { id: 'mastered', label: '100% / Platine' },
-  { id: 'backlog', label: 'Backlog' },
-  { id: 'wishlist', label: 'Wishlist' },
-  { id: 'dropped', label: 'Abandonné' },
-];
-
 interface GameDetailContentProps {
   game: UserGame;
   onOpenChange: (open: boolean) => void;
@@ -56,6 +48,18 @@ function GameDetailContent({
   onUpdated,
   onDeleted,
 }: GameDetailContentProps) {
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
+
+  const allStatuses: Array<{ id: GameStatus; label: string }> = [
+    { id: 'playing', label: t.status.playing },
+    { id: 'completed', label: t.status.completed },
+    { id: 'mastered', label: t.status.mastered },
+    { id: 'backlog', label: t.status.backlog },
+    { id: 'wishlist', label: t.status.wishlist },
+    { id: 'dropped', label: t.status.dropped },
+  ];
+
   // Initialisation directe sans useEffect grâce au 'key' prop du composant parent
   const [rating, setRating] = useState<number>(game.rating || 0);
   const [status, setStatus] = useState<GameStatus>(game.status);
@@ -93,7 +97,7 @@ function GameDetailContent({
       setIsSaved(true);
 
       // Notification toast immédiate
-      toast.success('Modifications enregistrées', {
+      toast.success(isEn ? 'Changes saved' : 'Modifications enregistrées', {
         description: game.title,
         imageUrl: game.coverUrl,
       });
@@ -108,8 +112,8 @@ function GameDetailContent({
     } catch (err) {
       console.error('Erreur mise à jour jeu:', err);
       haptics.warning();
-      toast.error('Erreur lors de l\'enregistrement', {
-        description: 'Impossible de sauvegarder les modifications.',
+      toast.error(isEn ? 'Error saving changes' : 'Erreur lors de l\'enregistrement', {
+        description: isEn ? 'Failed to save changes.' : 'Impossible de sauvegarder les modifications.',
       });
     }
   };
@@ -125,14 +129,14 @@ function GameDetailContent({
     try {
       await deleteGame(game.id);
       haptics.success();
-      toast.info('Jeu retiré de la ludothèque', {
+      toast.info(t.library.deleteSuccessToast, {
         description: game.title,
       });
       onDeleted?.();
       onOpenChange(false);
     } catch (err) {
       console.error('Erreur suppression:', err);
-      toast.error('Erreur lors de la suppression');
+      toast.error(t.common.error);
     }
   };
 
@@ -173,7 +177,7 @@ function GameDetailContent({
 
             {game.releaseDateText && (
               <p className="text-xs text-muted-foreground mt-2">
-                Sortie : <span className="text-foreground font-medium">{game.releaseDateText}</span>
+                {isEn ? 'Release: ' : 'Sortie : '}<span className="text-foreground font-medium">{game.releaseDateText}</span>
               </p>
             )}
           </div>
@@ -186,7 +190,7 @@ function GameDetailContent({
           <div className="md:col-span-7 space-y-6">
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
-                <span>Notation Centésimale & Écart Presse</span>
+                <span>{isEn ? '100-Point Rating & Critical Divergence' : 'Notation Centésimale & Écart Presse'}</span>
               </h4>
               <GameRatingGauge
                 playerRating={rating}
@@ -203,14 +207,14 @@ function GameDetailContent({
                 className="text-xs font-semibold text-foreground flex items-center gap-1.5"
               >
                 <Sparkles className="w-3.5 h-3.5 text-brand" />
-                <span>Mon avis / Micro-critique personnelle :</span>
+                <span>{t.gameDetail.userReview} :</span>
               </label>
               <textarea
                 id="user-review-input"
                 rows={3}
                 value={userReview}
                 onChange={(e) => setUserReview(e.target.value)}
-                placeholder="Vos impressions à chaud, points forts, coup de cœur..."
+                placeholder={t.gameDetail.reviewPlaceholder}
                 className="w-full rounded-2xl bg-muted/40 border border-border text-foreground text-xs p-3.5 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand shadow-inner transition-all"
               />
             </div>
@@ -221,10 +225,10 @@ function GameDetailContent({
             {/* Statut du cycle de vie */}
             <div className="space-y-2.5">
               <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                Statut du jeu
+                {t.gameDetail.statusLabel}
               </h4>
               <div className="grid grid-cols-2 gap-2">
-                {ALL_STATUSES.map((st) => {
+                {allStatuses.map((st) => {
                   const isSelected = status === st.id;
                   return (
                     <Button
@@ -250,7 +254,7 @@ function GameDetailContent({
             <div className="space-y-2">
               <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                 <Gamepad className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Plateforme de jeu :</span>
+                <span>{t.gameDetail.platformLabel} :</span>
               </label>
               <div className="flex flex-wrap gap-1.5">
                 {APP_PLATFORMS.map((p) => (
@@ -281,7 +285,7 @@ function GameDetailContent({
                   className="text-xs font-semibold text-foreground flex items-center gap-1.5"
                 >
                   <Clock className="w-3.5 h-3.5 text-muted-foreground" />
-                  <span>Temps de jeu (h) :</span>
+                  <span>{isEn ? 'Playtime (hours):' : 'Temps de jeu (h) :'}</span>
                 </label>
                 <Input
                   id="hours-played-input"
@@ -300,7 +304,7 @@ function GameDetailContent({
                   className="text-xs font-semibold text-foreground flex items-center gap-1.5"
                 >
                   <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
-                  <span>Date de complétion :</span>
+                  <span>{isEn ? 'Completion date:' : 'Date de complétion :'}</span>
                 </label>
                 <Input
                   id="completion-date-input"
@@ -337,7 +341,7 @@ function GameDetailContent({
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs sm:text-sm font-bold text-foreground truncate">
-                      Candidat GOTY
+                      {t.gameDetail.gotyCandidateBadge}
                     </span>
                     {isGotyCandidate && (
                       <Badge className="bg-amber-500 text-neutral-950 font-extrabold text-[10px] px-1.5 py-0 rounded-md">
@@ -347,8 +351,8 @@ function GameDetailContent({
                   </div>
                   <p className="text-[11px] text-muted-foreground leading-tight mt-0.5">
                     {isGotyCandidate
-                      ? 'Présélectionné pour votre rétrospective & Top 10 annuel.'
-                      : 'Inclure ce titre dans vos prétendants au Top 10 annuel.'}
+                      ? (isEn ? 'Preselected for your annual Top 10 retrospective.' : 'Présélectionné pour votre rétrospective & Top 10 annuel.')
+                      : (isEn ? 'Include this title in your contenders for the annual Top 10.' : 'Inclure ce titre dans vos prétendants au Top 10 annuel.')}
                   </p>
                 </div>
               </div>
@@ -373,12 +377,12 @@ function GameDetailContent({
                   {isGotyCandidate ? (
                     <>
                       <CheckCircle2 className="w-3.5 h-3.5 text-neutral-950" />
-                      <span>Sélectionné</span>
+                      <span>{isEn ? 'Selected' : 'Sélectionné'}</span>
                     </>
                   ) : (
                     <>
                       <Plus className="w-3.5 h-3.5" />
-                      <span>Ajouter</span>
+                      <span>{isEn ? 'Add' : 'Ajouter'}</span>
                     </>
                   )}
                 </Button>
@@ -398,7 +402,7 @@ function GameDetailContent({
           className="h-10 px-3.5 rounded-xl text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           <Trash2 className="w-4 h-4" />
-          <span>Retirer de la ludothèque</span>
+          <span>{t.gameDetail.deleteButton}</span>
         </Button>
 
         <Button
@@ -413,12 +417,12 @@ function GameDetailContent({
           {isSaved ? (
             <>
               <CheckCircle2 className="w-4 h-4" />
-              <span>Enregistré !</span>
+              <span>{isEn ? 'Saved!' : 'Enregistré !'}</span>
             </>
           ) : (
             <>
               <Save className="w-4 h-4" />
-              <span>Sauvegarder</span>
+              <span>{t.common.save}</span>
             </>
           )}
         </Button>
