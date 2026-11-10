@@ -7,13 +7,14 @@ La rétrospective annuelle ("Game Wrapped") et le Podium GOTY ("Top 3 Personnel"
 Deux axes d'amélioration critiques ont été traités :
 1. **Harmonisation Visuelle Olympique du Podium GOTY :**
    - Conservation du conteneur sombre unifié épuré (`bg-neutral-900/95`) pour éliminer tout effet terne de fond argent ou marron.
-   - Restauration des distinctions olympiques authentiques sur les badges et les notes : **Or étincelant** (1ère place 🥇), **Argent brossé** (2ème place 🥈) et **Bronze cuivré** (3ème place 🥉).
+   - Restauration des distinctions olympiques authentiques sur les badges et les notes : **Or étincelant** (1ère place 🥇), **Blanc éclatant** (2ème place 🥈 en `bg-white text-neutral-950 font-black`) et **Bronze cuivré** (3ème place 🥉).
+   - Épuration du footer de la carte exportée (suppression de la mention "Échelle Centésimale 0-100" pour alléger le filigrane).
 2. **Refonte Métier du Bilan Annuel (Game Wrapped) :**
    - **Gabarit Story 9:16 (540x960) :** Affichage optimisé du **Top 5**, centré verticalement (`my-auto`) avec jaquettes généreuses pour combler harmonieusement l'espace sans laisser de vide.
    - **Gabarit Post 1:1 (540x540) :** Limitation stricte au **Top 3** pour préserver la lisibilité et éviter tout tassement dans le format carré.
    - **Sélecteur d'années dynamique :** Extraction en temps réel des années réelles de complétion depuis la base IndexedDB locale (`useUserGames()`), éliminant tout tableau statique codé en dur.
    - **Protection Anti-Rognage :** Affichage compact côte-à-côte des divergences critiques (*Totem & Désillusion*) pour garantir que le bas de la carte et le filigrane StageCleared ne soient jamais coupés.
-   - **Gamer Persona & Halo Cinématique :** Attribution d'un titre honorifique dynamique basé sur les statistiques et projection diffuse floutée de l'artwork du jeu champion en arrière-plan.
+   - **Gamer Persona & Guide Front :** Attribution d'un titre honorifique dynamique basé sur les statistiques et affichage de la grille de règles directement dans l'interface, avec mise en avant du profil débloqué de l'année.
 
 ---
 

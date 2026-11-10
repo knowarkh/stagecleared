@@ -504,6 +504,157 @@ export function WrappedView() {
         </div>
       </div>
 
+      {/* Guide des Profils Joueurs (Gamer Persona) & Règles d'Attribution */}
+      <div className="rounded-3xl bg-card border border-border p-4 sm:p-5 shadow-xs space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-brand shrink-0" />
+            <h3 className="text-sm font-bold text-foreground">
+              {isEn ? 'Gamer Persona Rules & Honorific Titles' : 'Règles des Profils Joueurs & Titres Honorifiques'}
+            </h3>
+          </div>
+          {gamerPersona && (
+            <div className="flex items-center gap-2 text-xs">
+              <span className="text-muted-foreground text-[11px]">
+                {isEn ? `Title unlocked for ${selectedYear} :` : `Titre débloqué pour ${selectedYear} :`}
+              </span>
+              <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border ${gamerPersona.colorClass} shadow-xs`}>
+                <span>{gamerPersona.emoji}</span>
+                <span>{gamerPersona.title}</span>
+              </span>
+            </div>
+          )}
+        </div>
+
+        <p className="text-xs text-muted-foreground">
+          {isEn
+            ? 'Your Gamer Persona badge on the Wrapped card is automatically evaluated based on your annual gaming stats:'
+            : 'Le badge Gamer Persona de votre carte Wrapped est calculé automatiquement selon vos statistiques de l\'année :'}
+        </p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
+          {/* 1. Esthète Exigeant */}
+          <div
+            className={`p-3 rounded-2xl border transition-all ${
+              gamerPersona?.title === (isEn ? 'Demanding Connoisseur' : 'Esthète Exigeant')
+                ? 'border-amber-500/60 bg-amber-500/10 ring-1 ring-amber-500/40 shadow-xs'
+                : 'border-border/60 bg-muted/30 hover:border-border'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
+                <span>💎</span>
+                <span>{isEn ? 'Demanding Connoisseur' : 'Esthète Exigeant'}</span>
+              </span>
+              <span className="text-[11px] font-mono font-bold text-amber-500">
+                Moyenne ≥ 85/100
+              </span>
+            </div>
+            <p className="text-[11px] text-muted-foreground mt-1.5">
+              {isEn
+                ? 'Average score ≥ 85/100 → (Only true masterpieces make the cut)'
+                : 'Moyenne ≥ 85/100 → (Seuls les chefs-d\'œuvre trouvent grâce)'}
+            </p>
+          </div>
+
+          {/* 2. Finisher d'Élite */}
+          <div
+            className={`p-3 rounded-2xl border transition-all ${
+              gamerPersona?.title === (isEn ? 'Elite Finisher' : 'Finisher d’Élite')
+                ? 'border-purple-500/60 bg-purple-500/10 ring-1 ring-purple-500/40 shadow-xs'
+                : 'border-border/60 bg-muted/30 hover:border-border'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
+                <span>🏆</span>
+                <span>{isEn ? 'Elite Finisher' : 'Finisher d\'Élite'}</span>
+              </span>
+              <span className="text-[11px] font-mono font-bold text-purple-400">
+                Complétions ≥ 8
+              </span>
+            </div>
+            <p className="text-[11px] text-muted-foreground mt-1.5">
+              {isEn
+                ? 'Completions ≥ 8 games → (Nothing left uncompleted)'
+                : 'Complétions ≥ 8 → (Infatigable dompteur de génériques)'}
+            </p>
+          </div>
+
+          {/* 3. Grand Aventurier */}
+          <div
+            className={`p-3 rounded-2xl border transition-all ${
+              gamerPersona?.title === (isEn ? 'Epic Explorer' : 'Grand Aventurier')
+                ? 'border-blue-500/60 bg-blue-500/10 ring-1 ring-blue-500/40 shadow-xs'
+                : 'border-border/60 bg-muted/30 hover:border-border'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
+                <span>🧭</span>
+                <span>{isEn ? 'Epic Explorer' : 'Grand Aventurier'}</span>
+              </span>
+              <span className="text-[11px] font-mono font-bold text-blue-400">
+                Heures ≥ 80 h
+              </span>
+            </div>
+            <p className="text-[11px] text-muted-foreground mt-1.5">
+              {isEn
+                ? 'Playtime ≥ 80 h → (Grand adventurer across virtual worlds)'
+                : 'Heures de jeu ≥ 80 h → (Grand aventurier des mondes virtuels)'}
+            </p>
+          </div>
+
+          {/* 4. Dénicheur de Pépites */}
+          <div
+            className={`p-3 rounded-2xl border transition-all ${
+              gamerPersona?.title === (isEn ? 'Sleeper Hit Hunter' : 'Dénicheur de Pépites')
+                ? 'border-emerald-500/60 bg-emerald-500/10 ring-1 ring-emerald-500/40 shadow-xs'
+                : 'border-border/60 bg-muted/30 hover:border-border'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
+                <span>❤️</span>
+                <span>{isEn ? 'Sleeper Hit Hunter' : 'Dénicheur de Pépites'}</span>
+              </span>
+              <span className="text-[11px] font-mono font-bold text-emerald-400">
+                Totem Δ ≥ 10 pts
+              </span>
+            </div>
+            <p className="text-[11px] text-muted-foreground mt-1.5">
+              {isEn
+                ? 'Totem Δ ≥ 10 pts → (Championing hidden gems over critic consensus)'
+                : 'Totem Δ ≥ 10 pts → (Trésors loin de la doxa critique)'}
+            </p>
+          </div>
+
+          {/* 5. Joueur Passionné */}
+          <div
+            className={`p-3 rounded-2xl border transition-all sm:col-span-2 lg:col-span-2 ${
+              gamerPersona?.title === (isEn ? 'Enlightened Gamer' : 'Joueur Passionné')
+                ? 'border-indigo-500/60 bg-indigo-500/10 ring-1 ring-indigo-500/40 shadow-xs'
+                : 'border-border/60 bg-muted/30 hover:border-border'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-xs text-foreground flex items-center gap-1.5">
+                <span>✨</span>
+                <span>{isEn ? 'Passionate Gamer' : 'Joueur Passionné'}</span>
+              </span>
+              <span className="text-[11px] font-mono font-bold text-indigo-400">
+                Profil Équilibré
+              </span>
+            </div>
+            <p className="text-[11px] text-muted-foreground mt-1.5">
+              {isEn
+                ? 'Balanced profile → (A rich year full of varied gaming discoveries)'
+                : 'Équilibré → (Une année riche, éclectique et passionnée)'}
+            </p>
+          </div>
+        </div>
+      </div>
+
       {stats.completedCount === 0 ? (
         <div className="py-20 text-center flex flex-col items-center justify-center border border-dashed border-border rounded-3xl p-8 bg-card/60 dark:bg-neutral-900/20">
           <div className="w-16 h-16 rounded-2xl bg-brand/10 border border-brand/25 flex items-center justify-center text-brand mb-4 shadow-sm">
