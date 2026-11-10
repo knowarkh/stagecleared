@@ -4,6 +4,7 @@ import {
   calculateCriticDelta,
   triggerHapticFeedback,
 } from '@/lib/rating-utils';
+import { useTranslation } from '@/lib/i18n';
 import { Slider } from '@/components/ui/slider';
 import { Badge } from '@/components/ui/badge';
 import { Sparkles, TrendingUp, TrendingDown, Equal } from 'lucide-react';
@@ -25,10 +26,12 @@ export function GameRatingGauge({
   onRatingChange,
   className = '',
 }: GameRatingGaugeProps) {
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
   const sliderId = useId();
-  const playerTier = getRatingTier(playerRating);
-  const criticTier = criticRating ? getRatingTier(criticRating) : null;
-  const deltaInfo = calculateCriticDelta(playerRating, criticRating);
+  const playerTier = getRatingTier(playerRating, resolvedLanguage);
+  const criticTier = criticRating ? getRatingTier(criticRating, resolvedLanguage) : null;
+  const deltaInfo = calculateCriticDelta(playerRating, criticRating, resolvedLanguage);
 
   const handleSliderChange = (val: number | readonly number[]) => {
     const numericVal = Array.isArray(val) ? val[0] : (val as number);
@@ -52,7 +55,7 @@ export function GameRatingGauge({
         {/* Mon Avis */}
         <div className="flex flex-col">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-            Mon Avis
+            {t.rating.userScore}
           </span>
           <div className="flex items-baseline gap-1 mt-1">
             <span
@@ -65,7 +68,7 @@ export function GameRatingGauge({
             <span className="text-xs text-muted-foreground font-medium">/100</span>
           </div>
           <span className="text-[10px] text-muted-foreground mt-0.5 truncate">
-            {playerRating > 0 ? playerTier.label : 'Non noté'}
+            {playerRating > 0 ? playerTier.label : isEn ? 'Unrated' : 'Non noté'}
           </span>
         </div>
 
@@ -73,11 +76,11 @@ export function GameRatingGauge({
         <div className="flex flex-col pl-4">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-              Presse IGDB
+              {t.rating.criticScore}
             </span>
             {criticRatingCount !== undefined && criticRatingCount > 0 && (
               <span className="text-[10px] text-muted-foreground font-medium hidden sm:inline">
-                ({criticRatingCount} tests)
+                ({criticRatingCount} {isEn ? 'reviews' : 'tests'})
               </span>
             )}
           </div>
@@ -92,7 +95,7 @@ export function GameRatingGauge({
             <span className="text-xs text-muted-foreground font-medium">/100</span>
           </div>
           <span className="text-[10px] text-muted-foreground mt-0.5 truncate">
-            {criticTier ? criticTier.label : 'Non répertorié'}
+            {criticTier ? criticTier.label : isEn ? 'Unlisted' : 'Non répertorié'}
           </span>
         </div>
       </div>
@@ -102,7 +105,9 @@ export function GameRatingGauge({
         {/* Jauge Joueur */}
         <div className="space-y-1">
           <div className="flex justify-between text-xs font-medium">
-            <span className="text-foreground">Votre appréciation</span>
+            <span className="text-foreground">
+              {isEn ? 'Your Rating' : 'Votre appréciation'}
+            </span>
             <span className={playerRating > 0 ? playerTier.text : 'text-muted-foreground'}>
               {playerRating}%
             </span>
@@ -121,7 +126,9 @@ export function GameRatingGauge({
         {criticRating !== undefined && (
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-medium">
-              <span className="text-muted-foreground">Consensus critique</span>
+              <span className="text-muted-foreground">
+                {isEn ? 'Critic Consensus' : 'Consensus critique'}
+              </span>
               <span className={criticTier?.text}>{criticRating}%</span>
             </div>
             <div className="h-2 w-full bg-muted rounded-full overflow-hidden border border-border">
@@ -149,10 +156,12 @@ export function GameRatingGauge({
                   htmlFor={sliderId}
                   className="text-xs font-bold text-foreground block cursor-pointer"
                 >
-                  Ajuster ma note
+                  {isEn ? 'Adjust my score' : 'Ajuster ma note'}
                 </label>
                 <span className="text-[11px] text-muted-foreground">
-                  Glissez le curseur ou saisissez directement votre note
+                  {isEn
+                    ? 'Drag the slider or enter score directly'
+                    : 'Glissez le curseur ou saisissez directement votre note'}
                 </span>
               </div>
             </div>
@@ -174,7 +183,9 @@ export function GameRatingGauge({
                     onRatingChange?.(clamped);
                   }}
                   className="w-11 text-right font-mono font-extrabold text-base bg-transparent text-foreground focus:outline-none"
-                  aria-label="Saisir la note du jeu sur 100"
+                  aria-label={
+                    isEn ? 'Enter game score out of 100' : 'Saisir la note du jeu sur 100'
+                  }
                 />
                 <span className="text-xs font-bold text-muted-foreground ml-1 select-none">
                   / 100
@@ -191,7 +202,7 @@ export function GameRatingGauge({
                     onRatingChange?.(next);
                   }}
                   className="w-7 h-7 rounded-lg border border-border bg-card hover:bg-muted text-xs font-bold text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors cursor-pointer select-none"
-                  title="Diminuer de 5"
+                  title={isEn ? 'Decrease by 5' : 'Diminuer de 5'}
                 >
                   -5
                 </button>
@@ -203,7 +214,7 @@ export function GameRatingGauge({
                     onRatingChange?.(next);
                   }}
                   className="w-7 h-7 rounded-lg border border-border bg-card hover:bg-muted text-xs font-bold text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors cursor-pointer select-none"
-                  title="Augmenter de 5"
+                  title={isEn ? 'Increase by 5' : 'Augmenter de 5'}
                 >
                   +5
                 </button>

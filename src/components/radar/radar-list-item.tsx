@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import type { NormalizedGame } from '@/types/igdb';
 import type { UserGame } from '@/types/game';
 import { getReleaseCountdown, formatReadableDate } from '@/lib/date-utils';
+import { useTranslation } from '@/lib/i18n';
 
 interface RadarGlobalListItemProps {
   game: NormalizedGame;
@@ -27,7 +28,8 @@ export function RadarGlobalListItem({
   onAddToWishlist,
   onOpenGameDetail,
 }: RadarGlobalListItemProps) {
-  const countdown = getReleaseCountdown(game.releaseDateUnix);
+  const { t, resolvedLanguage } = useTranslation();
+  const countdown = getReleaseCountdown(game.releaseDateUnix, resolvedLanguage);
 
   const handleClick = () => {
     if (localGame) {
@@ -79,7 +81,7 @@ export function RadarGlobalListItem({
           <div className="flex items-center gap-2 text-xs text-muted-foreground flex-wrap">
             <span className="flex items-center gap-1 text-[11px] font-mono">
               <Calendar className="w-3 h-3 text-brand" />
-              <span>{formatReadableDate(game.releaseDateUnix)}</span>
+              <span>{formatReadableDate(game.releaseDateUnix, resolvedLanguage)}</span>
             </span>
 
             <span className="text-[11px] font-medium text-foreground/80 truncate max-w-[200px]">
@@ -114,7 +116,10 @@ export function RadarGlobalListItem({
             className="text-[10px] px-2.5 py-1 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1 font-semibold rounded-xl"
           >
             <Check className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Dans la</span> Wishlist
+            <span className="hidden sm:inline">
+              {resolvedLanguage === 'en' ? 'In ' : 'Dans la '}
+            </span>
+            Wishlist
           </Badge>
         ) : (
           <Button
@@ -132,7 +137,7 @@ export function RadarGlobalListItem({
             ) : (
               <Plus className="w-3.5 h-3.5" />
             )}
-            <span>Ajouter Wishlist</span>
+            <span>{t.radar.addToWishlist}</span>
           </Button>
         )}
       </div>
@@ -149,7 +154,8 @@ export function RadarPersonalListItem({
   game,
   onOpenGameDetail,
 }: RadarPersonalListItemProps) {
-  const countdown = getReleaseCountdown(game.releaseDateUnix);
+  const { t, resolvedLanguage } = useTranslation();
+  const countdown = getReleaseCountdown(game.releaseDateUnix, resolvedLanguage);
 
   return (
     <div
@@ -191,7 +197,7 @@ export function RadarPersonalListItem({
           <div className="flex items-center gap-2 text-xs text-muted-foreground flex-wrap">
             <span className="flex items-center gap-1 text-[11px] font-mono">
               <Calendar className="w-3 h-3 text-brand" />
-              <span>{game.releaseDateText || formatReadableDate(game.releaseDateUnix)}</span>
+              <span>{game.releaseDateText || formatReadableDate(game.releaseDateUnix, resolvedLanguage)}</span>
             </span>
             <span className="text-[10px] px-1.5 py-0.2 rounded border font-medium bg-muted text-foreground">
               {game.platform}
@@ -205,7 +211,7 @@ export function RadarPersonalListItem({
           variant="outline"
           className="text-[10px] px-2 py-0.5 rounded-lg border text-amber-600 dark:text-amber-400 border-amber-500/30 bg-amber-500/10 font-semibold"
         >
-          {game.status}
+          {t.status[game.status] || game.status}
         </Badge>
       </div>
     </div>

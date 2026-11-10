@@ -5,6 +5,7 @@ import { getReleaseCountdown, formatReadableDate } from '@/lib/date-utils';
 import { getRatingTier } from '@/lib/rating-utils';
 import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
+import { useTranslation } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -38,6 +39,8 @@ export function HomeView({
   onNavigateToView,
   onOpenLibraryStatus,
 }: HomeViewProps) {
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
   const [currentYear] = useState(() => new Date().getFullYear());
   const [currentTimestamp] = useState(() => Date.now());
   const [completeModalGame, setCompleteModalGame] = useState<UserGame | null>(null);
@@ -98,7 +101,11 @@ export function HomeView({
     haptics.selection();
     const newHours = (game.hoursPlayed || 0) + 1;
     await updateGame(game.id, { hoursPlayed: newHours });
-    toast.success(`+1 h sur « ${game.title} » (${newHours} h au total)`);
+    toast.success(
+      isEn
+        ? `+1 h on "${game.title}" (${newHours} h total)`
+        : `+1 h sur « ${game.title} » (${newHours} h au total)`
+    );
   };
 
   return (
@@ -133,10 +140,12 @@ export function HomeView({
 
             <div className="min-w-0">
               <div className="text-xs sm:text-sm font-bold text-foreground group-hover:text-brand transition-colors truncate">
-                Rechercher un titre
+                {t.home.searchButton}
               </div>
               <p className="text-[11px] text-muted-foreground mt-0.5 hidden sm:block truncate">
-                Catalogue officiel IGDB • Sorties récentes, futurs hits & classiques
+                {isEn
+                  ? 'Official IGDB catalog • New releases, upcoming hits & classics'
+                  : 'Catalogue officiel IGDB • Sorties récentes, futurs hits & classiques'}
               </p>
             </div>
           </div>
@@ -145,7 +154,7 @@ export function HomeView({
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold bg-muted/80 text-muted-foreground border border-border group-hover:border-brand/30 group-hover:text-foreground transition-all">
               <kbd className="font-mono text-[10px] bg-background px-1.5 py-0.5 rounded border border-border shadow-2xs">⌘K</kbd>
-              <span className="text-[11px]">Recherche</span>
+              <span className="text-[11px]">{t.common.search}</span>
             </span>
             <div className="w-8 h-8 rounded-xl bg-muted/70 group-hover:bg-brand group-hover:text-white flex items-center justify-center text-muted-foreground transition-all duration-300 group-hover:translate-x-0.5 shadow-2xs">
               <ArrowRight className="w-3.5 h-3.5" />
@@ -163,9 +172,9 @@ export function HomeView({
             </div>
             <div>
               <h3 className="text-sm sm:text-base font-bold text-foreground">
-                En ce moment ({playingGames?.length || 0})
+                {t.home.inProgressTitle} ({playingGames?.length || 0})
               </h3>
-              <p className="text-[11px] text-muted-foreground">Vos sessions de jeu actives</p>
+              <p className="text-[11px] text-muted-foreground">{t.home.inProgressSubtitle}</p>
             </div>
           </div>
 
@@ -181,7 +190,7 @@ export function HomeView({
               }}
               className="text-xs text-brand hover:underline font-medium flex items-center gap-1 select-none"
             >
-              <span>Voir tout</span>
+              <span>{isEn ? 'View all' : 'Voir tout'}</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           )}
@@ -190,7 +199,7 @@ export function HomeView({
         {playingGames && playingGames.length > 0 ? (
           <div className="flex flex-wrap justify-center items-stretch gap-3.5 sm:gap-4">
             {playingGames.map((game) => {
-              const tier = game.rating > 0 ? getRatingTier(game.rating) : null;
+              const tier = game.rating > 0 ? getRatingTier(game.rating, resolvedLanguage) : null;
               return (
                 <div
                   key={game.id}
@@ -213,7 +222,7 @@ export function HomeView({
                       loading="lazy"
                     />
                     <div className="absolute top-1 left-1">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 block shadow-xs" title="En cours" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 block shadow-xs" title={t.status.playing} />
                     </div>
                   </div>
 
@@ -240,18 +249,18 @@ export function HomeView({
                       <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         <Clock className="w-3.5 h-3.5 text-brand" />
                         <span className="font-semibold text-foreground font-mono">{game.hoursPlayed || 0}</span>
-                        <span>h</span>
+                        <span>{t.common.hoursAbbr}</span>
                       </div>
 
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={(e) => handleQuickAddHour(e, game)}
-                          title="Ajouter 1 heure de jeu rapidement"
+                          title="+1"
                           className="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-brand/10 hover:bg-brand text-brand hover:text-white border border-brand/25 transition-all flex items-center gap-1 select-none active:scale-95 cursor-pointer"
                         >
                           <Plus className="w-3 h-3" />
-                          <span>1 h</span>
+                          <span>1 {t.common.hoursAbbr}</span>
                         </button>
 
                         <button
@@ -261,11 +270,11 @@ export function HomeView({
                             haptics.selection();
                             setCompleteModalGame(game);
                           }}
-                          title="Marquer comme terminé et attribuer une note finale"
+                          title={t.home.completeAction}
                           className="text-[11px] font-semibold px-2.5 py-0.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-white border border-emerald-500/30 transition-all flex items-center gap-1 select-none active:scale-95 cursor-pointer shadow-2xs"
                         >
                           <Trophy className="w-3 h-3" />
-                          <span>Terminé</span>
+                          <span>{t.home.completeAction}</span>
                         </button>
                       </div>
                     </div>
@@ -281,10 +290,12 @@ export function HomeView({
               <Gamepad2 className="w-6 h-6" />
             </div>
             <h4 className="text-sm sm:text-base font-bold text-foreground">
-              Aucune session de jeu active
+              {t.home.noPlayingGames}
             </h4>
             <p className="text-xs text-muted-foreground max-w-sm mt-1 mb-4">
-              Passez un jeu de votre Backlog en statut « En cours » ou recherchez une nouveauté pour démarrer votre suivi.
+              {isEn
+                ? 'Move a game from your Backlog to "Playing" or search a new title to get started.'
+                : 'Passez un jeu de votre Backlog en statut « En cours » ou recherchez une nouveauté pour démarrer votre suivi.'}
             </p>
             <div className="flex items-center gap-2 flex-wrap justify-center">
               <Button
@@ -301,7 +312,7 @@ export function HomeView({
                 className="rounded-full text-xs flex items-center gap-1.5"
               >
                 <Library className="w-3.5 h-3.5" />
-                <span>Ouvrir mon Backlog</span>
+                <span>{isEn ? 'Open my Backlog' : 'Ouvrir mon Backlog'}</span>
               </Button>
               <Button
                 size="sm"
@@ -312,7 +323,7 @@ export function HomeView({
                 className="rounded-full bg-brand text-white text-xs flex items-center gap-1.5"
               >
                 <Search className="w-3.5 h-3.5" />
-                <span>Rechercher un jeu</span>
+                <span>{t.home.searchButton}</span>
               </Button>
             </div>
           </div>
@@ -330,9 +341,11 @@ export function HomeView({
               </div>
               <div>
                 <h3 className="text-sm sm:text-base font-bold text-foreground">
-                  Mon Radar Wishlist
+                  {isEn ? 'My Wishlist Radar' : 'Mon Radar Wishlist'}
                 </h3>
-                <p className="text-[11px] text-muted-foreground">Prochaines sorties de vos souhaits</p>
+                <p className="text-[11px] text-muted-foreground">
+                  {isEn ? 'Upcoming releases from your wishlist' : 'Prochaines sorties de vos souhaits'}
+                </p>
               </div>
             </div>
 
@@ -343,7 +356,7 @@ export function HomeView({
               }}
               className="text-xs text-brand hover:underline font-medium flex items-center gap-1 select-none"
             >
-              <span>Tout le Radar</span>
+              <span>{isEn ? 'Full Radar' : 'Tout le Radar'}</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -353,7 +366,7 @@ export function HomeView({
               {/* Jeu vedette : le plus proche */}
               {(() => {
                 const spotlight = upcomingWishlistGames[0];
-                const countdown = getReleaseCountdown(spotlight.releaseDateUnix);
+                const countdown = getReleaseCountdown(spotlight.releaseDateUnix, resolvedLanguage);
                 return (
                   <div
                     onClick={() => {
@@ -383,7 +396,7 @@ export function HomeView({
                         </Badge>
                         <span className="text-[11px] text-muted-foreground truncate">
                           {spotlight.releaseDateUnix
-                            ? formatReadableDate(spotlight.releaseDateUnix)
+                            ? formatReadableDate(spotlight.releaseDateUnix, resolvedLanguage)
                             : spotlight.releaseDateText}
                         </span>
                       </div>
@@ -400,7 +413,7 @@ export function HomeView({
               {upcomingWishlistGames.length > 1 && (
                 <div className="space-y-2">
                   {upcomingWishlistGames.slice(1, 3).map((g) => {
-                    const cd = getReleaseCountdown(g.releaseDateUnix);
+                    const cd = getReleaseCountdown(g.releaseDateUnix, resolvedLanguage);
                     return (
                       <div
                         key={g.id}
@@ -441,10 +454,12 @@ export function HomeView({
                 <Compass className="w-5 h-5" />
               </div>
               <h4 className="text-xs sm:text-sm font-bold text-foreground">
-                Aucune sortie datée dans vos souhaits
+                {isEn ? 'No dated releases in your wishlist' : 'Aucune sortie datée dans vos souhaits'}
               </h4>
               <p className="text-[11px] text-muted-foreground max-w-xs mt-0.5 mb-3">
-                Ajoutez les jeux qui vous font envie depuis le Radar pour suivre leurs lancements ici.
+                {isEn
+                  ? 'Add games you are anticipating from the Radar to track their launches here.'
+                  : 'Ajoutez les jeux qui vous font envie depuis le Radar pour suivre leurs lancements ici.'}
               </p>
               <Button
                 size="sm"
@@ -455,7 +470,7 @@ export function HomeView({
                 }}
                 className="rounded-full text-xs h-8"
               >
-                <span>Explorer le Radar</span>
+                <span>{isEn ? 'Explore Radar' : 'Explorer le Radar'}</span>
                 <ArrowRight className="w-3 h-3 ml-1" />
               </Button>
             </div>
@@ -471,9 +486,11 @@ export function HomeView({
               </div>
               <div>
                 <h3 className="text-sm sm:text-base font-bold text-foreground">
-                  Progression {currentYear}
+                  {isEn ? `Progress ${currentYear}` : `Progression ${currentYear}`}
                 </h3>
-                <p className="text-[11px] text-muted-foreground">Votre bilan de l'année en cours</p>
+                <p className="text-[11px] text-muted-foreground">
+                  {isEn ? `Your summary for ${currentYear}` : `Votre bilan de l'année en cours`}
+                </p>
               </div>
             </div>
 
@@ -495,7 +512,7 @@ export function HomeView({
               <div className="p-3 rounded-xl bg-muted/50 border border-border/80">
                 <div className="text-[10px] text-muted-foreground flex items-center justify-center gap-1">
                   <CheckCircle2 className="w-3 h-3 text-blue-500" />
-                  <span>Terminés</span>
+                  <span>{t.status.completed}</span>
                 </div>
                 <div className="text-lg sm:text-xl font-black text-foreground mt-0.5">
                   {yearStats.count}
@@ -505,17 +522,17 @@ export function HomeView({
               <div className="p-3 rounded-xl bg-muted/50 border border-border/80">
                 <div className="text-[10px] text-muted-foreground flex items-center justify-center gap-1">
                   <Clock className="w-3 h-3 text-purple-500" />
-                  <span>Temps</span>
+                  <span>{isEn ? 'Time' : 'Temps'}</span>
                 </div>
                 <div className="text-lg sm:text-xl font-black text-foreground mt-0.5">
-                  {yearStats.hours} <span className="text-[10px] font-normal text-muted-foreground">h</span>
+                  {yearStats.hours} <span className="text-[10px] font-normal text-muted-foreground">{t.common.hoursAbbr}</span>
                 </div>
               </div>
 
               <div className="p-3 rounded-xl bg-muted/50 border border-border/80">
                 <div className="text-[10px] text-muted-foreground flex items-center justify-center gap-1">
                   <Sparkles className="w-3 h-3 text-emerald-500" />
-                  <span>Moyenne</span>
+                  <span>{isEn ? 'Average' : 'Moyenne'}</span>
                 </div>
                 <div className="text-lg sm:text-xl font-black text-foreground mt-0.5">
                   {yearStats.avgRating}{' '}
@@ -527,7 +544,7 @@ export function HomeView({
             {/* Vue d'ensemble de la collection totale */}
             <div className="p-3.5 rounded-xl bg-muted/30 border border-border/60 flex items-center justify-between text-xs">
               <div className="text-muted-foreground">
-                Collection totale : <strong className="text-foreground">{libraryStats?.totalGames || 0}</strong> jeux
+                {isEn ? 'Total collection' : 'Collection totale'} : <strong className="text-foreground">{libraryStats?.totalGames || 0}</strong> {isEn ? 'games' : 'jeux'}
               </div>
               <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
                 <span>Backlog : <strong className="text-foreground">{libraryStats?.counts.backlog || 0}</strong></span>
@@ -544,7 +561,11 @@ export function HomeView({
               className="w-full rounded-xl bg-gradient-to-r from-brand via-brand to-purple-600 hover:opacity-95 text-white font-semibold text-xs h-10 shadow-sm flex items-center justify-center gap-2"
             >
               <Sparkles className="w-4 h-4 text-amber-300" />
-              <span>Générer ma Rétrospective Game Wrapped {currentYear}</span>
+              <span>
+                {isEn
+                  ? `Generate my ${currentYear} Game Wrapped Retrospective`
+                  : `Générer ma Rétrospective Game Wrapped ${currentYear}`}
+              </span>
               <ArrowRight className="w-3.5 h-3.5 ml-auto" />
             </Button>
           </div>

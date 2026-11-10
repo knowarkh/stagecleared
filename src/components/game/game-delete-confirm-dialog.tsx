@@ -10,6 +10,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { AlertTriangle, Trash2, Loader2 } from 'lucide-react';
 import { haptics } from '@/lib/haptics';
+import { useTranslation } from '@/lib/i18n';
 import type { UserGame } from '@/types/game';
 
 interface GameDeleteConfirmDialogProps {
@@ -25,6 +26,8 @@ export function GameDeleteConfirmDialog({
   game,
   onConfirm,
 }: GameDeleteConfirmDialogProps) {
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
   const [isDeleting, setIsDeleting] = useState(false);
 
   if (!game) return null;
@@ -57,11 +60,13 @@ export function GameDeleteConfirmDialog({
           </div>
 
           <DialogTitle className="text-lg font-bold tracking-tight text-foreground">
-            Supprimer ce jeu ?
+            {t.library.deleteConfirmTitle}
           </DialogTitle>
 
           <DialogDescription className="text-xs text-muted-foreground leading-relaxed">
-            Cette action retirera le jeu de votre collection locale souveraine sur cet appareil.
+            {isEn
+              ? 'This action will remove the game from your sovereign local collection on this device.'
+              : 'Cette action retirera le jeu de votre collection locale souveraine sur cet appareil.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -83,7 +88,7 @@ export function GameDeleteConfirmDialog({
             </div>
             {game.rating > 0 && (
               <span className="inline-block mt-1 text-[11px] font-mono text-brand font-semibold">
-                Note : {game.rating}/100
+                {t.rating.score} : {game.rating}/100
               </span>
             )}
           </div>
@@ -91,7 +96,11 @@ export function GameDeleteConfirmDialog({
 
         <p className="text-xs text-rose-500/90 dark:text-rose-400/90 font-medium bg-rose-500/10 border border-rose-500/20 p-2.5 rounded-xl flex items-center gap-2">
           <span>⚠️</span>
-          <span>Vos notes, heures de jeu et avis associés seront effacés.</span>
+          <span>
+            {isEn
+              ? 'Your ratings, playtime hours and personal review will be permanently erased.'
+              : 'Vos notes, heures de jeu et avis associés seront effacés.'}
+          </span>
         </p>
 
         <DialogFooter className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2">
@@ -102,7 +111,7 @@ export function GameDeleteConfirmDialog({
             disabled={isDeleting}
             className="h-10 rounded-xl text-xs font-medium"
           >
-            Annuler
+            {t.common.cancel}
           </Button>
 
           <Button
@@ -115,12 +124,12 @@ export function GameDeleteConfirmDialog({
             {isDeleting ? (
               <>
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                <span>Suppression...</span>
+                <span>{isEn ? 'Removing...' : 'Suppression...'}</span>
               </>
             ) : (
               <>
                 <Trash2 className="w-3.5 h-3.5" />
-                <span>Oui, retirer le jeu</span>
+                <span>{isEn ? 'Yes, remove game' : 'Oui, retirer le jeu'}</span>
               </>
             )}
           </Button>

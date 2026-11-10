@@ -6,10 +6,12 @@ export type PrimaryColor = 'indigo' | 'emerald' | 'blue' | 'rose' | 'amber' | 'f
 export type WrappedTheme = 'dark' | 'brand';
 export type WrappedTopCount = 3 | 5 | 10;
 export type DefaultStartView = 'home' | 'library';
+export type AppLanguage = 'fr' | 'en' | 'system';
 
 export interface AppSettings {
   theme: ThemeMode;
   primaryColor: PrimaryColor;
+  language: AppLanguage;
   defaultPlatform: string;
   enableHaptics: boolean;
   showDelta: boolean;
@@ -79,6 +81,7 @@ export const PRIMARY_PALETTES: Array<{
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'dark',
   primaryColor: 'indigo',
+  language: 'system',
   defaultPlatform: 'Aucune',
   enableHaptics: true,
   showDelta: true,

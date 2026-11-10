@@ -12,6 +12,7 @@ import { downloadBackupFile, importBackupJson, type ImportResult } from '@/db/ba
 import { useLibraryStats } from '@/db/hooks';
 import { db } from '@/db';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { useTranslation } from '@/lib/i18n';
 import { haptics } from '@/lib/haptics';
 import {
   Download,
@@ -32,6 +33,8 @@ interface DataManagementDialogProps {
 }
 
 export function DataManagementDialog({ open, onOpenChange }: DataManagementDialogProps) {
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
   const stats = useLibraryStats();
   const predictionsCount = useLiveQuery(() => db.predictions.count()) ?? 0;
 
@@ -91,7 +94,9 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
 
     if (importMode === 'replace') {
       const confirmReplace = window.confirm(
-        'ATTENTION : Le mode "Écraser" va effacer vos jeux et pronostics actuels avant d\'importer ce fichier. Souhaitez-vous continuer ?'
+        isEn
+          ? 'WARNING: "Replace" mode will erase all your current games and predictions before importing this file. Do you wish to continue?'
+          : 'ATTENTION : Le mode "Écraser" va effacer vos jeux et pronostics actuels avant d\'importer ce fichier. Souhaitez-vous continuer ?'
       );
       if (!confirmReplace) return;
     }
@@ -142,7 +147,7 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
             <div>
               <div className="flex items-center gap-2">
                 <DialogTitle className="text-base sm:text-lg font-bold tracking-tight">
-                  Gestion des Données
+                  {t.settings.data.title}
                 </DialogTitle>
                 <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-emerald-800/60 bg-emerald-950/40 text-emerald-300 flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3 text-emerald-400" />
@@ -150,7 +155,7 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
                 </Badge>
               </div>
               <DialogDescription className="text-xs text-neutral-400 mt-0.5">
-                Sauvegardez, restaurez et migrez votre collection sans aucun compte ni cloud.
+                {t.settings.data.subtitle}
               </DialogDescription>
             </div>
           </div>
@@ -163,14 +168,22 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
               <div className="flex items-center gap-2 text-xs text-neutral-300">
                 <Gamepad2 className="w-4 h-4 text-indigo-400" />
                 <span>
-                  <strong className="text-neutral-100 font-semibold">{stats?.totalGames || 0}</strong> jeux
+                  <strong className="text-neutral-100 font-semibold">{stats?.totalGames || 0}</strong>{' '}
+                  {isEn
+                    ? stats?.totalGames === 1
+                      ? 'game'
+                      : 'games'
+                    : stats?.totalGames === 1
+                    ? 'jeu'
+                    : 'jeux'}
                 </span>
               </div>
               <div className="h-3 w-px bg-neutral-800" />
               <div className="flex items-center gap-2 text-xs text-neutral-300">
                 <Trophy className="w-4 h-4 text-amber-400" />
                 <span>
-                  <strong className="text-neutral-100 font-semibold">{predictionsCount}</strong> votes TGA
+                  <strong className="text-neutral-100 font-semibold">{predictionsCount}</strong>{' '}
+                  {isEn ? 'TGA votes' : 'votes TGA'}
                 </span>
               </div>
             </div>
@@ -182,10 +195,10 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
             <div className="flex items-center justify-between">
               <div>
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-300">
-                  1. Exporter ma sauvegarde
+                  1. {t.settings.data.exportTitle}
                 </h4>
                 <p className="text-[11px] text-neutral-400 mt-0.5">
-                  Génère un fichier JSON standard contenant l'intégralité de vos jeux, notes et pronostics.
+                  {t.settings.data.exportDesc}
                 </p>
               </div>
             </div>
@@ -195,13 +208,17 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
               className="w-full h-10 bg-indigo-600 hover:bg-indigo-500 text-white font-medium flex items-center justify-center gap-2 text-xs rounded-xl shadow-md shadow-indigo-600/20"
             >
               <Download className="w-4 h-4" />
-              <span>Télécharger ma sauvegarde (.json)</span>
+              <span>{t.settings.data.exportBtn}</span>
             </Button>
 
             {exportNotice && (
               <div className="p-2.5 rounded-xl border border-emerald-800/60 bg-emerald-950/40 text-emerald-300 text-xs flex items-center gap-2 animate-in fade-in duration-200">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Fichier de sauvegarde exporté avec succès dans vos Téléchargements !</span>
+                <span>
+                  {isEn
+                    ? 'Backup file exported successfully to your Downloads!'
+                    : 'Fichier de sauvegarde exporté avec succès dans vos Téléchargements !'}
+                </span>
               </div>
             )}
           </section>
@@ -212,10 +229,10 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
           <section className="space-y-3">
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-300">
-                2. Restaurer une sauvegarde
+                2. {t.settings.data.importTitle}
               </h4>
               <p className="text-[11px] text-neutral-400 mt-0.5">
-                Réimportez vos données depuis un fichier préalablement sauvegardé sur un autre appareil.
+                {t.settings.data.importDesc}
               </p>
             </div>
 
@@ -233,8 +250,8 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
                     : 'border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-neutral-200'
                 }`}
               >
-                <div className="font-semibold text-neutral-200">Fusionner</div>
-                <div className="text-[10px] text-neutral-400 mt-0.5">Conserve vos jeux actuels et ajoute les nouveaux</div>
+                <div className="font-semibold text-neutral-200">{t.settings.data.modeMerge}</div>
+                <div className="text-[10px] text-neutral-400 mt-0.5">{t.settings.data.modeMergeDesc}</div>
               </button>
 
               <button
@@ -249,8 +266,8 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
                     : 'border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-neutral-200'
                 }`}
               >
-                <div className="font-semibold text-neutral-200">Écraser</div>
-                <div className="text-[10px] text-neutral-400 mt-0.5">Remplace à blanc toute la base locale</div>
+                <div className="font-semibold text-neutral-200">{t.settings.data.modeReplace}</div>
+                <div className="text-[10px] text-neutral-400 mt-0.5">{t.settings.data.modeReplaceDesc}</div>
               </button>
             </div>
 
@@ -271,7 +288,7 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
               >
                 <FileJson className="w-8 h-8 text-neutral-500 group-hover:text-indigo-400 transition-colors mb-2" />
                 <span className="text-xs font-medium text-neutral-300">
-                  Cliquez pour choisir un fichier <code className="text-indigo-400">.json</code>
+                  {isEn ? 'Click to select a .json file' : 'Cliquez pour choisir un fichier .json'}
                 </span>
                 <span className="text-[10px] text-neutral-500 mt-1">Ex: stagecleared-backup-2026-11-08.json</span>
               </label>
@@ -286,18 +303,20 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
                     onClick={handleResetFileInput}
                     className="text-neutral-500 hover:text-rose-400 text-xs px-2 py-0.5"
                   >
-                    Changer
+                    {isEn ? 'Change' : 'Changer'}
                   </button>
                 </div>
 
                 {previewInfo && (
                   <div className="flex items-center gap-3 text-[11px] text-neutral-400 bg-neutral-950/60 p-2 rounded-lg border border-neutral-800/60">
                     <span>
-                      🎮 <strong className="text-neutral-200">{previewInfo.gamesCount}</strong> jeux détectés
+                      🎮 <strong className="text-neutral-200">{previewInfo.gamesCount}</strong>{' '}
+                      {isEn ? 'games detected' : 'jeux détectés'}
                     </span>
                     <span>•</span>
                     <span>
-                      🏆 <strong className="text-neutral-200">{previewInfo.predictionsCount}</strong> votes TGA
+                      🏆 <strong className="text-neutral-200">{previewInfo.predictionsCount}</strong>{' '}
+                      {isEn ? 'TGA votes' : 'votes TGA'}
                     </span>
                   </div>
                 )}
@@ -310,12 +329,12 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
                   {isImporting ? (
                     <>
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                      <span>Restauration en cours...</span>
+                      <span>{isEn ? 'Restoring in progress...' : 'Restauration en cours...'}</span>
                     </>
                   ) : (
                     <>
                       <Upload className="w-3.5 h-3.5" />
-                      <span>Confirmer et restaurer</span>
+                      <span>{t.settings.data.runImportBtn}</span>
                     </>
                   )}
                 </Button>
@@ -340,7 +359,9 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
                   <div className="font-semibold">{importResult.message}</div>
                   {importResult.success && (
                     <div className="text-[11px] text-emerald-400/80 mt-0.5">
-                      {importResult.importedGames} jeu(x) et {importResult.importedPredictions} vote(s) intégrés à votre IndexedDB.
+                      {importResult.importedGames} {isEn ? 'game(s)' : 'jeu(x)'} {isEn ? 'and' : 'et'}{' '}
+                      {importResult.importedPredictions}{' '}
+                      {isEn ? 'vote(s) imported into your IndexedDB.' : 'vote(s) intégrés à votre IndexedDB.'}
                     </div>
                   )}
                 </div>
@@ -357,7 +378,7 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
             onClick={() => onOpenChange(false)}
             className="h-8 text-xs border-neutral-800 text-neutral-300 hover:text-white"
           >
-            Fermer
+            {t.common.close}
           </Button>
         </div>
       </DialogContent>

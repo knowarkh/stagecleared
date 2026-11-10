@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { CustomSelect, type SelectOption } from '@/components/ui/select';
 import { APP_PLATFORMS, type LibrarySortOption, type LibraryLayoutMode } from '@/types/game';
 import { haptics } from '@/lib/haptics';
+import { useTranslation } from '@/lib/i18n';
 
 interface GameSortFilterBarProps {
   sortOption: LibrarySortOption;
@@ -31,17 +32,6 @@ interface GameSortFilterBarProps {
   onLayoutModeChange: (mode: LibraryLayoutMode) => void;
 }
 
-const SORT_OPTIONS: SelectOption<LibrarySortOption>[] = [
-  { value: 'updatedAt-desc', label: 'Dernières modifications', icon: '🕒' },
-  { value: 'completedAt-desc', label: 'Date de fin (Derniers finis)', icon: '🏁' },
-  { value: 'releaseYear-desc', label: 'Sortie : Plus récents', icon: '📅' },
-  { value: 'releaseYear-asc', label: 'Sortie : Plus anciens', icon: '📅' },
-  { value: 'rating-desc', label: 'Note joueur (100 → 0)', icon: '⭐' },
-  { value: 'criticRating-desc', label: 'Presse IGDB (100 → 0)', icon: '🏆' },
-  { value: 'platform-asc', label: 'Plateforme (A → Z)', icon: '🎮' },
-  { value: 'title-asc', label: 'Titre alphabétique (A → Z)', icon: '🔤' },
-];
-
 export function GameSortFilterBar({
   sortOption,
   onSortChange,
@@ -59,26 +49,40 @@ export function GameSortFilterBar({
   layoutMode,
   onLayoutModeChange,
 }: GameSortFilterBarProps) {
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
+
+  const sortOptions: SelectOption<LibrarySortOption>[] = useMemo(() => [
+    { value: 'updatedAt-desc', label: t.library.sortOptions.updatedAtDesc, icon: '🕒' },
+    { value: 'completedAt-desc', label: t.library.sortOptions.completedAtDesc, icon: '🏁' },
+    { value: 'releaseYear-desc', label: t.library.sortOptions.releaseYearDesc, icon: '📅' },
+    { value: 'releaseYear-asc', label: t.library.sortOptions.releaseYearAsc, icon: '📅' },
+    { value: 'rating-desc', label: t.library.sortOptions.ratingDesc, icon: '⭐' },
+    { value: 'criticRating-desc', label: t.library.sortOptions.criticRatingDesc, icon: '🏆' },
+    { value: 'platform-asc', label: t.library.sortOptions.platformAsc, icon: '🎮' },
+    { value: 'title-asc', label: t.library.sortOptions.titleAsc, icon: '🔤' },
+  ], [t]);
+
   const platformOptions: SelectOption[] = useMemo(() => {
     return [
-      { value: 'all', label: 'Toutes les plateformes' },
+      { value: 'all', label: t.library.allPlatforms },
       ...APP_PLATFORMS.map((plat) => ({
         value: plat,
         label: plat,
       })),
     ];
-  }, []);
+  }, [t]);
 
   const yearOptions: SelectOption[] = useMemo(() => {
     return [
-      { value: 'all', label: 'Toutes les années' },
+      { value: 'all', label: t.library.allYears },
       ...availableYears.map((year) => ({
         value: String(year),
-        label: `Année ${year}`,
+        label: isEn ? `Year ${year}` : `Année ${year}`,
         badge: String(year),
       })),
     ];
-  }, [availableYears]);
+  }, [availableYears, isEn, t]);
 
   const handleToggleGoty = () => {
     haptics.toggle();
@@ -98,10 +102,10 @@ export function GameSortFilterBar({
         <CustomSelect<LibrarySortOption>
           value={sortOption}
           onChange={onSortChange}
-          options={SORT_OPTIONS}
+          options={sortOptions}
           icon={<ArrowUpDown className="w-3.5 h-3.5" />}
           isActive={sortOption !== 'updatedAt-desc'}
-          title="Ordre d'affichage de la ludothèque"
+          title={t.library.sortLabel}
         />
 
         {/* Filtre Plateforme */}
@@ -111,7 +115,7 @@ export function GameSortFilterBar({
           options={platformOptions}
           icon={<Gamepad2 className="w-3.5 h-3.5" />}
           isActive={platformFilter !== 'all'}
-          title="Filtrer par plateforme"
+          title={t.library.filterPlatform}
         />
 
         {/* Filtre Année */}
@@ -122,7 +126,7 @@ export function GameSortFilterBar({
           icon={<Calendar className="w-3.5 h-3.5" />}
           isActive={yearFilter !== 'all'}
           align="right"
-          title="Filtrer par année de sortie ou de complétion"
+          title={t.library.filterYear}
         />
 
         {/* Bouton Tactile GOTY Top 10 */}
@@ -136,7 +140,7 @@ export function GameSortFilterBar({
               ? 'bg-amber-500 text-neutral-950 font-bold border-amber-400 shadow-md shadow-amber-500/20 hover:bg-amber-400'
               : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:border-amber-500/40'
           }`}
-          title="Afficher uniquement les candidats sélectionnés pour votre Top 10 GOTY"
+          title={t.library.gotyCandidatesOnly}
         >
           <Trophy className={`w-3.5 h-3.5 ${gotyOnly ? 'text-neutral-950 fill-neutral-950' : 'text-amber-500'}`} />
           <span>GOTY</span>
@@ -150,10 +154,10 @@ export function GameSortFilterBar({
             variant="ghost"
             onClick={handleReset}
             className="h-8 text-xs px-2 text-muted-foreground hover:text-foreground rounded-xl flex items-center gap-1 hover:bg-muted"
-            title="Réinitialiser tous les filtres secondaires"
+            title={t.library.resetFilters}
           >
             <RotateCcw className="w-3 h-3" />
-            <span className="hidden sm:inline">Effacer filtres</span>
+            <span className="hidden sm:inline">{t.library.resetFilters}</span>
           </Button>
         )}
       </div>
@@ -173,8 +177,8 @@ export function GameSortFilterBar({
                 ? 'bg-card text-foreground font-semibold shadow-xs'
                 : 'text-muted-foreground hover:text-foreground'
             }`}
-            title="Affichage en Grille de jaquettes"
-            aria-label="Affichage en Grille de jaquettes"
+            title={isEn ? 'Grid display' : 'Affichage en Grille de jaquettes'}
+            aria-label={isEn ? 'Grid display' : 'Affichage en Grille de jaquettes'}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
           </button>
@@ -189,8 +193,8 @@ export function GameSortFilterBar({
                 ? 'bg-card text-foreground font-semibold shadow-xs'
                 : 'text-muted-foreground hover:text-foreground'
             }`}
-            title="Affichage en Liste détaillée"
-            aria-label="Affichage en Liste détaillée"
+            title={isEn ? 'Detailed list display' : 'Affichage en Liste détaillée'}
+            aria-label={isEn ? 'Detailed list display' : 'Affichage en Liste détaillée'}
           >
             <List className="w-3.5 h-3.5" />
           </button>
@@ -200,10 +204,10 @@ export function GameSortFilterBar({
         <div className="text-[11px] text-muted-foreground font-medium shrink-0">
           {hasActiveFilters ? (
             <span>
-              <strong className="text-foreground font-semibold">{filteredCount}</strong> sur {totalCount} jeux
+              <strong className="text-foreground font-semibold">{filteredCount}</strong> {isEn ? 'of' : 'sur'} {totalCount} {isEn ? 'games' : 'jeux'}
             </span>
           ) : (
-            <span>{totalCount} jeu{totalCount > 1 ? 'x' : ''}</span>
+            <span>{t.library.totalGames(totalCount)}</span>
           )}
         </div>
       </div>

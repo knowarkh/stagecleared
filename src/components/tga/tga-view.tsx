@@ -3,6 +3,7 @@ import tgaData from '@/data/tga-nominees.json';
 import { useTgaPredictions } from '@/db/hooks';
 import { saveTgaPrediction } from '@/db/operations';
 import { captureElementToPng, downloadDataUrl, copyImageToClipboard } from '@/lib/export-image';
+import { useTranslation } from '@/lib/i18n';
 import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -33,6 +34,8 @@ interface TgaCategory {
 }
 
 export function TgaView() {
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
   const currentYear = tgaData.year || 2026;
   const categories = tgaData.categories as TgaCategory[];
   const predictions = useTgaPredictions(currentYear);
@@ -124,10 +127,10 @@ export function TgaView() {
       const copied = await copyImageToClipboard(dataUrl);
       haptics.success();
       if (copied) {
-        setCopyFeedback('Image copiée dans le presse-papier !');
+        setCopyFeedback(isEn ? 'Image copied to clipboard!' : 'Image copiée dans le presse-papier !');
       } else {
         downloadDataUrl(dataUrl, `stagecleared-tga-${currentYear}.png`);
-        setCopyFeedback('Téléchargé en PNG !');
+        setCopyFeedback(isEn ? 'Downloaded as PNG!' : 'Téléchargé en PNG !');
       }
       setTimeout(() => setCopyFeedback(null), 3000);
     } catch (err) {
@@ -152,12 +155,21 @@ export function TgaView() {
               variant="outline"
               className="text-xs border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold"
             >
-              Élection Officielle
+              {isEn ? 'Official Voting' : 'Élection Officielle'}
             </Badge>
           </div>
           <p className="text-sm text-muted-foreground max-w-xl">
-            Votez selon deux axes : votre <strong>Coup de Cœur</strong> (votre jeu préféré) et votre{' '}
-            <strong>Pronostic Vainqueur</strong> (qui remportera la statuette).
+            {isEn ? (
+              <>
+                Vote on two axes: your <strong>Heart Pick</strong> (your personal favorite) and your{' '}
+                <strong>Predicted Winner</strong> (who will take the trophy).
+              </>
+            ) : (
+              <>
+                Votez selon deux axes : votre <strong>Coup de Cœur</strong> (votre jeu préféré) et votre{' '}
+                <strong>Pronostic Vainqueur</strong> (qui remportera la statuette).
+              </>
+            )}
           </p>
         </div>
 
@@ -174,7 +186,15 @@ export function TgaView() {
             }`}
           >
             <Eye className="w-4 h-4" />
-            <span>{ceremonyMode ? 'Mode Cérémonie Actif' : 'Activer Mode Cérémonie'}</span>
+            <span>
+              {ceremonyMode
+                ? isEn
+                  ? 'Ceremony Mode Active'
+                  : 'Mode Cérémonie Actif'
+                : isEn
+                ? 'Enable Ceremony Mode'
+                : 'Activer Mode Cérémonie'}
+            </span>
           </Button>
 
           {/* Export Graphique HD */}
@@ -184,14 +204,14 @@ export function TgaView() {
             onClick={handleCopyClipboard}
             disabled={isExporting}
             className="h-9 text-xs rounded-xl border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted flex items-center gap-1.5"
-            title="Copier l'image dans le presse-papier"
+            title={isEn ? 'Copy image to clipboard' : 'Copier l\'image dans le presse-papier'}
           >
             {isExporting ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
             ) : (
               <Share2 className="w-3.5 h-3.5" />
             )}
-            <span>Partager</span>
+            <span>{isEn ? 'Share' : 'Partager'}</span>
           </Button>
 
           <Button
@@ -205,7 +225,7 @@ export function TgaView() {
             ) : (
               <Download className="w-3.5 h-3.5" />
             )}
-            <span>Export Image HD</span>
+            <span>{isEn ? 'HD Grid Export' : 'Export Image HD'}</span>
           </Button>
         </div>
       </div>
@@ -225,10 +245,10 @@ export function TgaView() {
             </div>
             <div>
               <div className="text-base font-bold text-foreground flex items-center gap-2">
-                Précision des Pronostics : {accuracyPct}%
+                {t.tga.accuracyRate(accuracyPct)}
               </div>
               <p className="text-xs text-muted-foreground">
-                {correctCount} bonne(s) prédiction(s) sur {totalEvaluated} catégorie(s) évaluée(s).
+                {t.tga.scoreSummary(correctCount, totalEvaluated)}
               </p>
             </div>
           </div>
@@ -236,11 +256,11 @@ export function TgaView() {
           <div className="text-xs text-muted-foreground flex items-center gap-4">
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
-              <span>Pronostic gagnant</span>
+              <span>{isEn ? 'Correct prediction' : 'Pronostic gagnant'}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block" />
-              <span>Pronostic manqué</span>
+              <span>{isEn ? 'Missed prediction' : 'Pronostic manqué'}</span>
             </div>
           </div>
         </div>
@@ -274,7 +294,7 @@ export function TgaView() {
                     variant="outline"
                     className="text-xs border-amber-500/50 bg-amber-500/10 text-amber-600 dark:bg-amber-950/40 dark:text-amber-300 flex items-center gap-1 self-start sm:self-auto font-semibold"
                   >
-                    <Trophy className="w-3.5 h-3.5 text-amber-500" /> Vainqueur : {officialWinner.title}
+                    <Trophy className="w-3.5 h-3.5 text-amber-500" /> {isEn ? 'Winner' : 'Vainqueur'} : {officialWinner.title}
                   </Badge>
                 )}
               </div>
@@ -328,7 +348,7 @@ export function TgaView() {
                         {/* Badge Gagnant en Mode Cérémonie */}
                         {ceremonyMode && isWinner && (
                           <div className="absolute inset-x-0 bottom-0 py-1 bg-amber-500 text-neutral-950 text-[10px] font-bold text-center tracking-wider uppercase flex items-center justify-center gap-1 shadow-sm">
-                            <Trophy className="w-3 h-3" /> Lauréat TGA
+                            <Trophy className="w-3 h-3" /> {isEn ? 'TGA Winner' : 'Lauréat TGA'}
                           </div>
                         )}
                       </div>
@@ -351,10 +371,10 @@ export function TgaView() {
                                 ? 'bg-rose-600 text-white shadow-xs'
                                 : 'bg-muted text-muted-foreground hover:text-rose-600 dark:hover:text-rose-300 hover:bg-muted/80'
                             }`}
-                            title="Mon Coup de Cœur"
+                            title={t.tga.heartPick}
                           >
                             <Heart className={`w-3 h-3 ${isFavorite ? 'fill-current' : ''}`} />
-                            <span className="hidden sm:inline">Cœur</span>
+                            <span className="hidden sm:inline">{isEn ? 'Heart' : 'Cœur'}</span>
                           </button>
 
                           <button
@@ -364,10 +384,10 @@ export function TgaView() {
                                 ? 'bg-amber-500 text-neutral-950 shadow-xs font-bold'
                                 : 'bg-muted text-muted-foreground hover:text-amber-600 dark:hover:text-amber-300 hover:bg-muted/80'
                             }`}
-                            title="Mon Pronostic Vainqueur"
+                            title={t.tga.predictionPick}
                           >
                             <Trophy className={`w-3 h-3 ${isPredicted ? 'fill-current' : ''}`} />
-                            <span className="hidden sm:inline">Pari</span>
+                            <span className="hidden sm:inline">{isEn ? 'Bet' : 'Pari'}</span>
                           </button>
                         </div>
 
@@ -376,11 +396,11 @@ export function TgaView() {
                           <div className="mt-2 pt-1 text-[10px] font-bold flex items-center justify-center gap-1">
                             {isWinner ? (
                               <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                                <CheckCircle2 className="w-3 h-3" /> Exact (+1)
+                                <CheckCircle2 className="w-3 h-3" /> {isEn ? 'Correct (+1)' : 'Exact (+1)'}
                               </span>
                             ) : (
                               <span className="text-rose-600 dark:text-rose-400 flex items-center gap-1">
-                                <XCircle className="w-3 h-3" /> Manqué
+                                <XCircle className="w-3 h-3" /> {isEn ? 'Missed' : 'Manqué'}
                               </span>
                             )}
                           </div>
@@ -397,7 +417,11 @@ export function TgaView() {
         {/* Filigrane d'exportation officiel */}
         <div className="pt-4 border-t border-border dark:border-neutral-900 text-center text-xs text-muted-foreground flex items-center justify-center gap-2">
           <Flame className="w-3.5 h-3.5 text-amber-500" />
-          <span>Grille pronostics TGA {currentYear} • Généré sur StageCleared.com</span>
+          <span>
+            {isEn
+              ? `TGA ${currentYear} Prediction Grid • Generated on StageCleared.com`
+              : `Grille pronostics TGA ${currentYear} • Généré sur StageCleared.com`}
+          </span>
         </div>
       </div>
     </div>

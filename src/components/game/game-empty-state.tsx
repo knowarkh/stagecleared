@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { haptics } from '@/lib/haptics';
+import { useTranslation } from '@/lib/i18n';
 import type { GameStatus } from '@/types/game';
 import {
   Gamepad2,
@@ -29,6 +30,8 @@ export function GameEmptyState({
   onOpenSearch,
   onResetFilter,
 }: GameEmptyStateProps) {
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
   const isFiltered = statusFilter !== 'all';
 
   return (
@@ -84,13 +87,17 @@ export function GameEmptyState({
       <div className="max-w-md mx-auto space-y-2">
         <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-foreground">
           {isFiltered
-            ? `Aucun jeu classé dans « ${statusLabel} »`
-            : 'Votre ludothèque attend ses premières aventures'}
+            ? (isEn ? `No games in "${statusLabel}"` : `Aucun jeu classé dans « ${statusLabel} »`)
+            : (isEn ? 'Your library is awaiting its first adventures' : 'Votre ludothèque attend ses premières aventures')}
         </h3>
         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
           {isFiltered
-            ? `Vous n'avez pas encore de titre avec le statut « ${statusLabel} ». Modifiez le statut d'un jeu de votre collection ou ajoutez une nouvelle pépite.`
-            : 'Recherchez vos jeux favoris parmi le catalogue mondial IGDB pour commencer à répertorier votre historique, vos notes centésimales et vos coups de cœur.'}
+            ? (isEn
+                ? `You don't have any titles marked as "${statusLabel}" yet. Update an existing game's status or search a new game.`
+                : `Vous n'avez pas encore de titre avec le statut « ${statusLabel} ». Modifiez le statut d'un jeu de votre collection ou ajoutez une nouvelle pépite.`)
+            : (isEn
+                ? 'Search your favorite games from the global IGDB catalog to begin tracking your playthroughs, 100-point scores and favorites.'
+                : 'Recherchez vos jeux favoris parmi le catalogue mondial IGDB pour commencer à répertorier votre historique, vos notes centésimales et vos coups de cœur.')}
         </p>
       </div>
 
@@ -106,7 +113,7 @@ export function GameEmptyState({
             className="h-10 px-4 rounded-xl border-border bg-card hover:bg-muted text-foreground text-xs font-semibold flex items-center gap-2 shadow-sm arcade-press"
           >
             <RotateCcw className="w-3.5 h-3.5 text-muted-foreground" />
-            <span>Voir toute ma ludothèque</span>
+            <span>{isEn ? 'View entire library' : 'Voir toute ma ludothèque'}</span>
           </Button>
         )}
 
@@ -121,18 +128,20 @@ export function GameEmptyState({
         >
           <Search className="w-4 h-4 text-white" />
           <span className="text-white">
-            {isFiltered ? 'Rechercher un jeu à ajouter' : 'Rechercher mon premier jeu'}
+            {isFiltered
+              ? (isEn ? 'Search a game to add' : 'Rechercher un jeu à ajouter')
+              : (isEn ? 'Search my first game' : 'Rechercher mon premier jeu')}
           </span>
         </Button>
       </div>
 
       {/* Raccourci clavier indicatif */}
       <p className="text-[11px] text-muted-foreground mt-4 font-mono select-none flex items-center gap-1.5 opacity-80">
-        <span>Raccourci rapide :</span>
+        <span>{isEn ? 'Quick shortcut:' : 'Raccourci rapide :'}</span>
         <kbd className="px-1.5 py-0.5 rounded-md bg-muted border border-border text-foreground text-[10px] font-semibold">
           ⌘K
         </kbd>
-        <span>ou</span>
+        <span>{t.common.or}</span>
         <kbd className="px-1.5 py-0.5 rounded-md bg-muted border border-border text-foreground text-[10px] font-semibold">
           Ctrl+K
         </kbd>

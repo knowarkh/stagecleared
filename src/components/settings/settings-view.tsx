@@ -11,6 +11,7 @@ import { db } from '@/db';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
+import { useTranslation } from '@/lib/i18n';
 import {
   Palette,
   Sliders,
@@ -36,6 +37,7 @@ import {
   Sun,
   Laptop,
   Home,
+  Globe,
 } from 'lucide-react';
 
 interface SettingsViewProps {
@@ -44,46 +46,47 @@ interface SettingsViewProps {
 
 type SettingsTab = 'appearance' | 'preferences' | 'data' | 'about';
 
-const TABS: Array<{ id: SettingsTab; label: string; icon: typeof Palette }> = [
-  { id: 'appearance', label: 'Apparence', icon: Palette },
-  { id: 'preferences', label: 'Préférences', icon: Sliders },
-  { id: 'data', label: 'Données', icon: HardDrive },
-  { id: 'about', label: 'À Propos', icon: Info },
-];
-
-const THEME_OPTIONS: Array<{
-  id: ThemeMode;
-  label: string;
-  badge: string;
-  icon: typeof Moon;
-  description: string;
-}> = [
-  {
-    id: 'dark',
-    label: 'Sombre',
-    badge: 'OLED Midnight',
-    icon: Moon,
-    description: 'Fond noir profond, préserve vos yeux et vos écrans OLED.',
-  },
-  {
-    id: 'light',
-    label: 'Clair',
-    badge: 'Studio Clean',
-    icon: Sun,
-    description: 'Palette lumineuse et contrastes équilibrés façon Nintendo.',
-  },
-  {
-    id: 'system',
-    label: 'Système',
-    badge: 'Automatique',
-    icon: Laptop,
-    description: 'Suit automatiquement le réglage clair/sombre de votre appareil.',
-  },
-];
-
 export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
   const [activeTab, setActiveTab] = useState<SettingsTab>('appearance');
   const { settings, updateSettings, resolvedTheme } = useAppSettings();
+  const { t, language, setLanguage } = useTranslation();
+
+  const tabs: Array<{ id: SettingsTab; label: string; icon: typeof Palette }> = [
+    { id: 'appearance', label: t.settings.tabs.appearance, icon: Palette },
+    { id: 'preferences', label: t.settings.tabs.preferences, icon: Sliders },
+    { id: 'data', label: t.settings.tabs.data, icon: HardDrive },
+    { id: 'about', label: t.settings.tabs.about, icon: Info },
+  ];
+
+  const themeOptions: Array<{
+    id: ThemeMode;
+    label: string;
+    badge: string;
+    icon: typeof Moon;
+    description: string;
+  }> = [
+    {
+      id: 'dark',
+      label: t.settings.appearance.darkLabel,
+      badge: t.settings.appearance.darkBadge,
+      icon: Moon,
+      description: t.settings.appearance.darkDesc,
+    },
+    {
+      id: 'light',
+      label: t.settings.appearance.lightLabel,
+      badge: t.settings.appearance.lightBadge,
+      icon: Sun,
+      description: t.settings.appearance.lightDesc,
+    },
+    {
+      id: 'system',
+      label: t.settings.appearance.systemLabel,
+      badge: t.settings.appearance.systemBadge,
+      icon: Laptop,
+      description: t.settings.appearance.systemDesc,
+    },
+  ];
 
   // Données et statistiques de la base locale
   const stats = useLibraryStats();
@@ -225,10 +228,10 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
         </div>
         <div>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-            Paramètres
+            {t.settings.title}
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground">
-            Préférences et personnalisation de votre espace.
+            {t.settings.subtitle}
           </p>
         </div>
       </div>
@@ -236,7 +239,7 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
       {/* 3. Navigation par onglets responsive (Mobile swipe rail / Desktop grille équilibrée) */}
       <div className="p-1.5 bg-muted/70 border border-border rounded-2xl">
         <div className="flex sm:grid sm:grid-cols-4 gap-1.5 overflow-x-auto no-scrollbar scroll-smooth">
-          {TABS.map((tab) => {
+          {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             const Icon = tab.icon;
             return (
@@ -270,22 +273,22 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
             <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-3">
               <div>
                 <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
-                  Mode d'Affichage
+                  {t.settings.appearance.themeTitle}
                   <Badge variant="outline" className="text-[10px] py-0 border-border">
                     {settings.theme === 'system'
-                      ? `Système (${resolvedTheme === 'dark' ? 'Sombre' : 'Clair'})`
+                      ? `${t.settings.appearance.systemLabel} (${resolvedTheme === 'dark' ? t.settings.appearance.darkLabel : t.settings.appearance.lightLabel})`
                       : settings.theme === 'dark'
-                      ? 'OLED Midnight'
-                      : 'Studio Clean'}
+                      ? t.settings.appearance.darkBadge
+                      : t.settings.appearance.lightBadge}
                   </Badge>
                 </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Choisissez votre thème visuel ou laissez l'application s'aligner sur votre système d'exploitation.
+                  {t.settings.appearance.themeDesc}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                {THEME_OPTIONS.map((opt) => {
+                {themeOptions.map((opt) => {
                   const isSelected = settings.theme === opt.id;
                   const Icon = opt.icon;
                   return (
@@ -382,6 +385,66 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
         {/* ONGLET 2 : PRÉFÉRENCES */}
         {activeTab === 'preferences' && (
           <div className="space-y-4">
+            {/* Langue de l'interface (FR / EN / Système) */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <Globe className="w-4 h-4 text-brand" />
+                  {t.settings.preferences.languageTitle}
+                </h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {t.settings.preferences.languageDesc}
+                </p>
+              </div>
+              <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border shrink-0 self-start sm:self-auto">
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    setLanguage('fr');
+                  }}
+                  className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                    language === 'fr'
+                      ? 'bg-card text-foreground font-semibold shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <span>🇫🇷</span>
+                  <span>{t.settings.preferences.langFr}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    setLanguage('en');
+                  }}
+                  className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                    language === 'en'
+                      ? 'bg-card text-foreground font-semibold shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <span>🇬🇧</span>
+                  <span>{t.settings.preferences.langEn}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    setLanguage('system');
+                  }}
+                  className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                    language === 'system'
+                      ? 'bg-card text-foreground font-semibold shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <span>🌐</span>
+                  <span>{t.settings.preferences.langSystem}</span>
+                </button>
+              </div>
+            </div>
+
             {/* Plateforme préférée par défaut */}
             <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-2">
               <div>
@@ -422,10 +485,10 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
               <div>
                 <h4 className="text-sm font-semibold flex items-center gap-2">
                   <Home className="w-4 h-4 text-brand" />
-                  Écran de Démarrage
+                  {t.settings.preferences.startViewTitle}
                 </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Choisissez la vue affichée automatiquement à l'ouverture de l'application.
+                  {t.settings.preferences.startViewDesc}
                 </p>
               </div>
               <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
@@ -442,7 +505,7 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
                   }`}
                 >
                   <Home className="w-3 h-3 text-brand" />
-                  <span>Accueil</span>
+                  <span>{t.settings.preferences.viewHome}</span>
                 </button>
                 <button
                   type="button"
@@ -457,7 +520,7 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
                   }`}
                 >
                   <Gamepad2 className="w-3 h-3 text-brand" />
-                  <span>Ludothèque</span>
+                  <span>{t.settings.preferences.viewLibrary}</span>
                 </button>
               </div>
             </div>
@@ -467,12 +530,10 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
               <div>
                 <h4 className="text-sm font-semibold flex items-center gap-2">
                   <Activity className="w-4 h-4 text-brand" />
-                  Tri par Défaut du Radar de Sorties
+                  {t.settings.preferences.radarSortTitle}
                 </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  {settings.defaultRadarSort === 'hypes'
-                    ? 'Les titres les plus attendus apparaissent au sommet.'
-                    : 'Les sorties des prochains jours apparaissent dans l\'ordre chronologique.'}
+                  {t.settings.preferences.radarSortDesc}
                 </p>
               </div>
               <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
@@ -512,16 +573,16 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
               <div>
                 <h4 className="text-sm font-semibold flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-brand" />
-                  Calcul de l'Indice de Divergence Critique (Δ)
+                  {t.settings.preferences.deltaTitle}
                 </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Compare votre note à la moyenne presse IGDB (+10 coup de cœur, -10 sévérité).
+                  {t.settings.preferences.deltaDesc}
                 </p>
               </div>
               <Switch
                 checked={settings.showDelta}
                 onCheckedChange={(checked) => updateSettings({ showDelta: checked })}
-                aria-label="Activer ou désactiver l'indice de divergence critique"
+                aria-label={t.settings.preferences.deltaTitle}
               />
             </div>
 
@@ -636,16 +697,16 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
               <div>
                 <h4 className="text-sm font-semibold flex items-center gap-2">
                   <Vibrate className="w-4 h-4 text-brand" />
-                  Retours Haptiques Tactiles
+                  {t.settings.preferences.hapticsTitle}
                 </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Micro-vibrations lors des votes, slider de note et clics de navigation sur mobile.
+                  {t.settings.preferences.hapticsDesc}
                 </p>
               </div>
               <Switch
                 checked={settings.enableHaptics}
                 onCheckedChange={(checked) => updateSettings({ enableHaptics: checked })}
-                aria-label="Activer ou désactiver les retours haptiques tactiles"
+                aria-label={t.settings.preferences.hapticsTitle}
               />
             </div>
           </div>
