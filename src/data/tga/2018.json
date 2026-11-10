@@ -1,0 +1,1046 @@
+{
+  "year": 2018,
+  "updatedAt": "2026-11-10T11:33:51.864Z",
+  "categories": [
+    {
+      "slug": "game-of-the-year",
+      "name": "Game of the Year",
+      "description": "Récompense le jeu offrant la meilleure expérience absolue dans tous les domaines créatifs et techniques.",
+      "nominees": [
+        {
+          "igdbId": 19560,
+          "title": "God of War",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobkt6.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 26226,
+          "title": "Celeste",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9dh.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 19565,
+          "title": "Marvel's Spider-Man",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r77.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 36926,
+          "title": "Monster Hunter: World",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rst.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 25076,
+          "title": "Red Dead Redemption 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q1f.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-game-direction",
+      "name": "Best Game Direction",
+      "description": "Récompense la vision créative exceptionnelle et l'innovation dans la conception et la réalisation du jeu.",
+      "nominees": [
+        {
+          "igdbId": 19560,
+          "title": "God of War",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobkt6.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 14362,
+          "title": "Detroit: Become Human",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocot9.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 19565,
+          "title": "Marvel's Spider-Man",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r77.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 25076,
+          "title": "Red Dead Redemption 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q1f.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-narrative",
+      "name": "Best Narrative",
+      "description": "Distingue une écriture scénaristique et un développement narratif exceptionnels dans un jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 25076,
+          "title": "Red Dead Redemption 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q1f.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 19560,
+          "title": "God of War",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobkt6.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 111824,
+          "title": "Life is Strange 2: Episode 1 - Roads",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8i3e.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 19565,
+          "title": "Marvel's Spider-Man",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r77.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-art-direction",
+      "name": "Best Art Direction",
+      "description": "Salue les accomplissements artistiques exceptionnels en matière de design, d'animation et de direction visuelle.",
+      "nominees": [
+        {
+          "igdbId": 9643,
+          "title": "Return of the Obra Dinn",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co27j9.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 19560,
+          "title": "God of War",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobkt6.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 25076,
+          "title": "Red Dead Redemption 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q1f.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 26765,
+          "title": "Octopath Traveler",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocj93.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-score-music",
+      "name": "Best Score/Music",
+      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Score/Music.",
+      "nominees": [
+        {
+          "igdbId": 25076,
+          "title": "Red Dead Redemption 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q1f.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 19560,
+          "title": "God of War",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobkt6.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 19565,
+          "title": "Marvel's Spider-Man",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r77.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 14748,
+          "title": "Ni no Kuni II: Revenant Kingdom",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co25ub.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 26765,
+          "title": "Octopath Traveler",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocj93.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-audio-design",
+      "name": "Best Audio Design",
+      "description": "Récompense l'excellence de la conception sonore, des effets audio ambiants et du mixage immersif.",
+      "nominees": [
+        {
+          "igdbId": 25076,
+          "title": "Red Dead Redemption 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q1f.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 82090,
+          "title": "Forza Horizon 4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2e1a.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 19560,
+          "title": "God of War",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobkt6.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 19565,
+          "title": "Marvel's Spider-Man",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r77.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-performance",
+      "name": "Best Performance",
+      "description": "Distingue la meilleure interprétation d'un comédien ou doubleur en motion capture et voix.",
+      "nominees": [
+        {
+          "igdbId": 869492,
+          "title": "Roger Clark as Arthur Morgan",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 25076,
+          "title": "Red Dead Redemption 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q1f.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 19560,
+          "title": "God of War",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobkt6.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 19565,
+          "title": "Marvel's Spider-Man",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r77.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 103054,
+          "title": "Assassin's Creed Odyssey",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2nul.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "games-for-impact",
+      "name": "Games for Impact",
+      "description": "Récompense un jeu stimulant la réflexion doté d’un message social ou écologique marquant.",
+      "nominees": [
+        {
+          "igdbId": 26226,
+          "title": "Celeste",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9dh.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 87672,
+          "title": "Florence",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co295l.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 111824,
+          "title": "Life is Strange 2: Episode 1 - Roads",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8i3e.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 87499,
+          "title": "The Missing: J.J. Macfield and the Island of Memories",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2jth.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-ongoing-game",
+      "name": "Best Ongoing Game",
+      "description": "Récompense le développement continu remarquable et le renouvellement de contenu au fil des saisons.",
+      "nominees": [
+        {
+          "igdbId": 231090,
+          "title": "Fortnite",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ztm.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 3225,
+          "title": "No Man's Sky",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocnm2.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 261335,
+          "title": "Overwatch 2: Hero Collection",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6y2d.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 349484,
+          "title": "Tom Clancy's Rainbow Six Siege X",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9zbc.jpg",
+          "releaseYear": 2025
+        }
+      ]
+    },
+    {
+      "slug": "best-independent-game",
+      "name": "Best Independent Game",
+      "description": "Distingue la réalisation créative et technique exceptionnelle d’un studio indépendant.",
+      "nominees": [
+        {
+          "igdbId": 26226,
+          "title": "Celeste",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9dh.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 27117,
+          "title": "Into the Breach",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gjp.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 71628,
+          "title": "The Messenger",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob1th.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 9643,
+          "title": "Return of the Obra Dinn",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co27j9.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-mobile-game",
+      "name": "Best Mobile Game",
+      "description": "Célèbre le meilleur jeu conçu prioritairement pour smartphones et tablettes.",
+      "nominees": [
+        {
+          "igdbId": 87672,
+          "title": "Florence",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co295l.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 231090,
+          "title": "Fortnite",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ztm.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 95340,
+          "title": "PUBG Mobile",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1njn.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 107237,
+          "title": "Reigns: Game of Thrones",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4a5f.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-vr-ar-game",
+      "name": "Best VR/AR Game",
+      "description": "Récompense la meilleure expérience en réalité virtuelle ou réalité augmentée.",
+      "nominees": [
+        {
+          "igdbId": 102129,
+          "title": "Astro Bot: Rescue Mission",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocjqn.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 76966,
+          "title": "Firewall Zero Hour",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co27qh.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 37095,
+          "title": "Moss",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1i1j.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 103221,
+          "title": "Tetris Effect",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2kfy.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-action-game",
+      "name": "Best Action Game",
+      "description": "Célèbre le meilleur jeu d'action centré sur le combat et l'intensité des mécaniques de jeu.",
+      "nominees": [
+        {
+          "igdbId": 351296,
+          "title": "Dead Cells+",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa3hi.jpg",
+          "releaseYear": 2022,
+          "winner": true
+        },
+        {
+          "igdbId": 103204,
+          "title": "Destiny 2: Forsaken",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1z9s.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 28552,
+          "title": "Far Cry 5",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21a6.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 76723,
+          "title": "Mega Man 11",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1zyu.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-action-adventure-game",
+      "name": "Best Action/Adventure Game",
+      "description": "Récompense la combinaison parfaite entre mécaniques d'action et exploration scénarisée.",
+      "nominees": [
+        {
+          "igdbId": 19560,
+          "title": "God of War",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobkt6.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 19565,
+          "title": "Marvel's Spider-Man",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r77.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 25076,
+          "title": "Red Dead Redemption 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q1f.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 37777,
+          "title": "Shadow of the Tomb Raider",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vcn.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-role-playing-game",
+      "name": "Best Role Playing Game",
+      "description": "Distingue le meilleur jeu de rôle offrant une progression riche et un univers profond.",
+      "nominees": [
+        {
+          "igdbId": 36926,
+          "title": "Monster Hunter: World",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rst.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 14748,
+          "title": "Ni no Kuni II: Revenant Kingdom",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co25ub.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 26765,
+          "title": "Octopath Traveler",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocj93.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 26951,
+          "title": "Pillars of Eternity II: Deadfire",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2wuo.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-fighting-game",
+      "name": "Best Fighting Game",
+      "description": "Salue le meilleur jeu de combat en un-contre-un compétitif et technique.",
+      "nominees": [
+        {
+          "igdbId": 144706,
+          "title": "Dragon Ball FighterZ: Goku",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobytb.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 76885,
+          "title": "SoulCalibur VI",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1x6j.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 74155,
+          "title": "Street Fighter V: Arcade Edition",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1yeo.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-family-game",
+      "name": "Best Family Game",
+      "description": "Distingue le meilleur jeu accessible, convivial et rassembleur pour tous les âges et en famille.",
+      "nominees": [
+        {
+          "igdbId": 103341,
+          "title": "Overcooked! 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coasbb.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 115875,
+          "title": "Nintendo Labo: Toy-Con 04 - VR Kit",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5bct.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 37066,
+          "title": "Starlink: Battle for Atlas",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7pm8.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 103339,
+          "title": "Super Mario Party",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobaa9.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-strategy-game",
+      "name": "Best Strategy Game",
+      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Strategy Game.",
+      "nominees": [
+        {
+          "igdbId": 27117,
+          "title": "Into the Breach",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gjp.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 18279,
+          "title": "BattleTech",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co28va.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 23248,
+          "title": "Frostpunk",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coar27.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 75848,
+          "title": "Valkyria Chronicles 4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co20r6.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-sports-racing-game",
+      "name": "Best Sports/Racing Game",
+      "description": "Distingue le meilleur jeu de simulation sportive traditionnelle ou de course automobile.",
+      "nominees": [
+        {
+          "igdbId": 82090,
+          "title": "Forza Horizon 4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2e1a.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 81145,
+          "title": "Mario Tennis Aces",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1tfw.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 103218,
+          "title": "NBA 2K19",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wfy.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 240471,
+          "title": "Pro Evolution Soccer 2019",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co80l0.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-multiplayer-game",
+      "name": "Best Multiplayer Game",
+      "description": "Salue l’excellence du gameplay multijoueur coopératif ou compétitif en ligne.",
+      "nominees": [
+        {
+          "igdbId": 231090,
+          "title": "Fortnite",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ztm.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 103204,
+          "title": "Destiny 2: Forsaken",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1z9s.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 36926,
+          "title": "Monster Hunter: World",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rst.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 11137,
+          "title": "Sea of Thieves",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2558.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-student-game",
+      "name": "Best Student Game",
+      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Student Game.",
+      "nominees": [
+        {
+          "igdbId": 551453,
+          "title": "Combat 2018",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 121578,
+          "title": "Jera",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39px.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 114480,
+          "title": "LIFF",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 998615,
+          "title": "RE: Charge",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-debut-indie-game",
+      "name": "Best Debut Indie Game",
+      "description": "Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.",
+      "nominees": [
+        {
+          "igdbId": 71628,
+          "title": "The Messenger",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob1th.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 87672,
+          "title": "Florence",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co295l.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 37095,
+          "title": "Moss",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1i1j.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 27367,
+          "title": "Yoku's Island Express",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob89x.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-game",
+      "name": "Best Esports Game",
+      "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
+      "nominees": [
+        {
+          "igdbId": 261335,
+          "title": "Overwatch 2: Hero Collection",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6y2d.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 2963,
+          "title": "Dota 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod313.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 231090,
+          "title": "Fortnite",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ztm.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 115,
+          "title": "League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
+          "releaseYear": 2009
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-player",
+      "name": "Best Esports Player",
+      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Player.",
+      "nominees": [
+        {
+          "igdbId": 467986,
+          "title": "Dominique \"SonicFox\" McLean (Echo Fox)",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 139033,
+          "title": "Dominique \"SonicFox\" McLean (Echo Fox) Sung",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 694634,
+          "title": "Oleksandr \"s1mple\" Kostyliev (Natus Vincere)",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 946323,
+          "title": "Hajime \"Tokido\" Taniguchi (Echo Fox)",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 786887,
+          "title": "Jian \"Uzi\" Zi",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-team",
+      "name": "Best Esports Team",
+      "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
+      "nominees": [
+        {
+          "igdbId": 159844,
+          "title": "Cloud9 (League of Legends)",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 115,
+          "title": "League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
+          "releaseYear": 2009
+        },
+        {
+          "igdbId": 708622,
+          "title": "London Spitfire (Overwatch League)",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 2963,
+          "title": "Dota 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod313.jpg",
+          "releaseYear": 2013
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-coach",
+      "name": "Best Esports Coach",
+      "description": "Récompense l’entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.",
+      "nominees": [
+        {
+          "igdbId": 169602,
+          "title": "Bok \"Reapered\" Han",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 598015,
+          "title": "Bok \"Reapered\" Han-gyu (Cloud9) Christian \"ppasarel\" Banaseanu (OG)",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 645357,
+          "title": "Dylan Falco (Fnatic)",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 987168,
+          "title": "Jakob \"YamatoCannon\" Mebdi (Team Vitality)",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 483850,
+          "title": "Janko \"YNk\" Paunovic (MiBR)",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 147453,
+          "title": "Danny \"zonic\" Sorensen (Astralis)",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-event",
+      "name": "Best Esports Event",
+      "description": "Salue le tournoi ou championnat majeur offrant la production et le spectacle les plus mémorables.",
+      "nominees": [
+        {
+          "igdbId": 334303,
+          "title": "2018 League of Legends World Championship",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 115,
+          "title": "League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
+          "releaseYear": 2009
+        },
+        {
+          "igdbId": 599981,
+          "title": "ELEAGUE Major: Boston 2018",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 285479,
+          "title": "Forza Motorsport: 2018 Lamborghini #63 Squadra Corse Huracán Super Trofeo Evo",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 112188,
+          "title": "International Wrestling Simulator 2018",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2026
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-host",
+      "name": "Best Esports Host",
+      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Host.",
+      "nominees": [
+        {
+          "igdbId": 875881,
+          "title": "Eefje \"Sjokz\" Depoortere",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 493455,
+          "title": "Eefje \"Sjokz\" Depoortere Anders Blume",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 373139,
+          "title": "Paul \"Redeye\" Chaloner",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 143491,
+          "title": "Alex \"Goldenboy\" Mendez",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 408227,
+          "title": "Alex \"Machine\" Richardson",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-moment",
+      "name": "Best Esports Moment",
+      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Moment.",
+      "nominees": [
+        {
+          "igdbId": 207371,
+          "title": "Cloud9 comeback win in triple OT vs Faze (ELEAGUE Major: Boston 2018)",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 115,
+          "title": "League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
+          "releaseYear": 2009
+        },
+        {
+          "igdbId": 297999,
+          "title": "OG's massive upset of LGD (The International 2018)",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 640489,
+          "title": "SonicFox side switch against Go1 (Evo 2018)",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "content-creator-of-the-year",
+      "name": "Content Creator of the Year",
+      "description": "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
+      "nominees": [
+        {
+          "igdbId": 39458,
+          "title": "Ninja Master's: Haou Ninpou-ko",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobsrv.jpg",
+          "releaseYear": 1996,
+          "winner": true
+        },
+        {
+          "igdbId": 904018,
+          "title": "Ninja DrLupo",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 975341,
+          "title": "Pokimane",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 454181,
+          "title": "Willyrex",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "industry-icon-award",
+      "name": "Industry Icon Award",
+      "description": "Hommage d’honneur saluant une personnalité ayant marqué à jamais l’histoire du jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 135338,
+          "title": "Greg Thomas",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "global-gaming-citizens",
+      "name": "Global Gaming Citizens",
+      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Global Gaming Citizens.",
+      "nominees": [
+        {
+          "igdbId": 973438,
+          "title": "Sadia Bashir",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 926173,
+          "title": "Steven Spohn",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 756667,
+          "title": "Lual Mayen",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    }
+  ]
+}

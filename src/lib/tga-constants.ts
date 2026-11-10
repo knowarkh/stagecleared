@@ -60,6 +60,10 @@ export const TGA_CATEGORY_TRANSLATIONS_FR: Record<string, { name: string; descri
     name: "Meilleur Jeu Mobile",
     description: "Célèbre le meilleur jeu conçu prioritairement pour smartphones et tablettes.",
   },
+  'best-mobile-handheld-game': {
+    name: "Meilleur Jeu Mobile / Console Portable",
+    description: "Célèbre le meilleur jeu conçu pour smartphones, tablettes ou consoles nomades.",
+  },
   'best-vr-ar-game': {
     name: "Meilleur Jeu VR / AR",
     description: "Récompense la meilleure expérience en réalité virtuelle ou réalité augmentée.",
@@ -112,6 +116,10 @@ export const TGA_CATEGORY_TRANSLATIONS_FR: Record<string, { name: string; descri
     name: "Créateur de Contenu de l'Année",
     description: "Salue un streamer ou créateur de contenu ayant eu un impact positif majeur sur la communauté.",
   },
+  'trending-gamer': {
+    name: "Créateur de Contenu Tendance",
+    description: "Salue une personnalité émergente du streaming ou de la création de contenu vidéo gaming.",
+  },
   'best-esports-game': {
     name: "Meilleur Jeu eSport",
     description: "Distingue le jeu offrant la scène compétitive et l'expérience de tournoi la plus aboutie.",
@@ -120,11 +128,79 @@ export const TGA_CATEGORY_TRANSLATIONS_FR: Record<string, { name: string; descri
     name: "Meilleur Athlète eSport",
     description: "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l'année.",
   },
+  'esports-player-of-the-year': {
+    name: "Joueur eSport de l'Année",
+    description: "Récompense le joueur professionnel ayant dominé la scène compétitive internationale.",
+  },
   'best-esports-team': {
     name: "Meilleure Équipe eSport",
     description: "Salue l'organisation ou l'équipe ayant dominé les compétitions mondiales de la saison.",
   },
+  'esports-team-of-the-year': {
+    name: "Équipe eSport de l'Année",
+    description: "Salue l'équipe ayant remporté les titres majeurs de la scène compétitive.",
+  },
+  'best-esports-coach': {
+    name: "Meilleur Coach eSport",
+    description: "Récompense l'entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.",
+  },
+  'best-esports-event': {
+    name: "Meilleur Événement eSport",
+    description: "Salue le tournoi ou championnat majeur offrant la production et le spectacle les plus mémorables.",
+  },
+  'developer-of-the-year': {
+    name: "Développeur de l'Année",
+    description: "Récompense le studio ayant fait preuve d'une créativité et d'une maîtrise technique exceptionnelles.",
+  },
+  'best-fan-creation': {
+    name: "Meilleure Création de Fan",
+    description: "Salue les mods, courts-métrages ou projets amateurs exceptionnels créés par la communauté.",
+  },
+  'industry-icon-award': {
+    name: "Prix Icône de l'Industrie",
+    description: "Hommage d'honneur saluant une personnalité ayant marqué à jamais l'histoire du jeu vidéo.",
+  },
+  'best-remaster': {
+    name: "Meilleur Remaster",
+    description: "Distingue la meilleure remise au goût du jour technique et visuelle d'un classique du jeu vidéo.",
+  },
 };
+
+export type TgaCategoryType =
+  | 'game'
+  | 'performance'
+  | 'adaptation'
+  | 'esports-athlete'
+  | 'esports-team'
+  | 'esports-coach'
+  | 'esports-event'
+  | 'creator';
+
+/**
+ * Détecte la nature d'une catégorie TGA (Jeu, Performance acteur, Adaptation série, eSport...)
+ */
+export function getCategoryType(slug: string): TgaCategoryType {
+  const s = slug.toLowerCase();
+  if (s.includes('performance') || s.includes('actor') || (s.includes('voice') && !s.includes('players-voice'))) {
+    return 'performance';
+  }
+  if (s.includes('adaptation')) return 'adaptation';
+  if (s.includes('esports-athlete') || s.includes('esports-player') || s.includes('player-of-the-year')) {
+    return 'esports-athlete';
+  }
+  if (s.includes('esports-team') || s.includes('team-of-the-year')) return 'esports-team';
+  if (s.includes('esports-coach')) return 'esports-coach';
+  if (s.includes('esports-event')) return 'esports-event';
+  if (s.includes('creator') || s.includes('trending-gamer')) return 'creator';
+  return 'game';
+}
+
+/**
+ * Détermine si une catégorie est non liée à un jeu vidéo directement
+ */
+export function isNonGameCategory(slug: string): boolean {
+  return getCategoryType(slug) !== 'game';
+}
 
 /**
  * Normalise un nom de catégorie brut Wikipédia ou anglais pour retrouver sa traduction française
@@ -142,15 +218,18 @@ export function getLocalizedCategory(
     };
   }
 
+  // Nettoyage préalable du slug pour éliminer d'éventuels suffixes
+  const cleanSlug = slug.replace(/^mw[a-zA-Z0-9]+-/, '').toLowerCase();
+
   // Recherche directe par slug
-  const directMatch = TGA_CATEGORY_TRANSLATIONS_FR[slug];
+  const directMatch = TGA_CATEGORY_TRANSLATIONS_FR[cleanSlug] || TGA_CATEGORY_TRANSLATIONS_FR[slug];
   if (directMatch) {
     return directMatch;
   }
 
   // Recherche par slug approchant
-  const normalizedSlug = slug.replace(/-game$/, '');
-  const altMatch = TGA_CATEGORY_TRANSLATIONS_FR[normalizedSlug] || TGA_CATEGORY_TRANSLATIONS_FR[`${slug}-game`];
+  const normalizedSlug = cleanSlug.replace(/-game$/, '');
+  const altMatch = TGA_CATEGORY_TRANSLATIONS_FR[normalizedSlug] || TGA_CATEGORY_TRANSLATIONS_FR[`${cleanSlug}-game`];
   if (altMatch) {
     return altMatch;
   }

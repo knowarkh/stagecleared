@@ -1,6 +1,6 @@
 {
   "year": 2024,
-  "updatedAt": "2026-11-10T10:53:45.616Z",
+  "updatedAt": "2026-11-10T11:27:58.781Z",
   "categories": [
     {
       "slug": "game-of-the-year",
@@ -212,7 +212,7 @@
       "description": "Distingue la meilleure interprétation d'un comédien ou doubleur en motion capture et voix.",
       "nominees": [
         {
-          "igdbId": 894554,
+          "igdbId": 778705,
           "title": "Melina Juergens as Senua",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024,
@@ -477,7 +477,7 @@
     {
       "slug": "best-action-game",
       "name": "Best Action Game",
-      "description": "Célèbre le meilleur jeu d'action centré principalement sur le combat et l'intensité du gameplay.",
+      "description": "Célèbre le meilleur jeu d'action centré sur le combat et l'intensité des mécaniques de jeu.",
       "nominees": [
         {
           "igdbId": 136879,
@@ -509,7 +509,7 @@
     {
       "slug": "best-action-adventure-game",
       "name": "Best Action / Adventure Game",
-      "description": "Récompense la combinaison parfaite entre mécaniques d'action, énigmes et exploration d'un monde.",
+      "description": "Récompense la combinaison parfaite entre mécaniques d'action et exploration scénarisée.",
       "nominees": [
         {
           "igdbId": 303811,
@@ -541,7 +541,7 @@
     {
       "slug": "best-role-playing-game",
       "name": "Best Role Playing Game",
-      "description": "Distingue l'excellence dans la progression du personnage, les quêtes et la richesse de l'univers de jeu de rôle.",
+      "description": "Distingue le meilleur jeu de rôle offrant une progression riche et un univers profond.",
       "nominees": [
         {
           "igdbId": 26602,
@@ -768,7 +768,7 @@
       "description": "Honore la meilleure adaptation d'une franchise de jeu vidéo en film, série ou média dérivé.",
       "nominees": [
         {
-          "igdbId": 916778,
+          "igdbId": 891122,
           "title": "Fallout (television series)",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024,
@@ -833,9 +833,9 @@
       ]
     },
     {
-      "slug": "i-0-id-mwbms-players-voice",
-      "name": "i\":0}}]}' id=\"mwBMs\"/>Players' Voice",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie i\":0}}]}' id=\"mwBMs\"/>Players' Voice.",
+      "slug": "players-voice",
+      "name": "Players' Voice",
+      "description": "Récompense 100% élue par les votes directs des joueurs à travers le monde.",
       "nominees": [
         {
           "igdbId": 136879,
@@ -867,7 +867,7 @@
     {
       "slug": "best-esports-game",
       "name": "Best Esports Game",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Game.",
+      "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
       "nominees": [
         {
           "igdbId": 115,
@@ -899,41 +899,41 @@
     {
       "slug": "best-esports-athlete",
       "name": "Best Esports Athlete",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Athlete.",
+      "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
-          "igdbId": 550428,
+          "igdbId": 363863,
           "title": "Lee \"Faker\" Sang",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024,
           "winner": true
         },
         {
-          "igdbId": 913053,
-          "title": "Lee \"Faker\" Sang-hyeok ‡\nNeta \"33\" Shapira",
+          "igdbId": 886719,
+          "title": "Lee \"Faker\" Sang-hyeok Neta \"33\" Shapira",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 916193,
+          "igdbId": 221646,
           "title": "Aleksi \"Aleksib\" Virolainen",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 341039,
+          "igdbId": 868014,
           "title": "Jung \"Chovy\" Ji",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 667989,
+          "igdbId": 663733,
           "title": "Mathieu \"ZywOo\" Herbaut",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 937287,
+          "igdbId": 229046,
           "title": "Zheng \"ZmjjKK\" Yongkang",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024
@@ -943,10 +943,10 @@
     {
       "slug": "best-esports-team",
       "name": "Best Esports Team",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Team.",
+      "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
         {
-          "igdbId": 506518,
+          "igdbId": 531461,
           "title": "T1 (League of Legends)",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024,
@@ -975,35 +975,35 @@
     {
       "slug": "content-creator-of-the-year",
       "name": "Content Creator of the Year",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Content Creator of the Year.",
+      "description": "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
       "nominees": [
         {
-          "igdbId": 265087,
+          "igdbId": 767096,
           "title": "CaseOh",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024,
           "winner": true
         },
         {
-          "igdbId": 383889,
-          "title": "CaseOh ‡\nIlloJuan",
+          "igdbId": 104359,
+          "title": "CaseOh IlloJuan",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 175709,
+          "igdbId": 953262,
           "title": "Techno Gamerz",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 740980,
+          "igdbId": 115117,
           "title": "Typical Gamer",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 943630,
+          "igdbId": 863878,
           "title": "Usada Pekora",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024

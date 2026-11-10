@@ -32,7 +32,7 @@ export const en: TranslationSchema = {
     home: 'Home',
     library: 'Library',
     radar: 'Radar',
-    tga: 'TGA 2026',
+    tga: 'TGA',
     wrapped: 'Wrapped',
     settings: 'Settings',
   },

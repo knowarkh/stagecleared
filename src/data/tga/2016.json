@@ -1,0 +1,782 @@
+{
+  "year": 2016,
+  "updatedAt": "2026-11-10T11:35:29.295Z",
+  "categories": [
+    {
+      "slug": "game-of-the-year",
+      "name": "Game of the Year",
+      "description": "Récompense le jeu offrant la meilleure expérience absolue dans tous les domaines créatifs et techniques.",
+      "nominees": [
+        {
+          "igdbId": 261335,
+          "title": "Overwatch 2: Hero Collection",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6y2d.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 266747,
+          "title": "Inside",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co857i.jpg",
+          "releaseYear": 2026
+        },
+        {
+          "igdbId": 17447,
+          "title": "Titanfall 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/fhbeilnghyhhmjqhinqa.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 7331,
+          "title": "Uncharted 4: A Thief's End",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7h.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-game-direction",
+      "name": "Best Game Direction",
+      "description": "Récompense la vision créative exceptionnelle et l'innovation dans la conception et la réalisation du jeu.",
+      "nominees": [
+        {
+          "igdbId": 261335,
+          "title": "Overwatch 2: Hero Collection",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6y2d.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 7351,
+          "title": "Doom",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1nc7.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 17447,
+          "title": "Titanfall 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/fhbeilnghyhhmjqhinqa.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 7331,
+          "title": "Uncharted 4: A Thief's End",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7h.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-narrative",
+      "name": "Best Narrative",
+      "description": "Distingue une écriture scénaristique et un développement narratif exceptionnels dans un jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 7331,
+          "title": "Uncharted 4: A Thief's End",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7h.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 266747,
+          "title": "Inside",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co857i.jpg",
+          "releaseYear": 2026
+        },
+        {
+          "igdbId": 11492,
+          "title": "Mafia III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2mll.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 14587,
+          "title": "Oxenfree",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2hlq.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-art-direction",
+      "name": "Best Art Direction",
+      "description": "Salue les accomplissements artistiques exceptionnels en matière de design, d'animation et de direction visuelle.",
+      "nominees": [
+        {
+          "igdbId": 266747,
+          "title": "Inside",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co857i.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
+        {
+          "igdbId": 9730,
+          "title": "Firewatch",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob1ts.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 261335,
+          "title": "Overwatch 2: Hero Collection",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6y2d.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 7331,
+          "title": "Uncharted 4: A Thief's End",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7h.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-music-sound-design",
+      "name": "Best Music/Sound Design",
+      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Music/Sound Design.",
+      "nominees": [
+        {
+          "igdbId": 7351,
+          "title": "Doom",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1nc7.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 266747,
+          "title": "Inside",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co857i.jpg",
+          "releaseYear": 2026
+        },
+        {
+          "igdbId": 19746,
+          "title": "Rez Infinite",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7koc.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 10960,
+          "title": "Thumper",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1z4e.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-performance",
+      "name": "Best Performance",
+      "description": "Distingue la meilleure interprétation d'un comédien ou doubleur en motion capture et voix.",
+      "nominees": [
+        {
+          "igdbId": 440613,
+          "title": "Nolan North as Nathan Drake",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 7331,
+          "title": "Uncharted 4: A Thief's End",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7h.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 9730,
+          "title": "Firewatch",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob1ts.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "games-for-impact",
+      "name": "Games for Impact",
+      "description": "Récompense un jeu stimulant la réflexion doté d’un message social ou écologique marquant.",
+      "nominees": [
+        {
+          "igdbId": 15925,
+          "title": "That Dragon, Cancer",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1lls.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 402197,
+          "title": "Orwell Bundle",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2026
+        },
+        {
+          "igdbId": 21645,
+          "title": "Sea Hero Quest",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co257m.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 14360,
+          "title": "1979 Revolution: Black Friday",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2839.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-independent-game",
+      "name": "Best Independent Game",
+      "description": "Distingue la réalisation créative et technique exceptionnelle d’un studio indépendant.",
+      "nominees": [
+        {
+          "igdbId": 266747,
+          "title": "Inside",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co857i.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
+        {
+          "igdbId": 9806,
+          "title": "Hyper Light Drifter",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2edn.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 17000,
+          "title": "Stardew Valley",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa93h.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 5601,
+          "title": "The Witness",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3hih.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-mobile-handheld-game",
+      "name": "Best Mobile/Handheld Game",
+      "description": "Célèbre le meilleur jeu conçu pour smartphones, tablettes ou consoles nomades.",
+      "nominees": [
+        {
+          "igdbId": 383003,
+          "title": "Pokémon Go: Hidden Gems",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc29g.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 21863,
+          "title": "Fire Emblem Fates: Conquest",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobaaj.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 18181,
+          "title": "Monster Hunter Generations",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3xrh.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 6066,
+          "title": "Severed",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2h32.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-vr-game",
+      "name": "Best VR Game",
+      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best VR Game.",
+      "nominees": [
+        {
+          "igdbId": 19746,
+          "title": "Rez Infinite",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7koc.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 9267,
+          "title": "EVE: Valkyrie",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1htn.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 120688,
+          "title": "Dirty Jobs Simulator",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobpsf.jpg",
+          "releaseYear": 2026
+        },
+        {
+          "igdbId": 10960,
+          "title": "Thumper",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1z4e.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-action-game",
+      "name": "Best Action Game",
+      "description": "Célèbre le meilleur jeu d'action centré sur le combat et l'intensité des mécaniques de jeu.",
+      "nominees": [
+        {
+          "igdbId": 7351,
+          "title": "Doom",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1nc7.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 11186,
+          "title": "Gears of War 4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2y29.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 261335,
+          "title": "Overwatch 2: Hero Collection",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6y2d.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 17447,
+          "title": "Titanfall 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/fhbeilnghyhhmjqhinqa.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-action-adventure",
+      "name": "Best Action/Adventure",
+      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Action/Adventure.",
+      "nominees": [
+        {
+          "igdbId": 11118,
+          "title": "Dishonored 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9e29.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 9806,
+          "title": "Hyper Light Drifter",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2edn.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 1289,
+          "title": "Ratchet & Clank",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1oym.jpg",
+          "releaseYear": 2002
+        },
+        {
+          "igdbId": 7331,
+          "title": "Uncharted 4: A Thief's End",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7h.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-role-playing-game",
+      "name": "Best Role Playing Game",
+      "description": "Distingue le meilleur jeu de rôle offrant une progression riche et un univers profond.",
+      "nominees": [
+        {
+          "igdbId": 1942,
+          "title": "The Witcher 3: Wild Hunt",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 9498,
+          "title": "Deus Ex: Mankind Divided",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co25jt.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 11593,
+          "title": "World of Warcraft: Legion",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3gl3.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 2366,
+          "title": "Xenoblade Chronicles X",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coavor.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "best-fighting-game",
+      "name": "Best Fighting Game",
+      "description": "Salue le meilleur jeu de combat en un-contre-un compétitif et technique.",
+      "nominees": [
+        {
+          "igdbId": 8258,
+          "title": "Street Fighter V",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1pka.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 18814,
+          "title": "The King of Fighters XIV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1uf2.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 18138,
+          "title": "Pokkén Tournament",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1zj1.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "best-strategy-game",
+      "name": "Best Strategy Game",
+      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Strategy Game.",
+      "nominees": [
+        {
+          "igdbId": 19130,
+          "title": "Sid Meier's Civilization VI",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaaqr.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 8288,
+          "title": "The Banner Saga 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co27ai.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 28028,
+          "title": "Total War: Warhammer II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9rsu.jpg",
+          "releaseYear": 2017
+        },
+        {
+          "igdbId": 10919,
+          "title": "XCOM 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1mvj.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-family-game",
+      "name": "Best Family Game",
+      "description": "Distingue le meilleur jeu accessible, convivial et rassembleur pour tous les âges et en famille.",
+      "nominees": [
+        {
+          "igdbId": 383003,
+          "title": "Pokémon Go: Hidden Gems",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc29g.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 17030,
+          "title": "LEGO Star Wars: The Force Awakens",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1wnc.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 1289,
+          "title": "Ratchet & Clank",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1oym.jpg",
+          "releaseYear": 2002
+        },
+        {
+          "igdbId": 317016,
+          "title": "Skylanders: Imaginators",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8tsm.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-sports-racing-game",
+      "name": "Best Sports/Racing Game",
+      "description": "Distingue le meilleur jeu de simulation sportive traditionnelle ou de course automobile.",
+      "nominees": [
+        {
+          "igdbId": 19539,
+          "title": "Forza Horizon 3",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2e25.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 2212,
+          "title": "MLB The Show 16",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2qpp.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 18819,
+          "title": "NBA 2K17",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co30v5.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 240468,
+          "title": "Pro Evolution Soccer 2017",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6hfk.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-multiplayer",
+      "name": "Best Multiplayer",
+      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Multiplayer.",
+      "nominees": [
+        {
+          "igdbId": 261335,
+          "title": "Overwatch 2: Hero Collection",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6y2d.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 11186,
+          "title": "Gears of War 4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2y29.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 18433,
+          "title": "Overcooked!",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co262g.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 17447,
+          "title": "Titanfall 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/fhbeilnghyhhmjqhinqa.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 349484,
+          "title": "Tom Clancy's Rainbow Six Siege X",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9zbc.jpg",
+          "releaseYear": 2025
+        }
+      ]
+    },
+    {
+      "slug": "most-anticipated-game",
+      "name": "Most Anticipated Game",
+      "description": "Récompense le jeu en cours de développement suscitant la plus forte attente auprès du public.",
+      "nominees": [
+        {
+          "igdbId": 7346,
+          "title": "The Legend of Zelda: Breath of the Wild",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3p2d.jpg",
+          "releaseYear": 2017,
+          "winner": true
+        },
+        {
+          "igdbId": 11156,
+          "title": "Horizon Zero Dawn",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2una.jpg",
+          "releaseYear": 2017
+        },
+        {
+          "igdbId": 7349,
+          "title": "Mass Effect: Andromeda",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39vk.jpg",
+          "releaseYear": 2017
+        },
+        {
+          "igdbId": 25076,
+          "title": "Red Dead Redemption 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q1f.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "trending-gamer",
+      "name": "Trending Gamer",
+      "description": "Salue une personnalité émergente du streaming ou de la création de contenu vidéo gaming.",
+      "nominees": [
+        {
+          "igdbId": 302309,
+          "title": "Boogie2988",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 471346,
+          "title": "Danny O'Dwyer",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 184294,
+          "title": "The Boss: A Jacksepticeye Fan Game",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4qte.jpg",
+          "releaseYear": 2017
+        },
+        {
+          "igdbId": 476079,
+          "title": "Lirik",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-fan-creation",
+      "name": "Best Fan Creation",
+      "description": "Salue les mods, courts-métrages ou projets amateurs exceptionnels créés par la communauté.",
+      "nominees": [
+        {
+          "igdbId": 249452,
+          "title": "Enderal: The Shards of Order",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coat1b.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 27238,
+          "title": "AM2R: Return of Samus",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4oe6.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 384448,
+          "title": "Pokémon Uranium",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "esports-player-of-the-year",
+      "name": "Esports Player of the Year",
+      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Esports Player of the Year.",
+      "nominees": [
+        {
+          "igdbId": 959109,
+          "title": "Marcelo \"coldzera\" David (SK Gaming",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 414476,
+          "title": "Parry Counter",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqk9.jpg",
+          "releaseYear": 2026
+        },
+        {
+          "igdbId": 46986,
+          "title": "StarCraft II: Trilogy",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co49zh.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 8258,
+          "title": "Street Fighter V",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1pka.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 1627,
+          "title": "Super Smash Bros. Melee",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21yv.jpg",
+          "releaseYear": 2001
+        }
+      ]
+    },
+    {
+      "slug": "esports-team-of-the-year",
+      "name": "Esports Team of the Year",
+      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Esports Team of the Year.",
+      "nominees": [
+        {
+          "igdbId": 694091,
+          "title": "Cloud9",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 110819,
+          "title": "Blade and Wings: Future Fantasy 3D Anime MMORPG Game",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1h2c.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 370823,
+          "title": "SK Gaming",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 410190,
+          "title": "ROX Tigers",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "esports-game-of-the-year",
+      "name": "Esports Game of the Year",
+      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Esports Game of the Year.",
+      "nominees": [
+        {
+          "igdbId": 261335,
+          "title": "Overwatch 2: Hero Collection",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6y2d.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 2963,
+          "title": "Dota 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod313.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 115,
+          "title": "League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
+          "releaseYear": 2009
+        },
+        {
+          "igdbId": 8258,
+          "title": "Street Fighter V",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1pka.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "industry-icon-award",
+      "name": "Industry Icon Award",
+      "description": "Hommage d’honneur saluant une personnalité ayant marqué à jamais l’histoire du jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 178947,
+          "title": "A Hideo Kojima Game",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        }
+      ]
+    }
+  ]
+}

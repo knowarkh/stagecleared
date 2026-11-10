@@ -2,18 +2,19 @@
  * StageCleared 🎮 - Pipeline d'Ingestion Automatisé The Game Awards (TGA)
  *
  * Ce script extrait les catégories et jeux nommés depuis l'API publique MediaWiki (Wikipédia)
- * pour n'importe quelle édition (2024, 2025, 2026...), réconcilie chaque jeu avec l'API IGDB
+ * pour n'importe quelle édition (2014 à 2026), réconcilie chaque jeu avec l'API IGDB
  * pour récupérer son identifiant unique, sa vraie jaquette HD Retina (t_cover_big)
  * et son année de sortie officielle.
  *
  * Usage :
  *   node scripts/sync-tga.ts [--year=2025] [--dry-run] [--force-igdb]
+ *   node scripts/sync-tga.ts --all [--force-igdb]
  */
 
 import fs from 'fs';
 import path from 'path';
 
-interface NomineeItem {
+export interface NomineeItem {
   igdbId: number;
   title: string;
   coverUrl: string;
@@ -21,7 +22,7 @@ interface NomineeItem {
   winner?: boolean;
 }
 
-interface CategoryItem {
+export interface CategoryItem {
   slug: string;
   name: string;
   description: string;
@@ -64,14 +65,16 @@ const CATEGORY_DESCRIPTIONS: Record<string, string> = {
     'Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.',
   'best-mobile-game':
     'Célèbre le meilleur jeu conçu prioritairement pour smartphones et tablettes.',
+  'best-mobile-handheld-game':
+    'Célèbre le meilleur jeu conçu pour smartphones, tablettes ou consoles nomades.',
   'best-vr-ar-game':
     'Récompense la meilleure expérience en réalité virtuelle ou réalité augmentée.',
   'best-action-game':
-    "Célèbre le meilleur jeu d'action centré principalement sur le combat et l'intensité du gameplay.",
+    "Célèbre le meilleur jeu d'action centré sur le combat et l'intensité des mécaniques de jeu.",
   'best-action-adventure-game':
-    "Récompense la combinaison parfaite entre mécaniques d'action, énigmes et exploration d'un monde.",
+    "Récompense la combinaison parfaite entre mécaniques d'action et exploration scénarisée.",
   'best-role-playing-game':
-    "Distingue l'excellence dans la progression du personnage, les quêtes et la richesse de l'univers de jeu de rôle.",
+    "Distingue le meilleur jeu de rôle offrant une progression riche et un univers profond.",
   'best-fighting-game':
     "Salue le meilleur jeu de combat en un-contre-un compétitif et technique.",
   'best-family-game':
@@ -88,6 +91,28 @@ const CATEGORY_DESCRIPTIONS: Record<string, string> = {
     "Honore la meilleure adaptation d'une franchise de jeu vidéo en film, série ou média dérivé.",
   'players-voice':
     'Récompense 100% élue par les votes directs des joueurs à travers le monde.',
+  'content-creator-of-the-year':
+    "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
+  'trending-gamer':
+    'Salue une personnalité émergente du streaming ou de la création de contenu vidéo gaming.',
+  'best-esports-game':
+    'Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.',
+  'best-esports-athlete':
+    'Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.',
+  'best-esports-team':
+    'Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.',
+  'best-esports-coach':
+    'Récompense l’entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.',
+  'best-esports-event':
+    'Salue le tournoi ou championnat majeur offrant la production et le spectacle les plus mémorables.',
+  'developer-of-the-year':
+    'Récompense le studio ayant fait preuve d’une créativité et d’une maîtrise technique exceptionnelles.',
+  'best-fan-creation':
+    'Salue les mods, courts-métrages ou projets amateurs exceptionnels créés par la communauté.',
+  'industry-icon-award':
+    'Hommage d’honneur saluant une personnalité ayant marqué à jamais l’histoire du jeu vidéo.',
+  'best-remaster':
+    'Distingue la meilleure remise au goût du jour technique et visuelle d’un classique du jeu vidéo.',
 };
 
 /**
@@ -110,19 +135,19 @@ function loadEnvFile(envPath: string) {
 }
 
 /**
- * Calcul du coefficient de similarité de Dice (Bigram) entre deux chaînes (0 à 1)
+ * Calcule le coefficient de similarité de Sørensen-Dice entre deux chaînes
  */
 function diceCoefficient(str1: string, str2: string): number {
   const s1 = str1.toLowerCase().replace(/[^a-z0-9]/g, '');
   const s2 = str2.toLowerCase().replace(/[^a-z0-9]/g, '');
 
-  if (s1 === s2) return 1;
-  if (s1.length < 2 || s2.length < 2) return 0;
+  if (s1 === s2) return 1.0;
+  if (s1.length < 2 || s2.length < 2) return 0.0;
 
   const getBigrams = (str: string) => {
     const bigrams = new Map<string, number>();
     for (let i = 0; i < str.length - 1; i++) {
-      const bigram = str.substring(i, i + 2);
+      const bigram = str.slice(i, i + 2);
       bigrams.set(bigram, (bigrams.get(bigram) || 0) + 1);
     }
     return bigrams;
@@ -132,10 +157,9 @@ function diceCoefficient(str1: string, str2: string): number {
   const b2 = getBigrams(s2);
   let intersection = 0;
 
-  for (const [bigram, count] of b1.entries()) {
-    if (b2.has(bigram)) {
-      intersection += Math.min(count, b2.get(bigram)!);
-    }
+  for (const [bg, count1] of b1.entries()) {
+    const count2 = b2.get(bg) || 0;
+    intersection += Math.min(count1, count2);
   }
 
   return (2.0 * intersection) / (s1.length - 1 + (s2.length - 1));
@@ -154,37 +178,62 @@ function slugify(name: string): string {
 }
 
 /**
- * Nettoie un nom de catégorie Wikipédia (supprime les styles, annotations [d], etc.)
+ * Nettoie un nom de catégorie Wikipédia de manière robuste (élimine styles, media queries, refs, data-mw)
  */
 function cleanCategoryHeader(raw: string): string {
-  return raw
-    .replace(/<style[\s\S]*?<\/style>/gi, '')
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/@media[\s\S]*?\}\}/gi, '')
-    .replace(/<[^>]+>/g, '')
-    .replace(/\[[a-z0-9]+\]/gi, '') // Supprime les notes [d], [f], [h]
+  let s = raw;
+  // 1. Supprime les blocs style, script, sup (notes de bas de page)
+  s = s.replace(/<style[\s\S]*?<\/style>/gi, '');
+  s = s.replace(/<script[\s\S]*?<\/script>/gi, '');
+  s = s.replace(/<sup[\s\S]*?<\/sup>/gi, '');
+  // 2. Supprime les attributs MediaWiki complexes qui polluent le texte (data-mw, etc.)
+  s = s.replace(/data-mw=['"][\s\S]*?['"](?=[\s/>])/gi, '');
+  // 3. Supprime les balises link, meta, style
+  s = s.replace(/<(link|meta|style)\b[^>]*\/?>/gi, '');
+  // 4. Supprime toutes les balises HTML restantes
+  s = s.replace(/<[^>]+>/g, '');
+  // 5. Décode les entités et normalise les espaces
+  s = s
     .replace(/&amp;/g, '&')
     .replace(/&#39;/g, "'")
+    .replace(/&apos;/g, "'")
     .replace(/&quot;/g, '"')
-    .replace(/^[^a-zA-Z0-9]+/, '')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\u00A0/g, ' ')
+    .replace(/\[[a-z0-9]+\]/gi, '') // Supprime les notes [d], [f], [h]
     .replace(/[\r\n\t]+/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
+  // 6. Nettoie les résidus MediaWiki éventuels
+  s = s.replace(/^(?:.*?id=['"]mw[a-zA-Z0-9]+['"]\s*\/?\s*>)+/g, '');
+  s = s.replace(/^.*?(?:i":0\}\}\]\}['"]?\s*(?:id=['"][^'"]+['"])?\s*\/?>)/g, '');
+  return s.trim();
 }
 
 /**
- * Nettoie un titre extrait du HTML pour la recherche IGDB
+ * Nettoie un titre extrait du HTML pour la recherche IGDB (normalise les espaces insécables)
  */
 function cleanExtractedTitle(rawTitle: string): string {
   return rawTitle
     .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<sup[\s\S]*?<\/sup>/gi, '')
     .replace(/<[^>]+>/g, '') // Supprime les balises HTML restantes
     .replace(/\s*–\s*.*$/, '') // Supprime le studio/éditeur après un tiret cadratin
     .replace(/\s*-\s*.*$/, '') // Supprime le studio/éditeur après un tiret classique
     .replace(/\s*\([^)]*video game[^)]*\)/i, '') // Supprime les suffixes Wikipédia "(video game)"
     .replace(/\s*\([^)]*remake[^)]*\)/i, '')
+    .replace(/\u00A0/g, ' ') // Non-breaking space crucial pour les recherches IGDB !
+    .replace(/[\u2000-\u200F\u2028-\u202F\u205F\u3000]/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
     .replace(/&#39;/g, "'")
+    .replace(/&apos;/g, "'")
     .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
+    .replace(/\[[a-z0-9]+\]/gi, '')
+    .replace(/‡/g, '')
+    .replace(/[\r\n\t]+/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 
@@ -223,77 +272,113 @@ async function getTwitchToken(): Promise<string | null> {
   }
 }
 
+// Cache en mémoire pour éviter les requêtes redondantes sur IGDB
+interface IgdbMatchResult {
+  igdbId: number;
+  title: string;
+  coverUrl: string;
+  releaseYear: number;
+}
+const igdbMemoryCache = new Map<string, IgdbMatchResult | null>();
+
 /**
  * Recherche et réconciliation d'un jeu sur l'API IGDB v4
  */
-async function searchIgdbGame(
-  title: string,
-  token: string
-): Promise<{ igdbId: number; title: string; coverUrl: string; releaseYear: number } | null> {
+async function searchIgdbGame(title: string, token: string): Promise<IgdbMatchResult | null> {
   const clientId = process.env.TWITCH_CLIENT_ID!;
   const cleanedTitle = cleanExtractedTitle(title);
   if (!cleanedTitle || cleanedTitle.length < 2) return null;
 
-  const escapedQuery = cleanedTitle.replace(/"/g, '\\"');
-  const query = `fields id, name, cover.image_id, cover.url, first_release_date; search "${escapedQuery}"; limit 5;`;
-
-  try {
-    const res = await fetch('https://api.igdb.com/v4/games', {
-      method: 'POST',
-      headers: {
-        'Client-ID': clientId,
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/json',
-      },
-      body: query,
-    });
-
-    if (!res.ok) {
-      return null;
-    }
-
-    const games = (await res.json()) as Array<{
-      id: number;
-      name: string;
-      cover?: { image_id?: string; url?: string };
-      first_release_date?: number;
-    }>;
-
-    if (!Array.isArray(games) || games.length === 0) {
-      return null;
-    }
-
-    // Sélection du jeu le plus proche selon le score de Dice
-    let bestMatch = games[0];
-    let bestScore = -1;
-
-    for (const g of games) {
-      const score = diceCoefficient(cleanedTitle, g.name);
-      if (score > bestScore) {
-        bestScore = score;
-        bestMatch = g;
-      }
-    }
-
-    const coverId = bestMatch.cover?.image_id;
-    const coverUrl = coverId
-      ? `https://images.igdb.com/igdb/image/upload/t_cover_big/${coverId}.jpg`
-      : 'https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg';
-
-    const releaseYear = bestMatch.first_release_date
-      ? new Date(bestMatch.first_release_date * 1000).getFullYear()
-      : new Date().getFullYear();
-
-    return {
-      igdbId: bestMatch.id,
-      title: bestMatch.name,
-      coverUrl,
-      releaseYear,
-    };
-  } catch (err) {
-    console.error(`Erreur recherche IGDB pour "${title}":`, err);
-    return null;
+  const cacheKey = cleanedTitle.toLowerCase();
+  if (igdbMemoryCache.has(cacheKey)) {
+    return igdbMemoryCache.get(cacheKey)!;
   }
+
+  // Requête vers IGDB avec fallback intelligent
+  const queriesToTry: string[] = [cleanedTitle];
+
+  // Fallback 1 : Remplacement chiffres romains <-> arabes
+  if (/\bII\b/i.test(cleanedTitle)) queriesToTry.push(cleanedTitle.replace(/\bII\b/i, '2'));
+  else if (/\b2\b/.test(cleanedTitle)) queriesToTry.push(cleanedTitle.replace(/\b2\b/, 'II'));
+  if (/\bIII\b/i.test(cleanedTitle)) queriesToTry.push(cleanedTitle.replace(/\bIII\b/i, '3'));
+  else if (/\b3\b/.test(cleanedTitle)) queriesToTry.push(cleanedTitle.replace(/\b3\b/, 'III'));
+  if (/\bIV\b/i.test(cleanedTitle)) queriesToTry.push(cleanedTitle.replace(/\bIV\b/i, '4'));
+  else if (/\b4\b/.test(cleanedTitle)) queriesToTry.push(cleanedTitle.replace(/\b4\b/, 'IV'));
+  if (/\bVII\b/i.test(cleanedTitle)) queriesToTry.push(cleanedTitle.replace(/\bVII\b/i, '7'));
+  else if (/\b7\b/.test(cleanedTitle)) queriesToTry.push(cleanedTitle.replace(/\b7\b/, 'VII'));
+
+  // Fallback 2 : Titre avant les deux-points si sous-titre
+  if (cleanedTitle.includes(':')) {
+    const mainTitle = cleanedTitle.split(':')[0].trim();
+    if (mainTitle.length >= 3 && !queriesToTry.includes(mainTitle)) {
+      queriesToTry.push(mainTitle);
+    }
+  }
+
+  for (const q of queriesToTry) {
+    const escapedQuery = q.replace(/"/g, '\\"');
+    const body = `fields id, name, cover.image_id, cover.url, first_release_date; search "${escapedQuery}"; limit 5;`;
+
+    try {
+      const res = await fetch('https://api.igdb.com/v4/games', {
+        method: 'POST',
+        headers: {
+          'Client-ID': clientId,
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/json',
+        },
+        body,
+      });
+
+      if (!res.ok) continue;
+
+      const games = (await res.json()) as Array<{
+        id: number;
+        name: string;
+        cover?: { image_id?: string; url?: string };
+        first_release_date?: number;
+      }>;
+
+      if (!Array.isArray(games) || games.length === 0) continue;
+
+      // Sélection du jeu le plus proche selon le score de Dice
+      let bestMatch = games[0];
+      let bestScore = -1;
+
+      for (const g of games) {
+        const score = diceCoefficient(cleanedTitle, g.name);
+        if (score > bestScore) {
+          bestScore = score;
+          bestMatch = g;
+        }
+      }
+
+      // Si le jeu est valide et a une jaquette
+      const coverId = bestMatch.cover?.image_id;
+      const coverUrl = coverId
+        ? `https://images.igdb.com/igdb/image/upload/t_cover_big/${coverId}.jpg`
+        : 'https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg';
+
+      const releaseYear = bestMatch.first_release_date
+        ? new Date(bestMatch.first_release_date * 1000).getFullYear()
+        : new Date().getFullYear();
+
+      const result: IgdbMatchResult = {
+        igdbId: bestMatch.id,
+        title: bestMatch.name,
+        coverUrl,
+        releaseYear,
+      };
+
+      igdbMemoryCache.set(cacheKey, result);
+      return result;
+    } catch {
+      // Continuer sur la requête suivante
+    }
+  }
+
+  igdbMemoryCache.set(cacheKey, null);
+  return null;
 }
 
 /**
@@ -317,7 +402,7 @@ async function extractFromWikipedia(
 
   const html = await res.text();
 
-  // Détection des redirections Wikipédia (ex: The_Game_Awards_2026 -> The_Game_Awards)
+  // Détection des redirections Wikipédia
   if (html.includes('<title>Redirect</title>') || (html.length < 500 && html.includes('redirect=no'))) {
     throw new Error(
       `La page Wikipédia pour ${year} est une redirection. Les nominations officielles ne sont pas encore publiées.`
@@ -329,6 +414,19 @@ async function extractFromWikipedia(
   // Découpage des blocs de tables "wikitable"
   const tableMatches = html.match(/<table class="wikitable"[^>]*>([\s\S]*?)<\/table>/gi) || [];
 
+  const ignoredKeywords = [
+    'date',
+    'venue',
+    'nominations',
+    'awards',
+    'presenter',
+    'song',
+    'game(s) / show(s)',
+    'name',
+    'role',
+    'ref',
+  ];
+
   for (const tableHtml of tableMatches) {
     const rows = tableHtml.match(/<tr[^>]*>([\s\S]*?)<\/tr>/gi) || [];
     let currentHeaders: string[] = [];
@@ -338,7 +436,11 @@ async function extractFromWikipedia(
       if (thMatches && thMatches.length > 0) {
         currentHeaders = thMatches
           .map(cleanCategoryHeader)
-          .filter((h) => h.length >= 3 && !h.toLowerCase().includes('date') && !h.toLowerCase().includes('venue'));
+          .filter(
+            (h) =>
+              h.length >= 3 &&
+              !ignoredKeywords.some((k) => h.toLowerCase() === k || h.toLowerCase().startsWith(`${k} `))
+          );
         continue;
       }
 
@@ -353,21 +455,43 @@ async function extractFromWikipedia(
           const nomineesList: Array<{ rawTitle: string; winner: boolean }> = [];
 
           // Détection du vainqueur : balise <b> et/ou symbole ‡
-          const winnerMatch = tdContent.match(
-            /<li[^>]*><b[^>]*>(?:<i[^>]*>)?([\s\S]*?)(?:<\/i>)?<\/b>[\s\S]*?‡/i
-          );
-          if (winnerMatch) {
+          const winnerMatch =
+            tdContent.match(/<li[^>]*><b[^>]*>(?:<i[^>]*>)?([\s\S]*?)(?:<\/i>)?<\/b>[\s\S]*?‡/i) ||
+            tdContent.match(/<b[^>]*>(?:<i[^>]*>)?([\s\S]*?)(?:<\/i>)?<\/b>[\s\S]*?‡/i) ||
+            tdContent.match(/<li[^>]*><b[^>]*>(?:<i[^>]*>)?([\s\S]*?)(?:<\/i>)?<\/b>/i);
+
+          const winnerTitle = winnerMatch ? cleanExtractedTitle(winnerMatch[1]) : null;
+
+          if (winnerTitle && winnerTitle.length > 1) {
             nomineesList.push({
-              rawTitle: cleanExtractedTitle(winnerMatch[1]),
+              rawTitle: winnerTitle,
               winner: true,
             });
           }
 
-          // Détection des autres nommés dans les balises <li><i>...</i>
-          const liMatches = tdContent.match(/<li[^>]*>(?:<i[^>]*>)?([\s\S]*?)(?:<\/i>)?<\/li>/gi) || [];
-          for (const li of liMatches) {
-            const innerMatch = li.match(/<i[^>]*>([\s\S]*?)<\/i>/i);
-            const rawTitle = cleanExtractedTitle(innerMatch ? innerMatch[1] : li);
+          // Détection des autres nommés dans les balises <li><i>...</i> ou séparés par <br>
+          const rawItems: string[] = [];
+          const liMatches = tdContent.match(/<li[^>]*>([\s\S]*?)<\/li>/gi) || [];
+
+          if (liMatches.length > 0) {
+            for (const li of liMatches) {
+              // Si un <li> contient des <br>, découper
+              const subItems = li.split(/<br\s*\/?>/i);
+              for (const sub of subItems) {
+                const innerMatch = sub.match(/<i[^>]*>([\s\S]*?)<\/i>/i);
+                rawItems.push(innerMatch ? innerMatch[1] : sub);
+              }
+            }
+          } else {
+            // Aucun <li>, possiblement séparés par des retours à la ligne ou <br>
+            const subItems = tdContent.split(/<br\s*\/?>/i);
+            for (const sub of subItems) {
+              rawItems.push(sub);
+            }
+          }
+
+          for (const raw of rawItems) {
+            const rawTitle = cleanExtractedTitle(raw);
             if (
               rawTitle &&
               rawTitle.length > 1 &&
@@ -387,6 +511,7 @@ async function extractFromWikipedia(
             });
           }
         }
+        currentHeaders = []; // Réinitialise les en-têtes consommés
       }
     }
   }
@@ -395,23 +520,22 @@ async function extractFromWikipedia(
 }
 
 /**
- * Fonction principale du pipeline
+ * Synchronise une édition unique TGA
  */
-async function main() {
-  const args = process.argv.slice(2);
-  const yearArg = args.find((a) => a.startsWith('--year='));
-  const isDryRun = args.includes('--dry-run');
-  const forceIgdb = args.includes('--force-igdb');
-  const targetYear = yearArg ? parseInt(yearArg.split('=')[1], 10) : 2026;
+async function syncSingleYear(
+  targetYear: number,
+  options: {
+    isDryRun: boolean;
+    forceIgdb: boolean;
+    twitchToken: string | null;
+    projectRoot: string;
+  }
+): Promise<boolean> {
+  const { isDryRun, forceIgdb, twitchToken, projectRoot } = options;
 
   console.log(`\n======================================================`);
-  console.log(`🎮 STAGECLEARED - PIPELINE AUTOMATION THE GAME AWARDS`);
-  console.log(`📅 Édition ciblée : ${targetYear} ${isDryRun ? '(Mode Dry-Run)' : ''}`);
-  console.log(`======================================================\n`);
-
-  const projectRoot = process.cwd();
-  loadEnvFile(path.join(projectRoot, '.env.local'));
-  loadEnvFile(path.join(projectRoot, '.env'));
+  console.log(`🎮 Ingestion The Game Awards ${targetYear} ${isDryRun ? '(Mode Dry-Run)' : ''}`);
+  console.log(`======================================================`);
 
   const editionDir = path.join(projectRoot, 'src', 'data', 'tga');
   if (!fs.existsSync(editionDir)) {
@@ -419,8 +543,6 @@ async function main() {
   }
 
   const editionFilePath = path.join(editionDir, `${targetYear}.json`);
-  const legacyOutputPath = path.join(projectRoot, 'src', 'data', 'tga-nominees.json');
-
   let existingData: TgaNomineesFile | null = null;
   if (fs.existsSync(editionFilePath)) {
     try {
@@ -428,29 +550,18 @@ async function main() {
     } catch {
       // Ignorer
     }
-  } else if (fs.existsSync(legacyOutputPath)) {
-    try {
-      const parsed = JSON.parse(fs.readFileSync(legacyOutputPath, 'utf-8'));
-      if (parsed.year === targetYear) {
-        existingData = parsed;
-      }
-    } catch {
-      // Ignorer
-    }
   }
 
-  let extractedCategories: Array<{ categoryName: string; nominees: Array<{ rawTitle: string; winner: boolean }> }> = [];
+  let extractedCategories: Array<{ categoryName: string; nominees: Array<{ rawTitle: string; winner: boolean }> }>;
 
   try {
     extractedCategories = await extractFromWikipedia(targetYear);
     if (extractedCategories.length === 0) {
-      throw new Error(
-        `Aucune table de catégories trouvée sur Wikipédia pour ${targetYear} (les nominations ne sont pas encore publiées).`
-      );
+      throw new Error(`Aucune table de catégories trouvée sur Wikipédia pour ${targetYear}.`);
     }
     console.log(`✅ ${extractedCategories.length} catégories extraites avec succès depuis Wikipédia.\n`);
   } catch (err) {
-    console.warn(`ℹ️ Extraction Wikipédia : ${(err as Error).message}`);
+    console.warn(`ℹ️ Extraction Wikipédia ${targetYear} : ${(err as Error).message}`);
     if (existingData && existingData.categories && existingData.categories.length > 0) {
       console.log(`🔄 Utilisation des ${existingData.categories.length} catégories du fichier local existant.\n`);
       extractedCategories = existingData.categories.map((c) => ({
@@ -458,9 +569,8 @@ async function main() {
         nominees: c.nominees.map((n) => ({ rawTitle: n.title, winner: n.winner || false })),
       }));
     } else {
-      console.warn(`⚠️ Aucune catégorie disponible pour l'édition ${targetYear}.`);
       if (targetYear === 2026) {
-        console.log(`ℹ️ L'édition 2026 n'ayant pas encore de nommés officiels, le fichier d'archives est initialisé en mode pré-cérémonie.`);
+        console.log(`ℹ️ Initialisation de l'édition 2026 en mode pré-cérémonie.`);
         const emptyOutput: TgaNomineesFile = {
           year: targetYear,
           updatedAt: new Date().toISOString(),
@@ -469,15 +579,10 @@ async function main() {
         if (!isDryRun) {
           fs.writeFileSync(editionFilePath, JSON.stringify(emptyOutput, null, 2), 'utf-8');
         }
-        return;
+        return true;
       }
-      process.exit(0);
+      return false;
     }
-  }
-
-  const twitchToken = await getTwitchToken();
-  if (!twitchToken) {
-    console.warn('⚠️ Aucun token Twitch valide. Mode réutilisation des jaquettes locales.');
   }
 
   const finalizedCategories: CategoryItem[] = [];
@@ -517,7 +622,6 @@ async function main() {
 
       // 2. Réconciliation IGDB en direct via API
       if (twitchToken) {
-        console.log(`🔍 Réconciliation IGDB : "${nominee.rawTitle}"...`);
         const igdbMatch = await searchIgdbGame(nominee.rawTitle, twitchToken);
         if (igdbMatch) {
           finalizedNominees.push({
@@ -552,8 +656,8 @@ async function main() {
   }
 
   if (finalizedCategories.length === 0) {
-    console.warn(`\n⚠️ Aucune catégorie à enregistrer pour ${targetYear}. Fichier préservé.`);
-    return;
+    console.warn(`⚠️ Aucune catégorie à enregistrer pour ${targetYear}.`);
+    return false;
   }
 
   const finalOutput: TgaNomineesFile = {
@@ -564,22 +668,109 @@ async function main() {
 
   if (!isDryRun) {
     fs.writeFileSync(editionFilePath, JSON.stringify(finalOutput, null, 2), 'utf-8');
-    console.log(`\n💾 Édition enregistrée avec succès : ${path.relative(projectRoot, editionFilePath)}`);
+    console.log(`💾 Édition enregistrée : ${path.relative(projectRoot, editionFilePath)}`);
 
-    // Synchronisation de la grille courante si 2026 ou cible
+    const legacyOutputPath = path.join(projectRoot, 'src', 'data', 'tga-nominees.json');
     if (targetYear === 2026 || !fs.existsSync(legacyOutputPath)) {
       fs.writeFileSync(legacyOutputPath, JSON.stringify(finalOutput, null, 2), 'utf-8');
-      console.log(`💾 Grille courante mise à jour : src/data/tga-nominees.json`);
     }
-  } else {
-    console.log(`\n🔎 [Dry-Run] Le fichier n'a pas été modifié.`);
   }
 
-  console.log(`\n📊 RAPPORT D'INGESTION TGA ${targetYear} :`);
-  console.log(`   - Catégories traitées : ${finalizedCategories.length}`);
-  console.log(`   - Nominations totales : ${totalNominees}`);
-  console.log(`   - Réconciliation IGDB : ${resolvedIgdb}/${totalNominees} (${Math.round((resolvedIgdb / (totalNominees || 1)) * 100)}%)`);
-  console.log(`✨ Terminé avec succès.\n`);
+  console.log(`📊 Bilan ${targetYear} : ${finalizedCategories.length} catégories, ${resolvedIgdb}/${totalNominees} résolus IGDB (${Math.round((resolvedIgdb / (totalNominees || 1)) * 100)}%)\n`);
+  return true;
+}
+
+/**
+ * Met à jour le fichier d'index central src/data/tga/index.ts avec toutes les éditions détectées
+ */
+function updateTgaIndexRegistry(projectRoot: string) {
+  const editionDir = path.join(projectRoot, 'src', 'data', 'tga');
+  const files = fs.readdirSync(editionDir).filter((f) => /^\d{4}\.json$/.test(f));
+  const years = files.map((f) => parseInt(f.replace('.json', ''), 10)).sort((a, b) => b - a);
+
+  const imports = years.map((yr) => `import tga${yr} from './${yr}.json';`).join('\n');
+  const recordEntries = years.map((yr) => `  ${yr}: tga${yr} as TgaEditionData,`).join('\n');
+
+  const content = `${imports}
+
+export interface NomineeItem {
+  igdbId: number;
+  title: string;
+  coverUrl: string;
+  releaseYear: number;
+  winner?: boolean;
+}
+
+export interface CategoryItem {
+  slug: string;
+  name: string;
+  description: string;
+  nominees: NomineeItem[];
+}
+
+export interface TgaEditionData {
+  year: number;
+  updatedAt?: string;
+  categories: CategoryItem[];
+}
+
+// Registre de toutes les éditions TGA disponibles (de la création en 2014 à nos jours)
+export const AVAILABLE_TGA_YEARS = [${years.join(', ')}] as const;
+export type TgaYear = (typeof AVAILABLE_TGA_YEARS)[number];
+
+export const TGA_EDITIONS: Record<number, TgaEditionData> = {
+${recordEntries}
+};
+
+export function getTgaEdition(year: number): TgaEditionData {
+  return TGA_EDITIONS[year] || { year, categories: [] };
+}
+`;
+
+  const indexPath = path.join(editionDir, 'index.ts');
+  fs.writeFileSync(indexPath, content, 'utf-8');
+  console.log(`📋 Registre central mis à jour : ${path.relative(projectRoot, indexPath)} (${years.length} éditions : ${years.join(', ')})`);
+}
+
+/**
+ * Fonction principale du pipeline
+ */
+async function main() {
+  const args = process.argv.slice(2);
+  const yearArg = args.find((a) => a.startsWith('--year='));
+  const isAll = args.includes('--all');
+  const isDryRun = args.includes('--dry-run');
+  const forceIgdb = args.includes('--force-igdb');
+
+  console.log(`\n======================================================`);
+  console.log(`🎮 STAGECLEARED - PIPELINE AUTOMATION THE GAME AWARDS`);
+  console.log(`======================================================`);
+
+  const projectRoot = process.cwd();
+  loadEnvFile(path.join(projectRoot, '.env.local'));
+  loadEnvFile(path.join(projectRoot, '.env'));
+
+  const twitchToken = await getTwitchToken();
+  if (!twitchToken) {
+    console.warn('⚠️ Aucun token Twitch valide. Mode sans résolution dynamique IGDB.');
+  }
+
+  if (isAll) {
+    // Synchronisation de toutes les années depuis 2014 jusqu'à 2025
+    console.log(`🚀 Synchronisation en bloc de toutes les éditions (2014 à 2025)...`);
+    for (let yr = 2025; yr >= 2014; yr--) {
+      await syncSingleYear(yr, { isDryRun, forceIgdb, twitchToken, projectRoot });
+    }
+  } else {
+    const targetYear = yearArg ? parseInt(yearArg.split('=')[1], 10) : 2026;
+    await syncSingleYear(targetYear, { isDryRun, forceIgdb, twitchToken, projectRoot });
+  }
+
+  if (!isDryRun) {
+    updateTgaIndexRegistry(projectRoot);
+  }
+
+  console.log(`✨ Ingestion TGA terminée avec succès.\n`);
 }
 
 main().catch((err) => {

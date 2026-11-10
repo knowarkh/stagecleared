@@ -1,6 +1,6 @@
 {
   "year": 2025,
-  "updatedAt": "2026-11-10T10:55:14.735Z",
+  "updatedAt": "2026-11-10T11:27:50.971Z",
   "categories": [
     {
       "slug": "game-of-the-year",
@@ -21,9 +21,9 @@
           "releaseYear": 2025
         },
         {
-          "igdbId": 324946,
-          "title": "Hades II",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 228525,
+          "title": "Hades II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaknx.jpg",
           "releaseYear": 2025
         },
         {
@@ -59,9 +59,9 @@
           "releaseYear": 2025
         },
         {
-          "igdbId": 591007,
-          "title": "Hades II",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 228525,
+          "title": "Hades II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaknx.jpg",
           "releaseYear": 2025
         },
         {
@@ -123,9 +123,9 @@
           "releaseYear": 2025
         },
         {
-          "igdbId": 229633,
-          "title": "Hades II",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 228525,
+          "title": "Hades II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaknx.jpg",
           "releaseYear": 2025
         },
         {
@@ -137,9 +137,9 @@
       ]
     },
     {
-      "slug": "best-score-and-music-i-0",
-      "name": "Best Score and Music\"}},\"i\":0}}]}'>",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Score and Music\"}},\"i\":0}}]}'>.",
+      "slug": "best-score-and-music",
+      "name": "Best Score and Music",
+      "description": "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
       "nominees": [
         {
           "igdbId": 305152,
@@ -155,9 +155,9 @@
           "releaseYear": 2025
         },
         {
-          "igdbId": 111685,
-          "title": "Hades II",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 228525,
+          "title": "Hades II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaknx.jpg",
           "releaseYear": 2025
         },
         {
@@ -206,7 +206,7 @@
       "description": "Distingue la meilleure interprétation d'un comédien ou doubleur en motion capture et voix.",
       "nominees": [
         {
-          "igdbId": 661626,
+          "igdbId": 891553,
           "title": "Jennifer English as Maelle",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2025,
@@ -289,9 +289,9 @@
           "releaseYear": 2025
         },
         {
-          "igdbId": 880604,
-          "title": "Hades II",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 228525,
+          "title": "Hades II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaknx.jpg",
           "releaseYear": 2025
         },
         {
@@ -432,7 +432,7 @@
     },
     {
       "slug": "best-vr-ar-game",
-      "name": "Best VR / AR Game",
+      "name": "Best VR / AR Game",
       "description": "Récompense la meilleure expérience en réalité virtuelle ou réalité augmentée.",
       "nominees": [
         {
@@ -465,12 +465,12 @@
     {
       "slug": "best-action-game",
       "name": "Best Action Game",
-      "description": "Célèbre le meilleur jeu d'action centré principalement sur le combat et l'intensité du gameplay.",
+      "description": "Célèbre le meilleur jeu d'action centré sur le combat et l'intensité des mécaniques de jeu.",
       "nominees": [
         {
-          "igdbId": 562640,
-          "title": "Hades II",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 228525,
+          "title": "Hades II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaknx.jpg",
           "releaseYear": 2025,
           "winner": true
         },
@@ -496,8 +496,8 @@
     },
     {
       "slug": "best-action-adventure-game",
-      "name": "Best Action / Adventure Game",
-      "description": "Récompense la combinaison parfaite entre mécaniques d'action, énigmes et exploration d'un monde.",
+      "name": "Best Action / Adventure Game",
+      "description": "Récompense la combinaison parfaite entre mécaniques d'action et exploration scénarisée.",
       "nominees": [
         {
           "igdbId": 372563,
@@ -529,7 +529,7 @@
     {
       "slug": "best-role-playing-game",
       "name": "Best Role Playing Game",
-      "description": "Distingue l'excellence dans la progression du personnage, les quêtes et la richesse de l'univers de jeu de rôle.",
+      "description": "Distingue le meilleur jeu de rôle offrant une progression riche et un univers profond.",
       "nominees": [
         {
           "igdbId": 305152,
@@ -630,7 +630,7 @@
     },
     {
       "slug": "best-sim-strategy-game",
-      "name": "Best Sim / Strategy Game",
+      "name": "Best Sim / Strategy Game",
       "description": "Célèbre le meilleur jeu de réflexion, de gestion économique ou de stratégie tactique.",
       "nominees": [
         {
@@ -668,7 +668,7 @@
     },
     {
       "slug": "best-sports-racing-game",
-      "name": "Best Sports / Racing Game",
+      "name": "Best Sports / Racing Game",
       "description": "Distingue le meilleur jeu de simulation sportive traditionnelle ou de course automobile.",
       "nominees": [
         {
@@ -763,13 +763,13 @@
       ]
     },
     {
-      "slug": "i-0-id-mwbva-best-adaptation",
-      "name": "i\":0}}]}' id=\"mwBVA\"/>Best Adaptation",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie i\":0}}]}' id=\"mwBVA\"/>Best Adaptation.",
+      "slug": "best-adaptation",
+      "name": "Best Adaptation",
+      "description": "Honore la meilleure adaptation d'une franchise de jeu vidéo en film, série ou média dérivé.",
       "nominees": [
         {
-          "igdbId": 848762,
-          "title": "The Last of Us season 2 (television series)",
+          "igdbId": 682031,
+          "title": "The Last of Us season 2 (television series)",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2025,
           "winner": true
@@ -787,10 +787,10 @@
           "releaseYear": 2008
         },
         {
-          "igdbId": 314419,
-          "title": "Splinter Cell: Deathwatch",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2025
+          "igdbId": 134350,
+          "title": "Tom Clancy's Splinter Cell",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co95r1.jpg",
+          "releaseYear": 2003
         },
         {
           "igdbId": 284721,
@@ -833,9 +833,9 @@
       ]
     },
     {
-      "slug": "lt-ref-name-gamespot-nominees-i-0-id-mwbag-players-voice",
-      "name": "lt;ref name=\\\"GameSpot Nominees\\\"/>}}\"}},\"i\":0}}]}' id=\"mwBag\"/>Players' Voice",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie lt;ref name=\\\"GameSpot Nominees\\\"/>}}\"}},\"i\":0}}]}' id=\"mwBag\"/>Players' Voice.",
+      "slug": "players-voice",
+      "name": "Players' Voice",
+      "description": "Récompense 100% élue par les votes directs des joueurs à travers le monde.",
       "nominees": [
         {
           "igdbId": 202956,
@@ -867,7 +867,7 @@
     {
       "slug": "best-esports-game",
       "name": "Best Esports Game",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Game.",
+      "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
       "nominees": [
         {
           "igdbId": 414476,
@@ -899,10 +899,10 @@
     {
       "slug": "best-esports-athlete",
       "name": "Best Esports Athlete",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Athlete.",
+      "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
-          "igdbId": 921260,
+          "igdbId": 947761,
           "title": "Jung \"Chovy\" Ji",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2025,
@@ -937,10 +937,10 @@
     {
       "slug": "best-esports-team",
       "name": "Best Esports Team",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Team.",
+      "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
         {
-          "igdbId": 358464,
+          "igdbId": 344689,
           "title": "Team Vitality (Counter",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2025,
@@ -975,35 +975,35 @@
     {
       "slug": "content-creator-of-the-year",
       "name": "Content Creator of the Year",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Content Creator of the Year.",
+      "description": "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
       "nominees": [
         {
-          "igdbId": 363792,
+          "igdbId": 903929,
           "title": "MoistCr1TiKaL",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2025,
           "winner": true
         },
         {
-          "igdbId": 145872,
-          "title": "MoistCr1TiKaL‡\nCaedrel",
+          "igdbId": 110331,
+          "title": "MoistCr1TiKaL Caedrel",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2025
         },
         {
-          "igdbId": 830933,
+          "igdbId": 619684,
           "title": "Kai Cenat",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2025
         },
         {
-          "igdbId": 674311,
+          "igdbId": 975030,
           "title": "Sakura Miko",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2025
         },
         {
-          "igdbId": 185606,
+          "igdbId": 616172,
           "title": "TheBurntPeanut",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2025
