@@ -15,7 +15,7 @@ import { RadarView } from '@/components/radar/radar-view';
 import { TgaView } from '@/components/tga/tga-view';
 import { WrappedView } from '@/components/wrapped/wrapped-view';
 import { useUserGames, useLibraryStats } from '@/db/hooks';
-import { deleteGame } from '@/db/operations';
+import { deleteGame, getGameByIgdbId } from '@/db/operations';
 import { calculateCriticDelta, getRatingTier } from '@/lib/rating-utils';
 import { formatCompletedDate, getReleaseCountdown } from '@/lib/date-utils';
 import { useAppSettings } from '@/lib/theme';
@@ -205,8 +205,12 @@ export default function App() {
     setDetailOpen(true);
   };
 
-  const handleOpenDetailByIgdbId = (igdbId: number) => {
-    const found = allGames?.find((g) => g.igdbId === igdbId);
+  const handleOpenDetailByIgdbId = async (igdbId: number) => {
+    setSearchOpen(false);
+    let found = allGames?.find((g) => g.igdbId === igdbId);
+    if (!found) {
+      found = await getGameByIgdbId(igdbId);
+    }
     if (found) {
       haptics.selection();
       setSelectedGame(found);

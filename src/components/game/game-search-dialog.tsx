@@ -198,7 +198,10 @@ export function GameSearchDialog({
         action: onOpenGameDetail
           ? {
               label: isEn ? 'View game' : 'Voir la fiche',
-              onClick: () => onOpenGameDetail(game.igdbId),
+              onClick: () => {
+                onOpenChange(false);
+                onOpenGameDetail(game.igdbId);
+              },
             }
           : undefined,
       });
