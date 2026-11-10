@@ -64,19 +64,40 @@ La modale de composition du palmarès personnel propose une ergonomie tactile et
 
 ---
 
-### D. Réorganisation de la Navigation & Boutons TGA
+### D. Hiérarchie Temporelle & Navigation TGA (Années en Ligne 1 & Hall of Fame Dédié)
 
-1. **Header Principal TGA (En Haut à Droite) :**
-   - Remplacement du bouton `Mon Top 3 GOTY` par le bouton `👑 Hall of Fame` offrant une bascule instantanée entre la grille de l'année et l'histoire des grands vainqueurs depuis 2014.
-2. **Carte "Mes Candidats GOTY (Ma Ludothèque)" :**
-   - Reste la porte d'entrée de composition et d'export du palmarès personnel, avec le bouton `🏆 Exporter mon Top 3`.
-   - Présente sur toutes les éditions (course 2026 et archives historiques 2014-2025).
-3. **Vue Hall of Fame :**
-   - Le badge statistique passif a été retiré pour céder la place aux boutons d'action concrets : `Exporter le Hall of Fame HD` et `Copier l'image`.
+Afin d'offrir une clarté absolue entre le contexte temporel (l'année consultée) et le mode de vue (prétendants vs palmarès officiel) :
+1. **Ligne 1 : Le Sélecteur d'Éditions (Années) & Bouton Hall of Fame :**
+   - Placée **en première position**, avec mise en avant immédiate de l'édition courante (`2026 ✨`) via une bordure et un fond ambrés distinctifs (`border-amber-500/50 bg-amber-500/10`).
+   - Le bouton **`👑 Hall of Fame GOTY`** est positionné **immédiatement à côté** de ce ruban d'années sur la Ligne 1.
+   - **Comportement exclusif du Hall of Fame :** Le Hall of Fame étant une vue rétrospective globale (2014 à nos jours), l'activation de ce mode **masque intégralement la Ligne 2** (les sous-onglets spécifiques aux éditions annuelles n'ont pas lieu d'être affichés).
+2. **Ligne 2 : Sous-Onglets Contextuels de l'Édition :**
+   - Affichée uniquement lorsque l'on consulte une édition annuelle (`activeSubView !== 'hall-of-fame'`).
+   - Pour l'année en cours : `[ ✨ Prétendants GOTY ({count}) ] [ 🏆 Grille & Pronostics ({count}) ]`.
+   - Pour les archives passées : `[ 🏆 Palmarès {year} ({count}) ]`.
+3. **Mise en Avant "Local-First" de la Ludothèque Personnelle :**
+   - Dans l'onglet *Grille & Pronostics* de l'année courante, la carte **"Mes Candidats GOTY (Ma Ludothèque)"** est affichée **en toute première position** (au-dessus du bandeau d'attente des nominations de l'académie de novembre).
+   - Si le joueur n'a pas encore tagué de candidat pour l'année, un encart d'invitation convivial `+ Composer mon Podium GOTY {selectedYear}` lui permet d'ouvrir immédiatement la modale et de classer ses favoris.
 
 ---
 
-### E. Cohérence Temporelle & Unicité du Lauréat TGA
+### E. Pipeline d'Ingestion Officiel vs Scripts d'Assainissement (Single Source of Truth)
+
+Une question architecturale clé s'est posée : *Pourquoi avoir créé un script de redressement plutôt que de simplement relancer l'ingestion ?*
+
+1. **La Contrainte Réelle des Quotas IGDB / Twitch :**
+   L'API IGDB v4 impose un contrôle de débit (4 requêtes/seconde) et nécessite des jetons Twitch OAuth valides. Réinterroger l'API pour 13 éditions annuelles (plus de 350 nominations) consomme des centaines d'appels réseau et risque des blocages HTTP 429 (*Rate Limit*).
+2. **La Source de Vérité Absolue (`scripts/sync-tga.ts`) :**
+   Le script `sanitize-tga-json.ts` n'a été qu'un outil d'appoint ponctuel pour réparer les scories en mémoire sans brûler les quotas. **Toutes les règles d'intégrité sont désormais natives dans `scripts/sync-tga.ts`** :
+   - Isolation étanche de chaque édition sans persistance de catégories résiduelles d'autres années.
+   - Rejet automatique des jeux dont l'année de sortie est incompatible avec l'édition consultée.
+   - Parsing exact de `Acteur as Rôle – Titre du Jeu` pour les performances d'acteur.
+   - Détection déterministe d'un seul et unique lauréat par catégorie.
+   - Masquage des jaquettes de jeux vidéo sur les catégories non-jeu (adaptations ciné/série, eSport, créateurs).
+
+---
+
+### F. Cohérence Temporelle & Unicité du Lauréat TGA
 
 1. **Suppression des Limites Arbitraires :**
    - Suppression du plafond `nominees.length < 6` dans le script d'ingestion Wikipédia, garantissant l'évolutivité si l'académie venait à élargir le nombre de nommés.
