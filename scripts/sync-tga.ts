@@ -213,14 +213,18 @@ function cleanCategoryHeader(raw: string): string {
 /**
  * Nettoie un titre extrait du HTML pour la recherche IGDB (normalise les espaces insécables)
  */
-function cleanExtractedTitle(rawTitle: string): string {
-  return rawTitle
+function cleanExtractedTitle(rawTitle: string, preserveRole = false): string {
+  let s = rawTitle
     .replace(/<style[\s\S]*?<\/style>/gi, '')
     .replace(/<script[\s\S]*?<\/script>/gi, '')
     .replace(/<sup[\s\S]*?<\/sup>/gi, '')
-    .replace(/<[^>]+>/g, '') // Supprime les balises HTML restantes
-    .replace(/\s*–\s*.*$/, '') // Supprime le studio/éditeur après un tiret cadratin
-    .replace(/\s*-\s*.*$/, '') // Supprime le studio/éditeur après un tiret classique
+    .replace(/<[^>]+>/g, ''); // Supprime les balises HTML restantes
+
+  if (!preserveRole) {
+    s = s.replace(/\s*–\s*.*$/, '').replace(/\s*-\s*.*$/, ''); // Supprime le studio/éditeur après un tiret
+  }
+
+  return s
     .replace(/\s*\([^)]*video game[^)]*\)/i, '') // Supprime les suffixes Wikipédia "(video game)"
     .replace(/\s*\([^)]*remake[^)]*\)/i, '')
     .replace(/\u00A0/g, ' ') // Non-breaking space crucial pour les recherches IGDB !
@@ -284,32 +288,43 @@ const igdbMemoryCache = new Map<string, IgdbMatchResult | null>();
 /**
  * Recherche et réconciliation d'un jeu sur l'API IGDB v4
  */
-async function searchIgdbGame(title: string, token: string): Promise<IgdbMatchResult | null> {
+async function searchIgdbGame(
+  title: string,
+  token: string,
+  targetYear: number
+): Promise<IgdbMatchResult | null> {
   const clientId = process.env.TWITCH_CLIENT_ID!;
-  const cleanedTitle = cleanExtractedTitle(title);
-  if (!cleanedTitle || cleanedTitle.length < 2) return null;
 
-  const cacheKey = cleanedTitle.toLowerCase();
+  // Pour les performances d'acteur, on extrait le nom du jeu après le tiret pour IGDB
+  let queryTitle = cleanExtractedTitle(title, true);
+  if (queryTitle.includes(' as ') && queryTitle.includes(' – ')) {
+    queryTitle = queryTitle.split(' – ')[1]?.trim() || queryTitle;
+  }
+  queryTitle = cleanExtractedTitle(queryTitle, false);
+
+  if (!queryTitle || queryTitle.length < 2) return null;
+
+  const cacheKey = `${queryTitle.toLowerCase()}_${targetYear}`;
   if (igdbMemoryCache.has(cacheKey)) {
     return igdbMemoryCache.get(cacheKey)!;
   }
 
   // Requête vers IGDB avec fallback intelligent
-  const queriesToTry: string[] = [cleanedTitle];
+  const queriesToTry: string[] = [queryTitle];
 
   // Fallback 1 : Remplacement chiffres romains <-> arabes
-  if (/\bII\b/i.test(cleanedTitle)) queriesToTry.push(cleanedTitle.replace(/\bII\b/i, '2'));
-  else if (/\b2\b/.test(cleanedTitle)) queriesToTry.push(cleanedTitle.replace(/\b2\b/, 'II'));
-  if (/\bIII\b/i.test(cleanedTitle)) queriesToTry.push(cleanedTitle.replace(/\bIII\b/i, '3'));
-  else if (/\b3\b/.test(cleanedTitle)) queriesToTry.push(cleanedTitle.replace(/\b3\b/, 'III'));
-  if (/\bIV\b/i.test(cleanedTitle)) queriesToTry.push(cleanedTitle.replace(/\bIV\b/i, '4'));
-  else if (/\b4\b/.test(cleanedTitle)) queriesToTry.push(cleanedTitle.replace(/\b4\b/, 'IV'));
-  if (/\bVII\b/i.test(cleanedTitle)) queriesToTry.push(cleanedTitle.replace(/\bVII\b/i, '7'));
-  else if (/\b7\b/.test(cleanedTitle)) queriesToTry.push(cleanedTitle.replace(/\b7\b/, 'VII'));
+  if (/\bII\b/i.test(queryTitle)) queriesToTry.push(queryTitle.replace(/\bII\b/i, '2'));
+  else if (/\b2\b/.test(queryTitle)) queriesToTry.push(queryTitle.replace(/\b2\b/, 'II'));
+  if (/\bIII\b/i.test(queryTitle)) queriesToTry.push(queryTitle.replace(/\bIII\b/i, '3'));
+  else if (/\b3\b/.test(queryTitle)) queriesToTry.push(queryTitle.replace(/\b3\b/, 'III'));
+  if (/\bIV\b/i.test(queryTitle)) queriesToTry.push(queryTitle.replace(/\bIV\b/i, '4'));
+  else if (/\b4\b/.test(queryTitle)) queriesToTry.push(queryTitle.replace(/\b4\b/, 'IV'));
+  if (/\bVII\b/i.test(queryTitle)) queriesToTry.push(queryTitle.replace(/\bVII\b/i, '7'));
+  else if (/\b7\b/.test(queryTitle)) queriesToTry.push(queryTitle.replace(/\b7\b/, 'VII'));
 
   // Fallback 2 : Titre avant les deux-points si sous-titre
-  if (cleanedTitle.includes(':')) {
-    const mainTitle = cleanedTitle.split(':')[0].trim();
+  if (queryTitle.includes(':')) {
+    const mainTitle = queryTitle.split(':')[0].trim();
     if (mainTitle.length >= 3 && !queriesToTry.includes(mainTitle)) {
       queriesToTry.push(mainTitle);
     }
@@ -317,7 +332,8 @@ async function searchIgdbGame(title: string, token: string): Promise<IgdbMatchRe
 
   for (const q of queriesToTry) {
     const escapedQuery = q.replace(/"/g, '\\"');
-    const body = `fields id, name, cover.image_id, cover.url, first_release_date; search "${escapedQuery}"; limit 5;`;
+    // Augmentation de limit à 20 pour trouver les Remakes et nouvelles versions (ex: Resident Evil 2 2019)
+    const body = `fields id, name, cover.image_id, cover.url, first_release_date; search "${escapedQuery}"; limit 20;`;
 
     try {
       const res = await fetch('https://api.igdb.com/v4/games', {
@@ -341,17 +357,39 @@ async function searchIgdbGame(title: string, token: string): Promise<IgdbMatchRe
 
       if (!Array.isArray(games) || games.length === 0) continue;
 
-      // Sélection du jeu le plus proche selon le score de Dice
-      let bestMatch = games[0];
-      let bestScore = -1;
+      // Sélection du jeu le plus proche selon le score de Dice pondéré par l'année cible
+      let bestMatch: (typeof games)[0] | null = null;
+      let bestScore = -999;
 
       for (const g of games) {
-        const score = diceCoefficient(cleanedTitle, g.name);
+        let score = diceCoefficient(queryTitle, g.name);
+
+        // Bonus déterminant si le titre est strictement identique (évite les DLCs/Packs sortis la même année)
+        if (g.name.toLowerCase().trim() === queryTitle.toLowerCase().trim()) {
+          score += 0.8;
+        }
+
+        // Bonus / Malus selon la proximité de l'année de sortie
+        if (g.first_release_date) {
+          const gameYear = new Date(g.first_release_date * 1000).getFullYear();
+          const yearDiff = Math.abs(gameYear - targetYear);
+          if (yearDiff === 0) score += 0.6; // Année exacte
+          else if (yearDiff === 1) score += 0.35; // N-1 ou N+1
+          else if (yearDiff > 4) score -= 0.6; // Trop éloigné dans le temps
+        }
+
+        // Léger bonus si une jaquette est présente
+        if (g.cover?.image_id) {
+          score += 0.1;
+        }
+
         if (score > bestScore) {
           bestScore = score;
           bestMatch = g;
         }
       }
+
+      if (!bestMatch) continue;
 
       // Si le jeu est valide et a une jaquette
       const coverId = bestMatch.cover?.image_id;
@@ -361,7 +399,7 @@ async function searchIgdbGame(title: string, token: string): Promise<IgdbMatchRe
 
       const releaseYear = bestMatch.first_release_date
         ? new Date(bestMatch.first_release_date * 1000).getFullYear()
-        : new Date().getFullYear();
+        : targetYear;
 
       const result: IgdbMatchResult = {
         igdbId: bestMatch.id,
@@ -453,45 +491,31 @@ async function extractFromWikipedia(
           if (!catName || catName.length < 3) continue;
 
           const nomineesList: Array<{ rawTitle: string; winner: boolean }> = [];
+          const isPerformance = catName.toLowerCase().includes('performance');
 
-          // Détection du vainqueur : balise <b> et/ou symbole ‡
-          const winnerMatch =
-            tdContent.match(/<li[^>]*><b[^>]*>(?:<i[^>]*>)?([\s\S]*?)(?:<\/i>)?<\/b>[\s\S]*?‡/i) ||
-            tdContent.match(/<b[^>]*>(?:<i[^>]*>)?([\s\S]*?)(?:<\/i>)?<\/b>[\s\S]*?‡/i) ||
-            tdContent.match(/<li[^>]*><b[^>]*>(?:<i[^>]*>)?([\s\S]*?)(?:<\/i>)?<\/b>/i);
+          // Découpage propre des éléments de liste (gère les balises imbriquées <ul><li>)
+          const stripped = tdContent.replace(/<\/?ul[^>]*>/gi, '');
+          const rawParts = stripped.includes('<li')
+            ? stripped.split(/<li[^>]*>/i)
+            : stripped.split(/<br\s*\/?>/i);
 
-          const winnerTitle = winnerMatch ? cleanExtractedTitle(winnerMatch[1]) : null;
+          for (const part of rawParts) {
+            const cleanedChunk = part.replace(/<\/li>[\s\S]*$/i, '').trim();
+            if (!cleanedChunk) continue;
 
-          if (winnerTitle && winnerTitle.length > 1) {
-            nomineesList.push({
-              rawTitle: winnerTitle,
-              winner: true,
-            });
-          }
+            const isWinner = /<b\b/i.test(cleanedChunk) || /‡/.test(cleanedChunk);
+            let titleToClean = cleanedChunk;
 
-          // Détection des autres nommés dans les balises <li><i>...</i> ou séparés par <br>
-          const rawItems: string[] = [];
-          const liMatches = tdContent.match(/<li[^>]*>([\s\S]*?)<\/li>/gi) || [];
-
-          if (liMatches.length > 0) {
-            for (const li of liMatches) {
-              // Si un <li> contient des <br>, découper
-              const subItems = li.split(/<br\s*\/?>/i);
-              for (const sub of subItems) {
-                const innerMatch = sub.match(/<i[^>]*>([\s\S]*?)<\/i>/i);
-                rawItems.push(innerMatch ? innerMatch[1] : sub);
+            // Pour les catégories normales, on extrait le nom du jeu dans <i>...</i>
+            // Pour la Performance d'Acteur, on préserve l'acteur, le rôle et le titre (Acteur as Rôle – Titre)
+            if (!isPerformance) {
+              const innerI = cleanedChunk.match(/<i[^>]*>([\s\S]*?)<\/i>/i);
+              if (innerI) {
+                titleToClean = innerI[1];
               }
             }
-          } else {
-            // Aucun <li>, possiblement séparés par des retours à la ligne ou <br>
-            const subItems = tdContent.split(/<br\s*\/?>/i);
-            for (const sub of subItems) {
-              rawItems.push(sub);
-            }
-          }
 
-          for (const raw of rawItems) {
-            const rawTitle = cleanExtractedTitle(raw);
+            const rawTitle = cleanExtractedTitle(titleToClean, isPerformance);
             if (
               rawTitle &&
               rawTitle.length > 1 &&
@@ -499,7 +523,7 @@ async function extractFromWikipedia(
             ) {
               nomineesList.push({
                 rawTitle,
-                winner: false,
+                winner: isWinner,
               });
             }
           }
@@ -607,7 +631,23 @@ async function syncSingleYear(
           (n) => diceCoefficient(n.title, nominee.rawTitle) > 0.85
         );
 
-        if (existingNominee && existingNominee.coverUrl && !existingNominee.coverUrl.includes('nocover')) {
+        // Vérification de cohérence de l'année pour éviter les faux amis (ex: Resident Evil 2 1998 pour édition 2019)
+        const isYearCoherent =
+          !existingNominee?.releaseYear ||
+          Math.abs(existingNominee.releaseYear - targetYear) <= 3;
+
+        // Pour la performance d'acteur, s'assurer que le cache contient bien l'acteur et le rôle
+        const isPerformanceTitleValid =
+          !cat.categoryName.toLowerCase().includes('performance') ||
+          (existingNominee?.title && existingNominee.title.includes(' as '));
+
+        if (
+          existingNominee &&
+          existingNominee.coverUrl &&
+          !existingNominee.coverUrl.includes('nocover') &&
+          isYearCoherent &&
+          isPerformanceTitleValid
+        ) {
           finalizedNominees.push({
             igdbId: existingNominee.igdbId,
             title: existingNominee.title,
@@ -622,11 +662,16 @@ async function syncSingleYear(
 
       // 2. Réconciliation IGDB en direct via API
       if (twitchToken) {
-        const igdbMatch = await searchIgdbGame(nominee.rawTitle, twitchToken);
+        const igdbMatch = await searchIgdbGame(nominee.rawTitle, twitchToken, targetYear);
         if (igdbMatch) {
+          const finalTitle =
+            cat.categoryName.toLowerCase().includes('performance') || nominee.rawTitle.includes(' as ')
+              ? nominee.rawTitle
+              : igdbMatch.title;
+
           finalizedNominees.push({
             igdbId: igdbMatch.igdbId,
-            title: igdbMatch.title,
+            title: finalTitle,
             coverUrl: igdbMatch.coverUrl,
             releaseYear: igdbMatch.releaseYear,
             winner: nominee.winner ? true : undefined,

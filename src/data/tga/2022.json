@@ -1,6 +1,6 @@
 {
   "year": 2022,
-  "updatedAt": "2026-11-10T11:29:59.924Z",
+  "updatedAt": "2026-11-10T12:09:30.556Z",
   "categories": [
     {
       "slug": "game-of-the-year",
@@ -15,6 +15,12 @@
           "winner": true
         },
         {
+          "igdbId": 152242,
+          "title": "A Plague Tale: Requiem",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5pwb.jpg",
+          "releaseYear": 2022
+        },
+        {
           "igdbId": 112875,
           "title": "God of War Ragnarök",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg",
@@ -27,9 +33,9 @@
           "releaseYear": 2022
         },
         {
-          "igdbId": 220508,
-          "title": "Stray Cat",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5fhh.jpg",
+          "igdbId": 110248,
+          "title": "Stray",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4tt2.jpg",
           "releaseYear": 2022
         },
         {
@@ -53,6 +59,12 @@
           "winner": true
         },
         {
+          "igdbId": 112875,
+          "title": "God of War Ragnarök",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg",
+          "releaseYear": 2022
+        },
+        {
           "igdbId": 112874,
           "title": "Horizon Forbidden West",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gvu.jpg",
@@ -65,9 +77,9 @@
           "releaseYear": 2022
         },
         {
-          "igdbId": 220508,
-          "title": "Stray Cat",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5fhh.jpg",
+          "igdbId": 110248,
+          "title": "Stray",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4tt2.jpg",
           "releaseYear": 2022
         }
       ]
@@ -83,6 +95,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg",
           "releaseYear": 2022,
           "winner": true
+        },
+        {
+          "igdbId": 152242,
+          "title": "A Plague Tale: Requiem",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5pwb.jpg",
+          "releaseYear": 2022
         },
         {
           "igdbId": 119133,
@@ -117,6 +135,12 @@
           "winner": true
         },
         {
+          "igdbId": 112875,
+          "title": "God of War Ragnarök",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg",
+          "releaseYear": 2022
+        },
+        {
           "igdbId": 112874,
           "title": "Horizon Forbidden West",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gvu.jpg",
@@ -129,9 +153,9 @@
           "releaseYear": 2022
         },
         {
-          "igdbId": 220508,
-          "title": "Stray Cat",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5fhh.jpg",
+          "igdbId": 110248,
+          "title": "Stray",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4tt2.jpg",
           "releaseYear": 2022
         }
       ]
@@ -147,6 +171,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg",
           "releaseYear": 2022,
           "winner": true
+        },
+        {
+          "igdbId": 152242,
+          "title": "A Plague Tale: Requiem",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5pwb.jpg",
+          "releaseYear": 2022
         },
         {
           "igdbId": 119133,
@@ -181,6 +211,12 @@
           "winner": true
         },
         {
+          "igdbId": 200165,
+          "title": "Call of Duty: Modern Warfare II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4sbw.jpg",
+          "releaseYear": 2022
+        },
+        {
           "igdbId": 119133,
           "title": "Elden Ring",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg",
@@ -206,28 +242,34 @@
       "description": "Distingue la meilleure interprétation d'un comédien ou doubleur en motion capture et voix.",
       "nominees": [
         {
-          "igdbId": 456542,
-          "title": "Christopher Judge as Kratos",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 112875,
+          "title": "Christopher Judge as Kratos – God of War Ragnarök",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg",
           "releaseYear": 2022,
           "winner": true
         },
         {
-          "igdbId": 112875,
-          "title": "God of War Ragnarök",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg",
+          "igdbId": 112874,
+          "title": "Ashly Burch as Aloy – Horizon Forbidden West",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gvu.jpg",
           "releaseYear": 2022
         },
         {
           "igdbId": 152288,
-          "title": "Immortality",
+          "title": "Manon Gage as Marissa Marcel – Immortality",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co55cl.jpg",
           "releaseYear": 2022
         },
         {
           "igdbId": 152242,
-          "title": "A Plague Tale: Requiem",
+          "title": "Charlotte McBurney as Amicia de Rune – A Plague Tale: Requiem",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5pwb.jpg",
+          "releaseYear": 2022
+        },
+        {
+          "igdbId": 112875,
+          "title": "Sunny Suljic as Atreus – God of War Ragnarök",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg",
           "releaseYear": 2022
         }
       ]
@@ -243,6 +285,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4v2t.jpg",
           "releaseYear": 2022,
           "winner": true
+        },
+        {
+          "igdbId": 106856,
+          "title": "A Memoir Blue",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3hep.jpg",
+          "releaseYear": 2022
         },
         {
           "igdbId": 152271,
@@ -276,11 +324,17 @@
       "description": "Récompense le développement continu remarquable et le renouvellement de contenu au fil des saisons.",
       "nominees": [
         {
-          "igdbId": 386,
-          "title": "Final Fantasy XIV Online",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobl9m.jpg",
-          "releaseYear": 2013,
+          "igdbId": 221549,
+          "title": "Final Fantasy XIV: Buried Memory",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5hw7.jpg",
+          "releaseYear": 2022,
           "winner": true
+        },
+        {
+          "igdbId": 114795,
+          "title": "Apex Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqh2.jpg",
+          "releaseYear": 2019
         },
         {
           "igdbId": 134831,
@@ -295,10 +349,10 @@
           "releaseYear": 2018
         },
         {
-          "igdbId": 279333,
-          "title": "Genshin Impact: Roses and Muskets",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7hjs.jpg",
-          "releaseYear": 2023
+          "igdbId": 257451,
+          "title": "Genshin Impact: King Deshret and the Three Magi",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6sv2.jpg",
+          "releaseYear": 2022
         }
       ]
     },
@@ -308,11 +362,17 @@
       "description": "Distingue la réalisation créative et technique exceptionnelle d’un studio indépendant.",
       "nominees": [
         {
-          "igdbId": 220508,
-          "title": "Stray Cat",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5fhh.jpg",
+          "igdbId": 110248,
+          "title": "Stray",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4tt2.jpg",
           "releaseYear": 2022,
           "winner": true
+        },
+        {
+          "igdbId": 165351,
+          "title": "Cult of the Lamb",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobbwj.jpg",
+          "releaseYear": 2022
         },
         {
           "igdbId": 143612,
@@ -347,16 +407,22 @@
           "winner": true
         },
         {
+          "igdbId": 118210,
+          "title": "Apex Legends Mobile",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4roc.jpg",
+          "releaseYear": 2022
+        },
+        {
           "igdbId": 111651,
           "title": "Diablo Immortal",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2pwy.jpg",
           "releaseYear": 2022
         },
         {
-          "igdbId": 279333,
-          "title": "Genshin Impact: Roses and Muskets",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7hjs.jpg",
-          "releaseYear": 2023
+          "igdbId": 257451,
+          "title": "Genshin Impact: King Deshret and the Three Magi",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6sv2.jpg",
+          "releaseYear": 2022
         },
         {
           "igdbId": 256153,
@@ -372,11 +438,17 @@
       "description": "Salue la transparence, l'écoute et l'animation exemplaire de la communauté par les développeurs.",
       "nominees": [
         {
-          "igdbId": 386,
-          "title": "Final Fantasy XIV Online",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobl9m.jpg",
-          "releaseYear": 2013,
+          "igdbId": 221549,
+          "title": "Final Fantasy XIV: Buried Memory",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5hw7.jpg",
+          "releaseYear": 2022,
           "winner": true
+        },
+        {
+          "igdbId": 114795,
+          "title": "Apex Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqh2.jpg",
+          "releaseYear": 2019
         },
         {
           "igdbId": 134831,
@@ -411,6 +483,12 @@
           "winner": true
         },
         {
+          "igdbId": 119330,
+          "title": "After the Fall",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4a5m.jpg",
+          "releaseYear": 2021
+        },
+        {
           "igdbId": 185254,
           "title": "Among Us 3D: VR",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9v7u.jpg",
@@ -441,6 +519,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg",
           "releaseYear": 2022,
           "winner": true
+        },
+        {
+          "igdbId": 135995,
+          "title": "As Dusk Falls",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4v2t.jpg",
+          "releaseYear": 2022
         },
         {
           "igdbId": 195517,
@@ -475,6 +559,12 @@
           "winner": true
         },
         {
+          "igdbId": 200165,
+          "title": "Call of Duty: Modern Warfare II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4sbw.jpg",
+          "releaseYear": 2022
+        },
+        {
           "igdbId": 143612,
           "title": "Neon White",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2tgh.jpg",
@@ -507,15 +597,21 @@
           "winner": true
         },
         {
+          "igdbId": 152242,
+          "title": "A Plague Tale: Requiem",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5pwb.jpg",
+          "releaseYear": 2022
+        },
+        {
           "igdbId": 112874,
           "title": "Horizon Forbidden West",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gvu.jpg",
           "releaseYear": 2022
         },
         {
-          "igdbId": 220508,
-          "title": "Stray Cat",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5fhh.jpg",
+          "igdbId": 110248,
+          "title": "Stray",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4tt2.jpg",
           "releaseYear": 2022
         },
         {
@@ -537,6 +633,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg",
           "releaseYear": 2022,
           "winner": true
+        },
+        {
+          "igdbId": 191407,
+          "title": "Live A Live",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9qs.jpg",
+          "releaseYear": 2022
         },
         {
           "igdbId": 144054,
@@ -571,6 +673,12 @@
           "winner": true
         },
         {
+          "igdbId": 142063,
+          "title": "DNF Duel",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4kpk.jpg",
+          "releaseYear": 2022
+        },
+        {
           "igdbId": 194208,
           "title": "JoJo’s Bizarre Adventure: All-Star Battle R",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4w41.jpg",
@@ -601,6 +709,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4yjz.jpg",
           "releaseYear": 2022,
           "winner": true
+        },
+        {
+          "igdbId": 119305,
+          "title": "LEGO Star Wars: The Skywalker Saga",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co28yb.jpg",
+          "releaseYear": 2022
         },
         {
           "igdbId": 152201,
@@ -635,6 +749,12 @@
           "winner": true
         },
         {
+          "igdbId": 198200,
+          "title": "F1 22",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4r57.jpg",
+          "releaseYear": 2022
+        },
+        {
           "igdbId": 205780,
           "title": "FIFA 23",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4zw5.jpg",
@@ -665,6 +785,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob89b.jpg",
           "releaseYear": 2022,
           "winner": true
+        },
+        {
+          "igdbId": 185253,
+          "title": "Dune: Spice Wars",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4a96.jpg",
+          "releaseYear": 2023
         },
         {
           "igdbId": 143114,
@@ -699,16 +825,22 @@
           "winner": true
         },
         {
+          "igdbId": 200165,
+          "title": "Call of Duty: Modern Warfare II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4sbw.jpg",
+          "releaseYear": 2022
+        },
+        {
           "igdbId": 182278,
           "title": "MultiVersus",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7yle.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 261349,
-          "title": "Overwatch 2: Invasion Bundle",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co84ii.jpg",
-          "releaseYear": 2023
+          "igdbId": 220932,
+          "title": "Overwatch 2: Season 1 - Cyberpunk",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5k4a.jpg",
+          "releaseYear": 2022
         },
         {
           "igdbId": 144465,
@@ -724,11 +856,17 @@
       "description": "Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.",
       "nominees": [
         {
-          "igdbId": 220508,
-          "title": "Stray Cat",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5fhh.jpg",
+          "igdbId": 110248,
+          "title": "Stray",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4tt2.jpg",
           "releaseYear": 2022,
           "winner": true
+        },
+        {
+          "igdbId": 143612,
+          "title": "Neon White",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2tgh.jpg",
+          "releaseYear": 2022
         },
         {
           "igdbId": 129097,
@@ -763,16 +901,22 @@
           "winner": true
         },
         {
+          "igdbId": 31551,
+          "title": "Final Fantasy XVI",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobd9i.jpg",
+          "releaseYear": 2023
+        },
+        {
           "igdbId": 136625,
           "title": "Hogwarts Legacy",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaav6.jpg",
           "releaseYear": 2023
         },
         {
-          "igdbId": 145191,
+          "igdbId": 132181,
           "title": "Resident Evil 4",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2wki.jpg",
-          "releaseYear": 2005
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6bo0.jpg",
+          "releaseYear": 2023
         },
         {
           "igdbId": 96437,
@@ -788,35 +932,35 @@
       "description": "Honore la meilleure adaptation d'une franchise de jeu vidéo en film, série ou média dérivé.",
       "nominees": [
         {
-          "igdbId": 504235,
-          "title": "Arcane (animated series)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 200290,
+          "title": "Arcane Vale",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co582h.jpg",
           "releaseYear": 2022,
           "winner": true
         },
         {
-          "igdbId": 271797,
-          "title": "Arcane",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co78bz.jpg",
-          "releaseYear": 1997
+          "igdbId": 222969,
+          "title": "Cyberpunk 2077: Edgerunners Update",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6h8g.jpg",
+          "releaseYear": 2022
         },
         {
-          "igdbId": 306598,
+          "igdbId": 120996,
           "title": "The Cuphead Show!",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2022
         },
         {
-          "igdbId": 202256,
+          "igdbId": 273286,
           "title": "Sonic the Hedgehog 2",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobwqd.jpg",
-          "releaseYear": 1992
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co79sv.jpg",
+          "releaseYear": 2022
         },
         {
-          "igdbId": 126126,
-          "title": "Uncharted Ocean",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1tn3.jpg",
-          "releaseYear": 2019
+          "igdbId": 231293,
+          "title": "Uncharted Ocean 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co61j7.jpg",
+          "releaseYear": 2023
         }
       ]
     },
@@ -826,11 +970,17 @@
       "description": "Récompense 100% élue par les votes directs des joueurs à travers le monde.",
       "nominees": [
         {
-          "igdbId": 279333,
-          "title": "Genshin Impact: Roses and Muskets",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7hjs.jpg",
-          "releaseYear": 2023,
+          "igdbId": 257451,
+          "title": "Genshin Impact: King Deshret and the Three Magi",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6sv2.jpg",
+          "releaseYear": 2022,
           "winner": true
+        },
+        {
+          "igdbId": 119133,
+          "title": "Elden Ring",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg",
+          "releaseYear": 2022
         },
         {
           "igdbId": 112875,
@@ -845,9 +995,9 @@
           "releaseYear": 2022
         },
         {
-          "igdbId": 220508,
-          "title": "Stray Cat",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5fhh.jpg",
+          "igdbId": 110248,
+          "title": "Stray",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4tt2.jpg",
           "releaseYear": 2022
         }
       ]
@@ -865,22 +1015,28 @@
           "winner": true
         },
         {
+          "igdbId": 242408,
+          "title": "Counter-Strike 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaczd.jpg",
+          "releaseYear": 2023
+        },
+        {
           "igdbId": 2963,
           "title": "Dota 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod313.jpg",
           "releaseYear": 2013
         },
         {
-          "igdbId": 115,
-          "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009
+          "igdbId": 279064,
+          "title": "League of Legends: Esports Manager",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7gh1.jpg",
+          "releaseYear": 2022
         },
         {
-          "igdbId": 11198,
-          "title": "Rocket League",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocyri.jpg",
-          "releaseYear": 2015
+          "igdbId": 198279,
+          "title": "Rocket League: Season 6",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4osc.jpg",
+          "releaseYear": 2022
         }
       ]
     },
@@ -890,29 +1046,23 @@
       "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
-          "igdbId": 624730,
-          "title": "Jaccob \"yay\" Whiteaker (OpTic Gaming, Valorant)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2022,
-          "winner": true
-        },
-        {
           "igdbId": 126459,
           "title": "Valorant",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqbp.jpg",
-          "releaseYear": 2020
+          "releaseYear": 2020,
+          "winner": true
         },
         {
-          "igdbId": 115,
-          "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009
+          "igdbId": 279064,
+          "title": "League of Legends: Esports Manager",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7gh1.jpg",
+          "releaseYear": 2022
         },
         {
-          "igdbId": 414476,
-          "title": "Parry Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqk9.jpg",
-          "releaseYear": 2026
+          "igdbId": 242408,
+          "title": "Counter-Strike 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaczd.jpg",
+          "releaseYear": 2023
         }
       ]
     },
@@ -922,35 +1072,35 @@
       "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
         {
-          "igdbId": 276624,
-          "title": "LOUD (Valorant)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2022,
-          "winner": true
-        },
-        {
           "igdbId": 126459,
           "title": "Valorant",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqbp.jpg",
-          "releaseYear": 2020
+          "releaseYear": 2020,
+          "winner": true
         },
         {
-          "igdbId": 414476,
-          "title": "Parry Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqk9.jpg",
-          "releaseYear": 2026
+          "igdbId": 114795,
+          "title": "Apex Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqh2.jpg",
+          "releaseYear": 2019
         },
         {
-          "igdbId": 115,
-          "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009
+          "igdbId": 242408,
+          "title": "Counter-Strike 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaczd.jpg",
+          "releaseYear": 2023
         },
         {
-          "igdbId": 621,
-          "title": "Call of Duty",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2n19.jpg",
-          "releaseYear": 2003
+          "igdbId": 279064,
+          "title": "League of Legends: Esports Manager",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7gh1.jpg",
+          "releaseYear": 2022
+        },
+        {
+          "igdbId": 217815,
+          "title": "Call of Duty: Warzone",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa8id.jpg",
+          "releaseYear": 2022
         }
       ]
     },
@@ -960,29 +1110,23 @@
       "description": "Récompense l’entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.",
       "nominees": [
         {
-          "igdbId": 874570,
-          "title": "Matheus \"bzkA\" Tarasconi (LOUD, Valorant)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2022,
-          "winner": true
-        },
-        {
           "igdbId": 126459,
           "title": "Valorant",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqbp.jpg",
-          "releaseYear": 2020
+          "releaseYear": 2020,
+          "winner": true
         },
         {
-          "igdbId": 414476,
-          "title": "Parry Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqk9.jpg",
-          "releaseYear": 2026
+          "igdbId": 242408,
+          "title": "Counter-Strike 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaczd.jpg",
+          "releaseYear": 2023
         },
         {
-          "igdbId": 115,
-          "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009
+          "igdbId": 279064,
+          "title": "League of Legends: Esports Manager",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7gh1.jpg",
+          "releaseYear": 2022
         }
       ]
     },
@@ -992,26 +1136,26 @@
       "description": "Salue le tournoi ou championnat majeur offrant la production et le spectacle les plus mémorables.",
       "nominees": [
         {
-          "igdbId": 586037,
-          "title": "2022 League of Legends World Championship",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 279064,
+          "title": "League of Legends: Esports Manager",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7gh1.jpg",
           "releaseYear": 2022,
           "winner": true
         },
         {
-          "igdbId": 115,
-          "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009
+          "igdbId": 210965,
+          "title": "Evo 2022",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2022
         },
         {
-          "igdbId": 906288,
+          "igdbId": 494035,
           "title": "PGL Major Antwerp 2022",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2022
         },
         {
-          "igdbId": 875681,
+          "igdbId": 517621,
           "title": "2022 Mid",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2022
@@ -1030,32 +1174,32 @@
       "description": "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
       "nominees": [
         {
-          "igdbId": 784880,
+          "igdbId": 944391,
           "title": "Ludwig Ahgren",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2022,
           "winner": true
         },
         {
-          "igdbId": 883454,
-          "title": "Ludwig Ahgren Karl Jacobs",
+          "igdbId": 826731,
+          "title": "Karl Jacobs",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2022
         },
         {
-          "igdbId": 224420,
+          "igdbId": 728479,
           "title": "Nibellion",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2022
         },
         {
-          "igdbId": 341235,
+          "igdbId": 159270,
           "title": "Nobru",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2022
         },
         {
-          "igdbId": 914512,
+          "igdbId": 676407,
           "title": "QTCinderella",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2022
@@ -1068,10 +1212,10 @@
       "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Game.",
       "nominees": [
         {
-          "igdbId": 383459,
-          "title": "Amen 11 11",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob5l2.jpg",
-          "releaseYear": 2026
+          "igdbId": 223805,
+          "title": "11 Hào Xiǎozhèn Zōnghézhèng",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7gaf.jpg",
+          "releaseYear": 2022
         }
       ]
     }

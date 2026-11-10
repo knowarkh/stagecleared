@@ -1,6 +1,6 @@
 {
   "year": 2024,
-  "updatedAt": "2026-11-10T11:27:58.781Z",
+  "updatedAt": "2026-11-10T12:08:10.860Z",
   "categories": [
     {
       "slug": "game-of-the-year",
@@ -13,6 +13,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3k.jpg",
           "releaseYear": 2024,
           "winner": true
+        },
+        {
+          "igdbId": 251833,
+          "title": "Balatro",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9f4g.jpg",
+          "releaseYear": 2024
         },
         {
           "igdbId": 136879,
@@ -53,6 +59,12 @@
           "winner": true
         },
         {
+          "igdbId": 251833,
+          "title": "Balatro",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9f4g.jpg",
+          "releaseYear": 2024
+        },
+        {
           "igdbId": 136879,
           "title": "Black Myth: Wukong",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8h3y.jpg",
@@ -91,6 +103,12 @@
           "winner": true
         },
         {
+          "igdbId": 133236,
+          "title": "Final Fantasy VII Rebirth",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9k6.jpg",
+          "releaseYear": 2024
+        },
+        {
           "igdbId": 217623,
           "title": "Like a Dragon: Infinite Wealth",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8356.jpg",
@@ -121,6 +139,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8d9t.jpg",
           "releaseYear": 2024,
           "winner": true
+        },
+        {
+          "igdbId": 303811,
+          "title": "Astro Bot",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3k.jpg",
+          "releaseYear": 2024
         },
         {
           "igdbId": 136879,
@@ -155,6 +179,12 @@
           "winner": true
         },
         {
+          "igdbId": 303811,
+          "title": "Astro Bot",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3k.jpg",
+          "releaseYear": 2024
+        },
+        {
           "igdbId": 26602,
           "title": "Metaphor: ReFantazio",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8d9t.jpg",
@@ -187,6 +217,12 @@
           "winner": true
         },
         {
+          "igdbId": 303811,
+          "title": "Astro Bot",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3k.jpg",
+          "releaseYear": 2024
+        },
+        {
           "igdbId": 302156,
           "title": "Call of Duty: Black Ops 6",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8zis.jpg",
@@ -212,33 +248,33 @@
       "description": "Distingue la meilleure interprétation d'un comédien ou doubleur en motion capture et voix.",
       "nominees": [
         {
-          "igdbId": 778705,
-          "title": "Melina Juergens as Senua",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 127342,
+          "title": "Melina Juergens as Senua – Senua's Saga: Hellblade II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co81i4.jpg",
           "releaseYear": 2024,
           "winner": true
         },
         {
-          "igdbId": 127342,
-          "title": "Hellblade II: Senua's Saga",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co81i4.jpg",
+          "igdbId": 133236,
+          "title": "Briana White as Aerith Gainsborough – Final Fantasy VII Rebirth",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9k6.jpg",
           "releaseYear": 2024
         },
         {
           "igdbId": 305158,
-          "title": "Life is Strange: Double Exposure",
+          "title": "Hannah Telle as Max Caulfield – Life Is Strange: Double Exposure",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8bp9.jpg",
           "releaseYear": 2024
         },
         {
           "igdbId": 252827,
-          "title": "Star Wars Outlaws",
+          "title": "Humberly González as Kay Vess – Star Wars Outlaws",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9nh7.jpg",
           "releaseYear": 2024
         },
         {
           "igdbId": 222341,
-          "title": "Silent Hill 2",
+          "title": "Luke Roberts as James Sunderland – Silent Hill 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coavaf.jpg",
           "releaseYear": 2024
         }
@@ -255,6 +291,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8x5c.jpg",
           "releaseYear": 2024,
           "winner": true
+        },
+        {
+          "igdbId": 242102,
+          "title": "Closer the Distance",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8c8r.jpg",
+          "releaseYear": 2024
         },
         {
           "igdbId": 166824,
@@ -295,6 +337,12 @@
           "winner": true
         },
         {
+          "igdbId": 191435,
+          "title": "Animal Well",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4hdh.jpg",
+          "releaseYear": 2024
+        },
+        {
           "igdbId": 206806,
           "title": "Lorelei and the Laser Eyes",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4x7e.jpg",
@@ -325,6 +373,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9f4g.jpg",
           "releaseYear": 2024,
           "winner": true
+        },
+        {
+          "igdbId": 191435,
+          "title": "Animal Well",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4hdh.jpg",
+          "releaseYear": 2024
         },
         {
           "igdbId": 137206,
@@ -359,6 +413,12 @@
           "winner": true
         },
         {
+          "igdbId": 250645,
+          "title": "Destiny 2: The Final Shape",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6zgs.jpg",
+          "releaseYear": 2024
+        },
+        {
           "igdbId": 275171,
           "title": "Diablo IV: Vessel of Hatred",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8eoa.jpg",
@@ -371,10 +431,10 @@
           "releaseYear": 2024
         },
         {
-          "igdbId": 231090,
+          "igdbId": 1905,
           "title": "Fortnite",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ztm.jpg",
-          "releaseYear": 2018
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocxbi.jpg",
+          "releaseYear": 2020
         }
       ]
     },
@@ -384,17 +444,23 @@
       "description": "Salue la transparence, l'écoute et l'animation exemplaire de la communauté par les développeurs.",
       "nominees": [
         {
-          "igdbId": 119171,
-          "title": "Baldur's Gate III",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co670h.jpg",
-          "releaseYear": 2023,
+          "igdbId": 279660,
+          "title": "Baldur's Gate 3: Deluxe Edition",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7h9p.jpg",
+          "releaseYear": 2024,
           "winner": true
         },
         {
-          "igdbId": 231090,
+          "igdbId": 259338,
+          "title": "Final Fantasy XIV: Dawntrail",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 1905,
           "title": "Fortnite",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ztm.jpg",
-          "releaseYear": 2018
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocxbi.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 250616,
@@ -403,10 +469,10 @@
           "releaseYear": 2024
         },
         {
-          "igdbId": 3225,
-          "title": "No Man's Sky",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocnm2.jpg",
-          "releaseYear": 2016
+          "igdbId": 287088,
+          "title": "No Man's Sky: Omega",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7rto.jpg",
+          "releaseYear": 2024
         }
       ]
     },
@@ -421,6 +487,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9f4g.jpg",
           "releaseYear": 2024,
           "winner": true
+        },
+        {
+          "igdbId": 286114,
+          "title": "AFK Journey",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu9.jpg",
+          "releaseYear": 2024
         },
         {
           "igdbId": 288324,
@@ -455,6 +527,12 @@
           "winner": true
         },
         {
+          "igdbId": 313768,
+          "title": "Arizona Sunshine VR Remake",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8oqh.jpg",
+          "releaseYear": 2024
+        },
+        {
           "igdbId": 251569,
           "title": "Asgard’s Wrath II",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co95kf.jpg",
@@ -485,6 +563,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8h3y.jpg",
           "releaseYear": 2024,
           "winner": true
+        },
+        {
+          "igdbId": 302156,
+          "title": "Call of Duty: Black Ops 6",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8zis.jpg",
+          "releaseYear": 2024
         },
         {
           "igdbId": 250616,
@@ -519,6 +603,12 @@
           "winner": true
         },
         {
+          "igdbId": 306149,
+          "title": "The Legend of Zelda: Echoes of Wisdom",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8d9b.jpg",
+          "releaseYear": 2024
+        },
+        {
           "igdbId": 252476,
           "title": "Prince of Persia: The Lost Crown",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6lli.jpg",
@@ -549,6 +639,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8d9t.jpg",
           "releaseYear": 2024,
           "winner": true
+        },
+        {
+          "igdbId": 115060,
+          "title": "Dragon's Dogma II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co833w.jpg",
+          "releaseYear": 2024
         },
         {
           "igdbId": 240009,
@@ -583,6 +679,12 @@
           "winner": true
         },
         {
+          "igdbId": 279634,
+          "title": "Dragon Ball: Sparking! Zero",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8bhn.jpg",
+          "releaseYear": 2024
+        },
+        {
           "igdbId": 232699,
           "title": "Granblue Fantasy Versus: Rising",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6wn2.jpg",
@@ -613,6 +715,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3k.jpg",
           "releaseYear": 2024,
           "winner": true
+        },
+        {
+          "igdbId": 306149,
+          "title": "The Legend of Zelda: Echoes of Wisdom",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8d9b.jpg",
+          "releaseYear": 2024
         },
         {
           "igdbId": 204381,
@@ -647,6 +755,12 @@
           "winner": true
         },
         {
+          "igdbId": 222803,
+          "title": "Age of Mythology: Retold",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8zm5.jpg",
+          "releaseYear": 2024
+        },
+        {
           "igdbId": 331481,
           "title": "Okami + Kunitsu-Gami Bundle",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9edt.jpg",
@@ -677,6 +791,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa755.jpg",
           "releaseYear": 2024,
           "winner": true
+        },
+        {
+          "igdbId": 287578,
+          "title": "F1 24",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co845w.jpg",
+          "releaseYear": 2024
         },
         {
           "igdbId": 308034,
@@ -711,6 +831,12 @@
           "winner": true
         },
         {
+          "igdbId": 302156,
+          "title": "Call of Duty: Black Ops 6",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8zis.jpg",
+          "releaseYear": 2024
+        },
+        {
           "igdbId": 306148,
           "title": "Super Mario Party Jamboree",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9yk.jpg",
@@ -743,6 +869,12 @@
           "winner": true
         },
         {
+          "igdbId": 302156,
+          "title": "Call of Duty: Black Ops 6",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8zis.jpg",
+          "releaseYear": 2024
+        },
+        {
           "igdbId": 275171,
           "title": "Diablo IV: Vessel of Hatred",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8eoa.jpg",
@@ -768,29 +900,29 @@
       "description": "Honore la meilleure adaptation d'une franchise de jeu vidéo en film, série ou média dérivé.",
       "nominees": [
         {
-          "igdbId": 891122,
-          "title": "Fallout (television series)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2024,
+          "igdbId": 281700,
+          "title": "Fallout ZX",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7l2j.jpg",
+          "releaseYear": 2023,
           "winner": true
         },
         {
-          "igdbId": 14,
-          "title": "Fallout 2",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8ado.jpg",
-          "releaseYear": 1998
+          "igdbId": 323858,
+          "title": "Arcane Beak",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co93p5.jpg",
+          "releaseYear": 2024
         },
         {
-          "igdbId": 9475,
-          "title": "Sonic & Knuckles",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1ups.jpg",
-          "releaseYear": 1994
+          "igdbId": 320734,
+          "title": "White Knuckle",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9mws.jpg",
+          "releaseYear": 2025
         },
         {
-          "igdbId": 36550,
-          "title": "Yakuza: Like a Dragon",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2em9.jpg",
-          "releaseYear": 2020
+          "igdbId": 217623,
+          "title": "Like a Dragon: Infinite Wealth",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8356.jpg",
+          "releaseYear": 2024
         },
         {
           "igdbId": 248536,
@@ -811,6 +943,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
           "releaseYear": 2026,
           "winner": true
+        },
+        {
+          "igdbId": 228530,
+          "title": "Death Stranding 2: On the Beach",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9ipx.jpg",
+          "releaseYear": 2025
         },
         {
           "igdbId": 317627,
@@ -845,6 +983,12 @@
           "winner": true
         },
         {
+          "igdbId": 308003,
+          "title": "Genshin Impact: Summertide Scales and Tales",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8gvt.jpg",
+          "releaseYear": 2024
+        },
+        {
           "igdbId": 240009,
           "title": "Elden Ring: Shadow of the Erdtree",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7sly.jpg",
@@ -870,11 +1014,17 @@
       "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
       "nominees": [
         {
-          "igdbId": 115,
-          "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009,
+          "igdbId": 266687,
+          "title": "Bandle Tale: A League of Legends Story",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co72zy.jpg",
+          "releaseYear": 2024,
           "winner": true
+        },
+        {
+          "igdbId": 242408,
+          "title": "Counter-Strike 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaczd.jpg",
+          "releaseYear": 2023
         },
         {
           "igdbId": 2963,
@@ -902,38 +1052,38 @@
       "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
-          "igdbId": 363863,
+          "igdbId": 588085,
           "title": "Lee \"Faker\" Sang",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024,
           "winner": true
         },
         {
-          "igdbId": 886719,
-          "title": "Lee \"Faker\" Sang-hyeok Neta \"33\" Shapira",
+          "igdbId": 339480,
+          "title": "Neta \"33\" Shapira",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 221646,
+          "igdbId": 957620,
           "title": "Aleksi \"Aleksib\" Virolainen",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 868014,
+          "igdbId": 913578,
           "title": "Jung \"Chovy\" Ji",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 663733,
+          "igdbId": 418370,
           "title": "Mathieu \"ZywOo\" Herbaut",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 229046,
+          "igdbId": 770582,
           "title": "Zheng \"ZmjjKK\" Yongkang",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024
@@ -946,23 +1096,17 @@
       "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
         {
-          "igdbId": 531461,
-          "title": "T1 (League of Legends)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 266687,
+          "title": "Bandle Tale: A League of Legends Story",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co72zy.jpg",
           "releaseYear": 2024,
           "winner": true
         },
         {
-          "igdbId": 115,
-          "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009
-        },
-        {
-          "igdbId": 414476,
-          "title": "Parry Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqk9.jpg",
-          "releaseYear": 2026
+          "igdbId": 242408,
+          "title": "Counter-Strike 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaczd.jpg",
+          "releaseYear": 2023
         },
         {
           "igdbId": 2963,
@@ -978,32 +1122,32 @@
       "description": "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
       "nominees": [
         {
-          "igdbId": 767096,
+          "igdbId": 272200,
           "title": "CaseOh",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024,
           "winner": true
         },
         {
-          "igdbId": 104359,
-          "title": "CaseOh IlloJuan",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 302719,
+          "title": "La pesadilla de Illojuan",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co894h.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 953262,
+          "igdbId": 606192,
           "title": "Techno Gamerz",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 115117,
+          "igdbId": 745396,
           "title": "Typical Gamer",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 863878,
+          "igdbId": 658759,
           "title": "Usada Pekora",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2024

@@ -63,9 +63,14 @@ function NomineeVisual({
 }: NomineeVisualProps) {
   const isNocover = coverUrl.includes('nocover') || coverUrl.includes('missing');
   const catType = getCategoryType(categorySlug);
-  const isNonGame = catType !== 'game';
+  const isPureNonGame =
+    catType === 'esports-athlete' ||
+    catType === 'esports-team' ||
+    catType === 'esports-coach' ||
+    catType === 'esports-event' ||
+    catType === 'creator';
 
-  if (isNonGame || isNocover) {
+  if (isPureNonGame || isNocover) {
     let icon = <Gamepad2 className="w-8 h-8 text-neutral-400" />;
     let label = isEn ? 'Video Game' : 'Jeu Vidéo';
     let gradient =
@@ -1050,8 +1055,8 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
             </div>
           )}
 
-          {/* Bannière récapitulative Mode Cérémonie */}
-          {categories.length > 0 && ceremonyMode && (
+          {/* Bannière récapitulative Mode Cérémonie (uniquement pour l'édition courante 2026 avec votes évalués) */}
+          {selectedYear === 2026 && categories.length > 0 && ceremonyMode && totalEvaluated > 0 && (
             <div className="p-5 rounded-2xl bg-card border border-amber-500/40 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500">
@@ -1243,17 +1248,36 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                             {/* Infos et actions (adaptées au mode Archive vs Édition courante) */}
                             <div className="p-2.5 flex-1 flex flex-col justify-between">
                               <div>
-                                <h4
-                                  className={`font-semibold text-xs text-foreground line-clamp-1 ${
-                                    !isNonGame ? 'cursor-pointer hover:text-amber-500 transition-colors' : ''
-                                  }`}
-                                  title={nominee.title}
-                                  onClick={() => {
-                                    if (!isNonGame) onOpenGameDetail?.(nominee.igdbId);
-                                  }}
-                                >
-                                  {nominee.title}
-                                </h4>
+                                {nominee.title.includes(' as ') && nominee.title.includes(' – ') ? (
+                                  <div>
+                                    <h4
+                                      className="font-bold text-xs text-foreground line-clamp-1 hover:text-amber-500 transition-colors cursor-pointer"
+                                      title={nominee.title}
+                                      onClick={() => onOpenGameDetail?.(nominee.igdbId)}
+                                    >
+                                      {nominee.title.split(' – ')[0]}
+                                    </h4>
+                                    <p
+                                      className="text-[10px] text-amber-500/90 dark:text-amber-400 font-medium line-clamp-1 cursor-pointer hover:underline mt-0.5"
+                                      title={nominee.title.split(' – ')[1]}
+                                      onClick={() => onOpenGameDetail?.(nominee.igdbId)}
+                                    >
+                                      {nominee.title.split(' – ')[1]}
+                                    </p>
+                                  </div>
+                                ) : (
+                                  <h4
+                                    className={`font-semibold text-xs text-foreground line-clamp-1 ${
+                                      !isNonGame ? 'cursor-pointer hover:text-amber-500 transition-colors' : ''
+                                    }`}
+                                    title={nominee.title}
+                                    onClick={() => {
+                                      if (!isNonGame) onOpenGameDetail?.(nominee.igdbId);
+                                    }}
+                                  >
+                                    {nominee.title}
+                                  </h4>
+                                )}
                                 <div className="flex items-center justify-between text-[10px] text-muted-foreground font-mono mt-0.5">
                                   <span>{nominee.releaseYear}</span>
                                   {localUserGame && localUserGame.rating > 0 && (

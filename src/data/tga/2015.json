@@ -1,6 +1,6 @@
 {
   "year": 2015,
-  "updatedAt": "2026-11-10T11:36:08.854Z",
+  "updatedAt": "2026-11-10T12:13:07.982Z",
   "categories": [
     {
       "slug": "game-of-the-year",
@@ -13,6 +13,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
           "releaseYear": 2015,
           "winner": true
+        },
+        {
+          "igdbId": 7334,
+          "title": "Bloodborne",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob99l.jpg",
+          "releaseYear": 2015
         },
         {
           "igdbId": 9630,
@@ -40,35 +46,35 @@
       "description": "Récompense le studio ayant fait preuve d’une créativité et d’une maîtrise technique exceptionnelles.",
       "nominees": [
         {
-          "igdbId": 291414,
+          "igdbId": 851214,
           "title": "CD Projekt Red",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2015,
           "winner": true
         },
         {
-          "igdbId": 538382,
-          "title": "CD Projekt Red Bethesda Game Studios",
+          "igdbId": 285650,
+          "title": "Bethesda Game Studios",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2015
         },
         {
-          "igdbId": 194533,
+          "igdbId": 179513,
           "title": "FromSoftware",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2015
         },
         {
-          "igdbId": 685115,
+          "igdbId": 418726,
           "title": "Kojima Productions",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2015
         },
         {
-          "igdbId": 122705,
-          "title": "Dr Kawashima's Brain Training for Nintendo Switch",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob6ee.jpg",
-          "releaseYear": 2019
+          "igdbId": 60431,
+          "title": "Amiibo Tap: Nintendo's Greatest Bits",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3d8p.jpg",
+          "releaseYear": 2015
         }
       ]
     },
@@ -85,10 +91,16 @@
           "winner": true
         },
         {
-          "igdbId": 170227,
-          "title": "The Sych Story: Ded's Story",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2026
+          "igdbId": 8652,
+          "title": "Axiom Verge",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1kml.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 11346,
+          "title": "Her Story",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gzl.jpg",
+          "releaseYear": 2015
         },
         {
           "igdbId": 7344,
@@ -117,6 +129,12 @@
           "winner": true
         },
         {
+          "igdbId": 13677,
+          "title": "Downwell",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co284e.jpg",
+          "releaseYear": 2015
+        },
+        {
           "igdbId": 11119,
           "title": "Fallout Shelter",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6p4w.jpg",
@@ -142,11 +160,17 @@
       "description": "Distingue une écriture scénaristique et un développement narratif exceptionnels dans un jeu vidéo.",
       "nominees": [
         {
-          "igdbId": 170227,
-          "title": "The Sych Story: Ded's Story",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2026,
+          "igdbId": 11346,
+          "title": "Her Story",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gzl.jpg",
+          "releaseYear": 2015,
           "winner": true
+        },
+        {
+          "igdbId": 7599,
+          "title": "Life Is Strange",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r8e.jpg",
+          "releaseYear": 2015
         },
         {
           "igdbId": 6707,
@@ -161,10 +185,10 @@
           "releaseYear": 2015
         },
         {
-          "igdbId": 284721,
+          "igdbId": 7609,
           "title": "Until Dawn",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9qxt.jpg",
-          "releaseYear": 2024
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2s5q.jpg",
+          "releaseYear": 2015
         }
       ]
     },
@@ -179,6 +203,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1y41.jpg",
           "releaseYear": 2015,
           "winner": true
+        },
+        {
+          "igdbId": 5503,
+          "title": "Batman: Arkham Knight",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coagib.jpg",
+          "releaseYear": 2015
         },
         {
           "igdbId": 7334,
@@ -213,6 +243,12 @@
           "winner": true
         },
         {
+          "igdbId": 9630,
+          "title": "Fallout 4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1yc6.jpg",
+          "releaseYear": 2015
+        },
+        {
           "igdbId": 6803,
           "title": "Halo 5: Guardians",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1xhg.jpg",
@@ -238,34 +274,34 @@
       "description": "Distingue la meilleure interprétation d'un comédien ou doubleur en motion capture et voix.",
       "nominees": [
         {
-          "igdbId": 492358,
-          "title": "Viva Seifert as Hannah Smith",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 11346,
+          "title": "Viva Seifert as Hannah Smith – Her Story",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gzl.jpg",
           "releaseYear": 2015,
           "winner": true
         },
         {
-          "igdbId": 170227,
-          "title": "The Sych Story: Ded's Story",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2026
+          "igdbId": 7599,
+          "title": "Ashly Burch as Chloe Price – Life Is Strange",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r8e.jpg",
+          "releaseYear": 2015
         },
         {
           "igdbId": 7323,
-          "title": "Rise of the Tomb Raider",
+          "title": "Camilla Luddington as Lara Croft – Rise of the Tomb Raider",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rqa.jpg",
           "releaseYear": 2015
         },
         {
           "igdbId": 1942,
-          "title": "The Witcher 3: Wild Hunt",
+          "title": "Doug Cockle as Geralt of Rivia – The Witcher 3: Wild Hunt",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
           "releaseYear": 2015
         },
         {
-          "igdbId": 25972,
-          "title": "Batman: Arkham Knight - Batman Inc. Skin",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2ft0.jpg",
+          "igdbId": 5503,
+          "title": "Mark Hamill as the Joker – Batman: Arkham Knight",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coagib.jpg",
           "releaseYear": 2015
         }
       ]
@@ -283,10 +319,16 @@
           "winner": true
         },
         {
-          "igdbId": 170227,
-          "title": "The Sych Story: Ded's Story",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2026
+          "igdbId": 14702,
+          "title": "Cibele",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1nsp.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 11346,
+          "title": "Her Story",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gzl.jpg",
+          "releaseYear": 2015
         },
         {
           "igdbId": 14703,
@@ -315,6 +357,12 @@
           "winner": true
         },
         {
+          "igdbId": 136212,
+          "title": "Call of Duty: Black Ops III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co60bm.jpg",
+          "releaseYear": 2015
+        },
+        {
           "igdbId": 11174,
           "title": "Destiny: The Taken King",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1z9q.jpg",
@@ -327,10 +375,10 @@
           "releaseYear": 2015
         },
         {
-          "igdbId": 141,
-          "title": "Star Wars: Battlefront",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2h1z.jpg",
-          "releaseYear": 2004
+          "igdbId": 2113,
+          "title": "Star Wars Battlefront",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2res.jpg",
+          "releaseYear": 2015
         }
       ]
     },
@@ -347,9 +395,15 @@
           "winner": true
         },
         {
-          "igdbId": 25972,
-          "title": "Batman: Arkham Knight - Batman Inc. Skin",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2ft0.jpg",
+          "igdbId": 8263,
+          "title": "Assassin's Creed Syndicate",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1xis.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 5503,
+          "title": "Batman: Arkham Knight",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coagib.jpg",
           "releaseYear": 2015
         },
         {
@@ -377,6 +431,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
           "releaseYear": 2015,
           "winner": true
+        },
+        {
+          "igdbId": 7334,
+          "title": "Bloodborne",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob99l.jpg",
+          "releaseYear": 2015
         },
         {
           "igdbId": 9630,
@@ -411,6 +471,12 @@
           "winner": true
         },
         {
+          "igdbId": 13620,
+          "title": "Guilty Gear Xrd: Revelator",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2zs0.jpg",
+          "releaseYear": 2015
+        },
+        {
           "igdbId": 14704,
           "title": "Rise of Incarnates",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rbl.jpg",
@@ -435,6 +501,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21vl.jpg",
           "releaseYear": 2015,
           "winner": true
+        },
+        {
+          "igdbId": 11083,
+          "title": "Disney Infinity 3.0",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2sbu.jpg",
+          "releaseYear": 2015
         },
         {
           "igdbId": 11077,
@@ -469,6 +541,12 @@
           "winner": true
         },
         {
+          "igdbId": 11071,
+          "title": "FIFA 16",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co206v.jpg",
+          "releaseYear": 2015
+        },
+        {
           "igdbId": 8558,
           "title": "Forza Motorsport 6",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2q6p.jpg",
@@ -501,6 +579,12 @@
           "winner": true
         },
         {
+          "igdbId": 136212,
+          "title": "Call of Duty: Black Ops III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co60bm.jpg",
+          "releaseYear": 2015
+        },
+        {
           "igdbId": 11174,
           "title": "Destiny: The Taken King",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1z9q.jpg",
@@ -529,7 +613,14 @@
           "igdbId": 3225,
           "title": "No Man's Sky",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocnm2.jpg",
-          "releaseYear": 2016
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 11156,
+          "title": "Horizon Zero Dawn",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2una.jpg",
+          "releaseYear": 2017
         },
         {
           "igdbId": 3750,
@@ -557,17 +648,17 @@
       "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Esports Player of the Year.",
       "nominees": [
         {
-          "igdbId": 123952,
-          "title": "Kenny \"KennyS\" Schrub (Team EnVyUs",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2015,
+          "igdbId": 16957,
+          "title": "Counter-Strike Nexon",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co93gi.jpg",
+          "releaseYear": 2014,
           "winner": true
         },
         {
-          "igdbId": 414476,
-          "title": "Parry Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqk9.jpg",
-          "releaseYear": 2026
+          "igdbId": 229045,
+          "title": "Pokémon League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jv4.jpg",
+          "releaseYear": 2015
         },
         {
           "igdbId": 2963,
@@ -583,17 +674,17 @@
       "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Esports Team of the Year.",
       "nominees": [
         {
-          "igdbId": 516982,
+          "igdbId": 621155,
           "title": "OpTic Gaming",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2015,
           "winner": true
         },
         {
-          "igdbId": 157937,
-          "title": "OpTic Gaming Evil Geniuses",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2015
+          "igdbId": 122409,
+          "title": "Rescue Team: Evil Genius",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3yga.jpg",
+          "releaseYear": 2019
         },
         {
           "igdbId": 375248,
@@ -602,13 +693,13 @@
           "releaseYear": 2025
         },
         {
-          "igdbId": 987328,
+          "igdbId": 896909,
           "title": "SK Telecom T1",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2015
         },
         {
-          "igdbId": 548706,
+          "igdbId": 693379,
           "title": "Team SoloMid",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2015
@@ -621,10 +712,17 @@
       "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Esports Game of the Year.",
       "nominees": [
         {
-          "igdbId": 414476,
-          "title": "Parry Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqk9.jpg",
-          "releaseYear": 2026
+          "igdbId": 16957,
+          "title": "Counter-Strike Nexon",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co93gi.jpg",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 6632,
+          "title": "Call of Duty: Advanced Warfare",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1wky.jpg",
+          "releaseYear": 2014
         },
         {
           "igdbId": 2963,
@@ -633,16 +731,16 @@
           "releaseYear": 2013
         },
         {
-          "igdbId": 358717,
-          "title": "Hearthstone: Book of Heroes",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa7td.jpg",
-          "releaseYear": 2020
+          "igdbId": 21974,
+          "title": "Hearthstone: Blackrock Mountain",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1he9.jpg",
+          "releaseYear": 2015
         },
         {
-          "igdbId": 115,
-          "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009
+          "igdbId": 229045,
+          "title": "Pokémon League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jv4.jpg",
+          "releaseYear": 2015
         }
       ]
     },
@@ -652,35 +750,35 @@
       "description": "Salue une personnalité émergente du streaming ou de la création de contenu vidéo gaming.",
       "nominees": [
         {
-          "igdbId": 177579,
+          "igdbId": 556214,
           "title": "Greg Miller",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2015,
           "winner": true
         },
         {
-          "igdbId": 126236,
-          "title": "Greg Miller TotalBiscuit",
+          "igdbId": 893507,
+          "title": "TotalBiscuit",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2015
         },
         {
-          "igdbId": 210578,
+          "igdbId": 180193,
           "title": "Christopher \"MonteCristo\" Mykles",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2015
         },
         {
-          "igdbId": 378843,
-          "title": "Markiplier Montage",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaw74.jpg",
-          "releaseYear": 2025
+          "igdbId": 159180,
+          "title": "Dream.exe: A Markiplier Fan Game",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3h2o.jpg",
+          "releaseYear": 2015
         },
         {
-          "igdbId": 130817,
-          "title": "PewDiePie's Pixelings",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5b77.jpg",
-          "releaseYear": 2019
+          "igdbId": 15182,
+          "title": "PewDiePie: Legend of the Brofist",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3va0.jpg",
+          "releaseYear": 2015
         }
       ]
     },
@@ -693,10 +791,17 @@
           "igdbId": 47107,
           "title": "Portal Stories: Mel",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6p3t.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 239064,
+          "title": "Grand Theft Auto V",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9751.jpg",
           "releaseYear": 2015
         },
         {
-          "igdbId": 966901,
+          "igdbId": 999419,
           "title": "Real GTA",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2015
@@ -715,7 +820,7 @@
       "description": "Hommage d’honneur saluant une personnalité ayant marqué à jamais l’histoire du jeu vidéo.",
       "nominees": [
         {
-          "igdbId": 317589,
+          "igdbId": 936953,
           "title": "Brett Sperry and Louis Castle (Westwood Studios)",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2015,

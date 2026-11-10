@@ -1,6 +1,6 @@
 {
   "year": 2020,
-  "updatedAt": "2026-11-10T11:31:58.706Z",
+  "updatedAt": "2026-11-10T12:10:51.327Z",
   "categories": [
     {
       "slug": "game-of-the-year",
@@ -13,6 +13,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ziw.jpg",
           "releaseYear": 2020,
           "winner": true
+        },
+        {
+          "igdbId": 109462,
+          "title": "Animal Crossing: New Horizons",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wls.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 103298,
@@ -53,6 +59,12 @@
           "winner": true
         },
         {
+          "igdbId": 11169,
+          "title": "Final Fantasy VII Remake",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobcwt.jpg",
+          "releaseYear": 2020
+        },
+        {
           "igdbId": 75235,
           "title": "Ghost of Tsushima",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2crj.jpg",
@@ -65,9 +77,9 @@
           "releaseYear": 2020
         },
         {
-          "igdbId": 152230,
-          "title": "Half + Half",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39r3.jpg",
+          "igdbId": 178472,
+          "title": "Half",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2019
         }
       ]
@@ -83,6 +95,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ziw.jpg",
           "releaseYear": 2020,
           "winner": true
+        },
+        {
+          "igdbId": 28337,
+          "title": "13 Sentinels: Aegis Rim",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2uls.jpg",
+          "releaseYear": 2019
         },
         {
           "igdbId": 11169,
@@ -117,6 +135,12 @@
           "winner": true
         },
         {
+          "igdbId": 11169,
+          "title": "Final Fantasy VII Remake",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobcwt.jpg",
+          "releaseYear": 2020
+        },
+        {
           "igdbId": 113112,
           "title": "Hades",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9kr.jpg",
@@ -147,6 +171,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobcwt.jpg",
           "releaseYear": 2020,
           "winner": true
+        },
+        {
+          "igdbId": 103298,
+          "title": "Doom Eternal",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3p5n.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 113112,
@@ -181,15 +211,21 @@
           "winner": true
         },
         {
+          "igdbId": 103298,
+          "title": "Doom Eternal",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3p5n.jpg",
+          "releaseYear": 2020
+        },
+        {
           "igdbId": 75235,
           "title": "Ghost of Tsushima",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2crj.jpg",
           "releaseYear": 2020
         },
         {
-          "igdbId": 152230,
-          "title": "Half + Half",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39r3.jpg",
+          "igdbId": 178472,
+          "title": "Half",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2019
         },
         {
@@ -206,27 +242,33 @@
       "description": "Distingue la meilleure interprétation d'un comédien ou doubleur en motion capture et voix.",
       "nominees": [
         {
-          "igdbId": 341963,
-          "title": "Laura Bailey as Abby",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 26192,
+          "title": "Laura Bailey as Abby – The Last of Us Part II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ziw.jpg",
           "releaseYear": 2020,
           "winner": true
         },
         {
+          "igdbId": 113112,
+          "title": "Logan Cunningham as Hades – Hades",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9kr.jpg",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 88429,
+          "title": "Nadji Jeter as Miles Morales – Spider-Man: Miles Morales",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2020
+        },
+        {
           "igdbId": 26192,
-          "title": "The Last of Us Part II",
+          "title": "Ashley Johnson as Ellie – The Last of Us Part II",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ziw.jpg",
           "releaseYear": 2020
         },
         {
-          "igdbId": 5181,
-          "title": "Spider-Man: Web of Shadows",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ujz.jpg",
-          "releaseYear": 2008
-        },
-        {
           "igdbId": 75235,
-          "title": "Ghost of Tsushima",
+          "title": "Daisuke Tsuji as Jin Sakai – Ghost of Tsushima",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2crj.jpg",
           "releaseYear": 2020
         }
@@ -245,10 +287,16 @@
           "winner": true
         },
         {
-          "igdbId": 5614,
-          "title": "Kentucky Route Zero",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9dwn.jpg",
-          "releaseYear": 2013
+          "igdbId": 123333,
+          "title": "If Found...",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co24ye.jpg",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 144981,
+          "title": "Kentucky Route Zero: Act V",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2w05.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 119304,
@@ -275,6 +323,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocnm2.jpg",
           "releaseYear": 2016,
           "winner": true
+        },
+        {
+          "igdbId": 114795,
+          "title": "Apex Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqh2.jpg",
+          "releaseYear": 2019
         },
         {
           "igdbId": 217815,
@@ -309,6 +363,12 @@
           "winner": true
         },
         {
+          "igdbId": 90055,
+          "title": "Carrion",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2eau.jpg",
+          "releaseYear": 2020
+        },
+        {
           "igdbId": 119313,
           "title": "Fall Guys",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa7cs.jpg",
@@ -341,10 +401,16 @@
           "winner": true
         },
         {
-          "igdbId": 279333,
-          "title": "Genshin Impact: Roses and Muskets",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7hjs.jpg",
-          "releaseYear": 2023
+          "igdbId": 106805,
+          "title": "Call of Duty: Mobile",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vqe.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 256960,
+          "title": "Genshin Impact: A New Star Approaches",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 124701,
@@ -371,6 +437,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa7cs.jpg",
           "releaseYear": 2020,
           "winner": true
+        },
+        {
+          "igdbId": 114795,
+          "title": "Apex Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqh2.jpg",
+          "releaseYear": 2019
         },
         {
           "igdbId": 25657,
@@ -404,11 +476,17 @@
       "description": "Récompense la meilleure expérience en réalité virtuelle ou réalité augmentée.",
       "nominees": [
         {
-          "igdbId": 152230,
-          "title": "Half + Half",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39r3.jpg",
+          "igdbId": 178472,
+          "title": "Half",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2019,
           "winner": true
+        },
+        {
+          "igdbId": 142170,
+          "title": "The Dream of Shadowlands",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2nmb.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 116585,
@@ -443,10 +521,16 @@
           "winner": true
         },
         {
-          "igdbId": 399496,
+          "igdbId": 133004,
+          "title": "Assassin's Creed Valhalla",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2ed3.jpg",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 125624,
           "title": "Grounded",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobzau.jpg",
-          "releaseYear": 2026
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5d1l.jpg",
+          "releaseYear": 2022
         },
         {
           "igdbId": 119536,
@@ -475,9 +559,15 @@
           "winner": true
         },
         {
-          "igdbId": 152230,
-          "title": "Half + Half",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39r3.jpg",
+          "igdbId": 103298,
+          "title": "Doom Eternal",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3p5n.jpg",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 178472,
+          "title": "Half",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2019
         },
         {
@@ -507,6 +597,12 @@
           "winner": true
         },
         {
+          "igdbId": 133004,
+          "title": "Assassin's Creed Valhalla",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2ed3.jpg",
+          "releaseYear": 2020
+        },
+        {
           "igdbId": 75235,
           "title": "Ghost of Tsushima",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2crj.jpg",
@@ -519,10 +615,10 @@
           "releaseYear": 2020
         },
         {
-          "igdbId": 5181,
-          "title": "Spider-Man: Web of Shadows",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ujz.jpg",
-          "releaseYear": 2008
+          "igdbId": 88429,
+          "title": "Spider",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 74701,
@@ -543,6 +639,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobcwt.jpg",
           "releaseYear": 2020,
           "winner": true
+        },
+        {
+          "igdbId": 256960,
+          "title": "Genshin Impact: A New Star Approaches",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 114283,
@@ -577,6 +679,12 @@
           "winner": true
         },
         {
+          "igdbId": 113378,
+          "title": "Granblue Fantasy: Versus",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2whi.jpg",
+          "releaseYear": 2020
+        },
+        {
           "igdbId": 251159,
           "title": "One.",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7g11.jpg",
@@ -589,10 +697,10 @@
           "releaseYear": 2020
         },
         {
-          "igdbId": 242615,
-          "title": "Friday Night Funkin: vs. Jeff",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7fqa.jpg",
-          "releaseYear": 2026
+          "igdbId": 121219,
+          "title": "Night & Day",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3q4i.jpg",
+          "releaseYear": 2019
         }
       ]
     },
@@ -607,6 +715,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wls.jpg",
           "releaseYear": 2020,
           "winner": true
+        },
+        {
+          "igdbId": 135254,
+          "title": "Crash Bandicoot 4: It's About Time",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2hp4.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 119313,
@@ -640,11 +754,17 @@
       "description": "Célèbre le meilleur jeu de réflexion, de gestion économique ou de stratégie tactique.",
       "nominees": [
         {
-          "igdbId": 3358,
-          "title": "Microsoft Flight Simulator 5.1",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8gfr.jpg",
-          "releaseYear": 1995,
+          "igdbId": 119295,
+          "title": "Microsoft Flight Simulator",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2dqk.jpg",
+          "releaseYear": 2020,
           "winner": true
+        },
+        {
+          "igdbId": 124954,
+          "title": "Crusader Kings III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocleh.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 107218,
@@ -679,6 +799,12 @@
           "winner": true
         },
         {
+          "igdbId": 133301,
+          "title": "Dirt 5",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2e5b.jpg",
+          "releaseYear": 2020
+        },
+        {
           "igdbId": 132205,
           "title": "F1 2020",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2kts.jpg",
@@ -709,6 +835,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6kqt.jpg",
           "releaseYear": 2018,
           "winner": true
+        },
+        {
+          "igdbId": 109462,
+          "title": "Animal Crossing: New Horizons",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wls.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 217815,
@@ -743,6 +875,12 @@
           "winner": true
         },
         {
+          "igdbId": 90055,
+          "title": "Carrion",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2eau.jpg",
+          "releaseYear": 2020
+        },
+        {
           "igdbId": 132050,
           "title": "Mortal Shell",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co227z.jpg",
@@ -773,6 +911,12 @@
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg",
           "releaseYear": 2022,
           "winner": true
+        },
+        {
+          "igdbId": 19560,
+          "title": "God of War",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobkt6.jpg",
+          "releaseYear": 2018
         },
         {
           "igdbId": 103281,
@@ -813,6 +957,12 @@
           "winner": true
         },
         {
+          "igdbId": 26192,
+          "title": "The Last of Us Part II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ziw.jpg",
+          "releaseYear": 2020
+        },
+        {
           "igdbId": 103298,
           "title": "Doom Eternal",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3p5n.jpg",
@@ -825,10 +975,10 @@
           "releaseYear": 2020
         },
         {
-          "igdbId": 5181,
-          "title": "Spider-Man: Web of Shadows",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ujz.jpg",
-          "releaseYear": 2008
+          "igdbId": 88429,
+          "title": "Spider",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2020
         }
       ]
     },
@@ -838,17 +988,23 @@
       "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
       "nominees": [
         {
-          "igdbId": 115,
-          "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009,
+          "igdbId": 124700,
+          "title": "League of Legends: Wild Rift",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1s08.jpg",
+          "releaseYear": 2020,
           "winner": true
         },
         {
-          "igdbId": 414476,
-          "title": "Parry Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqk9.jpg",
-          "releaseYear": 2026
+          "igdbId": 119177,
+          "title": "Call of Duty: Modern Warfare",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rsg.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 152291,
+          "title": "Counter Attack",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39sk.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 231090,
@@ -870,26 +1026,26 @@
       "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
-          "igdbId": 460382,
-          "title": "Heo \"Showmaker\" Su (Damwon Gaming, League of Legends)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 124700,
+          "title": "League of Legends: Wild Rift",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1s08.jpg",
           "releaseYear": 2020,
           "winner": true
         },
         {
-          "igdbId": 115,
-          "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009
+          "igdbId": 120979,
+          "title": "Anthony \"Shotzzy\" Cuevas",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2020
         },
         {
-          "igdbId": 414476,
-          "title": "Parry Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqk9.jpg",
-          "releaseYear": 2026
+          "igdbId": 152291,
+          "title": "Counter Attack",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39sk.jpg",
+          "releaseYear": 2020
         },
         {
-          "igdbId": 384913,
+          "igdbId": 523687,
           "title": "Ian \"Crimsix\" Porter (Dallas Empire, Call of Duty League)",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2020
@@ -902,20 +1058,20 @@
       "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
         {
-          "igdbId": 876244,
-          "title": "G2 Esports (League of Legends)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 124700,
+          "title": "League of Legends: Wild Rift",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1s08.jpg",
           "releaseYear": 2020,
           "winner": true
         },
         {
-          "igdbId": 115,
-          "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009
+          "igdbId": 692357,
+          "title": "Dallas Empire (Call of Duty League)",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2020
         },
         {
-          "igdbId": 352331,
+          "igdbId": 272949,
           "title": "San Francisco Shock (Overwatch League)",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2020
@@ -934,32 +1090,26 @@
       "description": "Récompense l’entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.",
       "nominees": [
         {
-          "igdbId": 515644,
-          "title": "Danny \"zonic\" Sorensen (Astralis, Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 152291,
+          "title": "Counter Attack",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39sk.jpg",
           "releaseYear": 2020,
           "winner": true
         },
         {
-          "igdbId": 414476,
-          "title": "Parry Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqk9.jpg",
-          "releaseYear": 2026
+          "igdbId": 124700,
+          "title": "League of Legends: Wild Rift",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1s08.jpg",
+          "releaseYear": 2020
         },
         {
-          "igdbId": 115,
-          "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009
+          "igdbId": 131800,
+          "title": "Call of Duty: Warzone",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co20o8.jpg",
+          "releaseYear": 2020
         },
         {
-          "igdbId": 621,
-          "title": "Call of Duty",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2n19.jpg",
-          "releaseYear": 2003
-        },
-        {
-          "igdbId": 772719,
+          "igdbId": 274189,
           "title": "Overwatch League",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2020
@@ -972,23 +1122,23 @@
       "description": "Salue le tournoi ou championnat majeur offrant la production et le spectacle les plus mémorables.",
       "nominees": [
         {
-          "igdbId": 130820,
-          "title": "2020 League of Legends World Championship (League of Legends)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 124700,
+          "title": "League of Legends: Wild Rift",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1s08.jpg",
           "releaseYear": 2020,
           "winner": true
         },
         {
-          "igdbId": 115,
-          "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009
+          "igdbId": 8173,
+          "title": "Overwatch",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rcb.jpg",
+          "releaseYear": 2016
         },
         {
-          "igdbId": 414476,
-          "title": "Parry Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqk9.jpg",
-          "releaseYear": 2026
+          "igdbId": 152291,
+          "title": "Counter Attack",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39sk.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 119177,
@@ -1004,32 +1154,32 @@
       "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Host.",
       "nominees": [
         {
-          "igdbId": 593433,
+          "igdbId": 847697,
           "title": "Eefje \"Sjokz\" Depoortere",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2020,
           "winner": true
         },
         {
-          "igdbId": 573589,
-          "title": "Eefje \"Sjokz\" Depoortere Alex \"Goldenboy\" Mendez",
+          "igdbId": 889645,
+          "title": "Alex \"Goldenboy\" Mendez",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2020
         },
         {
-          "igdbId": 193866,
+          "igdbId": 879410,
           "title": "Alex \"Machine\" Richardson",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2020
         },
         {
-          "igdbId": 462146,
+          "igdbId": 161410,
           "title": "James \"Dash\" Patterson",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2020
         },
         {
-          "igdbId": 738102,
+          "igdbId": 375745,
           "title": "Jorien \"Sheever\" van der Heijden",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2020
@@ -1042,20 +1192,20 @@
       "description": "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
       "nominees": [
         {
-          "igdbId": 861347,
+          "igdbId": 807560,
           "title": "Rachell \"Valkyrae\" Hofstetter",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2020,
           "winner": true
         },
         {
-          "igdbId": 983764,
-          "title": "Rachell \"Valkyrae\" Hofstetter Timothy \"TimTheTatman\" Betar",
+          "igdbId": 999937,
+          "title": "Timothy \"TimTheTatman\" Betar",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2020
         },
         {
-          "igdbId": 602336,
+          "igdbId": 363401,
           "title": "Nick \"Nickmercs\" Kolcheff",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2020
@@ -1064,10 +1214,10 @@
           "igdbId": 419210,
           "title": "O-Jay!",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocye3.jpg",
-          "releaseYear": 2026
+          "releaseYear": 2020
         },
         {
-          "igdbId": 504336,
+          "igdbId": 103112,
           "title": "Alanah Pearce",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2020
@@ -1080,19 +1230,19 @@
       "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Global Gaming Citizens.",
       "nominees": [
         {
-          "igdbId": 421950,
+          "igdbId": 993690,
           "title": "Jennifer Hazel",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2020
         },
         {
-          "igdbId": 519080,
+          "igdbId": 413773,
           "title": "Adam Gazzaley",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2020
         },
         {
-          "igdbId": 926199,
+          "igdbId": 956737,
           "title": "Latinx in Gaming",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2020
@@ -1105,10 +1255,10 @@
       "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Game.",
       "nominees": [
         {
-          "igdbId": 383459,
-          "title": "Amen 11 11",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob5l2.jpg",
-          "releaseYear": 2026
+          "igdbId": 133101,
+          "title": "Megalan 11",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3nsa.jpg",
+          "releaseYear": 2020
         }
       ]
     }

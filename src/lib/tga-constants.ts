@@ -196,10 +196,18 @@ export function getCategoryType(slug: string): TgaCategoryType {
 }
 
 /**
- * Détermine si une catégorie est non liée à un jeu vidéo directement
+ * Détermine si une catégorie est complètement hors-jeu (eSport, Créateurs)
+ * et ne référence aucun jeu vidéo jouable ou ajoutable à la ludothèque.
  */
 export function isNonGameCategory(slug: string): boolean {
-  return getCategoryType(slug) !== 'game';
+  const catType = getCategoryType(slug);
+  return (
+    catType === 'esports-athlete' ||
+    catType === 'esports-team' ||
+    catType === 'esports-coach' ||
+    catType === 'esports-event' ||
+    catType === 'creator'
+  );
 }
 
 /**
