@@ -39,14 +39,14 @@ export function BottomDock({ activeView, onViewChange, gamesCount, enableTgaModu
       icon: Compass,
     },
     {
-      id: 'tga' as const,
-      label: t.nav.tga,
-      icon: Trophy,
-    },
-    {
       id: 'wrapped' as const,
       label: t.nav.wrapped,
       icon: Sparkles,
+    },
+    {
+      id: 'tga' as const,
+      label: t.nav.tga,
+      icon: Trophy,
     },
   ];
 

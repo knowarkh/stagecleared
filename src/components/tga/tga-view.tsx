@@ -1805,12 +1805,12 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                 {/* Sélecteur compact pour modifier le choix */}
                                 <div
                                   data-export-ignore="true"
-                                  className="pt-2 border-t border-rose-500/20 flex items-center justify-between gap-2"
+                                  className="pt-2 border-t border-rose-500/20 flex items-center gap-2"
                                 >
-                                  <span className="text-[11px] text-muted-foreground shrink-0">
+                                  <span className="text-[11px] text-muted-foreground shrink-0 font-medium">
                                     {isEn ? 'Change pick:' : 'Modifier :'}
                                   </span>
-                                  <div className="flex-1 max-w-[220px]">
+                                  <div className="flex-1 min-w-0">
                                     <CustomSelect
                                       value={String(favGame.igdbId)}
                                       onChange={(pickedId) => {
@@ -1820,8 +1820,8 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                       }}
                                       options={candidateSelectOptions}
                                       placeholder={isEn ? 'Change...' : 'Changer...'}
-                                      className="border-rose-500/30 text-xs rounded-xl"
-                                      dropdownClassName="w-72 sm:w-80 max-h-72"
+                                      className="w-full border-rose-500/30 text-xs rounded-xl"
+                                      dropdownClassName="w-full sm:w-80 max-h-72"
                                       align="right"
                                       size="sm"
                                     />
@@ -1850,7 +1850,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                   </p>
                                 </div>
                               </div>
-                              <div data-export-ignore="true">
+                              <div data-export-ignore="true" className="w-full">
                                 <CustomSelect
                                   value=""
                                   onChange={(pickedId) => {
@@ -1865,8 +1865,8 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                       : '+ Choisir mon Coup de Cœur (❤️)...'
                                   }
                                   icon={<Heart className="w-3.5 h-3.5 text-rose-500" />}
-                                  className="border-rose-500/40 hover:border-rose-500/70 text-xs rounded-xl"
-                                  dropdownClassName="w-72 sm:w-80 max-h-72"
+                                  className="w-full border-rose-500/40 hover:border-rose-500/70 text-xs rounded-xl"
+                                  dropdownClassName="w-full sm:w-80 max-h-72"
                                   align="left"
                                   size="sm"
                                 />
@@ -1948,12 +1948,12 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                 {/* Sélecteur compact pour modifier le choix */}
                                 <div
                                   data-export-ignore="true"
-                                  className="pt-2 border-t border-amber-500/20 flex items-center justify-between gap-2"
+                                  className="pt-2 border-t border-amber-500/20 flex items-center gap-2"
                                 >
-                                  <span className="text-[11px] text-muted-foreground shrink-0">
+                                  <span className="text-[11px] text-muted-foreground shrink-0 font-medium">
                                     {isEn ? 'Change bet:' : 'Modifier :'}
                                   </span>
-                                  <div className="flex-1 max-w-[220px]">
+                                  <div className="flex-1 min-w-0">
                                     <CustomSelect
                                       value={String(predGame.igdbId)}
                                       onChange={(pickedId) => {
@@ -1963,8 +1963,8 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                       }}
                                       options={candidateSelectOptions}
                                       placeholder={isEn ? 'Change...' : 'Changer...'}
-                                      className="border-amber-500/30 text-xs rounded-xl"
-                                      dropdownClassName="w-72 sm:w-80 max-h-72"
+                                      className="w-full border-amber-500/30 text-xs rounded-xl"
+                                      dropdownClassName="w-full sm:w-80 max-h-72"
                                       align="right"
                                       size="sm"
                                     />
@@ -1993,7 +1993,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                   </p>
                                 </div>
                               </div>
-                              <div data-export-ignore="true">
+                              <div data-export-ignore="true" className="w-full">
                                 <CustomSelect
                                   value=""
                                   onChange={(pickedId) => {
@@ -2006,8 +2006,8 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                     isEn ? '+ Choose My Bet (🏆)...' : '+ Choisir mon Pari (🏆)...'
                                   }
                                   icon={<Trophy className="w-3.5 h-3.5 text-amber-500" />}
-                                  className="border-amber-500/40 hover:border-amber-500/70 text-xs rounded-xl"
-                                  dropdownClassName="w-72 sm:w-80 max-h-72"
+                                  className="w-full border-amber-500/40 hover:border-amber-500/70 text-xs rounded-xl"
+                                  dropdownClassName="w-full sm:w-80 max-h-72"
                                   align="left"
                                   size="sm"
                                 />

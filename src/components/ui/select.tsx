@@ -90,7 +90,8 @@ export function CustomSelect<T extends string = string>({
     <div
       ref={containerRef}
       className={cn(
-        'relative inline-block text-left',
+        'relative text-left',
+        className?.includes('w-full') ? 'w-full block' : 'inline-block',
         isOpen ? 'z-50' : 'z-10',
         className
       )}
@@ -105,7 +106,8 @@ export function CustomSelect<T extends string = string>({
         aria-haspopup="listbox"
         onClick={handleToggle}
         className={cn(
-          'group relative inline-flex items-center justify-between gap-2 rounded-xl border text-xs font-medium transition-all select-none cursor-pointer',
+          'group relative items-center justify-between gap-2 rounded-xl border text-xs font-medium transition-all select-none cursor-pointer',
+          className?.includes('w-full') ? 'w-full flex' : 'inline-flex',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1 focus-visible:ring-offset-background',
           'active:translate-y-0.5 active:scale-[0.985]',
           isSmall ? 'h-8 px-2.5 py-1' : 'h-9 px-3 py-1.5',
@@ -116,7 +118,7 @@ export function CustomSelect<T extends string = string>({
           className
         )}
       >
-        <div className="flex items-center gap-1.5 min-w-0">
+        <div className="flex items-center gap-1.5 min-w-0 flex-1">
           {icon && (
             <span
               className={cn(
@@ -151,7 +153,7 @@ export function CustomSelect<T extends string = string>({
       {isOpen && (
         <div
           className={cn(
-            'absolute z-50 mt-1.5 min-w-[210px] max-w-[calc(100vw-2rem)] sm:max-w-[320px] rounded-2xl border border-border/80 bg-card/95 dark:bg-neutral-900/95 backdrop-blur-xl shadow-2xl p-1',
+            'absolute z-50 mt-1.5 min-w-[210px] max-w-[calc(100vw-2rem)] rounded-2xl border border-border/80 bg-card/95 dark:bg-neutral-900/95 backdrop-blur-xl shadow-2xl p-1',
             'animate-in fade-in-0 zoom-in-95 duration-150',
             align === 'right' ? 'right-0' : 'left-0',
             dropdownClassName

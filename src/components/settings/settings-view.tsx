@@ -446,42 +446,7 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
               </div>
             </div>
 
-            {/* Plateforme préférée par défaut */}
-            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-2">
-              <div>
-                <h4 className="text-sm font-semibold flex items-center gap-2">
-                  <Gamepad2 className="w-4 h-4 text-brand" />
-                  Plateforme Préférée par Défaut
-                </h4>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  {settings.defaultPlatform === 'Aucune'
-                    ? 'Aucune sélection automatique (utilise la première plateforme du catalogue IGDB).'
-                    : `Présélectionne automatiquement « ${settings.defaultPlatform} » lors de l'ajout d'un jeu.`}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5 pt-2">
-                {DEFAULT_PLATFORM_OPTIONS.map((plat) => (
-                  <button
-                    key={plat}
-                    type="button"
-                    onClick={() => {
-                      haptics.selection();
-                      updateSettings({ defaultPlatform: plat });
-                    }}
-                    className={`text-xs px-2.5 py-1 rounded-xl border transition-all ${
-                      settings.defaultPlatform === plat
-                        ? 'bg-foreground text-background font-semibold border-foreground shadow-sm'
-                        : 'bg-card text-muted-foreground hover:text-foreground border-border'
-                    }`}
-                  >
-                    {plat}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Écran de Démarrage */}
+            {/* Écran de Démarrage (Vue au démarrage) */}
             <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
               <div>
                 <h4 className="text-sm font-semibold flex items-center gap-2">
@@ -523,6 +488,61 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
                   <Gamepad2 className="w-3 h-3 text-brand" />
                   <span>{t.settings.preferences.viewLibrary}</span>
                 </button>
+              </div>
+            </div>
+
+            {/* Module The Game Awards & Événements */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
+              <div>
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <Trophy className="w-4 h-4 text-amber-500" />
+                  {isEn ? 'The Game Awards Module' : 'Module The Game Awards'}
+                </h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {isEn
+                    ? 'Show or hide The Game Awards tab and predictions (ideal if you only use the app as a personal video game tracker).'
+                    : 'Affiche ou masque l’onglet The Game Awards et ses pronostics (idéal si vous utilisez l\'application uniquement comme un tracker de jeux personnel).'}
+                </p>
+              </div>
+              <Switch
+                checked={settings.enableTgaModule !== false}
+                onCheckedChange={(checked) => updateSettings({ enableTgaModule: checked })}
+                aria-label={isEn ? 'Toggle The Game Awards module' : 'Bascule du module The Game Awards'}
+              />
+            </div>
+
+            {/* Plateforme préférée par défaut */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-2">
+              <div>
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <Gamepad2 className="w-4 h-4 text-brand" />
+                  Plateforme Préférée par Défaut
+                </h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {settings.defaultPlatform === 'Aucune'
+                    ? 'Aucune sélection automatique (utilise la première plateforme du catalogue IGDB).'
+                    : `Présélectionne automatiquement « ${settings.defaultPlatform} » lors de l'ajout d'un jeu.`}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5 pt-2">
+                {DEFAULT_PLATFORM_OPTIONS.map((plat) => (
+                  <button
+                    key={plat}
+                    type="button"
+                    onClick={() => {
+                      haptics.selection();
+                      updateSettings({ defaultPlatform: plat });
+                    }}
+                    className={`text-xs px-2.5 py-1 rounded-xl border transition-all ${
+                      settings.defaultPlatform === plat
+                        ? 'bg-foreground text-background font-semibold border-foreground shadow-sm'
+                        : 'bg-card text-muted-foreground hover:text-foreground border-border'
+                    }`}
+                  >
+                    {plat}
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -584,26 +604,6 @@ export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
                 checked={settings.showDelta}
                 onCheckedChange={(checked) => updateSettings({ showDelta: checked })}
                 aria-label={t.settings.preferences.deltaTitle}
-              />
-            </div>
-
-            {/* Module The Game Awards & Événements */}
-            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
-              <div>
-                <h4 className="text-sm font-semibold flex items-center gap-2">
-                  <Trophy className="w-4 h-4 text-amber-500" />
-                  {isEn ? 'The Game Awards Module' : 'Module The Game Awards'}
-                </h4>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  {isEn
-                    ? 'Show or hide the TGA & Predictions tab (recommended to disable for retro-only players).'
-                    : 'Afficher ou masquer l’onglet Événements & Pronostics TGA (idéal à désactiver pour un profil 100% rétrogaming).'}
-                </p>
-              </div>
-              <Switch
-                checked={settings.enableTgaModule !== false}
-                onCheckedChange={(checked) => updateSettings({ enableTgaModule: checked })}
-                aria-label={isEn ? 'Toggle The Game Awards module' : 'Bascule du module The Game Awards'}
               />
             </div>
 

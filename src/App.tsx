@@ -305,6 +305,20 @@ export default function App() {
             <Compass className={`w-3.5 h-3.5 ${currentView === 'radar' ? 'text-white' : 'text-muted-foreground'}`} />
             <span>{t.nav.radar}</span>
           </button>
+          <button
+            onClick={() => {
+              haptics.selection();
+              setActiveView('wrapped');
+            }}
+            className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
+              currentView === 'wrapped'
+                ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
+                : 'text-muted-foreground hover:text-brand hover:bg-brand/10'
+            }`}
+          >
+            <Sparkles className={`w-3.5 h-3.5 ${currentView === 'wrapped' ? 'text-white' : 'text-brand'}`} />
+            <span>{t.nav.wrapped}</span>
+          </button>
           {settings.enableTgaModule !== false && (
             <button
               onClick={() => {
@@ -321,20 +335,6 @@ export default function App() {
               <span>{t.nav.tga}</span>
             </button>
           )}
-          <button
-            onClick={() => {
-              haptics.selection();
-              setActiveView('wrapped');
-            }}
-            className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
-              currentView === 'wrapped'
-                ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
-                : 'text-muted-foreground hover:text-brand hover:bg-brand/10'
-            }`}
-          >
-            <Sparkles className={`w-3.5 h-3.5 ${currentView === 'wrapped' ? 'text-white' : 'text-brand'}`} />
-            <span>{t.nav.wrapped}</span>
-          </button>
         </div>
 
         {/* Actions droite : Paramètres & Recherche */}
