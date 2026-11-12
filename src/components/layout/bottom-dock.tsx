@@ -8,9 +8,10 @@ interface BottomDockProps {
   activeView: ActiveView;
   onViewChange: (view: ActiveView) => void;
   gamesCount?: number;
+  enableTgaModule?: boolean;
 }
 
-export function BottomDock({ activeView, onViewChange, gamesCount }: BottomDockProps) {
+export function BottomDock({ activeView, onViewChange, gamesCount, enableTgaModule = true }: BottomDockProps) {
   const { t } = useTranslation();
 
   const handleTabClick = (view: ActiveView) => {
@@ -38,24 +39,29 @@ export function BottomDock({ activeView, onViewChange, gamesCount }: BottomDockP
       icon: Compass,
     },
     {
-      id: 'tga' as const,
-      label: t.nav.tga,
-      icon: Trophy,
-    },
-    {
       id: 'wrapped' as const,
       label: t.nav.wrapped,
       icon: Sparkles,
     },
+    {
+      id: 'tga' as const,
+      label: t.nav.tga,
+      icon: Trophy,
+    },
   ];
+
+  const filteredNavItems = navItems.filter((item) => {
+    if (item.id === 'tga' && !enableTgaModule) return false;
+    return true;
+  });
 
   return (
     <nav
       aria-label="Navigation mobile principale"
       className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-card/95 dark:bg-neutral-950/90 backdrop-blur-xl border-t border-border px-2 pt-1.5 pb-[max(0.6rem,env(safe-area-inset-bottom))] shadow-2xl shadow-black/10 dark:shadow-black"
     >
-      <div className="grid grid-cols-5 gap-1 max-w-md mx-auto">
-        {navItems.map((item) => {
+      <div className={`grid ${filteredNavItems.length === 4 ? 'grid-cols-4' : 'grid-cols-5'} gap-1 max-w-md mx-auto`}>
+        {filteredNavItems.map((item) => {
           const isActive = activeView === item.id;
           const Icon = item.icon;
 

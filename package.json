@@ -8,8 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "sync:tga": "node scripts/sync-tga.ts",
-    "sanitize:tga": "node scripts/sanitize-tga-json.ts"
+    "sync:tga": "node scripts/sync-tga.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

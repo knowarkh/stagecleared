@@ -54,6 +54,9 @@ export default function App() {
   const { t, resolvedLanguage } = useTranslation();
   const isEn = resolvedLanguage === 'en';
   const [activeView, setActiveView] = useState<ActiveView>(() => settings.defaultStartView || 'home');
+  // Dérivation réactive de la vue courante (redirection automatique si module TGA désactivé)
+  const currentView: ActiveView =
+    activeView === 'tga' && settings.enableTgaModule === false ? 'library' : activeView;
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedGame, setSelectedGame] = useState<UserGame | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
@@ -266,12 +269,12 @@ export default function App() {
               setActiveView('home');
             }}
             className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
-              activeView === 'home'
+              currentView === 'home'
                 ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
                 : 'text-muted-foreground hover:text-foreground hover:bg-card/70'
             }`}
           >
-            <Home className={`w-3.5 h-3.5 ${activeView === 'home' ? 'text-white' : 'text-brand'}`} />
+            <Home className={`w-3.5 h-3.5 ${currentView === 'home' ? 'text-white' : 'text-brand'}`} />
             <span>{t.nav.home}</span>
           </button>
           <button
@@ -280,12 +283,12 @@ export default function App() {
               setActiveView('library');
             }}
             className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
-              activeView === 'library'
+              currentView === 'library'
                 ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
                 : 'text-muted-foreground hover:text-foreground hover:bg-card/70'
             }`}
           >
-            <Gamepad2 className={`w-3.5 h-3.5 ${activeView === 'library' ? 'text-white' : 'text-brand'}`} />
+            <Gamepad2 className={`w-3.5 h-3.5 ${currentView === 'library' ? 'text-white' : 'text-brand'}`} />
             <span>{t.nav.library}</span>
           </button>
           <button
@@ -294,27 +297,13 @@ export default function App() {
               setActiveView('radar');
             }}
             className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
-              activeView === 'radar'
+              currentView === 'radar'
                 ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
                 : 'text-muted-foreground hover:text-foreground hover:bg-card/70'
             }`}
           >
-            <Compass className={`w-3.5 h-3.5 ${activeView === 'radar' ? 'text-white' : 'text-muted-foreground'}`} />
+            <Compass className={`w-3.5 h-3.5 ${currentView === 'radar' ? 'text-white' : 'text-muted-foreground'}`} />
             <span>{t.nav.radar}</span>
-          </button>
-          <button
-            onClick={() => {
-              haptics.selection();
-              setActiveView('tga');
-            }}
-            className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
-              activeView === 'tga'
-                ? 'bg-amber-500 text-neutral-950 font-bold shadow-md shadow-amber-500/25 ring-1 ring-amber-400'
-                : 'text-muted-foreground hover:text-amber-500 hover:bg-amber-500/10'
-            }`}
-          >
-            <Trophy className={`w-3.5 h-3.5 ${activeView === 'tga' ? 'text-neutral-950' : 'text-amber-500'}`} />
-            <span>{t.nav.tga}</span>
           </button>
           <button
             onClick={() => {
@@ -322,14 +311,30 @@ export default function App() {
               setActiveView('wrapped');
             }}
             className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
-              activeView === 'wrapped'
+              currentView === 'wrapped'
                 ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
                 : 'text-muted-foreground hover:text-brand hover:bg-brand/10'
             }`}
           >
-            <Sparkles className={`w-3.5 h-3.5 ${activeView === 'wrapped' ? 'text-white' : 'text-brand'}`} />
+            <Sparkles className={`w-3.5 h-3.5 ${currentView === 'wrapped' ? 'text-white' : 'text-brand'}`} />
             <span>{t.nav.wrapped}</span>
           </button>
+          {settings.enableTgaModule !== false && (
+            <button
+              onClick={() => {
+                haptics.selection();
+                setActiveView('tga');
+              }}
+              className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
+                currentView === 'tga'
+                  ? 'bg-amber-500 text-neutral-950 font-bold shadow-md shadow-amber-500/25 ring-1 ring-amber-400'
+                  : 'text-muted-foreground hover:text-amber-500 hover:bg-amber-500/10'
+              }`}
+            >
+              <Trophy className={`w-3.5 h-3.5 ${currentView === 'tga' ? 'text-neutral-950' : 'text-amber-500'}`} />
+              <span>{t.nav.tga}</span>
+            </button>
+          )}
         </div>
 
         {/* Actions droite : Paramètres & Recherche */}
@@ -339,17 +344,17 @@ export default function App() {
             size="sm"
             onClick={() => {
               haptics.selection();
-              setActiveView(activeView === 'settings' ? 'library' : 'settings');
+              setActiveView(currentView === 'settings' ? 'library' : 'settings');
             }}
-            variant={activeView === 'settings' ? 'default' : 'outline'}
+            variant={currentView === 'settings' ? 'default' : 'outline'}
             className={`h-9 px-2.5 sm:px-3 flex items-center gap-1.5 text-xs rounded-xl shrink-0 transition-colors shadow-sm ${
-              activeView === 'settings'
+              currentView === 'settings'
                 ? 'bg-foreground text-background font-semibold border-foreground shadow-sm'
                 : 'border-border bg-card hover:bg-muted text-foreground'
             }`}
             title={t.nav.settings}
           >
-            <Settings className={`w-4 h-4 ${activeView === 'settings' ? 'text-background' : 'text-brand'}`} />
+            <Settings className={`w-4 h-4 ${currentView === 'settings' ? 'text-background' : 'text-brand'}`} />
             <span className="hidden sm:inline">{t.nav.settings}</span>
           </Button>
 
@@ -375,7 +380,7 @@ export default function App() {
 
       {/* Corps principal : pb-28 pour éviter que le BottomDock ne masque du contenu sur mobile */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-8 pb-28 md:pb-12">
-        {activeView === 'home' && (
+        {currentView === 'home' && (
           <HomeView
             onOpenSearch={() => setSearchOpen(true)}
             onSelectGame={(game) => {
@@ -390,21 +395,21 @@ export default function App() {
           />
         )}
 
-        {activeView === 'settings' && (
+        {currentView === 'settings' && (
           <SettingsView onBackToLibrary={() => setActiveView(settings.defaultStartView || 'home')} />
         )}
 
-        {activeView === 'radar' && (
+        {currentView === 'radar' && (
           <RadarView onOpenGameDetail={handleOpenDetailByIgdbId} />
         )}
 
-        {activeView === 'tga' && (
+        {currentView === 'tga' && (
           <TgaView onOpenGameDetail={handleOpenDetailByIgdbId} />
         )}
 
-        {activeView === 'wrapped' && <WrappedView />}
+        {currentView === 'wrapped' && <WrappedView />}
 
-        {activeView === 'library' && (
+        {currentView === 'library' && (
           <>
             {/* Résumé des statistiques */}
             <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -777,9 +782,10 @@ export default function App() {
 
       {/* Navigation Mobile Bottom Dock (optimisée pour le pouce à une main) */}
       <BottomDock
-        activeView={activeView}
+        activeView={currentView}
         onViewChange={setActiveView}
         gamesCount={stats?.totalGames}
+        enableTgaModule={settings.enableTgaModule !== false}
       />
 
       {/* Dialogue modal de recherche IGDB */}

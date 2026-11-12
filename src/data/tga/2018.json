@@ -163,7 +163,7 @@
     {
       "slug": "best-score-music",
       "name": "Best Score/Music",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Score/Music.",
+      "description": "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
       "nominees": [
         {
           "igdbId": 25076,
@@ -294,7 +294,7 @@
         },
         {
           "igdbId": 76723,
-          "title": "Mega Man 11",
+          "title": "11-11: Memories Retold",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1zyu.jpg",
           "releaseYear": 2018
         },
@@ -350,7 +350,7 @@
         },
         {
           "igdbId": 129892,
-          "title": "Tom Clancy's Rainbow Six Siege: Operation Chimera",
+          "title": "Tom Clancy's Rainbow Six Siege",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1z60.jpg",
           "releaseYear": 2018
         }
@@ -591,7 +591,7 @@
       "nominees": [
         {
           "igdbId": 144706,
-          "title": "Dragon Ball FighterZ: Goku",
+          "title": "Dragon Ball FighterZ",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobytb.jpg",
           "releaseYear": 2018,
           "winner": true
@@ -657,7 +657,7 @@
     {
       "slug": "best-strategy-game",
       "name": "Best Strategy Game",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Strategy Game.",
+      "description": "Célèbre le meilleur jeu de réflexion, de gestion ou de stratégie tactique.",
       "nominees": [
         {
           "igdbId": 27117,
@@ -771,7 +771,7 @@
     {
       "slug": "best-student-game",
       "name": "Best Student Game",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Student Game.",
+      "description": "Distingue le meilleur projet de jeu vidéo réalisé dans un cadre universitaire ou académique.",
       "nominees": [
         {
           "igdbId": 718176,
@@ -857,10 +857,10 @@
           "winner": true
         },
         {
-          "igdbId": 346794,
-          "title": "Coin Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9wlv.jpg",
-          "releaseYear": 2018
+          "igdbId": 172876,
+          "title": "Counter-Strike: Global Offensive",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co68ai.jpg",
+          "releaseYear": 2012
         },
         {
           "igdbId": 2963,
@@ -885,36 +885,36 @@
     {
       "slug": "best-esports-player",
       "name": "Best Esports Player",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Player.",
+      "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
-          "igdbId": 822437,
-          "title": "Dominique \"SonicFox\" McLean (Echo Fox)",
+          "igdbId": 820761,
+          "title": "Dominique \"SonicFox\" McLean (Echo Fox – Dragon Ball FighterZ)",
           "coverUrl": "",
           "releaseYear": 2018,
           "winner": true
         },
         {
-          "igdbId": 847419,
-          "title": "Wing Chun: Pak Sung Bo Legends",
+          "igdbId": 802822,
+          "title": "Bang \"JJonak\" Sung-hyeon (New York Excelsior – Overwatch)",
           "coverUrl": "",
           "releaseYear": 2018
         },
         {
-          "igdbId": 825665,
-          "title": "Oleksandr \"s1mple\" Kostyliev (Natus Vincere)",
+          "igdbId": 826607,
+          "title": "Oleksandr \"s1mple\" Kostyliev (Natus Vincere – Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2018
         },
         {
-          "igdbId": 857921,
-          "title": "Hajime \"Tokido\" Taniguchi (Echo Fox)",
+          "igdbId": 847536,
+          "title": "Hajime \"Tokido\" Taniguchi (Echo Fox – Street Fighter V)",
           "coverUrl": "",
           "releaseYear": 2018
         },
         {
-          "igdbId": 801059,
-          "title": "Jian \"Uzi\" Zi",
+          "igdbId": 854131,
+          "title": "Jian \"Uzi\" Zi-Hao (Royal Never Give Up – League of Legends)",
           "coverUrl": "",
           "releaseYear": 2018
         }
@@ -926,27 +926,33 @@
       "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
         {
-          "igdbId": 828514,
-          "title": "League of Legends",
+          "igdbId": 811735,
+          "title": "Cloud9 (League of Legends)",
           "coverUrl": "",
           "releaseYear": 2018,
           "winner": true
         },
         {
-          "igdbId": 868957,
-          "title": "Coin Counter",
+          "igdbId": 868259,
+          "title": "Astralis (Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2018
         },
         {
-          "igdbId": 805028,
+          "igdbId": 806728,
+          "title": "Fnatic (League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 842537,
           "title": "London Spitfire (Overwatch League)",
           "coverUrl": "",
           "releaseYear": 2018
         },
         {
-          "igdbId": 840986,
-          "title": "Dota 2",
+          "igdbId": 869807,
+          "title": "OG (Dota 2)",
           "coverUrl": "",
           "releaseYear": 2018
         }
@@ -958,14 +964,14 @@
       "description": "Récompense l’entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.",
       "nominees": [
         {
-          "igdbId": 828296,
-          "title": "Bok \"Reapered\" Han",
+          "igdbId": 824217,
+          "title": "Bok \"Reapered\" Han-gyu (Cloud9)",
           "coverUrl": "",
           "releaseYear": 2018,
           "winner": true
         },
         {
-          "igdbId": 812919,
+          "igdbId": 812849,
           "title": "Christian \"ppasarel\" Banaseanu (OG)",
           "coverUrl": "",
           "releaseYear": 2018
@@ -977,7 +983,7 @@
           "releaseYear": 2018
         },
         {
-          "igdbId": 824873,
+          "igdbId": 851159,
           "title": "Jakob \"YamatoCannon\" Mebdi (Team Vitality)",
           "coverUrl": "",
           "releaseYear": 2018
@@ -989,8 +995,8 @@
           "releaseYear": 2018
         },
         {
-          "igdbId": 821259,
-          "title": "Danny \"zonic\" Sorensen (Astralis)",
+          "igdbId": 880148,
+          "title": "Danny \"zonic\" Sørensen (Astralis)",
           "coverUrl": "",
           "releaseYear": 2018
         }
@@ -1002,8 +1008,8 @@
       "description": "Salue le tournoi ou championnat majeur offrant la production et le spectacle les plus mémorables.",
       "nominees": [
         {
-          "igdbId": 891095,
-          "title": "League of Legends",
+          "igdbId": 825655,
+          "title": "2018 League of Legends World Championship",
           "coverUrl": "",
           "releaseYear": 2018,
           "winner": true
@@ -1021,14 +1027,14 @@
           "releaseYear": 2018
         },
         {
-          "igdbId": 864986,
-          "title": "Forza Motorsport: 2018 Lamborghini #63 Squadra Corse Huracán Super Trofeo Evo",
+          "igdbId": 889026,
+          "title": "EVO 2018",
           "coverUrl": "",
           "releaseYear": 2018
         },
         {
-          "igdbId": 861431,
-          "title": "International Wrestling Simulator 2018",
+          "igdbId": 879235,
+          "title": "The International 2018",
           "coverUrl": "",
           "releaseYear": 2018
         }
@@ -1037,37 +1043,37 @@
     {
       "slug": "best-esports-host",
       "name": "Best Esports Host",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Host.",
+      "description": "Récompense l’animateur, commentateur ou analyste ayant sublimé les retransmissions eSport.",
       "nominees": [
         {
-          "igdbId": 251094,
+          "igdbId": 832686,
           "title": "Eefje \"Sjokz\" Depoortere",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2018,
           "winner": true
         },
         {
-          "igdbId": 770292,
+          "igdbId": 890313,
           "title": "Anders Blume",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2018
         },
         {
-          "igdbId": 448773,
+          "igdbId": 871337,
           "title": "Paul \"Redeye\" Chaloner",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2018
         },
         {
-          "igdbId": 608555,
+          "igdbId": 815329,
           "title": "Alex \"Goldenboy\" Mendez",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2018
         },
         {
-          "igdbId": 184966,
+          "igdbId": 825531,
           "title": "Alex \"Machine\" Richardson",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2018
         }
       ]
@@ -1075,31 +1081,31 @@
     {
       "slug": "best-esports-moment",
       "name": "Best Esports Moment",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Moment.",
+      "description": "Salue l’action ou le retournement de situation le plus mémorable de la saison compétitive.",
       "nominees": [
         {
-          "igdbId": 492831,
-          "title": "Cloud9 comeback win in triple OT vs Faze (ELEAGUE Major: Boston 2018)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 849341,
+          "title": "Cloud9 comeback win in triple OT vs FaZe (ELEAGUE Major: Boston 2018)",
+          "coverUrl": "",
           "releaseYear": 2018,
           "winner": true
         },
         {
-          "igdbId": 115,
-          "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009
-        },
-        {
-          "igdbId": 174095,
-          "title": "OG's massive upset of LGD (The International 2018)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 826506,
+          "title": "KT Rolster vs Invictus Gaming Base Race (LoL Worlds 2018)",
+          "coverUrl": "",
           "releaseYear": 2018
         },
         {
-          "igdbId": 653998,
-          "title": "SonicFox side switch against Go1 (Evo 2018)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 825769,
+          "title": "OG's massive upset of LGD (The International 2018)",
+          "coverUrl": "",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 888035,
+          "title": "SonicFox side switch against Go1 (EVO 2018)",
+          "coverUrl": "",
           "releaseYear": 2018
         }
       ]
@@ -1110,8 +1116,8 @@
       "description": "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
       "nominees": [
         {
-          "igdbId": 871830,
-          "title": "Ninja Up",
+          "igdbId": 880411,
+          "title": "Ninja",
           "coverUrl": "",
           "releaseYear": 2018,
           "winner": true
@@ -1119,6 +1125,12 @@
         {
           "igdbId": 867835,
           "title": "DrLupo",
+          "coverUrl": "",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 863227,
+          "title": "Myth",
           "coverUrl": "",
           "releaseYear": 2018
         },
@@ -1142,34 +1154,36 @@
       "description": "Hommage d’honneur saluant une personnalité ayant marqué à jamais l’histoire du jeu vidéo.",
       "nominees": [
         {
-          "igdbId": 814302,
-          "title": "Greg Thomas",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2018
+          "igdbId": 809942,
+          "title": "Greg Thomas (Visual Concepts)",
+          "coverUrl": "",
+          "releaseYear": 2018,
+          "winner": true
         }
       ]
     },
     {
       "slug": "global-gaming-citizens",
       "name": "Global Gaming Citizens",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Global Gaming Citizens.",
+      "description": "Honore les personnalités et initiatives utilisant le jeu vidéo pour générer un changement social positif.",
       "nominees": [
         {
-          "igdbId": 949408,
-          "title": "Sadia Bashir",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 853208,
+          "title": "Sadia Bashir (PixelArt Games Academy)",
+          "coverUrl": "",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 831167,
+          "title": "Steven Spohn (AbleGamers)",
+          "coverUrl": "",
           "releaseYear": 2018
         },
         {
-          "igdbId": 950899,
-          "title": "Steven Spohn",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2018
-        },
-        {
-          "igdbId": 392344,
-          "title": "Lual Mayen",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 879166,
+          "title": "Lual Mayen (Junub Games)",
+          "coverUrl": "",
           "releaseYear": 2018
         }
       ]

@@ -167,7 +167,7 @@
       "nominees": [
         {
           "igdbId": 139071,
-          "title": "NieR Replicant Ver. 1.22474487139...: White Snow Edition",
+          "title": "NieR Replicant ver.1.22474487139...",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2h4a.jpg",
           "releaseYear": 2021,
           "winner": true
@@ -319,9 +319,9 @@
       "nominees": [
         {
           "igdbId": 143232,
-          "title": "Final Fantasy XIV: Endwalker",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjgf.jpg",
-          "releaseYear": 2021,
+          "title": "Final Fantasy XIV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
+          "releaseYear": 2013,
           "winner": true
         },
         {
@@ -344,7 +344,7 @@
         },
         {
           "igdbId": 256960,
-          "title": "Genshin Impact: A New Star Approaches",
+          "title": "Genshin Impact",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
           "releaseYear": 2020
         }
@@ -395,7 +395,7 @@
       "nominees": [
         {
           "igdbId": 256960,
-          "title": "Genshin Impact: A New Star Approaches",
+          "title": "Genshin Impact",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
           "releaseYear": 2020,
           "winner": true
@@ -433,9 +433,9 @@
       "nominees": [
         {
           "igdbId": 143232,
-          "title": "Final Fantasy XIV: Endwalker",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjgf.jpg",
-          "releaseYear": 2021,
+          "title": "Final Fantasy XIV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
+          "releaseYear": 2013,
           "winner": true
         },
         {
@@ -457,10 +457,10 @@
           "releaseYear": 2018
         },
         {
-          "igdbId": 221610,
-          "title": "No Man's Sky: Prisms",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5j54.jpg",
-          "releaseYear": 2021
+          "igdbId": 3225,
+          "title": "No Man's Sky",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocnm2.jpg",
+          "releaseYear": 2016
         }
       ]
     },
@@ -970,10 +970,10 @@
       "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
       "nominees": [
         {
-          "igdbId": 127358,
-          "title": "Ruined King: A League of Legends Story",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2jtl.jpg",
-          "releaseYear": 2021,
+          "igdbId": 115,
+          "title": "League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
+          "releaseYear": 2009,
           "winner": true
         },
         {
@@ -983,10 +983,10 @@
           "releaseYear": 2003
         },
         {
-          "igdbId": 172146,
-          "title": "Counter Fight Ichiran",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co63l8.jpg",
-          "releaseYear": 2021
+          "igdbId": 172876,
+          "title": "Counter-Strike: Global Offensive",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co68ai.jpg",
+          "releaseYear": 2012
         },
         {
           "igdbId": 2963,
@@ -1005,7 +1005,7 @@
     {
       "slug": "best-esports-player",
       "name": "Best Esports Player",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Player.",
+      "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
           "igdbId": 877239,
@@ -1046,33 +1046,33 @@
       "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
         {
-          "igdbId": 843396,
-          "title": "Counter-Strike: Global Offensive - Operation Riptide",
+          "igdbId": 865895,
+          "title": "Natus Vincere (Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2021,
           "winner": true
         },
         {
-          "igdbId": 870942,
-          "title": "Ruined King: A League of Legends Story",
+          "igdbId": 836767,
+          "title": "Atlanta FaZe (Call of Duty)",
           "coverUrl": "",
           "releaseYear": 2021
         },
         {
-          "igdbId": 869811,
-          "title": "Call of Duty",
+          "igdbId": 812970,
+          "title": "DWG KIA (League of Legends)",
           "coverUrl": "",
           "releaseYear": 2021
         },
         {
-          "igdbId": 823379,
-          "title": "Valorant",
+          "igdbId": 813599,
+          "title": "Sentinels (Valorant)",
           "coverUrl": "",
           "releaseYear": 2021
         },
         {
-          "igdbId": 840986,
-          "title": "Dota 2",
+          "igdbId": 867565,
+          "title": "Team Spirit (Dota 2)",
           "coverUrl": "",
           "releaseYear": 2021
         }
@@ -1084,33 +1084,33 @@
       "description": "Récompense l’entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.",
       "nominees": [
         {
-          "igdbId": 955646,
-          "title": "Kim \"kkOma\" Jeong",
+          "igdbId": 808469,
+          "title": "Kim \"kkOma\" Jeong-gyun (DWG KIA – League of Legends)",
           "coverUrl": "",
           "releaseYear": 2021,
           "winner": true
         },
         {
-          "igdbId": 833515,
-          "title": "Airat \"Silent\" Gaziev",
+          "igdbId": 881975,
+          "title": "Airat \"Silent\" Gaziev (Team Spirit – Dota 2)",
           "coverUrl": "",
           "releaseYear": 2021
         },
         {
-          "igdbId": 838127,
-          "title": "Andrey \"Engh\" Sholokhov",
+          "igdbId": 862188,
+          "title": "Andrii \"B1ad3\" Horodenskyi (Natus Vincere – Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2021
         },
         {
-          "igdbId": 838693,
-          "title": "Andrei \"B1ad3\" Horodenskyi",
+          "igdbId": 871472,
+          "title": "Andrey \"Engh\" Sholokhov (Gambit Esports – Valorant)",
           "coverUrl": "",
           "releaseYear": 2021
         },
         {
-          "igdbId": 818991,
-          "title": "James \"Crowder\" Crowder",
+          "igdbId": 820821,
+          "title": "James \"Crowder\" Crowder (Atlanta FaZe – Call of Duty)",
           "coverUrl": "",
           "releaseYear": 2021
         }
@@ -1129,8 +1129,8 @@
           "winner": true
         },
         {
-          "igdbId": 894498,
-          "title": "International Moto X",
+          "igdbId": 822580,
+          "title": "The International 2021 (The International 10)",
           "coverUrl": "",
           "releaseYear": 2021
         },
@@ -1141,7 +1141,7 @@
           "releaseYear": 2021
         },
         {
-          "igdbId": 877445,
+          "igdbId": 872025,
           "title": "PUBG Mobile Global Championship 2020",
           "coverUrl": "",
           "releaseYear": 2021
@@ -1195,37 +1195,37 @@
     {
       "slug": "global-gaming-citizens",
       "name": "Global Gaming Citizens",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Global Gaming Citizens.",
+      "description": "Honore les personnalités et initiatives utilisant le jeu vidéo pour générer un changement social positif.",
       "nominees": [
         {
-          "igdbId": 745872,
+          "igdbId": 875258,
           "title": "The Drag Stream Community",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2021,
           "winner": true
         },
         {
-          "igdbId": 157502,
-          "title": "Pro Deer Hunting 2",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3y0e.jpg",
+          "igdbId": 846018,
+          "title": "Keisha Howard (Sugar Gamers)",
+          "coverUrl": "",
           "releaseYear": 2021
         },
         {
-          "igdbId": 394145,
+          "igdbId": 818479,
           "title": "Samira Close",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2021
         },
         {
-          "igdbId": 157494,
-          "title": "Spawn Kings",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co41wz.jpg",
+          "igdbId": 853967,
+          "title": "Kahlief Adams (Spawn On Me)",
+          "coverUrl": "",
           "releaseYear": 2021
         },
         {
-          "igdbId": 973693,
+          "igdbId": 895256,
           "title": "Anisa Sanusi (Limit Break)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2021
         }
       ]

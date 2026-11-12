@@ -157,7 +157,7 @@
     {
       "slug": "best-music-sound-design",
       "name": "Best Music/Sound Design",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Music/Sound Design.",
+      "description": "Récompense l'excellence combinée de la bande-son originale et de la conception sonore immersive.",
       "nominees": [
         {
           "igdbId": 7351,
@@ -318,6 +318,13 @@
       "description": "Célèbre le meilleur jeu conçu pour smartphones, tablettes ou consoles nomades.",
       "nominees": [
         {
+          "igdbId": 383003,
+          "title": "Pokémon Go",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc29g.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
           "igdbId": 15707,
           "title": "Clash Royale",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobb48.jpg",
@@ -325,7 +332,7 @@
         },
         {
           "igdbId": 312927,
-          "title": "Fire Emblem Fates: Map Pack 2",
+          "title": "Fire Emblem Fates",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coczea.jpg",
           "releaseYear": 2016
         },
@@ -346,7 +353,7 @@
     {
       "slug": "best-vr-game",
       "name": "Best VR Game",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best VR Game.",
+      "description": "Récompense la meilleure expérience immersive en réalité virtuelle.",
       "nominees": [
         {
           "igdbId": 19746,
@@ -422,7 +429,7 @@
     {
       "slug": "best-action-adventure",
       "name": "Best Action/Adventure",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Action/Adventure.",
+      "description": "Récompense la combinaison parfaite entre mécaniques d'action et exploration scénarisée.",
       "nominees": [
         {
           "igdbId": 11118,
@@ -464,7 +471,7 @@
       "nominees": [
         {
           "igdbId": 1942,
-          "title": "The Witcher 3: Wild Hunt",
+          "title": "The Witcher 3: Wild Hunt – Blood and Wine",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
           "releaseYear": 2015,
           "winner": true
@@ -509,7 +516,7 @@
         },
         {
           "igdbId": 784032,
-          "title": "Killer Instinct Season Three",
+          "title": "Killer Instinct Season 3",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2016
         },
@@ -530,7 +537,7 @@
     {
       "slug": "best-strategy-game",
       "name": "Best Strategy Game",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Strategy Game.",
+      "description": "Célèbre le meilleur jeu de réflexion, de gestion ou de stratégie tactique.",
       "nominees": [
         {
           "igdbId": 19130,
@@ -541,7 +548,7 @@
         },
         {
           "igdbId": 312927,
-          "title": "Fire Emblem Fates: Map Pack 2",
+          "title": "Fire Emblem Fates",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coczea.jpg",
           "releaseYear": 2016
         },
@@ -553,7 +560,7 @@
         },
         {
           "igdbId": 28028,
-          "title": "Total War: Warhammer II",
+          "title": "Total War: Warhammer",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9rsu.jpg",
           "releaseYear": 2016
         },
@@ -570,6 +577,13 @@
       "name": "Best Family Game",
       "description": "Distingue le meilleur jeu accessible, convivial et rassembleur pour tous les âges et en famille.",
       "nominees": [
+        {
+          "igdbId": 383003,
+          "title": "Pokémon Go",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc29g.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
         {
           "igdbId": 24069,
           "title": "Dragon Quest Builders",
@@ -637,7 +651,7 @@
     {
       "slug": "best-multiplayer",
       "name": "Best Multiplayer",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Multiplayer.",
+      "description": "Salue l’excellence du gameplay multijoueur coopératif ou compétitif en ligne.",
       "nominees": [
         {
           "igdbId": 8173,
@@ -719,7 +733,7 @@
     {
       "slug": "trending-gamer",
       "name": "Trending Gamer",
-      "description": "Salue une personnalité émergente du streaming ou de la création de contenu vidéo gaming.",
+      "description": "Salue une personnalité marquante du streaming ou de la création de contenu vidéo gaming.",
       "nominees": [
         {
           "igdbId": 854833,
@@ -741,13 +755,13 @@
           "releaseYear": 2016
         },
         {
-          "igdbId": 853509,
-          "title": "The Boss: A Jacksepticeye Fan Game",
+          "igdbId": 859451,
+          "title": "Jacksepticeye",
           "coverUrl": "",
           "releaseYear": 2016
         },
         {
-          "igdbId": 876802,
+          "igdbId": 872272,
           "title": "Lirik",
           "coverUrl": "",
           "releaseYear": 2016
@@ -760,28 +774,28 @@
       "description": "Salue les mods, courts-métrages ou projets amateurs exceptionnels créés par la communauté.",
       "nominees": [
         {
-          "igdbId": 249452,
+          "igdbId": 892421,
           "title": "Enderal: The Shards of Order",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coat1b.jpg",
+          "coverUrl": "",
           "releaseYear": 2016,
           "winner": true
         },
         {
-          "igdbId": 25583,
+          "igdbId": 829196,
           "title": "Brutal Doom 64",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4n3l.jpg",
+          "coverUrl": "",
           "releaseYear": 2016
         },
         {
-          "igdbId": 27238,
+          "igdbId": 814027,
           "title": "AM2R: Return of Samus",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4oe6.jpg",
+          "coverUrl": "",
           "releaseYear": 2016
         },
         {
-          "igdbId": 938790,
+          "igdbId": 849879,
           "title": "Pokémon Uranium",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2016
         }
       ]
@@ -789,36 +803,36 @@
     {
       "slug": "esports-player-of-the-year",
       "name": "Esports Player of the Year",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Esports Player of the Year.",
+      "description": "Récompense le joueur professionnel ayant dominé la scène compétitive internationale.",
       "nominees": [
         {
-          "igdbId": 855506,
-          "title": "Saw Counter",
+          "igdbId": 869724,
+          "title": "Marcelo \"coldzera\" David (SK Gaming – Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2016,
           "winner": true
         },
         {
-          "igdbId": 827269,
-          "title": "League of Legends",
+          "igdbId": 888172,
+          "title": "Lee \"Faker\" Sang-hyeok (SK Telecom T1 – League of Legends)",
           "coverUrl": "",
           "releaseYear": 2016
         },
         {
-          "igdbId": 886020,
-          "title": "StarCraft II: Battle Chest",
+          "igdbId": 818616,
+          "title": "Byun \"ByuN\" Hyun-woo (StarCraft II)",
           "coverUrl": "",
           "releaseYear": 2016
         },
         {
-          "igdbId": 804951,
-          "title": "Street Fighter V",
+          "igdbId": 817782,
+          "title": "Lee \"Infiltration\" Seon-woo (Team Razer – Street Fighter V)",
           "coverUrl": "",
           "releaseYear": 2016
         },
         {
-          "igdbId": 804626,
-          "title": "Super Smash Bros. Melee",
+          "igdbId": 881860,
+          "title": "Juan \"Hungrybox\" Debiedma (Team Liquid – Super Smash Bros. Melee)",
           "coverUrl": "",
           "releaseYear": 2016
         }
@@ -827,7 +841,7 @@
     {
       "slug": "esports-team-of-the-year",
       "name": "Esports Team of the Year",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Esports Team of the Year.",
+      "description": "Salue l’équipe ayant remporté les titres majeurs de la scène compétitive.",
       "nominees": [
         {
           "igdbId": 847749,
@@ -843,8 +857,8 @@
           "releaseYear": 2016
         },
         {
-          "igdbId": 858574,
-          "title": "Blade and Wings: Future Fantasy 3D Anime MMORPG Game",
+          "igdbId": 865890,
+          "title": "Wings Gaming",
           "coverUrl": "",
           "releaseYear": 2016
         },
@@ -855,7 +869,7 @@
           "releaseYear": 2016
         },
         {
-          "igdbId": 803367,
+          "igdbId": 813840,
           "title": "ROX Tigers",
           "coverUrl": "",
           "releaseYear": 2016
@@ -865,7 +879,7 @@
     {
       "slug": "esports-game-of-the-year",
       "name": "Esports Game of the Year",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Esports Game of the Year.",
+      "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
       "nominees": [
         {
           "igdbId": 8173,
@@ -875,10 +889,10 @@
           "winner": true
         },
         {
-          "igdbId": 347112,
-          "title": "Saw Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9wv5.jpg",
-          "releaseYear": 2016
+          "igdbId": 172876,
+          "title": "Counter-Strike: Global Offensive",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co68ai.jpg",
+          "releaseYear": 2012
         },
         {
           "igdbId": 2963,
@@ -906,9 +920,9 @@
       "description": "Hommage d’honneur saluant une personnalité ayant marqué à jamais l’histoire du jeu vidéo.",
       "nominees": [
         {
-          "igdbId": 178947,
-          "title": "A Hideo Kojima Game",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 822831,
+          "title": "Hideo Kojima",
+          "coverUrl": "",
           "releaseYear": 2016,
           "winner": true
         }

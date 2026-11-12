@@ -24,6 +24,7 @@ export interface AppSettings {
   wrappedShowDelta: boolean;
   wrappedTopCount: WrappedTopCount;
   defaultStartView: DefaultStartView;
+  enableTgaModule: boolean;
 }
 
 const STORAGE_KEY = 'stagecleared-settings-v1';
@@ -95,6 +96,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   wrappedShowDelta: true,
   wrappedTopCount: 5,
   defaultStartView: 'home',
+  enableTgaModule: true,
 };
 
 /**

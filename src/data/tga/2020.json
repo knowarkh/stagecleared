@@ -353,7 +353,7 @@
     {
       "slug": "best-indie-game",
       "name": "Best Indie Game",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Indie Game.",
+      "description": "Distingue la réalisation créative et technique exceptionnelle d’un studio indépendant.",
       "nominees": [
         {
           "igdbId": 113112,
@@ -408,7 +408,7 @@
         },
         {
           "igdbId": 256960,
-          "title": "Genshin Impact: A New Star Approaches",
+          "title": "Genshin Impact",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
           "releaseYear": 2020
         },
@@ -484,7 +484,7 @@
         },
         {
           "igdbId": 142170,
-          "title": "The Dream of Shadowlands",
+          "title": "Dreams",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2nmb.jpg",
           "releaseYear": 2020
         },
@@ -642,7 +642,7 @@
         },
         {
           "igdbId": 256960,
-          "title": "Genshin Impact: A New Star Approaches",
+          "title": "Genshin Impact",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
           "releaseYear": 2020
         },
@@ -673,7 +673,7 @@
       "nominees": [
         {
           "igdbId": 140163,
-          "title": "Mortal Kombat 11: Ultimate - Kollector's Edition",
+          "title": "Mortal Kombat 11 Ultimate",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2l3k.jpg",
           "releaseYear": 2020,
           "winner": true
@@ -685,6 +685,12 @@
           "releaseYear": 2020
         },
         {
+          "igdbId": 251159,
+          "title": "One-Punch Man: A Hero Nobody Knows",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7g11.jpg",
+          "releaseYear": 2020
+        },
+        {
           "igdbId": 126095,
           "title": "Street Fighter V: Champion Edition",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2041.jpg",
@@ -692,7 +698,7 @@
         },
         {
           "igdbId": 121219,
-          "title": "Night & Day",
+          "title": "Under Night In-Birth Exe:Late[cl-r]",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3q4i.jpg",
           "releaseYear": 2019
         }
@@ -859,7 +865,7 @@
     {
       "slug": "best-debut-game",
       "name": "Best Debut Game",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Debut Game.",
+      "description": "Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.",
       "nominees": [
         {
           "igdbId": 132516,
@@ -941,7 +947,7 @@
     {
       "slug": "player-s-voice",
       "name": "Player's Voice",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Player's Voice.",
+      "description": "Récompense 100% élue par les votes directs des joueurs à travers le monde.",
       "nominees": [
         {
           "igdbId": 75235,
@@ -982,10 +988,10 @@
       "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
       "nominees": [
         {
-          "igdbId": 124700,
-          "title": "League of Legends: Wild Rift",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1s08.jpg",
-          "releaseYear": 2020,
+          "igdbId": 115,
+          "title": "League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
+          "releaseYear": 2009,
           "winner": true
         },
         {
@@ -995,16 +1001,16 @@
           "releaseYear": 2019
         },
         {
-          "igdbId": 152291,
-          "title": "Counter Attack",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39sk.jpg",
-          "releaseYear": 2020
+          "igdbId": 172876,
+          "title": "Counter-Strike: Global Offensive",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co68ai.jpg",
+          "releaseYear": 2012
         },
         {
-          "igdbId": 231090,
+          "igdbId": 1905,
           "title": "Fortnite",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ztm.jpg",
-          "releaseYear": 2018
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co94re.jpg",
+          "releaseYear": 2017
         },
         {
           "igdbId": 126459,
@@ -1020,27 +1026,33 @@
       "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
-          "igdbId": 828345,
-          "title": "League of Legends: Wild Rift",
+          "igdbId": 875564,
+          "title": "Heo \"ShowMaker\" Su (DAMWON Gaming – League of Legends)",
           "coverUrl": "",
           "releaseYear": 2020,
           "winner": true
         },
         {
-          "igdbId": 879657,
-          "title": "Anthony \"Shotzzy\" Cuevas",
+          "igdbId": 815001,
+          "title": "Ian \"Crimsix\" Porter (Dallas Empire – Call of Duty)",
           "coverUrl": "",
           "releaseYear": 2020
         },
         {
-          "igdbId": 810466,
-          "title": "Counter Attack",
+          "igdbId": 896763,
+          "title": "Kim \"Canyon\" Geon-bu (DAMWON Gaming – League of Legends)",
           "coverUrl": "",
           "releaseYear": 2020
         },
         {
-          "igdbId": 802125,
-          "title": "Ian \"Crimsix\" Porter (Dallas Empire, Call of Duty League)",
+          "igdbId": 836828,
+          "title": "Anthony \"Shotzzy\" Cuevas-Castro (Dallas Empire – Call of Duty)",
+          "coverUrl": "",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 830546,
+          "title": "Mathieu \"ZywOo\" Herbaut (Team Vitality – Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2020
         }
@@ -1052,11 +1064,17 @@
       "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
         {
-          "igdbId": 869207,
-          "title": "League of Legends: Wild Rift",
+          "igdbId": 892286,
+          "title": "G2 Esports (League of Legends)",
           "coverUrl": "",
           "releaseYear": 2020,
           "winner": true
+        },
+        {
+          "igdbId": 883804,
+          "title": "DAMWON Gaming (League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2020
         },
         {
           "igdbId": 815860,
@@ -1071,8 +1089,8 @@
           "releaseYear": 2020
         },
         {
-          "igdbId": 840986,
-          "title": "Dota 2",
+          "igdbId": 801100,
+          "title": "Team Secret (Dota 2)",
           "coverUrl": "",
           "releaseYear": 2020
         }
@@ -1084,27 +1102,33 @@
       "description": "Récompense l’entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.",
       "nominees": [
         {
-          "igdbId": 899011,
-          "title": "Counter Attack",
+          "igdbId": 845968,
+          "title": "Danny \"zonic\" Sørensen (Astralis – Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2020,
           "winner": true
         },
         {
-          "igdbId": 822274,
-          "title": "League of Legends: Wild Rift",
+          "igdbId": 897478,
+          "title": "Dae-hee \"Crusty\" Park (San Francisco Shock – Overwatch League)",
           "coverUrl": "",
           "releaseYear": 2020
         },
         {
-          "igdbId": 845350,
-          "title": "Call of Duty: Warzone",
+          "igdbId": 826462,
+          "title": "Fabian \"GrabbZ\" Lohmann (G2 Esports – League of Legends)",
           "coverUrl": "",
           "releaseYear": 2020
         },
         {
-          "igdbId": 895733,
-          "title": "Overwatch League",
+          "igdbId": 875457,
+          "title": "Lee \"Zefa\" Jae-min (DAMWON Gaming – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 864904,
+          "title": "Raymond \"Rambo\" Lussier (Dallas Empire – Call of Duty League)",
           "coverUrl": "",
           "releaseYear": 2020
         }
@@ -1116,27 +1140,33 @@
       "description": "Salue le tournoi ou championnat majeur offrant la production et le spectacle les plus mémorables.",
       "nominees": [
         {
-          "igdbId": 830114,
-          "title": "League of Legends: Wild Rift",
+          "igdbId": 827954,
+          "title": "2020 League of Legends World Championship",
           "coverUrl": "",
           "releaseYear": 2020,
           "winner": true
         },
         {
-          "igdbId": 807812,
-          "title": "Overwatch",
+          "igdbId": 844266,
+          "title": "BLAST Premier: Spring 2020 European Finals",
           "coverUrl": "",
           "releaseYear": 2020
         },
         {
-          "igdbId": 845405,
-          "title": "Counter Attack",
+          "igdbId": 899118,
+          "title": "Call of Duty League Championship 2020",
           "coverUrl": "",
           "releaseYear": 2020
         },
         {
-          "igdbId": 855855,
-          "title": "Call of Duty: Modern Warfare",
+          "igdbId": 893137,
+          "title": "IEM Katowice 2020",
+          "coverUrl": "",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 873424,
+          "title": "2020 Overwatch League Grand Finals",
           "coverUrl": "",
           "releaseYear": 2020
         }
@@ -1145,37 +1175,37 @@
     {
       "slug": "best-esports-host",
       "name": "Best Esports Host",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Host.",
+      "description": "Récompense l’animateur, commentateur ou analyste ayant sublimé les retransmissions eSport.",
       "nominees": [
         {
-          "igdbId": 847697,
+          "igdbId": 832686,
           "title": "Eefje \"Sjokz\" Depoortere",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2020,
           "winner": true
         },
         {
-          "igdbId": 889645,
+          "igdbId": 815329,
           "title": "Alex \"Goldenboy\" Mendez",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2020
         },
         {
-          "igdbId": 879410,
+          "igdbId": 825531,
           "title": "Alex \"Machine\" Richardson",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2020
         },
         {
-          "igdbId": 161410,
+          "igdbId": 835901,
           "title": "James \"Dash\" Patterson",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2020
         },
         {
-          "igdbId": 375745,
+          "igdbId": 828381,
           "title": "Jorien \"Sheever\" van der Heijden",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2020
         }
       ]
@@ -1186,33 +1216,33 @@
       "description": "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
       "nominees": [
         {
-          "igdbId": 807560,
+          "igdbId": 886363,
           "title": "Rachell \"Valkyrae\" Hofstetter",
           "coverUrl": "",
           "releaseYear": 2020,
           "winner": true
         },
         {
-          "igdbId": 999937,
-          "title": "Timothy \"TimTheTatman\" Betar",
-          "coverUrl": "",
-          "releaseYear": 2020
-        },
-        {
-          "igdbId": 886285,
-          "title": "Nick \"Nickmercs\" Kolcheff",
-          "coverUrl": "",
-          "releaseYear": 2020
-        },
-        {
-          "igdbId": 880350,
-          "title": "O-Jay!",
-          "coverUrl": "",
-          "releaseYear": 2020
-        },
-        {
           "igdbId": 825020,
           "title": "Alanah Pearce",
+          "coverUrl": "",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 855315,
+          "title": "Jay-Ann Lopez",
+          "coverUrl": "",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 884819,
+          "title": "Nick \"NICKMERCS\" Kolcheff",
+          "coverUrl": "",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 881965,
+          "title": "Timothy \"TimTheTatman\" Betar",
           "coverUrl": "",
           "releaseYear": 2020
         }
@@ -1221,37 +1251,25 @@
     {
       "slug": "global-gaming-citizens",
       "name": "Global Gaming Citizens",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Global Gaming Citizens.",
+      "description": "Honore les personnalités et initiatives utilisant le jeu vidéo pour générer un changement social positif.",
       "nominees": [
         {
-          "igdbId": 993690,
-          "title": "Jennifer Hazel",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 826092,
+          "title": "Jennifer Hazel (CheckPoint)",
+          "coverUrl": "",
+          "releaseYear": 2020,
+          "winner": true
+        },
+        {
+          "igdbId": 823523,
+          "title": "Adam Gazzaley (Akili Interactive)",
+          "coverUrl": "",
           "releaseYear": 2020
         },
         {
-          "igdbId": 413773,
-          "title": "Adam Gazzaley",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2020
-        },
-        {
-          "igdbId": 956737,
+          "igdbId": 811390,
           "title": "Latinx in Gaming",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2020
-        }
-      ]
-    },
-    {
-      "slug": "game",
-      "name": "Game",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Game.",
-      "nominees": [
-        {
-          "igdbId": 133101,
-          "title": "Megalan 11",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3nsa.jpg",
+          "coverUrl": "",
           "releaseYear": 2020
         }
       ]

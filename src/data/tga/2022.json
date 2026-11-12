@@ -324,10 +324,10 @@
       "description": "Récompense le développement continu remarquable et le renouvellement de contenu au fil des saisons.",
       "nominees": [
         {
-          "igdbId": 221549,
-          "title": "Final Fantasy XIV: Buried Memory",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5hw7.jpg",
-          "releaseYear": 2022,
+          "igdbId": 143232,
+          "title": "Final Fantasy XIV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
+          "releaseYear": 2013,
           "winner": true
         },
         {
@@ -349,10 +349,10 @@
           "releaseYear": 2020
         },
         {
-          "igdbId": 257451,
-          "title": "Genshin Impact: King Deshret and the Three Magi",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6sv2.jpg",
-          "releaseYear": 2022
+          "igdbId": 256960,
+          "title": "Genshin Impact",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
+          "releaseYear": 2020
         }
       ]
     },
@@ -419,10 +419,10 @@
           "releaseYear": 2022
         },
         {
-          "igdbId": 257451,
-          "title": "Genshin Impact: King Deshret and the Three Magi",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6sv2.jpg",
-          "releaseYear": 2022
+          "igdbId": 256960,
+          "title": "Genshin Impact",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 256153,
@@ -438,10 +438,10 @@
       "description": "Salue la transparence, l'écoute et l'animation exemplaire de la communauté par les développeurs.",
       "nominees": [
         {
-          "igdbId": 221549,
-          "title": "Final Fantasy XIV: Buried Memory",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5hw7.jpg",
-          "releaseYear": 2022,
+          "igdbId": 143232,
+          "title": "Final Fantasy XIV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
+          "releaseYear": 2013,
           "winner": true
         },
         {
@@ -838,7 +838,7 @@
         },
         {
           "igdbId": 261335,
-          "title": "Overwatch 2: Hero Collection",
+          "title": "Overwatch 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6y2d.jpg",
           "releaseYear": 2022
         },
@@ -970,10 +970,10 @@
       "description": "Récompense 100% élue par les votes directs des joueurs à travers le monde.",
       "nominees": [
         {
-          "igdbId": 257451,
-          "title": "Genshin Impact: King Deshret and the Three Magi",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6sv2.jpg",
-          "releaseYear": 2022,
+          "igdbId": 256960,
+          "title": "Genshin Impact",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
+          "releaseYear": 2020,
           "winner": true
         },
         {
@@ -1015,10 +1015,10 @@
           "winner": true
         },
         {
-          "igdbId": 242408,
-          "title": "Counter-Strike 2",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaczd.jpg",
-          "releaseYear": 2022
+          "igdbId": 172876,
+          "title": "Counter-Strike: Global Offensive",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co68ai.jpg",
+          "releaseYear": 2012
         },
         {
           "igdbId": 2963,
@@ -1027,10 +1027,10 @@
           "releaseYear": 2013
         },
         {
-          "igdbId": 279064,
-          "title": "League of Legends: Esports Manager",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7gh1.jpg",
-          "releaseYear": 2022
+          "igdbId": 115,
+          "title": "League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
+          "releaseYear": 2009
         },
         {
           "igdbId": 11198,
@@ -1046,21 +1046,33 @@
       "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
-          "igdbId": 863147,
-          "title": "Valorant",
+          "igdbId": 878990,
+          "title": "Jaccob \"yay\" Whiteaker (OpTic Gaming – Valorant)",
           "coverUrl": "",
           "releaseYear": 2022,
           "winner": true
         },
         {
-          "igdbId": 859364,
-          "title": "League of Legends",
+          "igdbId": 830803,
+          "title": "Jeong \"Chovy\" Ji-hoon (Gen.G – League of Legends)",
           "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 864822,
-          "title": "Counter",
+          "igdbId": 846970,
+          "title": "Lee \"Faker\" Sang-hyeok (T1 – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2022
+        },
+        {
+          "igdbId": 851821,
+          "title": "Finn \"karrigan\" Andersen (FaZe Clan – Counter-Strike: Global Offensive)",
+          "coverUrl": "",
+          "releaseYear": 2022
+        },
+        {
+          "igdbId": 827605,
+          "title": "Oleksandr \"s1mple\" Kostyliev (Natus Vincere – Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2022
         }
@@ -1072,33 +1084,33 @@
       "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
         {
-          "igdbId": 823379,
-          "title": "Valorant",
+          "igdbId": 855748,
+          "title": "LOUD (Valorant)",
           "coverUrl": "",
           "releaseYear": 2022,
           "winner": true
         },
         {
-          "igdbId": 801848,
-          "title": "Apex Legends",
+          "igdbId": 849433,
+          "title": "DarkZero Esports (Apex Legends)",
           "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 880148,
-          "title": "Counter",
+          "igdbId": 854984,
+          "title": "FaZe Clan (Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 828514,
-          "title": "League of Legends",
+          "igdbId": 854812,
+          "title": "Gen.G (League of Legends)",
           "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 869811,
-          "title": "Call of Duty",
+          "igdbId": 836309,
+          "title": "LA Thieves (Call of Duty)",
           "coverUrl": "",
           "releaseYear": 2022
         }
@@ -1110,21 +1122,33 @@
       "description": "Récompense l’entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.",
       "nominees": [
         {
-          "igdbId": 888646,
-          "title": "Valorant",
+          "igdbId": 820225,
+          "title": "Matheus \"bzkA\" Tarasconi (LOUD – Valorant)",
           "coverUrl": "",
           "releaseYear": 2022,
           "winner": true
         },
         {
-          "igdbId": 874267,
-          "title": "Counter",
+          "igdbId": 862188,
+          "title": "Andrii \"B1ad3\" Horodenskyi (Natus Vincere – Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 877655,
-          "title": "League of Legends",
+          "igdbId": 857085,
+          "title": "Chet \"Chet\" Singh (OpTic Gaming – Valorant)",
+          "coverUrl": "",
+          "releaseYear": 2022
+        },
+        {
+          "igdbId": 832044,
+          "title": "Go \"Score\" Dong-bin (Gen.G – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2022
+        },
+        {
+          "igdbId": 823927,
+          "title": "Robert \"RobbaN\" Dahlström (FaZe Clan – Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2022
         }
@@ -1136,15 +1160,15 @@
       "description": "Salue le tournoi ou championnat majeur offrant la production et le spectacle les plus mémorables.",
       "nominees": [
         {
-          "igdbId": 891095,
-          "title": "League of Legends",
+          "igdbId": 868656,
+          "title": "2022 League of Legends World Championship",
           "coverUrl": "",
           "releaseYear": 2022,
           "winner": true
         },
         {
-          "igdbId": 809449,
-          "title": "Evo 2022",
+          "igdbId": 889001,
+          "title": "EVO 2022",
           "coverUrl": "",
           "releaseYear": 2022
         },
@@ -1155,14 +1179,14 @@
           "releaseYear": 2022
         },
         {
-          "igdbId": 822877,
-          "title": "2022 Mid",
+          "igdbId": 842799,
+          "title": "2022 Mid-Season Invitational",
           "coverUrl": "",
           "releaseYear": 2022
         },
         {
-          "igdbId": 880698,
-          "title": "Valorant",
+          "igdbId": 839686,
+          "title": "Valorant Champions 2022",
           "coverUrl": "",
           "releaseYear": 2022
         }
@@ -1202,19 +1226,6 @@
           "igdbId": 889811,
           "title": "QTCinderella",
           "coverUrl": "",
-          "releaseYear": 2022
-        }
-      ]
-    },
-    {
-      "slug": "game",
-      "name": "Game",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Game.",
-      "nominees": [
-        {
-          "igdbId": 223805,
-          "title": "11 Hào Xiǎozhèn Zōnghézhèng",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7gaf.jpg",
           "releaseYear": 2022
         }
       ]

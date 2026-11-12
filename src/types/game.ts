@@ -113,6 +113,9 @@ export interface TgaPrediction {
   /** Identifiant IGDB du coup de cœur personnel du joueur */
   favoriteGameId?: number;
 
+  /** Podium ordonné [1er, 2e, 3e] pour le Top 3 GOTY personnel (persisté en IndexedDB) */
+  podiumGameIds?: [number | null, number | null, number | null];
+
   /** Timestamp de dernière modification */
   updatedAt: number;
 }

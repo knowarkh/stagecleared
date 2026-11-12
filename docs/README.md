@@ -45,4 +45,5 @@ Ces fiches détaillent les concepts clés de notre stack, les compromis techniqu
 | **17** | [Hall of Fame GOTY, Désambiguïsation IGDB & Export Social HD (16:9)](./tech/17-hall-of-fame-goty-desambiguisation-igdb-et-export-social-hd.md) | TGA / IGDB & Partage Social | ✅ Terminé |
 | **18** | [Podium Top 3 GOTY Personnel, Refonte Navigation TGA & Préservation des Titres](./tech/18-podium-top3-goty-ludotheque-et-refonte-navigation-tga.md) | TGA / Ergonomie & Export Personnel | ✅ Terminé |
 | **19** | [Refonte Game Wrapped Dynamique, Centrage Story & Harmonie Visuelle Olympique](./tech/19-refonte-game-wrapped-dynamique-et-harmonie-podium.md) | Bilan Annuel & Partage Social | ✅ Terminé |
+| **20** | [Pronostics Anticipés Option B (Double Slot), Radar Unifié & Modularité Rétrogaming](./tech/20-pronostics-anticipes-double-slot-radar-pretendants-et-retrogaming.md) | TGA / UX & Rétrogaming | ✅ Terminé |
 

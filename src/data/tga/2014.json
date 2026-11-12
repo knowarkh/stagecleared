@@ -34,7 +34,7 @@
         },
         {
           "igdbId": 371500,
-          "title": "In The Middle Of",
+          "title": "Middle-earth: Shadow of Mordor",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coam8a.jpg",
           "releaseYear": 2014
         }
@@ -46,34 +46,34 @@
       "description": "Récompense le studio ayant fait preuve d’une créativité et d’une maîtrise technique exceptionnelles.",
       "nominees": [
         {
-          "igdbId": 60431,
-          "title": "Amiibo Tap: Nintendo's Greatest Bits",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3d8p.jpg",
+          "igdbId": 893608,
+          "title": "Nintendo",
+          "coverUrl": "",
           "releaseYear": 2014,
           "winner": true
         },
         {
-          "igdbId": 365708,
+          "igdbId": 846673,
           "title": "Blizzard Entertainment",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2014
         },
         {
-          "igdbId": 975838,
+          "igdbId": 897889,
           "title": "Monolith Productions",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2014
         },
         {
-          "igdbId": 7610,
-          "title": "Game of Thrones: A Telltale Games Series",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1nrt.jpg",
+          "igdbId": 820011,
+          "title": "Telltale Games",
+          "coverUrl": "",
           "releaseYear": 2014
         },
         {
-          "igdbId": 225445,
+          "igdbId": 818163,
           "title": "Ubisoft Montreal",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2014
         }
       ]
@@ -142,7 +142,7 @@
         },
         {
           "igdbId": 178316,
-          "title": "Super Smash Bros. for Nintendo 3DS: Ryu",
+          "title": "Super Smash Bros. for Nintendo 3DS",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co45qo.jpg",
           "releaseYear": 2014
         },
@@ -195,7 +195,7 @@
     {
       "slug": "best-score-soundtrack",
       "name": "Best Score/Soundtrack",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Score/Soundtrack.",
+      "description": "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
       "nominees": [
         {
           "igdbId": 1939,
@@ -271,7 +271,7 @@
     {
       "slug": "games-for-change",
       "name": "Games for Change",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Games for Change.",
+      "description": "Récompense un jeu stimulant la réflexion doté d’un message social ou humain profond.",
       "nominees": [
         {
           "igdbId": 7327,
@@ -309,7 +309,7 @@
     {
       "slug": "best-shooter",
       "name": "Best Shooter",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Shooter.",
+      "description": "Célèbre le meilleur jeu de tir à la première ou troisième personne centré sur l'action et la précision.",
       "nominees": [
         {
           "igdbId": 6801,
@@ -347,11 +347,11 @@
     {
       "slug": "best-action-adventure",
       "name": "Best Action/Adventure",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Action/Adventure.",
+      "description": "Récompense la combinaison parfaite entre mécaniques d'action et exploration scénarisée.",
       "nominees": [
         {
           "igdbId": 371500,
-          "title": "In The Middle Of",
+          "title": "Middle-earth: Shadow of Mordor",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coam8a.jpg",
           "releaseYear": 2014,
           "winner": true
@@ -434,7 +434,7 @@
         },
         {
           "igdbId": 106235,
-          "title": "Killer Instinct 2 Classic",
+          "title": "Killer Instinct",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4vdv.jpg",
           "releaseYear": 2014
         },
@@ -446,7 +446,7 @@
         },
         {
           "igdbId": 178316,
-          "title": "Super Smash Bros. for Nintendo 3DS: Ryu",
+          "title": "Super Smash Bros. for Nintendo 3DS",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co45qo.jpg",
           "releaseYear": 2014
         },
@@ -537,7 +537,7 @@
     {
       "slug": "best-online-experience",
       "name": "Best Online Experience",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Online Experience.",
+      "description": "Salue l’excellence du gameplay multijoueur connecté et des fonctionnalités en ligne.",
       "nominees": [
         {
           "igdbId": 1939,
@@ -651,7 +651,7 @@
     {
       "slug": "esports-player-of-the-year",
       "name": "Esports Player of the Year",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Esports Player of the Year.",
+      "description": "Récompense le joueur professionnel ayant dominé la scène compétitive internationale.",
       "nominees": [
         {
           "igdbId": 831500,
@@ -689,7 +689,7 @@
     {
       "slug": "esports-team-of-the-year",
       "name": "Esports Team of the Year",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Esports Team of the Year.",
+      "description": "Salue l’équipe ayant remporté les titres majeurs de la scène compétitive.",
       "nominees": [
         {
           "igdbId": 875932,
@@ -699,8 +699,8 @@
           "winner": true
         },
         {
-          "igdbId": 826732,
-          "title": "Evil Genius",
+          "igdbId": 838310,
+          "title": "Evil Geniuses",
           "coverUrl": "",
           "releaseYear": 2014
         },
@@ -711,14 +711,14 @@
           "releaseYear": 2014
         },
         {
-          "igdbId": 985375,
+          "igdbId": 871591,
           "title": "Newbee",
           "coverUrl": "",
           "releaseYear": 2014
         },
         {
-          "igdbId": 821131,
-          "title": "Mike Edwards' Realm of Impossibility",
+          "igdbId": 896963,
+          "title": "Edward Gaming",
           "coverUrl": "",
           "releaseYear": 2014
         }
@@ -727,18 +727,18 @@
     {
       "slug": "trending-gamer",
       "name": "Trending Gamer",
-      "description": "Salue une personnalité émergente du streaming ou de la création de contenu vidéo gaming.",
+      "description": "Salue une personnalité marquante du streaming ou de la création de contenu vidéo gaming.",
       "nominees": [
         {
-          "igdbId": 951810,
+          "igdbId": 895188,
           "title": "TotalBiscuit",
           "coverUrl": "",
           "releaseYear": 2014,
           "winner": true
         },
         {
-          "igdbId": 800320,
-          "title": "VanossGaming",
+          "igdbId": 820770,
+          "title": "Evan \"VanossGaming\" Fong",
           "coverUrl": "",
           "releaseYear": 2014
         },
@@ -749,13 +749,13 @@
           "releaseYear": 2014
         },
         {
-          "igdbId": 862831,
-          "title": "PewDiePie's Paradise Island",
+          "igdbId": 855097,
+          "title": "PewDiePie",
           "coverUrl": "",
           "releaseYear": 2014
         },
         {
-          "igdbId": 829950,
+          "igdbId": 822617,
           "title": "StampyLongHead",
           "coverUrl": "",
           "releaseYear": 2014
@@ -768,34 +768,34 @@
       "description": "Salue les mods, courts-métrages ou projets amateurs exceptionnels créés par la communauté.",
       "nominees": [
         {
-          "igdbId": 250199,
-          "title": "Pokemon Flux",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7k62.jpg",
+          "igdbId": 869726,
+          "title": "Twitch Plays Pokémon",
+          "coverUrl": "",
           "releaseYear": 2014,
           "winner": true
         },
         {
-          "igdbId": 736906,
-          "title": "Luigi Death Stare",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 869219,
+          "title": "Luigi Death Stare (CZBwoi and Rizupicorr)",
+          "coverUrl": "",
           "releaseYear": 2014
         },
         {
-          "igdbId": 982319,
-          "title": "\"It's Dangerous to Go Alone\"",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 814713,
+          "title": "It's Dangerous to Go Alone (Starbomb)",
+          "coverUrl": "",
           "releaseYear": 2014
         },
         {
-          "igdbId": 135400,
-          "title": "Minecraft",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8fu7.jpg",
+          "igdbId": 848110,
+          "title": "Minecraft – Titan City (Colonial Puppet)",
+          "coverUrl": "",
           "releaseYear": 2014
         },
         {
-          "igdbId": 648770,
-          "title": "\"Mine the Diamond (Minecraft Song)\"",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 821682,
+          "title": "Mine the Diamond (Toby Turner)",
+          "coverUrl": "",
           "releaseYear": 2014
         }
       ]
@@ -806,9 +806,9 @@
       "description": "Hommage d’honneur saluant une personnalité ayant marqué à jamais l’histoire du jeu vidéo.",
       "nominees": [
         {
-          "igdbId": 541151,
+          "igdbId": 880026,
           "title": "Ken and Roberta Williams (Sierra Entertainment)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2014,
           "winner": true
         }
