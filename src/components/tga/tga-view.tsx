@@ -53,9 +53,23 @@ import {
   Gamepad2,
   Check,
   ArrowUpDown,
+  X,
 } from 'lucide-react';
 import type { NormalizedGame } from '@/types/igdb';
 import type { UserGame } from '@/types/game';
+
+export interface UnifiedPretenderGame {
+  igdbId: number;
+  title: string;
+  coverUrl: string;
+  releaseYear: number;
+  releaseDateUnix?: number;
+  releaseDateText?: string;
+  genres: string[];
+  platforms: string[];
+  criticRating?: number;
+  criticRatingCount?: number;
+}
 
 interface TgaViewProps {
   onOpenGameDetail?: (igdbId: number) => void;
@@ -247,29 +261,8 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   const [addingWishlistId, setAddingWishlistId] = useState<number | null>(null);
 
   // Pool unifié de tous les jeux candidats de l'année (Ludothèque locale + Prétendants IGDB)
-  const candidatePoolForYear = useMemo<
-    Array<{
-      igdbId: number;
-      title: string;
-      coverUrl: string;
-      releaseYear: number;
-      genres: string[];
-      criticRating?: number;
-      criticRatingCount?: number;
-    }>
-  >(() => {
-    const map = new Map<
-      number,
-      {
-        igdbId: number;
-        title: string;
-        coverUrl: string;
-        releaseYear: number;
-        genres: string[];
-        criticRating?: number;
-        criticRatingCount?: number;
-      }
-    >();
+  const candidatePoolForYear = useMemo<UnifiedPretenderGame[]>(() => {
+    const map = new Map<number, UnifiedPretenderGame>();
 
     // 1. Jeux de l'année présents dans la ludothèque (Candidats GOTY et mieux notés en tête)
     const libraryYearGames = (userGames || [])
@@ -286,34 +279,70 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
         title: g.title,
         coverUrl: g.coverUrl,
         releaseYear: g.releaseYear,
+        releaseDateUnix: g.releaseDateUnix,
+        releaseDateText: g.releaseDateText,
         genres: g.genres || [],
+        platforms: g.platform ? [g.platform] : [],
         criticRating: g.criticRating,
+        criticRatingCount: undefined,
       });
     }
 
     // 2. Prétendants IGDB de l'année
     for (const p of pretenders) {
-      if (!map.has(p.igdbId)) {
+      const existing = map.get(p.igdbId);
+      if (!existing) {
         map.set(p.igdbId, {
           igdbId: p.igdbId,
           title: p.title,
           coverUrl: p.coverUrl,
           releaseYear: p.releaseYear,
+          releaseDateUnix: p.releaseDateUnix,
+          releaseDateText: p.releaseDateText,
           genres: p.genres || [],
+          platforms: p.platforms || [],
           criticRating: p.criticRating,
           criticRatingCount: p.criticRatingCount,
         });
+      } else {
+        if (!existing.criticRating && p.criticRating) existing.criticRating = p.criticRating;
+        if (!existing.criticRatingCount && p.criticRatingCount) existing.criticRatingCount = p.criticRatingCount;
+        if (existing.genres.length === 0 && p.genres) existing.genres = p.genres;
+        if (existing.platforms.length === 0 && p.platforms) existing.platforms = p.platforms;
       }
     }
 
     return Array.from(map.values());
   }, [userGames, pretenders, selectedYear]);
 
+  // Récupération rapide des métadonnées d'un jeu candidat à partir de son identifiant IGDB
+  const getCandidateGame = (gameId?: number): UnifiedPretenderGame | undefined => {
+    if (!gameId) return undefined;
+    const found = candidatePoolForYear.find((g) => g.igdbId === gameId);
+    if (found) return found;
+    const local = userGamesMap.get(gameId);
+    if (local) {
+      return {
+        igdbId: local.igdbId,
+        title: local.title,
+        coverUrl: local.coverUrl,
+        releaseYear: local.releaseYear,
+        releaseDateUnix: local.releaseDateUnix,
+        releaseDateText: local.releaseDateText,
+        genres: local.genres || [],
+        platforms: local.platform ? [local.platform] : [],
+        criticRating: local.criticRating,
+        criticRatingCount: undefined,
+      };
+    }
+    return undefined;
+  };
+
   // Séparation du pool de candidats par provenance (Ludothèque 🎮, Wishlist 🔖, Prétendants Presse 🔥)
   const { libraryCandidateGames, wishlistCandidateGames, pretenderCandidateGames } = useMemo(() => {
-    const lib: typeof candidatePoolForYear = [];
-    const wish: typeof candidatePoolForYear = [];
-    const pret: typeof candidatePoolForYear = [];
+    const lib: UnifiedPretenderGame[] = [];
+    const wish: UnifiedPretenderGame[] = [];
+    const pret: UnifiedPretenderGame[] = [];
 
     for (const g of candidatePoolForYear) {
       const local = userGamesMap.get(g.igdbId);
@@ -387,7 +416,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   const isEarlyPredictionMode =
     categories.length === 0 && isCurrentTgaYear(selectedYear);
 
-  // Catégories effectives : Grille officielle si publiée, sinon les 10 Grandes Catégories Permanentes
+  // Catégories effectives : Grille officielle si publiée, sinon les 10 Grandes Catégories Permanentes (mode Option B Double Slot)
   const effectiveCategories = useMemo<CategoryItem[]>(() => {
     if (categories.length > 0) {
       return categories;
@@ -395,74 +424,13 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
 
     if (!isCurrentTgaYear(selectedYear)) return [];
 
-    return CORE_RECURRING_TGA_CATEGORIES.map((tpl) => {
-      const pred = predictionsMap.get(tpl.slug);
-      const pinnedIds = new Set<number>();
-      if (pred?.favoriteGameId) pinnedIds.add(pred.favoriteGameId);
-      if (pred?.predictedGameId) pinnedIds.add(pred.predictedGameId);
-
-      // Filtrer par affinité de genre si la catégorie en possède
-      const matchingGenrePool = tpl.genreHints?.length
-        ? candidatePoolForYear.filter((g) =>
-            g.genres.some((genre) =>
-              tpl.genreHints!.some((hint) => genre.toLowerCase().includes(hint.toLowerCase()))
-            )
-          )
-        : candidatePoolForYear;
-
-      const selectedNominees: NomineeItem[] = [];
-      const usedIds = new Set<number>();
-
-      // Inclure les jeux déjà votés par l'utilisateur
-      for (const pinnedId of pinnedIds) {
-        const found = candidatePoolForYear.find((g) => g.igdbId === pinnedId);
-        if (found && !usedIds.has(found.igdbId)) {
-          usedIds.add(found.igdbId);
-          selectedNominees.push({
-            igdbId: found.igdbId,
-            title: found.title,
-            coverUrl: found.coverUrl,
-            releaseYear: found.releaseYear,
-          });
-        }
-      }
-
-      // Ajouter les candidats correspondant au genre de la catégorie
-      for (const g of matchingGenrePool) {
-        if (selectedNominees.length >= 6) break;
-        if (!usedIds.has(g.igdbId)) {
-          usedIds.add(g.igdbId);
-          selectedNominees.push({
-            igdbId: g.igdbId,
-            title: g.title,
-            coverUrl: g.coverUrl,
-            releaseYear: g.releaseYear,
-          });
-        }
-      }
-
-      // Compléter jusqu'à 6 avec le pool général si nécessaire
-      for (const g of candidatePoolForYear) {
-        if (selectedNominees.length >= 6) break;
-        if (!usedIds.has(g.igdbId)) {
-          usedIds.add(g.igdbId);
-          selectedNominees.push({
-            igdbId: g.igdbId,
-            title: g.title,
-            coverUrl: g.coverUrl,
-            releaseYear: g.releaseYear,
-          });
-        }
-      }
-
-      return {
-        slug: tpl.slug,
-        name: tpl.name,
-        description: tpl.description,
-        nominees: selectedNominees,
-      };
-    });
-  }, [categories, selectedYear, candidatePoolForYear, predictionsMap]);
+    return CORE_RECURRING_TGA_CATEGORIES.map((tpl) => ({
+      slug: tpl.slug,
+      name: tpl.name,
+      description: tpl.description,
+      nominees: [],
+    }));
+  }, [categories, selectedYear]);
 
   const effectiveCeremonyMode = ceremonyMode;
 
@@ -479,9 +447,9 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
 
   // Jeux du joueur tagués GOTY qui n'ont pas été nommés par l'académie ("Les Oubliés des TGA")
   const snubbedGames = useMemo(() => {
-    if (effectiveCategories.length === 0) return [];
+    if (effectiveCategories.length === 0 || isEarlyPredictionMode) return [];
     return myGotyGamesForYear.filter((g) => !officialNomineeIgdbIds.has(g.igdbId));
-  }, [myGotyGamesForYear, officialNomineeIgdbIds, effectiveCategories]);
+  }, [myGotyGamesForYear, officialNomineeIgdbIds, effectiveCategories, isEarlyPredictionMode]);
 
   // Références DOM pour export d'images HD
   const hallOfFameExportRef = useRef<HTMLDivElement>(null);
@@ -556,7 +524,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   };
 
   // Bascule directe en 1 clic d'un Prétendant GOTY (ajoute à la ludothèque s'il n'y est pas encore)
-  const handleTogglePretenderGoty = async (game: NormalizedGame) => {
+  const handleTogglePretenderGoty = async (game: UnifiedPretenderGame) => {
     const existing = userGamesMap.get(game.igdbId);
     if (existing) {
       await handleToggleLibraryGotyCandidate(existing);
@@ -620,7 +588,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   };
 
   // Ajout rapide en Wishlist depuis le radar des prétendants
-  const handleAddPretenderToWishlist = async (game: NormalizedGame) => {
+  const handleAddPretenderToWishlist = async (game: UnifiedPretenderGame) => {
     setAddingWishlistId(game.igdbId);
     try {
       await addGame({
@@ -763,33 +731,35 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
     setIsTop3ModalOpen(true);
   };
 
-  // Compteurs par filtre sur la liste des Prétendants GOTY
+  // Compteurs par filtre sur la liste unifiée des Prétendants GOTY et jeux de l'année
   const pretenderCounts = useMemo(() => {
     let inLibrary = 0;
     let discover = 0;
     let goty = 0;
-    for (const g of pretenders) {
+    for (const g of candidatePoolForYear) {
       const local = userGamesMap.get(g.igdbId);
       if (local) {
-        inLibrary++;
+        if (local.status !== 'wishlist') {
+          inLibrary++;
+        }
         if (local.isGotyCandidate) goty++;
       } else {
         discover++;
       }
     }
     return {
-      all: pretenders.length,
+      all: candidatePoolForYear.length,
       inLibrary,
       discover,
       goty,
     };
-  }, [pretenders, userGamesMap]);
+  }, [candidatePoolForYear, userGamesMap]);
 
   // Liste filtrée et triée des Prétendants GOTY
   const displayedPretenders = useMemo(() => {
-    const filtered = pretenders.filter((g) => {
+    const filtered = candidatePoolForYear.filter((g) => {
       const local = userGamesMap.get(g.igdbId);
-      if (pretenderFilter === 'in-library') return Boolean(local);
+      if (pretenderFilter === 'in-library') return Boolean(local && local.status !== 'wishlist');
       if (pretenderFilter === 'discover') return !local;
       if (pretenderFilter === 'goty') return local?.isGotyCandidate === true;
       return true;
@@ -804,15 +774,24 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
       if (pretenderSort === 'my-rating') {
         const localA = userGamesMap.get(a.igdbId);
         const localB = userGamesMap.get(b.igdbId);
-        const ratingA = localA?.rating || -1;
-        const ratingB = localB?.rating || -1;
+        const ratingA = localA?.rating && localA.rating > 0 ? localA.rating : 0;
+        const ratingB = localB?.rating && localB.rating > 0 ? localB.rating : 0;
         if (ratingB !== ratingA) return ratingB - ratingA;
+        // Priorité aux jeux en ludothèque (hors wishlist)
+        const inLibA = localA && localA.status !== 'wishlist' ? 1 : 0;
+        const inLibB = localB && localB.status !== 'wishlist' ? 1 : 0;
+        if (inLibB !== inLibA) return inLibB - inLibA;
+        // Départage par note presse
+        return (b.criticRating || 0) - (a.criticRating || 0);
       }
+      // Par défaut ('critic') : Note Presse IGDB décroissante
       const criticDiff = (b.criticRating || 0) - (a.criticRating || 0);
       if (criticDiff !== 0) return criticDiff;
-      return (b.criticRatingCount || 0) - (a.criticRatingCount || 0);
+      const revDiff = (b.criticRatingCount || 0) - (a.criticRatingCount || 0);
+      if (revDiff !== 0) return revDiff;
+      return a.title.localeCompare(b.title);
     });
-  }, [pretenders, userGamesMap, pretenderFilter, pretenderSort]);
+  }, [candidatePoolForYear, userGamesMap, pretenderFilter, pretenderSort]);
 
   // Libellé court du statut dans la ludothèque
   const getShortStatusLabel = (status: UserGame['status']) => {
@@ -1154,12 +1133,12 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 variant="outline"
                 className="text-xs border-border bg-muted/40 font-mono self-start sm:self-auto"
               >
-                {displayedPretenders.length} / {pretenders.length} {isEn ? 'pretenders' : 'prétendants'}
+                {displayedPretenders.length} / {candidatePoolForYear.length} {isEn ? 'pretenders' : 'prétendants'}
               </Badge>
             </div>
 
             {/* Barre de filtres et de tri rapide (ignorée à l'export PNG) */}
-            {!isLoadingPretenders && !pretendersError && pretenders.length > 0 && (
+            {!isLoadingPretenders && !pretendersError && candidatePoolForYear.length > 0 && (
               <div
                 data-export-ignore="true"
                 className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pb-1"
@@ -1656,29 +1635,38 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
-                        {/* Sélecteur custom stylé en mode Pronostics Anticipés */}
-                        {isEarlyPredictionMode && candidateSelectOptions.length > 0 && (
-                          <div data-export-ignore="true">
-                            <CustomSelect
-                              value=""
-                              onChange={(pickedId) => {
-                                if (pickedId) {
-                                  void handleVoteOfficial(category.slug, 'prediction', Number(pickedId));
-                                }
-                              }}
-                              options={candidateSelectOptions}
-                              placeholder={
-                                isEn
-                                  ? '+ Pick another game (Bet 🏆)...'
-                                  : '+ Choisir un autre jeu (Pari 🏆)...'
-                              }
-                              icon={<Plus className="w-3.5 h-3.5 text-amber-500" />}
-                              className="border-amber-500/40 hover:border-amber-500/70 text-xs rounded-xl"
-                              dropdownClassName="w-72 sm:w-80 max-h-80"
-                              align="right"
-                              size="sm"
-                              title={isEn ? 'Add or bet on another 2026 game' : 'Ajouter ou parier sur un autre jeu 2026'}
-                            />
+                        {/* Badge récapitulatif en mode Pronostics Anticipés */}
+                        {isEarlyPredictionMode && (
+                          <div className="flex items-center gap-1.5">
+                            {userPred?.favoriteGameId && userPred?.predictedGameId ? (
+                              <Badge
+                                variant="outline"
+                                className="text-[11px] font-semibold border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                              >
+                                {isEn ? '❤️ Favorite & 🏆 Bet chosen' : '❤️ Coup de Cœur & 🏆 Pari choisis'}
+                              </Badge>
+                            ) : userPred?.favoriteGameId ? (
+                              <Badge
+                                variant="outline"
+                                className="text-[11px] font-semibold border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400"
+                              >
+                                {isEn ? '❤️ Favorite chosen' : '❤️ Coup de Cœur choisi'}
+                              </Badge>
+                            ) : userPred?.predictedGameId ? (
+                              <Badge
+                                variant="outline"
+                                className="text-[11px] font-semibold border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                              >
+                                {isEn ? '🏆 Bet chosen' : '🏆 Pari choisi'}
+                              </Badge>
+                            ) : (
+                              <Badge
+                                variant="outline"
+                                className="text-[11px] font-medium border-border/70 text-muted-foreground"
+                              >
+                                {isEn ? 'Waiting for your picks' : 'En attente de choix'}
+                              </Badge>
+                            )}
                           </div>
                         )}
 
@@ -1741,8 +1729,296 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                       </div>
                     )}
 
-                    {/* Liste des Nommés */}
-                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+                    {/* Corps de la catégorie : Option B Double Slot si anticipé, sinon grille officielle de 6 */}
+                    {isEarlyPredictionMode ? (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {/* ========================================= */}
+                        {/* SLOT 1 : ❤️ MON COUP DE CŒUR PERSONNEL */}
+                        {/* ========================================= */}
+                        {(() => {
+                          const favGame = userPred?.favoriteGameId
+                            ? getCandidateGame(userPred.favoriteGameId)
+                            : undefined;
+                          const localFav = favGame ? userGamesMap.get(favGame.igdbId) : undefined;
+
+                          if (favGame) {
+                            return (
+                              <div className="p-3.5 sm:p-4 rounded-2xl border-2 border-rose-500/60 bg-rose-500/10 dark:bg-rose-950/20 shadow-xs flex flex-col justify-between gap-3">
+                                <div className="flex items-start gap-3">
+                                  <div
+                                    className="relative aspect-[3/4] w-16 sm:w-20 rounded-xl overflow-hidden bg-neutral-900 shrink-0 shadow-sm cursor-pointer"
+                                    onClick={() => onOpenGameDetail?.(favGame.igdbId)}
+                                  >
+                                    <img
+                                      src={favGame.coverUrl}
+                                      alt={favGame.title}
+                                      className="w-full h-full object-cover"
+                                      loading="lazy"
+                                    />
+                                    <span className="absolute top-1 left-1 p-1 rounded-md bg-rose-600 text-white shadow-xs">
+                                      <Heart className="w-3 h-3 fill-current" />
+                                    </span>
+                                  </div>
+                                  <div className="flex-1 min-w-0 space-y-1">
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span className="text-[11px] font-bold text-rose-500 uppercase tracking-wider flex items-center gap-1">
+                                        <Heart className="w-3 h-3 fill-current" />
+                                        {isEn ? 'My Favorite Pick' : 'Mon Coup de Cœur'}
+                                      </span>
+                                      <button
+                                        onClick={() =>
+                                          handleVoteOfficial(category.slug, 'favorite', favGame.igdbId)
+                                        }
+                                        className="p-1 rounded-lg text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 transition-colors"
+                                        title={isEn ? 'Remove vote' : 'Retirer mon vote'}
+                                      >
+                                        <X className="w-3.5 h-3.5" />
+                                      </button>
+                                    </div>
+                                    <h4
+                                      className="font-bold text-sm text-foreground line-clamp-1 hover:text-rose-500 transition-colors cursor-pointer"
+                                      title={favGame.title}
+                                      onClick={() => onOpenGameDetail?.(favGame.igdbId)}
+                                    >
+                                      {favGame.title}
+                                    </h4>
+                                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                                      <span>{favGame.releaseYear}</span>
+                                      {localFav?.rating ? (
+                                        <span className="font-bold text-foreground font-mono">
+                                          ★ {localFav.rating}
+                                        </span>
+                                      ) : favGame.criticRating ? (
+                                        <span className="font-mono text-amber-500">
+                                          Note {favGame.criticRating}
+                                        </span>
+                                      ) : null}
+                                      {localFav && (
+                                        <span className="text-[10px] px-1.5 py-0.2 rounded bg-muted">
+                                          {getShortStatusLabel(localFav.status)}
+                                        </span>
+                                      )}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                {/* Sélecteur compact pour modifier le choix */}
+                                <div
+                                  data-export-ignore="true"
+                                  className="pt-2 border-t border-rose-500/20 flex items-center justify-between gap-2"
+                                >
+                                  <span className="text-[11px] text-muted-foreground shrink-0">
+                                    {isEn ? 'Change pick:' : 'Modifier :'}
+                                  </span>
+                                  <div className="flex-1 max-w-[220px]">
+                                    <CustomSelect
+                                      value={String(favGame.igdbId)}
+                                      onChange={(pickedId) => {
+                                        if (pickedId) {
+                                          void handleVoteOfficial(category.slug, 'favorite', Number(pickedId));
+                                        }
+                                      }}
+                                      options={candidateSelectOptions}
+                                      placeholder={isEn ? 'Change...' : 'Changer...'}
+                                      className="border-rose-500/30 text-xs rounded-xl"
+                                      dropdownClassName="w-72 sm:w-80 max-h-72"
+                                      align="right"
+                                      size="sm"
+                                    />
+                                  </div>
+                                </div>
+                              </div>
+                            );
+                          }
+
+                          // Slot Coup de Cœur vide
+                          return (
+                            <div className="p-4 sm:p-5 rounded-2xl border-2 border-dashed border-rose-500/30 hover:border-rose-500/60 bg-rose-500/5 transition-all flex flex-col justify-between gap-3">
+                              <div className="flex items-start gap-3">
+                                <div className="p-2.5 rounded-xl bg-rose-500/10 text-rose-500 shrink-0">
+                                  <Heart className="w-5 h-5" />
+                                </div>
+                                <div>
+                                  <h4 className="font-bold text-sm text-foreground flex items-center gap-1.5">
+                                    <span>{isEn ? 'Favorite Pick' : 'Mon Coup de Cœur'}</span>
+                                    <span className="text-xs text-rose-500 font-normal">❤️</span>
+                                  </h4>
+                                  <p className="text-xs text-muted-foreground mt-0.5">
+                                    {isEn
+                                      ? 'Your personal favorite game of 2026 in this category'
+                                      : 'Votre jeu de cœur personnel pour cette catégorie en 2026'}
+                                  </p>
+                                </div>
+                              </div>
+                              <div data-export-ignore="true">
+                                <CustomSelect
+                                  value=""
+                                  onChange={(pickedId) => {
+                                    if (pickedId) {
+                                      void handleVoteOfficial(category.slug, 'favorite', Number(pickedId));
+                                    }
+                                  }}
+                                  options={candidateSelectOptions}
+                                  placeholder={
+                                    isEn
+                                      ? '+ Choose My Favorite (❤️)...'
+                                      : '+ Choisir mon Coup de Cœur (❤️)...'
+                                  }
+                                  icon={<Heart className="w-3.5 h-3.5 text-rose-500" />}
+                                  className="border-rose-500/40 hover:border-rose-500/70 text-xs rounded-xl"
+                                  dropdownClassName="w-72 sm:w-80 max-h-72"
+                                  align="left"
+                                  size="sm"
+                                />
+                              </div>
+                            </div>
+                          );
+                        })()}
+
+                        {/* ========================================= */}
+                        {/* SLOT 2 : 🏆 MON PARI DU JURY TGA */}
+                        {/* ========================================= */}
+                        {(() => {
+                          const predGame = userPred?.predictedGameId
+                            ? getCandidateGame(userPred.predictedGameId)
+                            : undefined;
+                          const localPred = predGame ? userGamesMap.get(predGame.igdbId) : undefined;
+
+                          if (predGame) {
+                            return (
+                              <div className="p-3.5 sm:p-4 rounded-2xl border-2 border-amber-500/70 bg-amber-500/10 dark:bg-amber-950/20 shadow-xs flex flex-col justify-between gap-3">
+                                <div className="flex items-start gap-3">
+                                  <div
+                                    className="relative aspect-[3/4] w-16 sm:w-20 rounded-xl overflow-hidden bg-neutral-900 shrink-0 shadow-sm cursor-pointer"
+                                    onClick={() => onOpenGameDetail?.(predGame.igdbId)}
+                                  >
+                                    <img
+                                      src={predGame.coverUrl}
+                                      alt={predGame.title}
+                                      className="w-full h-full object-cover"
+                                      loading="lazy"
+                                    />
+                                    <span className="absolute top-1 left-1 p-1 rounded-md bg-amber-500 text-neutral-950 font-bold shadow-xs">
+                                      <Trophy className="w-3 h-3 fill-current" />
+                                    </span>
+                                  </div>
+                                  <div className="flex-1 min-w-0 space-y-1">
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span className="text-[11px] font-bold text-amber-500 uppercase tracking-wider flex items-center gap-1">
+                                        <Trophy className="w-3 h-3 fill-current" />
+                                        {isEn ? 'My Jury Bet' : 'Mon Pari du Jury'}
+                                      </span>
+                                      <button
+                                        onClick={() =>
+                                          handleVoteOfficial(category.slug, 'prediction', predGame.igdbId)
+                                        }
+                                        className="p-1 rounded-lg text-muted-foreground hover:text-amber-500 hover:bg-amber-500/10 transition-colors"
+                                        title={isEn ? 'Remove bet' : 'Retirer mon pari'}
+                                      >
+                                        <X className="w-3.5 h-3.5" />
+                                      </button>
+                                    </div>
+                                    <h4
+                                      className="font-bold text-sm text-foreground line-clamp-1 hover:text-amber-500 transition-colors cursor-pointer"
+                                      title={predGame.title}
+                                      onClick={() => onOpenGameDetail?.(predGame.igdbId)}
+                                    >
+                                      {predGame.title}
+                                    </h4>
+                                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                                      <span>{predGame.releaseYear}</span>
+                                      {localPred?.rating ? (
+                                        <span className="font-bold text-foreground font-mono">
+                                          ★ {localPred.rating}
+                                        </span>
+                                      ) : predGame.criticRating ? (
+                                        <span className="font-mono text-amber-500">
+                                          Note {predGame.criticRating}
+                                        </span>
+                                      ) : null}
+                                      {localPred && (
+                                        <span className="text-[10px] px-1.5 py-0.2 rounded bg-muted">
+                                          {getShortStatusLabel(localPred.status)}
+                                        </span>
+                                      )}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                {/* Sélecteur compact pour modifier le choix */}
+                                <div
+                                  data-export-ignore="true"
+                                  className="pt-2 border-t border-amber-500/20 flex items-center justify-between gap-2"
+                                >
+                                  <span className="text-[11px] text-muted-foreground shrink-0">
+                                    {isEn ? 'Change bet:' : 'Modifier :'}
+                                  </span>
+                                  <div className="flex-1 max-w-[220px]">
+                                    <CustomSelect
+                                      value={String(predGame.igdbId)}
+                                      onChange={(pickedId) => {
+                                        if (pickedId) {
+                                          void handleVoteOfficial(category.slug, 'prediction', Number(pickedId));
+                                        }
+                                      }}
+                                      options={candidateSelectOptions}
+                                      placeholder={isEn ? 'Change...' : 'Changer...'}
+                                      className="border-amber-500/30 text-xs rounded-xl"
+                                      dropdownClassName="w-72 sm:w-80 max-h-72"
+                                      align="right"
+                                      size="sm"
+                                    />
+                                  </div>
+                                </div>
+                              </div>
+                            );
+                          }
+
+                          // Slot Pari du Jury vide
+                          return (
+                            <div className="p-4 sm:p-5 rounded-2xl border-2 border-dashed border-amber-500/30 hover:border-amber-500/60 bg-amber-500/5 transition-all flex flex-col justify-between gap-3">
+                              <div className="flex items-start gap-3">
+                                <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-500 shrink-0">
+                                  <Trophy className="w-5 h-5" />
+                                </div>
+                                <div>
+                                  <h4 className="font-bold text-sm text-foreground flex items-center gap-1.5">
+                                    <span>{isEn ? 'Jury Bet' : 'Mon Pari du Jury'}</span>
+                                    <span className="text-xs text-amber-500 font-normal">🏆</span>
+                                  </h4>
+                                  <p className="text-xs text-muted-foreground mt-0.5">
+                                    {isEn
+                                      ? 'Which game will win the official trophy according to you?'
+                                      : 'Le jeu qui remportera le trophée selon vous lors de la cérémonie'}
+                                  </p>
+                                </div>
+                              </div>
+                              <div data-export-ignore="true">
+                                <CustomSelect
+                                  value=""
+                                  onChange={(pickedId) => {
+                                    if (pickedId) {
+                                      void handleVoteOfficial(category.slug, 'prediction', Number(pickedId));
+                                    }
+                                  }}
+                                  options={candidateSelectOptions}
+                                  placeholder={
+                                    isEn ? '+ Choose My Bet (🏆)...' : '+ Choisir mon Pari (🏆)...'
+                                  }
+                                  icon={<Trophy className="w-3.5 h-3.5 text-amber-500" />}
+                                  className="border-amber-500/40 hover:border-amber-500/70 text-xs rounded-xl"
+                                  dropdownClassName="w-72 sm:w-80 max-h-72"
+                                  align="left"
+                                  size="sm"
+                                />
+                              </div>
+                            </div>
+                          );
+                        })()}
+                      </div>
+                    ) : (
+                      /* Grille officielle des 6 nommés */
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
                       {filteredNominees.map((nominee) => {
                         const isFavorite = userPred?.favoriteGameId === nominee.igdbId;
                         const isPredicted = userPred?.predictedGameId === nominee.igdbId;
@@ -1963,6 +2239,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                         );
                       })}
                     </div>
+                  )}
                   </div>
                 );
               })}

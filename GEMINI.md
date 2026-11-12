@@ -120,3 +120,10 @@ L'assistant doit systématiquement s'y référer pour respecter les contrats de 
 - Algorithme de fusion intelligente par horodatage (`updatedAt`) évitant les écrasements accidentels.
 - Support complémentaire de la Web Share API (`navigator.share`) pour l'exportation directe vers les applications natives (Fichiers iOS, Google Drive Android).
 
+### Phase 9 : Panthéon Rétro, GOTY Historiques & Personnalisation Modulaire (Rétrogaming)
+- Élection du "GOTY Rétrospectif" personnel pour n'importe quelle année historique de la ludothèque (ex: 1998, 2004, 2011, etc.).
+- Vue Panthéon / Hall of Fame personnalisé retraçant les chefs-d'œuvre historiques de l'utilisateur par génération et décennie (16-bit, 32-bit, etc.).
+- Modularité des événements contemporains : interrupteur dans les préférences (`enableTgaModule`) permettant de masquer totalement l'onglet The Game Awards pour les profils 100% rétrogaming.
+- Export social HD Retina dédié "My Retro Hall of Fame" au format Story et Post.
+
+
