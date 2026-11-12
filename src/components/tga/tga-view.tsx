@@ -21,7 +21,7 @@ import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Top3GotyModal } from './top3-goty-modal';
+import { Top3GotyModal, PERSONAL_GOTY_PODIUM_SLUG } from './top3-goty-modal';
 import {
   Trophy,
   Crown,
@@ -38,7 +38,6 @@ import {
   ExternalLink,
   History,
   BookmarkCheck,
-  Star,
   Mic,
   Tv,
   Award,
@@ -47,6 +46,7 @@ import {
   Video,
   Gamepad2,
   Check,
+  ArrowUpDown,
 } from 'lucide-react';
 import type { NormalizedGame } from '@/types/igdb';
 import type { UserGame } from '@/types/game';
@@ -178,10 +178,33 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
     return new Map(userGames?.map((g) => [g.igdbId, g]) || []);
   }, [userGames]);
 
-  // Candidats GOTY tagués dans la ludothèque pour l'année sélectionnée
+  // Indexation des pronostics par catégorie
+  const predictionsMap = useMemo(() => {
+    return new Map(predictions?.map((p) => [p.categorySlug, p]) || []);
+  }, [predictions]);
+
+  // Podium Top 3 GOTY personnel enregistré en IndexedDB pour l'année sélectionnée
+  const podiumIdsForYear = useMemo<[number | null, number | null, number | null]>(() => {
+    const saved = predictionsMap.get(PERSONAL_GOTY_PODIUM_SLUG)?.podiumGameIds;
+    if (saved && saved.length === 3) {
+      return [saved[0] ?? null, saved[1] ?? null, saved[2] ?? null];
+    }
+    return [null, null, null];
+  }, [predictionsMap]);
+
+  // Candidats GOTY tagués dans la ludothèque pour l'année sélectionnée (triés par rang de podium puis par note)
   const myGotyGamesForYear = useMemo(() => {
-    return (userGames || []).filter((g) => g.isGotyCandidate && g.releaseYear === selectedYear);
-  }, [userGames, selectedYear]);
+    return (userGames || [])
+      .filter((g) => g.isGotyCandidate && g.releaseYear === selectedYear)
+      .sort((a, b) => {
+        const rankA = podiumIdsForYear.indexOf(a.igdbId);
+        const rankB = podiumIdsForYear.indexOf(b.igdbId);
+        if (rankA !== -1 && rankB !== -1) return rankA - rankB;
+        if (rankA !== -1) return -1;
+        if (rankB !== -1) return 1;
+        return (b.rating || 0) - (a.rating || 0);
+      });
+  }, [userGames, selectedYear, podiumIdsForYear]);
 
   // Ensemble des igdbId nommés officiellement dans l'édition
   const officialNomineeIgdbIds = useMemo(() => {
@@ -209,6 +232,11 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
   const [isTop3ModalOpen, setIsTop3ModalOpen] = useState<boolean>(false);
+
+  // Filtre et tri interactifs sur la grille des Prétendants GOTY
+  const [pretenderFilter, setPretenderFilter] = useState<'all' | 'in-library' | 'discover' | 'goty'>('all');
+  const [pretenderSort, setPretenderSort] = useState<'critic' | 'reviews' | 'my-rating'>('critic');
+  const [togglingGotyId, setTogglingGotyId] = useState<number | null>(null);
 
   // Bascule de l'édition TGA (année)
   const handleSelectYear = (yr: number) => {
@@ -249,11 +277,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
     return list.sort((a, b) => b.year - a.year);
   }, []);
 
-  // Indexation des pronostics par catégorie
-  const predictionsMap = useMemo(() => {
-    return new Map(predictions?.map((p) => [p.categorySlug, p]) || []);
-  }, [predictions]);
-
   // Chargement du flux des Prétendants GOTY via le proxy IGDB
   useEffect(() => {
     let isCancelled = false;
@@ -268,7 +291,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
       setIsLoadingPretenders(true);
       setPretendersError(null);
       try {
-        const res = await getGotyPretenders({ year: selectedYear, limit: 30 });
+        const res = await getGotyPretenders({ year: selectedYear, limit: 36 });
         if (isCancelled) return;
 
         if (res.error) {
@@ -293,20 +316,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
     };
   }, [selectedYear]);
 
-  // Vote anticipé : "Mon GOTY de cœur" parmi les prétendants
-  const handleVotePretenderGoty = async (igdbId: number) => {
-    const currentFavorite = predictionsMap.get('goty-pretender')?.favoriteGameId;
-    const newFavorite = currentFavorite === igdbId ? undefined : igdbId;
-
-    await saveTgaPrediction({
-      categorySlug: 'goty-pretender',
-      year: selectedYear,
-      favoriteGameId: newFavorite,
-    });
-
-    haptics.vote();
-  };
-
   // Bascule du tag "Candidat GOTY" dans la ludothèque locale
   const handleToggleLibraryGotyCandidate = async (localGame: UserGame) => {
     if (!localGame.id) return;
@@ -316,6 +325,39 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
       haptics.success();
     } catch (err) {
       console.error('Erreur bascule candidat GOTY:', err);
+    }
+  };
+
+  // Bascule directe en 1 clic d'un Prétendant GOTY (ajoute à la ludothèque s'il n'y est pas encore)
+  const handleTogglePretenderGoty = async (game: NormalizedGame) => {
+    const existing = userGamesMap.get(game.igdbId);
+    if (existing) {
+      await handleToggleLibraryGotyCandidate(existing);
+      return;
+    }
+
+    setTogglingGotyId(game.igdbId);
+    try {
+      await addGame({
+        igdbId: game.igdbId,
+        title: game.title,
+        coverUrl: game.coverUrl,
+        releaseYear: game.releaseYear,
+        releaseDateUnix: game.releaseDateUnix,
+        releaseDateText: game.releaseDateText,
+        status: 'backlog',
+        rating: 0,
+        criticRating: game.criticRating,
+        platform: game.platforms[0] || 'PC',
+        hoursPlayed: 0,
+        genres: game.genres,
+        isGotyCandidate: true,
+      });
+      haptics.vote();
+    } catch (err) {
+      console.error('Erreur ajout Candidat GOTY:', err);
+    } finally {
+      setTogglingGotyId(null);
     }
   };
 
@@ -490,16 +532,74 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
     setIsTop3ModalOpen(true);
   };
 
-  // Jeu sélectionné comme Prétendant GOTY de cœur
-  const currentPretenderGotyId = predictionsMap.get('goty-pretender')?.favoriteGameId;
-  const currentPretenderGotyGame = useMemo(() => {
-    if (!currentPretenderGotyId) return null;
-    return (
-      pretenders.find((p) => p.igdbId === currentPretenderGotyId) ||
-      userGamesMap.get(currentPretenderGotyId) ||
-      null
-    );
-  }, [currentPretenderGotyId, pretenders, userGamesMap]);
+  // Compteurs par filtre sur la liste des Prétendants GOTY
+  const pretenderCounts = useMemo(() => {
+    let inLibrary = 0;
+    let discover = 0;
+    let goty = 0;
+    for (const g of pretenders) {
+      const local = userGamesMap.get(g.igdbId);
+      if (local) {
+        inLibrary++;
+        if (local.isGotyCandidate) goty++;
+      } else {
+        discover++;
+      }
+    }
+    return {
+      all: pretenders.length,
+      inLibrary,
+      discover,
+      goty,
+    };
+  }, [pretenders, userGamesMap]);
+
+  // Liste filtrée et triée des Prétendants GOTY
+  const displayedPretenders = useMemo(() => {
+    const filtered = pretenders.filter((g) => {
+      const local = userGamesMap.get(g.igdbId);
+      if (pretenderFilter === 'in-library') return Boolean(local);
+      if (pretenderFilter === 'discover') return !local;
+      if (pretenderFilter === 'goty') return local?.isGotyCandidate === true;
+      return true;
+    });
+
+    return [...filtered].sort((a, b) => {
+      if (pretenderSort === 'reviews') {
+        const revDiff = (b.criticRatingCount || 0) - (a.criticRatingCount || 0);
+        if (revDiff !== 0) return revDiff;
+        return (b.criticRating || 0) - (a.criticRating || 0);
+      }
+      if (pretenderSort === 'my-rating') {
+        const localA = userGamesMap.get(a.igdbId);
+        const localB = userGamesMap.get(b.igdbId);
+        const ratingA = localA?.rating || -1;
+        const ratingB = localB?.rating || -1;
+        if (ratingB !== ratingA) return ratingB - ratingA;
+      }
+      const criticDiff = (b.criticRating || 0) - (a.criticRating || 0);
+      if (criticDiff !== 0) return criticDiff;
+      return (b.criticRatingCount || 0) - (a.criticRatingCount || 0);
+    });
+  }, [pretenders, userGamesMap, pretenderFilter, pretenderSort]);
+
+  // Libellé court du statut dans la ludothèque
+  const getShortStatusLabel = (status: UserGame['status']) => {
+    switch (status) {
+      case 'playing':
+        return isEn ? 'Playing' : 'En cours';
+      case 'completed':
+        return isEn ? 'Completed' : 'Terminé';
+      case 'mastered':
+        return '100%';
+      case 'backlog':
+        return 'Backlog';
+      case 'wishlist':
+        return 'Wishlist';
+      case 'dropped':
+        return isEn ? 'Dropped' : 'Abandonné';
+    }
+  };
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
@@ -713,40 +813,53 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
-              {myGotyGamesForYear.map((g) => (
-                <div
-                  key={g.igdbId}
-                  className="relative flex flex-col rounded-xl border border-amber-500/30 bg-card p-2 space-y-1.5 transition-all hover:border-amber-500/60"
-                >
-                  <div className="relative aspect-[3/4] w-full rounded-lg overflow-hidden bg-muted">
-                    <img src={g.coverUrl} alt={g.title} className="w-full h-full object-cover" />
-                    <div className="absolute top-1 right-1">
-                      <span className="p-1 rounded-md bg-amber-500 text-neutral-950 font-bold text-[9px] shadow-xs flex items-center gap-0.5">
-                        <Trophy className="w-2.5 h-2.5" /> GOTY
-                      </span>
+              {myGotyGamesForYear.map((g) => {
+                const podiumRank = podiumIdsForYear.indexOf(g.igdbId);
+                return (
+                  <div
+                    key={g.igdbId}
+                    className={`relative flex flex-col rounded-xl border bg-card p-2 space-y-1.5 transition-all ${
+                      podiumRank === 0
+                        ? 'border-amber-500/80 ring-1 ring-amber-500/40 bg-amber-500/5'
+                        : 'border-amber-500/30 hover:border-amber-500/60'
+                    }`}
+                  >
+                    <div className="relative aspect-[3/4] w-full rounded-lg overflow-hidden bg-muted">
+                      <img src={g.coverUrl} alt={g.title} className="w-full h-full object-cover" />
+                      <div className="absolute top-1 right-1">
+                        {podiumRank !== -1 ? (
+                          <span className="px-1.5 py-0.5 rounded-md bg-amber-500 text-neutral-950 font-extrabold text-[9px] shadow-xs flex items-center gap-0.5">
+                            {podiumRank === 0 ? '🥇 #1' : podiumRank === 1 ? '🥈 #2' : '🥉 #3'}
+                          </span>
+                        ) : (
+                          <span className="p-1 rounded-md bg-amber-500 text-neutral-950 font-bold text-[9px] shadow-xs flex items-center gap-0.5">
+                            <Trophy className="w-2.5 h-2.5" /> GOTY
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <h4
-                      className="text-xs font-bold line-clamp-1 cursor-pointer hover:text-amber-500"
-                      title={g.title}
-                      onClick={() => onOpenGameDetail?.(g.igdbId)}
-                    >
-                      {g.title}
-                    </h4>
-                    <div className="flex items-center justify-between text-[10px] text-muted-foreground mt-0.5">
-                      <span className="font-mono">★ {g.rating > 0 ? `${g.rating}/100` : (isEn ? 'Unrated' : 'Non noté')}</span>
-                      <button
-                        onClick={() => handleToggleLibraryGotyCandidate(g)}
-                        className="text-muted-foreground hover:text-rose-500 ml-1"
-                        title={t.tga.removeFromGotyTop}
+                    <div>
+                      <h4
+                        className="text-xs font-bold line-clamp-1 cursor-pointer hover:text-amber-500"
+                        title={g.title}
+                        onClick={() => onOpenGameDetail?.(g.igdbId)}
                       >
-                        ✕
-                      </button>
+                        {g.title}
+                      </h4>
+                      <div className="flex items-center justify-between text-[10px] text-muted-foreground mt-0.5">
+                        <span className="font-mono">★ {g.rating > 0 ? `${g.rating}/100` : (isEn ? 'Unrated' : 'Non noté')}</span>
+                        <button
+                          onClick={() => handleToggleLibraryGotyCandidate(g)}
+                          className="text-muted-foreground hover:text-rose-500 ml-1"
+                          title={t.tga.removeFromGotyTop}
+                        >
+                          ✕
+                        </button>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         ) : isCurrentTgaYear(selectedYear) ? (
@@ -786,55 +899,12 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
       {/* ======================================================== */}
       {activeSubView === 'pretenders' && (
         <div className="space-y-6">
-          {/* Bannière du favori présélectionné par le joueur */}
-          {currentPretenderGotyGame && (
-            <div className="p-4 sm:p-5 rounded-3xl bg-linear-to-r from-amber-500/15 via-rose-500/10 to-transparent border border-amber-500/30 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-3.5">
-                <div className="relative w-12 h-16 rounded-xl overflow-hidden border border-amber-500/40 shrink-0 shadow-md">
-                  <img
-                    src={currentPretenderGotyGame.coverUrl}
-                    alt={currentPretenderGotyGame.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute top-1 left-1 p-0.5 rounded-full bg-rose-600 text-white shadow-xs">
-                    <Heart className="w-2.5 h-2.5 fill-current" />
-                  </div>
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-amber-500 text-neutral-950">
-                      {t.tga.gotyPickBadge}
-                    </span>
-                    <span className="text-xs text-muted-foreground">{selectedYear}</span>
-                  </div>
-                  <h3 className="text-base font-bold text-foreground mt-0.5">
-                    {currentPretenderGotyGame.title}
-                  </h3>
-                  <p className="text-xs text-muted-foreground">
-                    {isEn
-                      ? 'Your personal anticipation pick for the Game of the Year trophy.'
-                      : 'Votre pronostic de cœur pour la statuette suprême du Game of the Year.'}
-                  </p>
-                </div>
-              </div>
-
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => currentPretenderGotyId && handleVotePretenderGoty(currentPretenderGotyId)}
-                className="h-8 text-xs rounded-xl border-amber-500/40 text-muted-foreground hover:text-foreground self-start sm:self-auto"
-              >
-                {isEn ? 'Change selection' : 'Modifier mon choix'}
-              </Button>
-            </div>
-          )}
-
           {/* Zone capturable pour export image HD des Prétendants */}
           <div
             ref={pretendersExportRef}
-            className="space-y-6 p-4 sm:p-6 rounded-3xl bg-card border border-border shadow-sm dark:bg-neutral-950/90 dark:border-neutral-800/80"
+            className="space-y-5 p-4 sm:p-6 rounded-3xl bg-card border border-border shadow-sm dark:bg-neutral-950/90 dark:border-neutral-800/80"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border dark:border-neutral-800/80 pb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border dark:border-neutral-800/80 pb-4">
               <div>
                 <h3 className="text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
                   <Flame className="w-5 h-5 text-amber-500" />
@@ -844,8 +914,8 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 </h3>
                 <p className="text-xs text-muted-foreground">
                   {isEn
-                    ? 'Original games, remakes and remasters with aggregated critic score ≥ 80.'
-                    : 'Jeux originaux, remakes et remasters majeurs affichant une moyenne presse ≥ 80.'}
+                    ? 'Main releases of the year with verified press consensus (score ≥ 80).'
+                    : 'Sorties majeures de l’année avec consensus critique vérifié (moyenne ≥ 80).'}
                 </p>
               </div>
 
@@ -853,9 +923,104 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 variant="outline"
                 className="text-xs border-border bg-muted/40 font-mono self-start sm:self-auto"
               >
-                {pretenders.length} {isEn ? 'pretenders' : 'prétendants'}
+                {displayedPretenders.length} / {pretenders.length} {isEn ? 'pretenders' : 'prétendants'}
               </Badge>
             </div>
+
+            {/* Barre de filtres et de tri rapide (ignorée à l'export PNG) */}
+            {!isLoadingPretenders && !pretendersError && pretenders.length > 0 && (
+              <div
+                data-export-ignore="true"
+                className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pb-1"
+              >
+                {/* Pilules de filtrage */}
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+                  {(
+                    [
+                      {
+                        id: 'all',
+                        label: isEn ? 'All' : 'Tous',
+                        count: pretenderCounts.all,
+                      },
+                      {
+                        id: 'in-library',
+                        label: isEn ? 'In Library' : 'Dans ma ludothèque',
+                        count: pretenderCounts.inLibrary,
+                      },
+                      {
+                        id: 'discover',
+                        label: isEn ? 'To Discover' : 'À découvrir',
+                        count: pretenderCounts.discover,
+                      },
+                      {
+                        id: 'goty',
+                        label: isEn ? 'My GOTY Picks' : 'Mes Candidats GOTY',
+                        count: pretenderCounts.goty,
+                      },
+                    ] as const
+                  ).map((tab) => {
+                    const active = pretenderFilter === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        onClick={() => {
+                          haptics.selection();
+                          setPretenderFilter(tab.id);
+                        }}
+                        className={`px-2.5 py-1 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 shrink-0 border ${
+                          active
+                            ? 'bg-amber-500 text-neutral-950 border-amber-500 shadow-xs font-bold'
+                            : 'bg-muted/50 text-muted-foreground border-border/70 hover:text-foreground hover:bg-muted'
+                        }`}
+                      >
+                        <span>{tab.label}</span>
+                        <span
+                          className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono ${
+                            active
+                              ? 'bg-neutral-950/20 text-neutral-950 font-bold'
+                              : 'bg-background/80 text-muted-foreground'
+                          }`}
+                        >
+                          {tab.count}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Sélecteur de tri */}
+                <div className="flex items-center gap-1.5 self-start md:self-auto">
+                  <ArrowUpDown className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                  <span className="text-[11px] text-muted-foreground font-medium">
+                    {isEn ? 'Sort:' : 'Tri :'}
+                  </span>
+                  <div className="flex items-center gap-1 bg-muted/50 p-1 rounded-xl border border-border/70">
+                    {(
+                      [
+                        { id: 'critic', label: isEn ? 'Critic Score' : 'Note Presse' },
+                        { id: 'reviews', label: isEn ? 'Most Reviewed' : 'Popularité Presse' },
+                        { id: 'my-rating', label: isEn ? 'My Rating' : 'Ma Note' },
+                      ] as const
+                    ).map((s) => (
+                      <button
+                        key={s.id}
+                        onClick={() => {
+                          haptics.selection();
+                          setPretenderSort(s.id);
+                        }}
+                        className={`px-2 py-0.5 rounded-lg text-[11px] font-semibold transition-all ${
+                          pretenderSort === s.id
+                            ? 'bg-card text-foreground shadow-xs font-bold'
+                            : 'text-muted-foreground hover:text-foreground'
+                        }`}
+                      >
+                        {s.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* État de chargement */}
             {isLoadingPretenders && (
@@ -884,20 +1049,27 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
             )}
 
             {/* Liste vide */}
-            {!isLoadingPretenders && !pretendersError && pretenders.length === 0 && (
-              <div className="p-12 text-center text-muted-foreground text-sm space-y-2">
+            {!isLoadingPretenders && !pretendersError && displayedPretenders.length === 0 && (
+              <div className="p-10 text-center text-muted-foreground text-sm space-y-2">
                 <Trophy className="w-10 h-10 text-muted-foreground/40 mx-auto" />
-                <p className="font-semibold text-foreground">{t.tga.pretendersEmpty}</p>
+                <p className="font-semibold text-foreground">
+                  {pretenders.length === 0
+                    ? t.tga.pretendersEmpty
+                    : isEn
+                    ? 'No contender matches this filter.'
+                    : 'Aucun prétendant ne correspond à ce filtre.'}
+                </p>
               </div>
             )}
 
             {/* Grille des Prétendants */}
-            {!isLoadingPretenders && !pretendersError && pretenders.length > 0 && (
+            {!isLoadingPretenders && !pretendersError && displayedPretenders.length > 0 && (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
-                {pretenders.map((game) => {
+                {displayedPretenders.map((game) => {
                   const localUserGame = userGamesMap.get(game.igdbId);
-                  const isFavoritePick = currentPretenderGotyId === game.igdbId;
+                  const podiumRank = podiumIdsForYear.indexOf(game.igdbId);
                   const isAddingWishlist = addingWishlistId === game.igdbId;
+                  const isTogglingGoty = togglingGotyId === game.igdbId;
                   const isLibraryGoty = localUserGame?.isGotyCandidate === true;
 
                   // Calcul du Delta critique personnel si le jeu est noté par l'utilisateur
@@ -914,15 +1086,18 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                     <div
                       key={game.igdbId}
                       className={`group relative flex flex-col rounded-2xl border overflow-hidden transition-all shadow-xs ${
-                        isFavoritePick
-                          ? 'border-rose-500/80 bg-rose-500/5 shadow-md shadow-rose-500/10 ring-1 ring-rose-500/40'
+                        podiumRank === 0
+                          ? 'border-amber-500/90 bg-amber-500/10 shadow-md shadow-amber-500/10 ring-1 ring-amber-500/40'
                           : isLibraryGoty
                           ? 'border-amber-500/70 bg-amber-500/5 shadow-sm'
                           : 'border-border bg-card dark:border-neutral-800/80 dark:bg-neutral-900/40 hover:border-amber-500/50'
                       }`}
                     >
                       {/* Jaquette du jeu */}
-                      <div className="relative aspect-[3/4] w-full bg-muted dark:bg-neutral-900 overflow-hidden">
+                      <div
+                        className="relative aspect-[3/4] w-full bg-muted dark:bg-neutral-900 overflow-hidden cursor-pointer"
+                        onClick={() => onOpenGameDetail?.(game.igdbId)}
+                      >
                         <img
                           src={game.coverUrl}
                           alt={game.title}
@@ -943,20 +1118,18 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                           </div>
                         )}
 
-                        {/* Badges sur la jaquette */}
+                        {/* Badges Podium / Candidat GOTY sur la jaquette */}
                         <div className="absolute top-1.5 left-1.5 flex flex-col gap-1 pointer-events-none">
-                          {isFavoritePick && (
-                            <span className="p-1 rounded-md bg-rose-600 text-white shadow-md flex items-center gap-1 text-[10px] font-bold">
-                              <Heart className="w-3 h-3 fill-current" />
-                              <span className="hidden sm:inline">GOTY</span>
+                          {podiumRank !== -1 ? (
+                            <span className="px-1.5 py-0.5 rounded-md bg-amber-500 text-neutral-950 shadow-md flex items-center gap-1 text-[10px] font-extrabold">
+                              {podiumRank === 0 ? '🥇 #1' : podiumRank === 1 ? '🥈 #2' : '🥉 #3'}
                             </span>
-                          )}
-                          {isLibraryGoty && (
+                          ) : isLibraryGoty ? (
                             <span className="p-1 rounded-md bg-amber-500 text-neutral-950 shadow-md flex items-center gap-1 text-[10px] font-bold">
                               <Trophy className="w-3 h-3" />
-                              <span className="hidden sm:inline">Top</span>
+                              <span className="hidden sm:inline">GOTY</span>
                             </span>
-                          )}
+                          ) : null}
                         </div>
 
                         {/* Nombre de tests presse en bas de l'image */}
@@ -977,21 +1150,24 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                           >
                             {game.title}
                           </h4>
-                          <span className="text-[10px] text-muted-foreground font-mono">
-                            {game.releaseYear}
-                          </span>
+                          <div className="flex items-center justify-between gap-1 text-[10px] text-muted-foreground">
+                            <span className="font-mono">{game.releaseYear}</span>
+                            {game.genres?.[0] && (
+                              <span className="truncate text-[9px] opacity-80">{game.genres[0]}</span>
+                            )}
+                          </div>
 
                           {/* Statut ou Note dans la collection locale */}
                           <div className="mt-1.5 pt-1.5 border-t border-border/60 flex items-center justify-between text-[10px]">
                             {localUserGame ? (
-                              <div className="flex items-center gap-1">
+                              <div className="flex items-center gap-1 flex-wrap">
                                 {localUserGame.rating > 0 ? (
-                                  <span className="font-bold text-foreground">
+                                  <span className="font-bold text-foreground font-mono">
                                     ★ {localUserGame.rating}
                                   </span>
                                 ) : (
-                                  <span className="text-muted-foreground text-[9px]">
-                                    {isEn ? 'In Library' : 'En collection'}
+                                  <span className="px-1.5 py-0.2 rounded bg-muted text-foreground font-medium text-[9px]">
+                                    {getShortStatusLabel(localUserGame.status)}
                                   </span>
                                 )}
 
@@ -1006,7 +1182,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                               </div>
                             ) : (
                               <span className="text-muted-foreground text-[9px]">
-                                {isEn ? 'Not owned' : 'Non possédé'}
+                                {isEn ? 'Not in library' : 'Hors ludothèque'}
                               </span>
                             )}
 
@@ -1022,38 +1198,31 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                           </div>
                         </div>
 
-                        {/* Boutons d'Action (Vote Cœur GOTY + Toggle Candidat GOTY Ludothèque) */}
+                        {/* Boutons d'Action Unifiés (Candidat GOTY en 1 clic + Wishlist) */}
                         <div className="pt-2 border-t border-border/70 flex items-center gap-1" data-export-ignore="true">
                           <button
-                            onClick={() => handleVotePretenderGoty(game.igdbId)}
-                            className={`flex-1 py-1 rounded-lg text-[10px] font-semibold flex items-center justify-center gap-1 transition-all ${
-                              isFavoritePick
-                                ? 'bg-rose-600 text-white shadow-xs'
-                                : 'bg-muted text-muted-foreground hover:text-rose-600 hover:bg-muted/80'
+                            onClick={() => handleTogglePretenderGoty(game)}
+                            disabled={isTogglingGoty}
+                            className={`flex-1 py-1 px-1.5 rounded-lg text-[10px] font-semibold flex items-center justify-center gap-1 transition-all ${
+                              isLibraryGoty
+                                ? 'bg-amber-500 text-neutral-950 font-bold shadow-xs'
+                                : 'bg-muted text-muted-foreground hover:text-amber-500 hover:bg-muted/80'
                             }`}
-                            title={t.tga.myGotyPick}
+                            title={isLibraryGoty ? t.tga.removeFromGotyTop : t.tga.addToGotyTop}
                           >
-                            <Heart className={`w-3 h-3 ${isFavoritePick ? 'fill-current' : ''}`} />
-                            <span>{isEn ? 'Heart' : 'Cœur'}</span>
+                            {isTogglingGoty ? (
+                              <Loader2 className="w-3 h-3 animate-spin" />
+                            ) : (
+                              <Trophy className={`w-3 h-3 ${isLibraryGoty ? 'fill-current' : ''}`} />
+                            )}
+                            <span>{isLibraryGoty ? 'GOTY ✓' : (isEn ? '+ GOTY' : '+ GOTY')}</span>
                           </button>
 
-                          {localUserGame ? (
-                            <button
-                              onClick={() => handleToggleLibraryGotyCandidate(localUserGame)}
-                              className={`px-2 py-1 rounded-lg text-[10px] font-semibold transition-all flex items-center gap-0.5 ${
-                                isLibraryGoty
-                                  ? 'bg-amber-500 text-neutral-950 font-bold shadow-xs'
-                                  : 'bg-muted text-muted-foreground hover:text-amber-500'
-                              }`}
-                              title={isLibraryGoty ? t.tga.removeFromGotyTop : t.tga.addToGotyTop}
-                            >
-                              <Star className={`w-3 h-3 ${isLibraryGoty ? 'fill-current' : ''}`} />
-                            </button>
-                          ) : (
+                          {!localUserGame && (
                             <button
                               onClick={() => handleAddPretenderToWishlist(game)}
                               disabled={isAddingWishlist}
-                              className="px-2 py-1 rounded-lg text-[10px] font-semibold bg-muted text-muted-foreground hover:text-foreground hover:bg-muted/80 flex items-center justify-center transition-all"
+                              className="px-2 py-1 rounded-lg text-[10px] font-semibold bg-muted text-muted-foreground hover:text-foreground hover:bg-muted/80 flex items-center justify-center gap-0.5 transition-all"
                               title={t.tga.addQuick}
                             >
                               {isAddingWishlist ? (
@@ -1061,6 +1230,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                               ) : (
                                 <Plus className="w-3 h-3" />
                               )}
+                              <span className="text-[9px]">Wishlist</span>
                             </button>
                           )}
                         </div>

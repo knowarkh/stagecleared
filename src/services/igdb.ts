@@ -90,7 +90,7 @@ export async function getUpcomingIgdbGames(
 export async function getGotyPretenders(
   options: { year?: number; limit?: number } = {}
 ): Promise<SearchResult> {
-  const { year = new Date().getFullYear(), limit = 30 } = options;
+  const { year = new Date().getFullYear(), limit = 36 } = options;
   try {
     const res = await fetch(`/api/games?type=pretenders&year=${year}&limit=${limit}`);
     if (!res.ok) {

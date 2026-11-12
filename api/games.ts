@@ -77,7 +77,7 @@ export default async function handler(
   const query = parsedUrl.searchParams.get('q') || req.query?.q;
   const gameId = parsedUrl.searchParams.get('id') || req.query?.id;
   const type = parsedUrl.searchParams.get('type') || req.query?.type;
-  const defaultLimit = type === 'upcoming' ? '50' : type === 'pretenders' ? '30' : '25';
+  const defaultLimit = type === 'upcoming' ? '50' : type === 'pretenders' ? '36' : '25';
   const limitParam = parsedUrl.searchParams.get('limit') || req.query?.limit || defaultLimit;
   const limit = Math.min(Math.max(parseInt(limitParam, 10) || 25, 1), 100);
 
@@ -133,7 +133,8 @@ export default async function handler(
       // On interroge IGDB sur les jeux les plus attendus sur l'horizon temporel
       apicalypseBody = `fields ${baseFields}; where first_release_date >= ${nowSec} & first_release_date <= ${targetSec} & version_parent = null & cover != null & hypes != null; sort hypes desc; limit ${limit};`;
     } else if (type === 'pretenders') {
-      // 3. Prétendants GOTY de l'année : jeux sortis depuis le 1er janvier avec aggregated_rating >= 82 et au moins 5 critiques
+      // 3. Prétendants GOTY de l'année : jeux principaux (version_parent = null) sortis depuis le 1er janvier
+      // avec une réception critique confirmée (aggregated_rating >= 80 & >= 2 tests presse, ou total_rating >= 80 & >= 5 évaluations)
       const targetYear = parseInt(parsedUrl.searchParams.get('year') || req.query?.year || `${new Date().getFullYear()}`, 10);
       const currentYear = new Date().getFullYear();
       const validYear = isNaN(targetYear) ? currentYear : targetYear;
@@ -144,8 +145,8 @@ export default async function handler(
           ? Math.floor(Date.now() / 1000)
           : Math.floor(new Date(`${validYear}-12-31T23:59:59Z`).getTime() / 1000);
 
-      // Jeux parus sur la période avec une excellente réception critique (note >= 80)
-      apicalypseBody = `fields ${baseFields}; where first_release_date >= ${startSec} & first_release_date <= ${endSec} & (aggregated_rating >= 80 | total_rating >= 80) & cover != null; sort aggregated_rating desc; limit ${limit};`;
+      const fetchPoolLimit = Math.min(Math.max(limit * 2, 60), 100);
+      apicalypseBody = `fields ${baseFields}; where first_release_date >= ${startSec} & first_release_date <= ${endSec} & version_parent = null & cover != null & ((aggregated_rating >= 80 & aggregated_rating_count >= 2) | (total_rating >= 80 & total_rating_count >= 5)); sort aggregated_rating desc; limit ${fetchPoolLimit};`;
     } else if (query && query.trim().length > 0) {
       // 4. Recherche textuelle avec échappement de chaîne
       const escapedQuery = query.replace(/"/g, '\\"').trim();
@@ -177,8 +178,14 @@ export default async function handler(
     }
 
     const rawGames = (await igdbRes.json()) as Array<{
+      id?: number;
+      name?: string;
       first_release_date?: number;
       hypes?: number;
+      aggregated_rating?: number;
+      aggregated_rating_count?: number;
+      total_rating?: number;
+      total_rating_count?: number;
     }>;
 
     let games = rawGames;
@@ -195,6 +202,31 @@ export default async function handler(
       if (games.length > limit) {
         games = games.slice(0, limit);
       }
+    } else if (type === 'pretenders' && Array.isArray(rawGames)) {
+      // Tri composite par note critique arrondie (presse prioritaire, sinon globale), départagé par le volume de critiques
+      const sorted = [...rawGames].sort((a, b) => {
+        const scoreA = Math.round(a.aggregated_rating ?? a.total_rating ?? 0);
+        const scoreB = Math.round(b.aggregated_rating ?? b.total_rating ?? 0);
+        if (scoreB !== scoreA) return scoreB - scoreA;
+        const countA = a.aggregated_rating_count ?? a.total_rating_count ?? 0;
+        const countB = b.aggregated_rating_count ?? b.total_rating_count ?? 0;
+        return countB - countA;
+      });
+
+      // Dédoublonnage des éditions / packs résiduels partageant le même titre de base
+      const seenBaseTitles = new Set<string>();
+      const deduplicated = sorted.filter((g) => {
+        if (!g.name) return false;
+        const baseKey = g.name
+          .toLowerCase()
+          .replace(/\s*[-–:]?\s*(deluxe|collector|ultimate|gold|complete|goty|definitive|anniversary|digital)\s+edition.*$/i, '')
+          .trim();
+        if (seenBaseTitles.has(baseKey)) return false;
+        seenBaseTitles.add(baseKey);
+        return true;
+      });
+
+      games = deduplicated.slice(0, limit);
     }
 
     // Cache HTTP Edge / Browser : 1h de cache, 2h de tolérance stale

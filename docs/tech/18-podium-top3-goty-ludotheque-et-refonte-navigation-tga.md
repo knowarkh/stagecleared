@@ -139,3 +139,15 @@ Afin de supprimer les doublons et les sauts d'interface lors de la navigation en
 - **Étanchéité des Secrets :** Aucun secret Twitch/IGDB présent côté client.
 - **Local-First & Souveraineté :** Toutes les données proviennent d'IndexedDB via Dexie.js sans dépendance à un serveur cloud.
 
+### F. Unification UX des Prétendants GOTY & Persistance IndexedDB du Podium Top 3
+- **Migration du Podium Top 3 vers IndexedDB (`db.predictions`) :**
+  - Le tuple ordonné `podiumGameIds?: [number | null, number | null, number | null]` est ajouté au contrat `TgaPrediction` (`src/types/game.ts`) sous la clé composite `['personal-goty-podium', year]`.
+  - Cette architecture garantit que le classement exact du Podium (`🥇 #1`, `🥈 #2`, `🥉 #3`) est inclus nativement dans les exports JSON (`stagecleared-backup.json`) et la synchronisation Google Drive, avec migration transparente *one-shot* d'éventuelles anciennes clés `localStorage`.
+- **Suppression du doublon cognitif « Cœur » vs « Candidat GOTY » :**
+  - L'ancien vote isolé `goty-pretender` (bouton « Cœur » limité à un seul jeu et décorrélé de la ludothèque) est fusionné avec le système de **Candidat GOTY** (`UserGame.isGotyCandidate`).
+  - Sur chaque carte de *Meilleures Évaluations Presse*, le bouton **`+ GOTY` / `GOTY ✓`** permet en **1 seul clic** de taguer un jeu comme Candidat GOTY (en l'ajoutant automatiquement à la ludothèque en statut `backlog` s'il n'y figurait pas encore), tandis que les médailles du Podium (`🥇 #1`, `🥈 #2`, `🥉 #3`) s'affichent dynamiquement sur les jaquettes.
+- **Raffinement de la requête IGDB (`/api/games?type=pretenders`) & Filtres Client :**
+  - Côté proxy (`api/games.ts`), filtrage strict sur `version_parent = null` (exclusion des bundles/éditions Deluxe), seuil de fiabilité critique (`(aggregated_rating >= 80 & aggregated_rating_count >= 2) | (total_rating >= 80 & total_rating_count >= 5)`), dédoublonnage par titre de base et tri composite départagé par le volume de critiques.
+  - Côté client (`src/components/tga/tga-view.tsx`), ajout d'une barre de filtrage instantané (*Tous*, *Dans ma ludothèque*, *À découvrir*, *Mes Candidats GOTY*) et d'un sélecteur de tri (*Note Presse*, *Popularité Presse*, *Ma Note*).
+
+

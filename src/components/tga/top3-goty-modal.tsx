@@ -18,8 +18,12 @@ import {
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type { UserGame } from '@/types/game';
+import { useTgaPredictions } from '@/db/hooks';
+import { saveTgaPrediction } from '@/db/operations';
 import { captureElementToPng, downloadDataUrl, copyImageToClipboard } from '@/lib/export-image';
 import { haptics } from '@/lib/haptics';
+
+export const PERSONAL_GOTY_PODIUM_SLUG = 'personal-goty-podium';
 
 interface Top3GotyModalProps {
   isOpen: boolean;
@@ -54,21 +58,34 @@ export function Top3GotyModal({
     return new Map(yearGames.map((g) => [g.igdbId, g]));
   }, [yearGames]);
 
-  // Podium [1er (0), 2ème (1), 3ème (2)]
-  const [podiumIds, setPodiumIds] = useState<[number | null, number | null, number | null]>(() => {
+  // Lecture réactive depuis IndexedDB (table predictions)
+  const predictions = useTgaPredictions(year);
+  const savedPodiumEntry = useMemo(() => {
+    return predictions?.find((p) => p.categorySlug === PERSONAL_GOTY_PODIUM_SLUG);
+  }, [predictions]);
+
+  // Podium [1er (0), 2ème (1), 3ème (2)] dérivé d'IndexedDB avec fallback intelligent (migration localStorage ou candidats GOTY)
+  const podiumIds = useMemo<[number | null, number | null, number | null]>(() => {
+    if (savedPodiumEntry?.podiumGameIds && savedPodiumEntry.podiumGameIds.length === 3) {
+      return [
+        savedPodiumEntry.podiumGameIds[0] ?? null,
+        savedPodiumEntry.podiumGameIds[1] ?? null,
+        savedPodiumEntry.podiumGameIds[2] ?? null,
+      ];
+    }
+
     try {
-      const saved = localStorage.getItem(`stagecleared_top3_goty_${year}`);
-      if (saved) {
-        const parsed = JSON.parse(saved) as (number | null)[];
+      const legacySaved = localStorage.getItem(`stagecleared_top3_goty_${year}`);
+      if (legacySaved) {
+        const parsed = JSON.parse(legacySaved) as (number | null)[];
         if (Array.isArray(parsed) && parsed.length === 3) {
-          return [parsed[0], parsed[1], parsed[2]];
+          return [parsed[0] ?? null, parsed[1] ?? null, parsed[2] ?? null];
         }
       }
     } catch {
       // Ignorer
     }
 
-    // Initialisation intelligente : prendre les candidats GOTY ou les meilleurs notés
     const candidates = yearGames.filter((g) => g.isGotyCandidate);
     const pool = candidates.length > 0 ? candidates : yearGames;
     return [
@@ -76,16 +93,46 @@ export function Top3GotyModal({
       pool[1]?.igdbId || null,
       pool[2]?.igdbId || null,
     ];
-  });
+  }, [savedPodiumEntry, year, yearGames]);
 
-  // Sauvegarder dans localStorage
+  // Migration transparente one-shot de localStorage vers IndexedDB si une ancienne clé existe
   useEffect(() => {
+    if (!isOpen || savedPodiumEntry?.podiumGameIds) return;
     try {
-      localStorage.setItem(`stagecleared_top3_goty_${year}`, JSON.stringify(podiumIds));
+      const legacyKey = `stagecleared_top3_goty_${year}`;
+      const legacySaved = localStorage.getItem(legacyKey);
+      if (legacySaved) {
+        const parsed = JSON.parse(legacySaved) as (number | null)[];
+        if (Array.isArray(parsed) && parsed.length === 3) {
+          const tuple: [number | null, number | null, number | null] = [
+            parsed[0] ?? null,
+            parsed[1] ?? null,
+            parsed[2] ?? null,
+          ];
+          void saveTgaPrediction({
+            categorySlug: PERSONAL_GOTY_PODIUM_SLUG,
+            year,
+            podiumGameIds: tuple,
+            favoriteGameId: tuple[0] ?? undefined,
+          }).then(() => {
+            localStorage.removeItem(legacyKey);
+          });
+        }
+      }
     } catch {
       // Ignorer
     }
-  }, [podiumIds, year]);
+  }, [isOpen, savedPodiumEntry, year]);
+
+  // Persistance directe dans IndexedDB (incluse dans stagecleared-backup.json & Google Drive Sync)
+  const persistPodiumIds = async (next: [number | null, number | null, number | null]) => {
+    await saveTgaPrediction({
+      categorySlug: PERSONAL_GOTY_PODIUM_SLUG,
+      year,
+      podiumGameIds: next,
+      favoriteGameId: next[0] ?? undefined,
+    });
+  };
 
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -103,36 +150,30 @@ export function Top3GotyModal({
 
   const handleAssignToSlot = (slotIndex: 0 | 1 | 2, igdbId: number) => {
     haptics.selection();
-    setPodiumIds((prev) => {
-      const next: [number | null, number | null, number | null] = [...prev];
-      // Si le jeu est déjà ailleurs sur le podium, on inverse
-      const existingIdx = next.indexOf(igdbId);
-      if (existingIdx !== -1) {
-        next[existingIdx] = next[slotIndex];
-      }
-      next[slotIndex] = igdbId;
-      return next;
-    });
+    const next: [number | null, number | null, number | null] = [...podiumIds];
+    // Si le jeu est déjà ailleurs sur le podium, on inverse
+    const existingIdx = next.indexOf(igdbId);
+    if (existingIdx !== -1) {
+      next[existingIdx] = next[slotIndex];
+    }
+    next[slotIndex] = igdbId;
+    void persistPodiumIds(next);
   };
 
   const handleRemoveFromSlot = (slotIndex: 0 | 1 | 2) => {
     haptics.selection();
-    setPodiumIds((prev) => {
-      const next: [number | null, number | null, number | null] = [...prev];
-      next[slotIndex] = null;
-      return next;
-    });
+    const next: [number | null, number | null, number | null] = [...podiumIds];
+    next[slotIndex] = null;
+    void persistPodiumIds(next);
   };
 
   const handleSwapSlots = (from: 0 | 1 | 2, to: 0 | 1 | 2) => {
     haptics.selection();
-    setPodiumIds((prev) => {
-      const next: [number | null, number | null, number | null] = [...prev];
-      const temp = next[from];
-      next[from] = next[to];
-      next[to] = temp;
-      return next;
-    });
+    const next: [number | null, number | null, number | null] = [...podiumIds];
+    const temp = next[from];
+    next[from] = next[to];
+    next[to] = temp;
+    void persistPodiumIds(next);
   };
 
   const handleQuickAssign = (igdbId: number) => {
