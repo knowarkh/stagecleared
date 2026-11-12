@@ -81,19 +81,19 @@ Afin d'offrir une clarté absolue entre le contexte temporel (l'année consulté
 
 ---
 
-### E. Pipeline d'Ingestion Officiel vs Scripts d'Assainissement (Single Source of Truth)
+### E. Immuabilité des Éditions Passées (2014–2025) & Suppression du Script One-Shot
 
-Une question architecturale clé s'est posée : *Pourquoi avoir créé un script de redressement plutôt que de simplement relancer l'ingestion ?*
+Une décision architecturale structurante a été actée pour les archives de **The Game Awards** :
 
-1. **La Contrainte Réelle des Quotas IGDB / Twitch :**
-   L'API IGDB v4 impose un contrôle de débit (4 requêtes/seconde) et nécessite des jetons Twitch OAuth valides. Réinterroger l'API pour 13 éditions annuelles (plus de 350 nominations) consomme des centaines d'appels réseau et risque des blocages HTTP 429 (*Rate Limit*).
-2. **La Source de Vérité Absolue (`scripts/sync-tga.ts`) :**
-   Le script `sanitize-tga-json.ts` n'a été qu'un outil d'appoint ponctuel pour réparer les scories en mémoire sans brûler les quotas. **Toutes les règles d'intégrité sont désormais natives dans `scripts/sync-tga.ts`** :
-   - Isolation étanche de chaque édition sans persistance de catégories résiduelles d'autres années.
-   - Rejet automatique des jeux dont l'année de sortie est incompatible avec l'édition consultée.
-   - Parsing exact de `Acteur as Rôle – Titre du Jeu` pour les performances d'acteur.
-   - Détection déterministe d'un seul et unique lauréat par catégorie.
-   - Masquage des jaquettes de jeux vidéo sur les catégories non-jeu (adaptations ciné/série, eSport, créateurs).
+1. **Immuabilité des Palmarès Officiels Passés (`2014.json` à `2025.json`) :**
+   Une fois une cérémonie achevée (comme l'édition **2025** couronnant *Clair Obscur: Expedition 33* avec 9 trophées historiques), ses catégories, nommés et lauréats sont **figés dans l'histoire**.
+   - Dans [`scripts/sync-tga.ts`](../../scripts/sync-tga.ts), toute édition passée (`targetYear < CURRENT_YEAR`) déjà peuplée et validée est désormais **verrouillée par défaut en lecture seule** lors des synchronisations courantes (un drapeau explicite `--force-archive` est requis pour la ré-ingérer). Cela protège le palmarès contre toute régression de parsing externe et économise 100 % des quotas IGDB/Twitch.
+2. **Suppression Définitive de `scripts/sanitize-tga-json.ts` :**
+   Le script transitoire `sanitize-tga-json.ts` (qui avait servi de *one-shot* mais présentait le défaut d'avoir supprimé certains titres légitimes à cause de dates de portages IGDB ou remplacé des athlètes eSport par le nom de leur jeu en italique) a été **supprimé** du dépôt et de [`package.json`](../../package.json).
+3. **Correction Native dans `scripts/sync-tga.ts` & Dictionnaire FR/EN Complet (`src/lib/tga-constants.ts`) :**
+   - **Préservation intégrale des intitulés hors-jeu (`preserveFullEntry`) :** Lors de l'extraction MediaWiki, les catégories *Best Esports Athlete*, *Best Esports Team*, *Best Esports Coach*, *Best Esports Event*, *Content Creator* et *Best Performance* ne tronquent plus l'intitulé au seul bloc `<i>...</i>` (qui ne contenait que le nom du jeu en italique comme *League of Legends* ou *Counter-Strike 2*), mais conservent le nom complet du lauréat et de son équipe (ex. `Jung "Chovy" Ji-hoon (Gen.G – League of Legends)`, `Team Vitality (Counter-Strike 2)`).
+   - **Normalisation des jeux Live Service :** Les jeux récurrents (*No Man's Sky*, *Final Fantasy XIV*, *Genshin Impact*, *Helldivers 2*, *Counter-Strike 2*, *League of Legends*, *Valorant*) pointent vers leur fiche canonique et non vers une extension ou un spin-off homonyme.
+   - **Couverture bilingue FR/EN à 100 % :** [`src/lib/tga-constants.ts`](../../src/lib/tga-constants.ts) référence désormais l'intégralité des 50+ slugs historiques et modernes de 2014 à 2025 (alignés sur la nomenclature officielle et le palmarès Wikipédia francophone).
 
 ---
 

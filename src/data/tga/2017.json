@@ -157,7 +157,7 @@
     {
       "slug": "best-score-music",
       "name": "Best Score/Music",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Score/Music.",
+      "description": "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
       "nominees": [
         {
           "igdbId": 11208,
@@ -350,7 +350,7 @@
         },
         {
           "igdbId": 129879,
-          "title": "Tom Clancy's Rainbow Six Siege: Operation Health",
+          "title": "Tom Clancy's Rainbow Six Siege",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1z3l.jpg",
           "releaseYear": 2017
         },
@@ -441,7 +441,7 @@
     {
       "slug": "best-handheld-game",
       "name": "Best Handheld Game",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Handheld Game.",
+      "description": "Célèbre le meilleur jeu conçu spécifiquement pour les consoles de jeu portables.",
       "nominees": [
         {
           "igdbId": 37140,
@@ -555,7 +555,7 @@
     {
       "slug": "best-action-adventure",
       "name": "Best Action/Adventure",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Action/Adventure.",
+      "description": "Récompense la combinaison parfaite entre mécaniques d'action et exploration scénarisée.",
       "nominees": [
         {
           "igdbId": 7346,
@@ -707,7 +707,7 @@
     {
       "slug": "best-strategy-game",
       "name": "Best Strategy Game",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Strategy Game.",
+      "description": "Célèbre le meilleur jeu de réflexion, de gestion ou de stratégie tactique.",
       "nominees": [
         {
           "igdbId": 28414,
@@ -789,7 +789,7 @@
     {
       "slug": "best-multiplayer",
       "name": "Best Multiplayer",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Multiplayer.",
+      "description": "Salue l’excellence du gameplay multijoueur coopératif ou compétitif en ligne.",
       "nominees": [
         {
           "igdbId": 27789,
@@ -833,7 +833,7 @@
     {
       "slug": "student-game-award",
       "name": "Student Game Award",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Student Game Award.",
+      "description": "Distingue le meilleur projet de jeu vidéo réalisé dans un cadre universitaire ou académique.",
       "nominees": [
         {
           "igdbId": 82890,
@@ -921,7 +921,8 @@
           "igdbId": 26192,
           "title": "The Last of Us Part II",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ziw.jpg",
-          "releaseYear": 2020
+          "releaseYear": 2020,
+          "winner": true
         },
         {
           "igdbId": 19560,
@@ -952,13 +953,14 @@
     {
       "slug": "trending-gamer",
       "name": "Trending Gamer",
-      "description": "Salue une personnalité émergente du streaming ou de la création de contenu vidéo gaming.",
+      "description": "Salue une personnalité marquante du streaming ou de la création de contenu vidéo gaming.",
       "nominees": [
         {
           "igdbId": 830369,
           "title": "Guy \"Dr DisRespect\" Beahm",
           "coverUrl": "",
-          "releaseYear": 2017
+          "releaseYear": 2017,
+          "winner": true
         },
         {
           "igdbId": 811020,
@@ -995,7 +997,14 @@
           "igdbId": 8173,
           "title": "Overwatch",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rcb.jpg",
-          "releaseYear": 2016
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 172876,
+          "title": "Counter-Strike: Global Offensive",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co68ai.jpg",
+          "releaseYear": 2012
         },
         {
           "igdbId": 2963,
@@ -1020,29 +1029,36 @@
     {
       "slug": "best-esports-player",
       "name": "Best Esports Player",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Player.",
+      "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
-          "igdbId": 857762,
-          "title": "League of Legends",
+          "igdbId": 835227,
+          "title": "Lee \"Faker\" Sang-hyeok (SK Telecom T1 – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2017,
+          "winner": true
+        },
+        {
+          "igdbId": 868413,
+          "title": "Marcelo \"coldzera\" David (SK Gaming – Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2017
         },
         {
-          "igdbId": 857264,
-          "title": "Counter",
+          "igdbId": 895972,
+          "title": "Nikola \"NiKo\" Kovač (FaZe Clan – Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2017
         },
         {
-          "igdbId": 887889,
-          "title": "Overwatch",
+          "igdbId": 851922,
+          "title": "Ryu \"ryujehong\" Je-hong (Seoul Dynasty – Overwatch)",
           "coverUrl": "",
           "releaseYear": 2017
         },
         {
-          "igdbId": 860310,
-          "title": "Dota 2",
+          "igdbId": 899318,
+          "title": "Kuro \"KuroKy\" Salehi Takhasomi (Team Liquid – Dota 2)",
           "coverUrl": "",
           "releaseYear": 2017
         }
@@ -1057,7 +1073,8 @@
           "igdbId": 813652,
           "title": "Cloud9",
           "coverUrl": "",
-          "releaseYear": 2017
+          "releaseYear": 2017,
+          "winner": true
         },
         {
           "igdbId": 811648,
@@ -1066,8 +1083,8 @@
           "releaseYear": 2017
         },
         {
-          "igdbId": 858526,
-          "title": "Lunatic",
+          "igdbId": 863611,
+          "title": "Lunatic-Hai",
           "coverUrl": "",
           "releaseYear": 2017
         },
@@ -1088,13 +1105,14 @@
     {
       "slug": "chinese-fan-game-award",
       "name": "Chinese Fan Game Award",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Chinese Fan Game Award.",
+      "description": "Récompense élue par les joueurs en Chine célébrant les productions les plus populaires de l’année.",
       "nominees": [
         {
           "igdbId": 76953,
-          "title": "Jian Wang 3: Heavy Plate",
+          "title": "jx3 HD (Jian Wang 3)",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobf08.jpg",
-          "releaseYear": 2017
+          "releaseYear": 2017,
+          "winner": true
         },
         {
           "igdbId": 44097,
@@ -1128,10 +1146,11 @@
       "description": "Hommage d’honneur saluant une personnalité ayant marqué à jamais l’histoire du jeu vidéo.",
       "nominees": [
         {
-          "igdbId": 276344,
-          "title": "Carol Shaw's River Raid",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7mmo.jpg",
-          "releaseYear": 1983
+          "igdbId": 878047,
+          "title": "Carol Shaw",
+          "coverUrl": "",
+          "releaseYear": 2017,
+          "winner": true
         }
       ]
     }

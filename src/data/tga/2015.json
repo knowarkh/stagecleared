@@ -46,34 +46,34 @@
       "description": "Récompense le studio ayant fait preuve d’une créativité et d’une maîtrise technique exceptionnelles.",
       "nominees": [
         {
-          "igdbId": 851214,
+          "igdbId": 844842,
           "title": "CD Projekt Red",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2015,
           "winner": true
         },
         {
-          "igdbId": 285650,
+          "igdbId": 828922,
           "title": "Bethesda Game Studios",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2015
         },
         {
-          "igdbId": 179513,
+          "igdbId": 862716,
           "title": "FromSoftware",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2015
         },
         {
-          "igdbId": 418726,
+          "igdbId": 891908,
           "title": "Kojima Productions",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2015
         },
         {
-          "igdbId": 60431,
-          "title": "Amiibo Tap: Nintendo's Greatest Bits",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3d8p.jpg",
+          "igdbId": 893608,
+          "title": "Nintendo",
+          "coverUrl": "",
           "releaseYear": 2015
         }
       ]
@@ -233,7 +233,7 @@
     {
       "slug": "best-score-soundtrack",
       "name": "Best Score/Soundtrack",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Score/Soundtrack.",
+      "description": "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
       "nominees": [
         {
           "igdbId": 1985,
@@ -347,7 +347,7 @@
     {
       "slug": "best-shooter",
       "name": "Best Shooter",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Shooter.",
+      "description": "Célèbre le meilleur jeu de tir à la première ou troisième personne centré sur l'action et la précision.",
       "nominees": [
         {
           "igdbId": 7335,
@@ -385,7 +385,7 @@
     {
       "slug": "best-action-adventure",
       "name": "Best Action/Adventure",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Action/Adventure.",
+      "description": "Récompense la combinaison parfaite entre mécaniques d'action et exploration scénarisée.",
       "nominees": [
         {
           "igdbId": 1985,
@@ -569,7 +569,7 @@
     {
       "slug": "best-multiplayer",
       "name": "Best Multiplayer",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Multiplayer.",
+      "description": "Salue l’excellence du gameplay multijoueur coopératif ou compétitif en ligne.",
       "nominees": [
         {
           "igdbId": 7335,
@@ -645,24 +645,36 @@
     {
       "slug": "esports-player-of-the-year",
       "name": "Esports Player of the Year",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Esports Player of the Year.",
+      "description": "Récompense le joueur professionnel ayant dominé la scène compétitive internationale.",
       "nominees": [
         {
-          "igdbId": 846326,
-          "title": "Counter-Strike Nexon",
+          "igdbId": 805265,
+          "title": "Kenny \"kennyS\" Schrub (Team EnVyUs – Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2015,
           "winner": true
         },
         {
-          "igdbId": 851510,
-          "title": "Pokémon League of Legends",
+          "igdbId": 888172,
+          "title": "Lee \"Faker\" Sang-hyeok (SK Telecom T1 – League of Legends)",
           "coverUrl": "",
           "releaseYear": 2015
         },
         {
-          "igdbId": 841149,
-          "title": "Dota 2",
+          "igdbId": 828487,
+          "title": "Olof \"olofmeister\" Kajbjer (Fnatic – Counter-Strike: Global Offensive)",
+          "coverUrl": "",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 821653,
+          "title": "Peter \"ppd\" Dager (Evil Geniuses – Dota 2)",
+          "coverUrl": "",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 807899,
+          "title": "Syed Sumail \"SumaiL\" Hassan (Evil Geniuses – Dota 2)",
           "coverUrl": "",
           "releaseYear": 2015
         }
@@ -671,7 +683,7 @@
     {
       "slug": "esports-team-of-the-year",
       "name": "Esports Team of the Year",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Esports Team of the Year.",
+      "description": "Salue l’équipe ayant remporté les titres majeurs de la scène compétitive.",
       "nominees": [
         {
           "igdbId": 862649,
@@ -681,19 +693,19 @@
           "winner": true
         },
         {
-          "igdbId": 850986,
-          "title": "Rescue Team: Evil Genius",
+          "igdbId": 838310,
+          "title": "Evil Geniuses",
           "coverUrl": "",
           "releaseYear": 2015
         },
         {
-          "igdbId": 822821,
-          "title": "The Finals: FNATIC TGM25",
+          "igdbId": 831092,
+          "title": "Fnatic",
           "coverUrl": "",
           "releaseYear": 2015
         },
         {
-          "igdbId": 896909,
+          "igdbId": 847209,
           "title": "SK Telecom T1",
           "coverUrl": "",
           "releaseYear": 2015
@@ -709,13 +721,13 @@
     {
       "slug": "esports-game-of-the-year",
       "name": "Esports Game of the Year",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Esports Game of the Year.",
+      "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
       "nominees": [
         {
-          "igdbId": 16957,
-          "title": "Counter-Strike Nexon",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co93gi.jpg",
-          "releaseYear": 2014,
+          "igdbId": 172876,
+          "title": "Counter-Strike: Global Offensive",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co68ai.jpg",
+          "releaseYear": 2012,
           "winner": true
         },
         {
@@ -731,23 +743,23 @@
           "releaseYear": 2013
         },
         {
-          "igdbId": 21974,
-          "title": "Hearthstone: Blackrock Mountain",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1he9.jpg",
-          "releaseYear": 2015
+          "igdbId": 1279,
+          "title": "Hearthstone",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vg0.jpg",
+          "releaseYear": 2014
         },
         {
-          "igdbId": 229045,
-          "title": "Pokémon League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jv4.jpg",
-          "releaseYear": 2015
+          "igdbId": 115,
+          "title": "League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
+          "releaseYear": 2009
         }
       ]
     },
     {
       "slug": "trending-gamer",
       "name": "Trending Gamer",
-      "description": "Salue une personnalité émergente du streaming ou de la création de contenu vidéo gaming.",
+      "description": "Salue une personnalité marquante du streaming ou de la création de contenu vidéo gaming.",
       "nominees": [
         {
           "igdbId": 822261,
@@ -757,7 +769,7 @@
           "winner": true
         },
         {
-          "igdbId": 893507,
+          "igdbId": 895188,
           "title": "TotalBiscuit",
           "coverUrl": "",
           "releaseYear": 2015
@@ -769,14 +781,14 @@
           "releaseYear": 2015
         },
         {
-          "igdbId": 805060,
-          "title": "Dream.exe: A Markiplier Fan Game",
+          "igdbId": 867941,
+          "title": "Markiplier",
           "coverUrl": "",
           "releaseYear": 2015
         },
         {
-          "igdbId": 852815,
-          "title": "PewDiePie: Legend of the Brofist",
+          "igdbId": 855097,
+          "title": "PewDiePie",
           "coverUrl": "",
           "releaseYear": 2015
         }
@@ -788,29 +800,29 @@
       "description": "Salue les mods, courts-métrages ou projets amateurs exceptionnels créés par la communauté.",
       "nominees": [
         {
-          "igdbId": 47107,
-          "title": "Portal Stories: Mel",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6p3t.jpg",
+          "igdbId": 824347,
+          "title": "Portal Stories: Mel (Prism Studios)",
+          "coverUrl": "",
           "releaseYear": 2015,
           "winner": true
         },
         {
-          "igdbId": 239064,
-          "title": "Grand Theft Auto V",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9751.jpg",
+          "igdbId": 893301,
+          "title": "GTA V – Targets (Hoodoo Operator)",
+          "coverUrl": "",
           "releaseYear": 2015
         },
         {
-          "igdbId": 999419,
-          "title": "Real GTA",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 890064,
+          "title": "Real GTA (Corridor Digital)",
+          "coverUrl": "",
           "releaseYear": 2015
         },
         {
-          "igdbId": 2155,
-          "title": "Dark Souls",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1x78.jpg",
-          "releaseYear": 2011
+          "igdbId": 801063,
+          "title": "Twitch Plays Dark Souls",
+          "coverUrl": "",
+          "releaseYear": 2015
         }
       ]
     },
@@ -820,9 +832,9 @@
       "description": "Hommage d’honneur saluant une personnalité ayant marqué à jamais l’histoire du jeu vidéo.",
       "nominees": [
         {
-          "igdbId": 936953,
+          "igdbId": 844038,
           "title": "Brett Sperry and Louis Castle (Westwood Studios)",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2015,
           "winner": true
         }

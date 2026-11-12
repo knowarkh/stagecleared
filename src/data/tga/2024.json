@@ -28,7 +28,7 @@
         },
         {
           "igdbId": 240009,
-          "title": "Elden Ring Shadow of the Erdtree",
+          "title": "Elden Ring: Shadow of the Erdtree",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7sly.jpg",
           "releaseYear": 2024
         },
@@ -72,7 +72,7 @@
         },
         {
           "igdbId": 240009,
-          "title": "Elden Ring Shadow of the Erdtree",
+          "title": "Elden Ring: Shadow of the Erdtree",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7sly.jpg",
           "releaseYear": 2024
         },
@@ -154,7 +154,7 @@
         },
         {
           "igdbId": 240009,
-          "title": "Elden Ring Shadow of the Erdtree",
+          "title": "Elden Ring: Shadow of the Erdtree",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7sly.jpg",
           "releaseYear": 2024
         },
@@ -407,7 +407,7 @@
       "nominees": [
         {
           "igdbId": 250616,
-          "title": "Helldivers II",
+          "title": "Helldivers 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coabbf.jpg",
           "releaseYear": 2024,
           "winner": true
@@ -425,10 +425,10 @@
           "releaseYear": 2024
         },
         {
-          "igdbId": 259338,
-          "title": "Final Fantasy XIV: Dawntrail",
+          "igdbId": 143232,
+          "title": "Final Fantasy XIV",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
-          "releaseYear": 2024
+          "releaseYear": 2013
         },
         {
           "igdbId": 1905,
@@ -451,10 +451,10 @@
           "winner": true
         },
         {
-          "igdbId": 259338,
-          "title": "Final Fantasy XIV: Dawntrail",
+          "igdbId": 143232,
+          "title": "Final Fantasy XIV",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
-          "releaseYear": 2024
+          "releaseYear": 2013
         },
         {
           "igdbId": 1905,
@@ -464,15 +464,15 @@
         },
         {
           "igdbId": 250616,
-          "title": "Helldivers II",
+          "title": "Helldivers 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coabbf.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 287088,
-          "title": "No Man's Sky: Omega",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7rto.jpg",
-          "releaseYear": 2024
+          "igdbId": 3225,
+          "title": "No Man's Sky",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocnm2.jpg",
+          "releaseYear": 2016
         }
       ]
     },
@@ -572,7 +572,7 @@
         },
         {
           "igdbId": 250616,
-          "title": "Helldivers II",
+          "title": "Helldivers 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coabbf.jpg",
           "releaseYear": 2024
         },
@@ -825,7 +825,7 @@
       "nominees": [
         {
           "igdbId": 250616,
-          "title": "Helldivers II",
+          "title": "Helldivers 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coabbf.jpg",
           "releaseYear": 2024,
           "winner": true
@@ -983,10 +983,10 @@
           "winner": true
         },
         {
-          "igdbId": 308003,
-          "title": "Genshin Impact: Summertide Scales and Tales",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8gvt.jpg",
-          "releaseYear": 2024
+          "igdbId": 256960,
+          "title": "Genshin Impact",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 240009,
@@ -1014,10 +1014,10 @@
       "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
       "nominees": [
         {
-          "igdbId": 266687,
-          "title": "Bandle Tale: A League of Legends Story",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co72zy.jpg",
-          "releaseYear": 2024,
+          "igdbId": 115,
+          "title": "League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
+          "releaseYear": 2009,
           "winner": true
         },
         {
@@ -1052,39 +1052,39 @@
       "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
-          "igdbId": 854586,
-          "title": "Lee \"Faker\" Sang",
+          "igdbId": 846970,
+          "title": "Lee \"Faker\" Sang-hyeok (T1 – League of Legends)",
           "coverUrl": "",
           "releaseYear": 2024,
           "winner": true
         },
         {
-          "igdbId": 820286,
-          "title": "Neta \"33\" Shapira",
+          "igdbId": 805365,
+          "title": "Neta \"33\" Shapira (Team Liquid – Dota 2)",
           "coverUrl": "",
           "releaseYear": 2024
         },
         {
-          "igdbId": 878289,
-          "title": "Aleksi \"Aleksib\" Virolainen",
+          "igdbId": 803933,
+          "title": "Aleksi \"Aleksib\" Virolainen (Natus Vincere – Counter-Strike 2)",
           "coverUrl": "",
           "releaseYear": 2024
         },
         {
-          "igdbId": 873262,
-          "title": "Jung \"Chovy\" Ji",
+          "igdbId": 891592,
+          "title": "Jung \"Chovy\" Ji-hoon (Gen.G – League of Legends)",
           "coverUrl": "",
           "releaseYear": 2024
         },
         {
-          "igdbId": 844290,
-          "title": "Mathieu \"ZywOo\" Herbaut",
+          "igdbId": 817414,
+          "title": "Mathieu \"ZywOo\" Herbaut (Team Vitality – Counter-Strike 2)",
           "coverUrl": "",
           "releaseYear": 2024
         },
         {
-          "igdbId": 809585,
-          "title": "Zheng \"ZmjjKK\" Yongkang",
+          "igdbId": 869930,
+          "title": "Zheng \"ZmjjKK\" Yongkang (EDward Gaming – Valorant)",
           "coverUrl": "",
           "releaseYear": 2024
         }
@@ -1096,21 +1096,33 @@
       "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
         {
-          "igdbId": 828514,
-          "title": "League of Legends",
+          "igdbId": 864816,
+          "title": "T1 (League of Legends)",
           "coverUrl": "",
           "releaseYear": 2024,
           "winner": true
         },
         {
-          "igdbId": 880148,
-          "title": "Counter",
+          "igdbId": 880422,
+          "title": "Bilibili Gaming (League of Legends)",
           "coverUrl": "",
           "releaseYear": 2024
         },
         {
-          "igdbId": 840986,
-          "title": "Dota 2",
+          "igdbId": 854812,
+          "title": "Gen.G (League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 860013,
+          "title": "Natus Vincere (Counter-Strike 2)",
+          "coverUrl": "",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 854920,
+          "title": "Team Liquid (Dota 2)",
           "coverUrl": "",
           "releaseYear": 2024
         }

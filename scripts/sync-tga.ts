@@ -50,6 +50,12 @@ const CATEGORY_DESCRIPTIONS: Record<string, string> = {
     "Salue les accomplissements artistiques exceptionnels en matière de design, d'animation et de direction visuelle.",
   'best-score-and-music':
     "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
+  'best-score-music':
+    "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
+  'best-score-soundtrack':
+    "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
+  'best-music-sound-design':
+    "Récompense l'excellence combinée de la bande-son originale et de la conception sonore immersive.",
   'best-audio-design':
     "Récompense l'excellence de la conception sonore, des effets audio ambiants et du mixage immersif.",
   'best-performance':
@@ -58,23 +64,39 @@ const CATEGORY_DESCRIPTIONS: Record<string, string> = {
     "Honore le jeu ou la technologie faisant progresser l'accessibilité logicielle et matérielle pour tous.",
   'games-for-impact':
     'Récompense un jeu stimulant la réflexion doté d’un message social ou écologique marquant.',
+  'games-for-change':
+    'Récompense un jeu stimulant la réflexion doté d’un message social ou humain profond.',
   'best-ongoing-game':
     'Récompense le développement continu remarquable et le renouvellement de contenu au fil des saisons.',
   'best-community-support':
     "Salue la transparence, l'écoute et l'animation exemplaire de la communauté par les développeurs.",
   'best-independent-game':
     'Distingue la réalisation créative et technique exceptionnelle d’un studio indépendant.',
+  'best-indie-game':
+    'Distingue la réalisation créative et technique exceptionnelle d’un studio indépendant.',
   'best-debut-indie-game':
+    'Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.',
+  'best-debut-game':
+    'Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.',
+  'fresh-indie-game':
     'Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.',
   'best-mobile-game':
     'Célèbre le meilleur jeu conçu prioritairement pour smartphones et tablettes.',
   'best-mobile-handheld-game':
     'Célèbre le meilleur jeu conçu pour smartphones, tablettes ou consoles nomades.',
+  'best-handheld-game':
+    'Célèbre le meilleur jeu conçu spécifiquement pour les consoles de jeu portables.',
   'best-vr-ar-game':
     'Récompense la meilleure expérience en réalité virtuelle ou réalité augmentée.',
+  'best-vr-game':
+    'Récompense la meilleure expérience immersive en réalité virtuelle.',
   'best-action-game':
     "Célèbre le meilleur jeu d'action centré sur le combat et l'intensité des mécaniques de jeu.",
+  'best-shooter':
+    "Célèbre le meilleur jeu de tir à la première ou troisième personne centré sur l'action et la précision.",
   'best-action-adventure-game':
+    "Récompense la combinaison parfaite entre mécaniques d'action et exploration scénarisée.",
+  'best-action-adventure':
     "Récompense la combinaison parfaite entre mécaniques d'action et exploration scénarisée.",
   'best-role-playing-game':
     "Distingue le meilleur jeu de rôle offrant une progression riche et un univers profond.",
@@ -84,36 +106,64 @@ const CATEGORY_DESCRIPTIONS: Record<string, string> = {
     'Distingue le meilleur jeu accessible, convivial et rassembleur pour tous les âges et en famille.',
   'best-sim-strategy-game':
     'Célèbre le meilleur jeu de réflexion, de gestion économique ou de stratégie tactique.',
+  'best-strategy-game':
+    'Célèbre le meilleur jeu de réflexion, de gestion ou de stratégie tactique.',
   'best-sports-racing-game':
     'Distingue le meilleur jeu de simulation sportive traditionnelle ou de course automobile.',
   'best-multiplayer-game':
     'Salue l’excellence du gameplay multijoueur coopératif ou compétitif en ligne.',
+  'best-multiplayer':
+    'Salue l’excellence du gameplay multijoueur coopératif ou compétitif en ligne.',
+  'best-online-experience':
+    'Salue l’excellence du gameplay multijoueur connecté et des fonctionnalités en ligne.',
   'most-anticipated-game':
     'Récompense le jeu en cours de développement suscitant la plus forte attente auprès du public.',
   'best-adaptation':
     "Honore la meilleure adaptation d'une franchise de jeu vidéo en film, série ou média dérivé.",
   'players-voice':
     'Récompense 100% élue par les votes directs des joueurs à travers le monde.',
+  'player-s-voice':
+    'Récompense 100% élue par les votes directs des joueurs à travers le monde.',
   'content-creator-of-the-year':
     "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
   'trending-gamer':
-    'Salue une personnalité émergente du streaming ou de la création de contenu vidéo gaming.',
+    'Salue une personnalité marquante du streaming ou de la création de contenu vidéo gaming.',
   'best-esports-game':
+    'Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.',
+  'esports-game-of-the-year':
     'Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.',
   'best-esports-athlete':
     'Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.',
+  'best-esports-player':
+    'Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.',
+  'esports-player-of-the-year':
+    'Récompense le joueur professionnel ayant dominé la scène compétitive internationale.',
   'best-esports-team':
     'Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.',
+  'esports-team-of-the-year':
+    'Salue l’équipe ayant remporté les titres majeurs de la scène compétitive.',
   'best-esports-coach':
     'Récompense l’entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.',
   'best-esports-event':
     'Salue le tournoi ou championnat majeur offrant la production et le spectacle les plus mémorables.',
+  'best-esports-moment':
+    'Salue l’action ou le retournement de situation le plus mémorable de la saison compétitive.',
+  'best-esports-host':
+    'Récompense l’animateur, commentateur ou analyste ayant sublimé les retransmissions eSport.',
   'developer-of-the-year':
     'Récompense le studio ayant fait preuve d’une créativité et d’une maîtrise technique exceptionnelles.',
   'best-fan-creation':
     'Salue les mods, courts-métrages ou projets amateurs exceptionnels créés par la communauté.',
+  'student-game-award':
+    'Distingue le meilleur projet de jeu vidéo réalisé dans un cadre universitaire ou académique.',
+  'best-student-game':
+    'Distingue le meilleur projet de jeu vidéo réalisé dans un cadre universitaire ou académique.',
+  'chinese-fan-game-award':
+    'Récompense élue par les joueurs en Chine célébrant les productions les plus populaires de l’année.',
   'industry-icon-award':
     'Hommage d’honneur saluant une personnalité ayant marqué à jamais l’histoire du jeu vidéo.',
+  'global-gaming-citizens':
+    'Honore les personnalités et initiatives utilisant le jeu vidéo pour générer un changement social positif.',
   'best-remaster':
     'Distingue la meilleure remise au goût du jour technique et visuelle d’un classique du jeu vidéo.',
 };
@@ -243,8 +293,14 @@ function isNonGameCategorySlug(slug: string): boolean {
     s.includes('team-of-the-year') ||
     s.includes('esports-coach') ||
     s.includes('esports-event') ||
+    s.includes('esports-moment') ||
+    s.includes('esports-host') ||
     s.includes('creator') ||
-    s.includes('trending-gamer')
+    s.includes('trending-gamer') ||
+    s.includes('developer-of-the-year') ||
+    s.includes('industry-icon') ||
+    s.includes('global-gaming-citizens') ||
+    s.includes('fan-creation')
   );
 }
 
@@ -527,6 +583,8 @@ async function extractFromWikipedia(
     'presenter',
     'song',
     'game(s) / show(s)',
+    'game',
+    'games',
     'name',
     'role',
     'ref',
@@ -572,7 +630,10 @@ async function extractFromWikipedia(
             hasDagger: boolean;
             isBold: boolean;
           }> = [];
+          const catSlug = slugify(catName);
           const isPerformance = catName.toLowerCase().includes('performance');
+          const isNonGame = isNonGameCategorySlug(catSlug);
+          const preserveFullEntry = isPerformance || isNonGame;
 
           // Découpage propre des éléments de liste (gère les balises imbriquées <ul><li>)
           const stripped = tdContent.replace(/<\/?ul[^>]*>/gi, '');
@@ -588,16 +649,17 @@ async function extractFromWikipedia(
             const isBold = /<b>/i.test(cleanedChunk);
             let titleToClean = cleanedChunk;
 
-            // Pour les catégories normales, on extrait le nom du jeu dans <i>...</i>
-            // Pour la Performance d'Acteur, on préserve l'acteur, le rôle et le titre (Acteur as Rôle – Titre)
-            if (!isPerformance) {
+            // Pour les catégories de jeux vidéo classiques, on extrait le nom du jeu dans <i>...</i>
+            // Pour la Performance d'Acteur et les catégories hors-jeu (eSport, Créateurs, Adaptations),
+            // on préserve l'intitulé complet (ex: Acteur as Rôle – Jeu, ou Joueur (Équipe – Jeu))
+            if (!preserveFullEntry) {
               const innerI = cleanedChunk.match(/<i[^>]*>([\s\S]*?)<\/i>/i);
               if (innerI) {
                 titleToClean = innerI[1];
               }
             }
 
-            const rawTitle = cleanExtractedTitle(titleToClean, isPerformance);
+            const rawTitle = cleanExtractedTitle(titleToClean, preserveFullEntry);
             if (
               rawTitle &&
               rawTitle.length > 1 &&
@@ -667,11 +729,12 @@ async function syncSingleYear(
   options: {
     isDryRun: boolean;
     forceIgdb: boolean;
+    forceArchive?: boolean;
     twitchToken: string | null;
     projectRoot: string;
   }
 ): Promise<boolean> {
-  const { isDryRun, forceIgdb, twitchToken, projectRoot } = options;
+  const { isDryRun, forceIgdb, forceArchive = false, twitchToken, projectRoot } = options;
 
   console.log(`\n======================================================`);
   console.log(`🎮 Ingestion The Game Awards ${targetYear} ${isDryRun ? '(Mode Dry-Run)' : ''}`);
@@ -690,6 +753,21 @@ async function syncSingleYear(
     } catch {
       // Ignorer
     }
+  }
+
+  // Protection d'immuabilité des éditions passées (2014 à CURRENT_YEAR - 1)
+  if (
+    targetYear < CURRENT_YEAR &&
+    !forceArchive &&
+    existingData &&
+    existingData.categories &&
+    existingData.categories.length > 0 &&
+    existingData.categories.every((c) => c.nominees.some((n) => n.winner))
+  ) {
+    console.log(
+      `🔒 Édition ${targetYear} : Archive officielle complète et immuable (${existingData.categories.length} catégories). Utilisez --force-archive pour forcer la ré-ingestion.`
+    );
+    return true;
   }
 
   let extractedCategories: Array<{ categoryName: string; nominees: Array<{ rawTitle: string; winner: boolean }> }>;
@@ -866,11 +944,6 @@ async function syncSingleYear(
   if (!isDryRun) {
     fs.writeFileSync(editionFilePath, JSON.stringify(finalOutput, null, 2), 'utf-8');
     console.log(`💾 Édition enregistrée : ${path.relative(projectRoot, editionFilePath)}`);
-
-    const legacyOutputPath = path.join(projectRoot, 'src', 'data', 'tga-nominees.json');
-    if (targetYear >= CURRENT_YEAR || !fs.existsSync(legacyOutputPath)) {
-      fs.writeFileSync(legacyOutputPath, JSON.stringify(finalOutput, null, 2), 'utf-8');
-    }
   }
 
   console.log(`📊 Bilan ${targetYear} : ${finalizedCategories.length} catégories, ${resolvedIgdb}/${totalNominees} résolus IGDB (${Math.round((resolvedIgdb / (totalNominees || 1)) * 100)}%)\n`);
@@ -949,6 +1022,7 @@ async function main() {
   const isAll = args.includes('--all');
   const isDryRun = args.includes('--dry-run');
   const forceIgdb = args.includes('--force-igdb');
+  const forceArchive = args.includes('--force-archive');
 
   console.log(`\n======================================================`);
   console.log(`🎮 STAGECLEARED - PIPELINE AUTOMATION THE GAME AWARDS`);
@@ -967,11 +1041,11 @@ async function main() {
     // Synchronisation de toutes les années depuis FIRST_TGA_YEAR jusqu'à CURRENT_YEAR - 1
     console.log(`🚀 Synchronisation en bloc de toutes les éditions (${FIRST_TGA_YEAR} à ${CURRENT_YEAR - 1})...`);
     for (let yr = CURRENT_YEAR - 1; yr >= FIRST_TGA_YEAR; yr--) {
-      await syncSingleYear(yr, { isDryRun, forceIgdb, twitchToken, projectRoot });
+      await syncSingleYear(yr, { isDryRun, forceIgdb, forceArchive, twitchToken, projectRoot });
     }
   } else {
     const targetYear = yearArg ? parseInt(yearArg.split('=')[1], 10) : CURRENT_YEAR;
-    await syncSingleYear(targetYear, { isDryRun, forceIgdb, twitchToken, projectRoot });
+    await syncSingleYear(targetYear, { isDryRun, forceIgdb, forceArchive, twitchToken, projectRoot });
   }
 
   if (!isDryRun) {

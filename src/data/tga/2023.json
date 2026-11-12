@@ -16,7 +16,7 @@
         },
         {
           "igdbId": 185246,
-          "title": "Alan Wake II",
+          "title": "Alan Wake 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jar.jpg",
           "releaseYear": 2023
         },
@@ -53,7 +53,7 @@
       "nominees": [
         {
           "igdbId": 185246,
-          "title": "Alan Wake II",
+          "title": "Alan Wake 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jar.jpg",
           "releaseYear": 2023,
           "winner": true
@@ -91,7 +91,7 @@
       "nominees": [
         {
           "igdbId": 185246,
-          "title": "Alan Wake II",
+          "title": "Alan Wake 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jar.jpg",
           "releaseYear": 2023,
           "winner": true
@@ -129,7 +129,7 @@
       "nominees": [
         {
           "igdbId": 185246,
-          "title": "Alan Wake II",
+          "title": "Alan Wake 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jar.jpg",
           "releaseYear": 2023,
           "winner": true
@@ -174,7 +174,7 @@
         },
         {
           "igdbId": 185246,
-          "title": "Alan Wake II",
+          "title": "Alan Wake 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jar.jpg",
           "releaseYear": 2023
         },
@@ -212,7 +212,7 @@
         },
         {
           "igdbId": 185246,
-          "title": "Alan Wake II",
+          "title": "Alan Wake 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jar.jpg",
           "releaseYear": 2023
         },
@@ -419,10 +419,10 @@
           "releaseYear": 2019
         },
         {
-          "igdbId": 259399,
-          "title": "Final Fantasy XIV: Growing Light",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co71r8.jpg",
-          "releaseYear": 2023
+          "igdbId": 143232,
+          "title": "Final Fantasy XIV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
+          "releaseYear": 2013
         },
         {
           "igdbId": 1905,
@@ -431,10 +431,10 @@
           "releaseYear": 2020
         },
         {
-          "igdbId": 279333,
-          "title": "Genshin Impact: Roses and Muskets",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7hjs.jpg",
-          "releaseYear": 2023
+          "igdbId": 256960,
+          "title": "Genshin Impact",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
+          "releaseYear": 2020
         }
       ]
     },
@@ -463,16 +463,16 @@
           "releaseYear": 2023
         },
         {
-          "igdbId": 259399,
-          "title": "Final Fantasy XIV: Growing Light",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co71r8.jpg",
-          "releaseYear": 2023
+          "igdbId": 143232,
+          "title": "Final Fantasy XIV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
+          "releaseYear": 2013
         },
         {
-          "igdbId": 262883,
-          "title": "No Man's Sky: Echoes",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9805.jpg",
-          "releaseYear": 2023
+          "igdbId": 3225,
+          "title": "No Man's Sky",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocnm2.jpg",
+          "releaseYear": 2016
         }
       ]
     },
@@ -604,7 +604,7 @@
         },
         {
           "igdbId": 185246,
-          "title": "Alan Wake II",
+          "title": "Alan Wake 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jar.jpg",
           "releaseYear": 2023
         },
@@ -995,10 +995,10 @@
           "releaseYear": 2023
         },
         {
-          "igdbId": 279333,
-          "title": "Genshin Impact: Roses and Muskets",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7hjs.jpg",
-          "releaseYear": 2023
+          "igdbId": 256960,
+          "title": "Genshin Impact",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 119388,
@@ -1039,10 +1039,10 @@
           "releaseYear": 2013
         },
         {
-          "igdbId": 182190,
-          "title": "Song of Nunu: A League of Legends Story",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co48wp.jpg",
-          "releaseYear": 2023
+          "igdbId": 115,
+          "title": "League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
+          "releaseYear": 2009
         },
         {
           "igdbId": 95340,
@@ -1058,33 +1058,39 @@
       "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
-          "igdbId": 859364,
-          "title": "League of Legends",
+          "igdbId": 846970,
+          "title": "Lee \"Faker\" Sang-hyeok (T1 – League of Legends)",
           "coverUrl": "",
           "releaseYear": 2023,
           "winner": true
         },
         {
-          "igdbId": 813926,
-          "title": "Apex Legends",
+          "igdbId": 817414,
+          "title": "Mathieu \"ZywOo\" Herbaut (Team Vitality – Counter-Strike 2)",
           "coverUrl": "",
           "releaseYear": 2023
         },
         {
-          "igdbId": 864822,
-          "title": "Counter",
+          "igdbId": 857184,
+          "title": "Max \"Demon1\" Mazanov (Evil Geniuses – Valorant)",
           "coverUrl": "",
           "releaseYear": 2023
         },
         {
-          "igdbId": 863147,
-          "title": "Valorant",
+          "igdbId": 899345,
+          "title": "Paco \"HyDra\" Rusiewiez (New York Subliners – Call of Duty)",
           "coverUrl": "",
           "releaseYear": 2023
         },
         {
-          "igdbId": 881711,
-          "title": "Call of Duty",
+          "igdbId": 888617,
+          "title": "Park \"Ruler\" Jae-hyuk (JD Gaming – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 804233,
+          "title": "Phillip \"ImperialHal\" Dosen (TSM – Apex Legends)",
           "coverUrl": "",
           "releaseYear": 2023
         }
@@ -1096,27 +1102,33 @@
       "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
         {
-          "igdbId": 828514,
-          "title": "League of Legends",
+          "igdbId": 863000,
+          "title": "JD Gaming (League of Legends)",
           "coverUrl": "",
           "releaseYear": 2023,
           "winner": true
         },
         {
-          "igdbId": 823379,
-          "title": "Valorant",
+          "igdbId": 850461,
+          "title": "Evil Geniuses (Valorant)",
           "coverUrl": "",
           "releaseYear": 2023
         },
         {
-          "igdbId": 840986,
-          "title": "Dota 2",
+          "igdbId": 858983,
+          "title": "Fnatic (Valorant)",
           "coverUrl": "",
           "releaseYear": 2023
         },
         {
-          "igdbId": 880148,
-          "title": "Counter",
+          "igdbId": 856370,
+          "title": "Gaimin Gladiators (Dota 2)",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 869655,
+          "title": "Team Vitality (Counter-Strike 2)",
           "coverUrl": "",
           "releaseYear": 2023
         }
@@ -1128,27 +1140,33 @@
       "description": "Récompense l’entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.",
       "nominees": [
         {
-          "igdbId": 888646,
-          "title": "Valorant",
+          "igdbId": 865942,
+          "title": "Christine \"potter\" Chi (Evil Geniuses – Valorant)",
           "coverUrl": "",
           "releaseYear": 2023,
           "winner": true
         },
         {
-          "igdbId": 860278,
-          "title": "Overwatch 2",
+          "igdbId": 883796,
+          "title": "Danny \"zonic\" Sørensen (Team Vitality – Counter-Strike 2)",
           "coverUrl": "",
           "releaseYear": 2023
         },
         {
-          "igdbId": 874267,
-          "title": "Counter",
+          "igdbId": 895701,
+          "title": "Jordan \"Gunba\" Graham (Florida Mayhem – Overwatch 2)",
           "coverUrl": "",
           "releaseYear": 2023
         },
         {
-          "igdbId": 877655,
-          "title": "League of Legends",
+          "igdbId": 807983,
+          "title": "Rémy \"XTQZZZ\" Quoniam (Team Vitality – Counter-Strike 2)",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 829199,
+          "title": "Yoon \"Homme\" Sung-young (JD Gaming – League of Legends)",
           "coverUrl": "",
           "releaseYear": 2023
         }
@@ -1160,8 +1178,8 @@
       "description": "Salue le tournoi ou championnat majeur offrant la production et le spectacle les plus mémorables.",
       "nominees": [
         {
-          "igdbId": 891095,
-          "title": "League of Legends",
+          "igdbId": 872655,
+          "title": "2023 League of Legends World Championship",
           "coverUrl": "",
           "releaseYear": 2023,
           "winner": true
@@ -1173,8 +1191,8 @@
           "releaseYear": 2023
         },
         {
-          "igdbId": 809448,
-          "title": "Evo 2023",
+          "igdbId": 889000,
+          "title": "EVO 2023",
           "coverUrl": "",
           "releaseYear": 2023
         },
@@ -1185,8 +1203,8 @@
           "releaseYear": 2023
         },
         {
-          "igdbId": 880698,
-          "title": "Valorant",
+          "igdbId": 839685,
+          "title": "Valorant Champions 2023",
           "coverUrl": "",
           "releaseYear": 2023
         }

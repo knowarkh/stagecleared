@@ -46,6 +46,18 @@ export const TGA_CATEGORY_TRANSLATIONS_FR: Record<string, { name: string; descri
     name: "Meilleure Musique & Bande-Son",
     description: "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
   },
+  'best-score-music': {
+    name: "Meilleure Musique & Bande-Son",
+    description: "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
+  },
+  'best-score-soundtrack': {
+    name: "Meilleure Musique & Bande-Son",
+    description: "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
+  },
+  'best-music-sound-design': {
+    name: "Meilleure Musique / Design Audio",
+    description: "Récompense l'excellence combinée de la bande-son originale et de la conception sonore immersive.",
+  },
   'best-audio-design': {
     name: "Meilleur Design Audio",
     description: "Récompense l'excellence de la conception sonore, des effets audio ambiants et du mixage immersif.",
@@ -59,23 +71,39 @@ export const TGA_CATEGORY_TRANSLATIONS_FR: Record<string, { name: string; descri
     description: "Honore le jeu ou la technologie faisant progresser l'accessibilité logicielle et matérielle pour tous.",
   },
   'games-for-impact': {
-    name: "Jeu à Impact Social",
+    name: "Meilleur Jeu Engagé (Games for Impact)",
     description: "Récompense un jeu stimulant la réflexion doté d’un message social ou écologique marquant.",
   },
+  'games-for-change': {
+    name: "Meilleur Jeu Engagé (Games for Change)",
+    description: "Récompense un jeu stimulant la réflexion doté d’un message social ou humain profond.",
+  },
   'best-ongoing-game': {
-    name: "Meilleur Jeu Évolutif (Live Service)",
+    name: "Meilleur Jeu en Évolution (Live Service)",
     description: "Récompense le développement continu remarquable et le renouvellement de contenu au fil des saisons.",
   },
   'best-community-support': {
-    name: "Meilleur Soutien Communautaire",
+    name: "Meilleur Support Communautaire",
     description: "Salue la transparence, l'écoute et l'animation exemplaire de la communauté par les développeurs.",
   },
   'best-independent-game': {
     name: "Meilleur Jeu Indépendant",
     description: "Distingue la réalisation créative et technique exceptionnelle d’un studio en dehors du système d'édition traditionnel.",
   },
+  'best-indie-game': {
+    name: "Meilleur Jeu Indépendant",
+    description: "Distingue la réalisation créative et technique exceptionnelle d’un studio indépendant.",
+  },
   'best-debut-indie-game': {
     name: "Meilleur Premier Jeu Indépendant",
+    description: "Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.",
+  },
+  'best-debut-game': {
+    name: "Meilleur Premier Jeu Indépendant",
+    description: "Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.",
+  },
+  'fresh-indie-game': {
+    name: "Meilleur Premier Jeu Indépendant (Fresh Indie)",
     description: "Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.",
   },
   'best-mobile-game': {
@@ -86,15 +114,31 @@ export const TGA_CATEGORY_TRANSLATIONS_FR: Record<string, { name: string; descri
     name: "Meilleur Jeu Mobile / Console Portable",
     description: "Célèbre le meilleur jeu conçu pour smartphones, tablettes ou consoles nomades.",
   },
+  'best-handheld-game': {
+    name: "Meilleur Jeu sur Console Portable",
+    description: "Célèbre le meilleur jeu conçu spécifiquement pour les consoles de jeu portables.",
+  },
   'best-vr-ar-game': {
     name: "Meilleur Jeu VR / AR",
     description: "Récompense la meilleure expérience en réalité virtuelle ou réalité augmentée.",
+  },
+  'best-vr-game': {
+    name: "Meilleur Jeu VR",
+    description: "Récompense la meilleure expérience immersive en réalité virtuelle.",
   },
   'best-action-game': {
     name: "Meilleur Jeu d'Action",
     description: "Célèbre le meilleur jeu d'action centré principalement sur le combat et l'intensité du gameplay.",
   },
+  'best-shooter': {
+    name: "Meilleur Jeu de Tir (Shooter)",
+    description: "Célèbre le meilleur jeu de tir à la première ou troisième personne centré sur l'action et la précision.",
+  },
   'best-action-adventure-game': {
+    name: "Meilleur Jeu d'Action / Aventure",
+    description: "Récompense la combinaison parfaite entre mécaniques d'action, énigmes et exploration d'un monde.",
+  },
+  'best-action-adventure': {
     name: "Meilleur Jeu d'Action / Aventure",
     description: "Récompense la combinaison parfaite entre mécaniques d'action, énigmes et exploration d'un monde.",
   },
@@ -107,12 +151,16 @@ export const TGA_CATEGORY_TRANSLATIONS_FR: Record<string, { name: string; descri
     description: "Salue le meilleur jeu de combat en un-contre-un compétitif et technique.",
   },
   'best-family-game': {
-    name: "Meilleur Jeu Familial",
+    name: "Meilleur Jeu pour la Famille",
     description: "Distingue le meilleur jeu accessible, convivial et rassembleur pour tous les âges et en famille.",
   },
   'best-sim-strategy-game': {
     name: "Meilleur Jeu de Simulation / Stratégie",
     description: "Célèbre le meilleur jeu de réflexion, de gestion économique ou de stratégie tactique.",
+  },
+  'best-strategy-game': {
+    name: "Meilleur Jeu de Stratégie",
+    description: "Célèbre le meilleur jeu de réflexion, de gestion ou de stratégie tactique en temps réel ou au tour par tour.",
   },
   'best-sports-racing-game': {
     name: "Meilleur Jeu de Sport / Course",
@@ -121,6 +169,14 @@ export const TGA_CATEGORY_TRANSLATIONS_FR: Record<string, { name: string; descri
   'best-multiplayer-game': {
     name: "Meilleur Jeu Multijoueur",
     description: "Salue l’excellence du gameplay multijoueur coopératif ou compétitif en ligne.",
+  },
+  'best-multiplayer': {
+    name: "Meilleur Jeu Multijoueur",
+    description: "Salue l’excellence du gameplay multijoueur coopératif ou compétitif en ligne.",
+  },
+  'best-online-experience': {
+    name: "Meilleure Expérience en Ligne",
+    description: "Salue l’excellence du gameplay multijoueur connecté et des fonctionnalités en ligne.",
   },
   'best-adaptation': {
     name: "Meilleure Adaptation",
@@ -131,7 +187,11 @@ export const TGA_CATEGORY_TRANSLATIONS_FR: Record<string, { name: string; descri
     description: "Récompense le jeu en cours de développement suscitant la plus forte attente auprès du public.",
   },
   'players-voice': {
-    name: "Prix du Public (Player's Voice)",
+    name: "Vote du Public (Players' Voice)",
+    description: "Récompense 100% élue par les votes directs des joueurs à travers le monde.",
+  },
+  'player-s-voice': {
+    name: "Vote du Public (Player's Voice)",
     description: "Récompense 100% élue par les votes directs des joueurs à travers le monde.",
   },
   'content-creator-of-the-year': {
@@ -139,19 +199,27 @@ export const TGA_CATEGORY_TRANSLATIONS_FR: Record<string, { name: string; descri
     description: "Salue un streamer ou créateur de contenu ayant eu un impact positif majeur sur la communauté.",
   },
   'trending-gamer': {
-    name: "Créateur de Contenu Tendance",
-    description: "Salue une personnalité émergente du streaming ou de la création de contenu vidéo gaming.",
+    name: "Gamer de l'Année (Trending Gamer)",
+    description: "Salue une personnalité marquante du streaming ou de la création de contenu vidéo gaming.",
   },
   'best-esports-game': {
     name: "Meilleur Jeu eSport",
     description: "Distingue le jeu offrant la scène compétitive et l'expérience de tournoi la plus aboutie.",
   },
+  'esports-game-of-the-year': {
+    name: "Meilleur Jeu eSport",
+    description: "Distingue le jeu offrant la scène compétitive et l'expérience de tournoi la plus aboutie.",
+  },
   'best-esports-athlete': {
-    name: "Meilleur Athlète eSport",
+    name: "Meilleur Joueur eSport",
+    description: "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l'année.",
+  },
+  'best-esports-player': {
+    name: "Meilleur Joueur eSport",
     description: "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l'année.",
   },
   'esports-player-of-the-year': {
-    name: "Joueur eSport de l'Année",
+    name: "Meilleur Joueur eSport",
     description: "Récompense le joueur professionnel ayant dominé la scène compétitive internationale.",
   },
   'best-esports-team': {
@@ -159,7 +227,7 @@ export const TGA_CATEGORY_TRANSLATIONS_FR: Record<string, { name: string; descri
     description: "Salue l'organisation ou l'équipe ayant dominé les compétitions mondiales de la saison.",
   },
   'esports-team-of-the-year': {
-    name: "Équipe eSport de l'Année",
+    name: "Meilleure Équipe eSport",
     description: "Salue l'équipe ayant remporté les titres majeurs de la scène compétitive.",
   },
   'best-esports-coach': {
@@ -170,6 +238,14 @@ export const TGA_CATEGORY_TRANSLATIONS_FR: Record<string, { name: string; descri
     name: "Meilleur Événement eSport",
     description: "Salue le tournoi ou championnat majeur offrant la production et le spectacle les plus mémorables.",
   },
+  'best-esports-moment': {
+    name: "Meilleur Moment eSport",
+    description: "Salue l'action ou le retournement de situation le plus mémorable de la saison compétitive.",
+  },
+  'best-esports-host': {
+    name: "Meilleur Commentateur / Hôte eSport",
+    description: "Récompense l'animateur, commentateur ou analyste ayant sublimé les retransmissions eSport.",
+  },
   'developer-of-the-year': {
     name: "Développeur de l'Année",
     description: "Récompense le studio ayant fait preuve d'une créativité et d'une maîtrise technique exceptionnelles.",
@@ -178,9 +254,25 @@ export const TGA_CATEGORY_TRANSLATIONS_FR: Record<string, { name: string; descri
     name: "Meilleure Création de Fan",
     description: "Salue les mods, courts-métrages ou projets amateurs exceptionnels créés par la communauté.",
   },
+  'student-game-award': {
+    name: "Meilleur Jeu Étudiant",
+    description: "Distingue le meilleur projet de jeu vidéo réalisé dans un cadre universitaire ou académique.",
+  },
+  'best-student-game': {
+    name: "Meilleur Jeu Étudiant",
+    description: "Distingue le meilleur projet de jeu vidéo réalisé dans un cadre universitaire ou académique.",
+  },
+  'chinese-fan-game-award': {
+    name: "Prix du Jeu des Fans Chinois",
+    description: "Récompense élue par les joueurs en Chine célébrant les productions les plus populaires de l'année.",
+  },
   'industry-icon-award': {
     name: "Prix Icône de l'Industrie",
     description: "Hommage d'honneur saluant une personnalité ayant marqué à jamais l'histoire du jeu vidéo.",
+  },
+  'global-gaming-citizens': {
+    name: "Citoyens Mondiaux du Gaming",
+    description: "Honore les personnalités et initiatives utilisant le jeu vidéo pour générer un changement social positif.",
   },
   'best-remaster': {
     name: "Meilleur Remaster",
@@ -203,17 +295,31 @@ export type TgaCategoryType =
  */
 export function getCategoryType(slug: string): TgaCategoryType {
   const s = slug.toLowerCase();
-  if (s.includes('performance') || s.includes('actor') || (s.includes('voice') && !s.includes('players-voice'))) {
+  if (s.includes('performance') || s.includes('actor') || (s.includes('voice') && !s.includes('players-voice') && !s.includes('player-s-voice'))) {
     return 'performance';
   }
   if (s.includes('adaptation')) return 'adaptation';
-  if (s.includes('esports-athlete') || s.includes('esports-player') || s.includes('player-of-the-year')) {
+  if (
+    s.includes('esports-athlete') ||
+    s.includes('esports-player') ||
+    s.includes('player-of-the-year') ||
+    s.includes('esports-host')
+  ) {
     return 'esports-athlete';
   }
   if (s.includes('esports-team') || s.includes('team-of-the-year')) return 'esports-team';
   if (s.includes('esports-coach')) return 'esports-coach';
-  if (s.includes('esports-event')) return 'esports-event';
-  if (s.includes('creator') || s.includes('trending-gamer')) return 'creator';
+  if (s.includes('esports-event') || s.includes('esports-moment')) return 'esports-event';
+  if (
+    s.includes('creator') ||
+    s.includes('trending-gamer') ||
+    s.includes('developer-of-the-year') ||
+    s.includes('industry-icon') ||
+    s.includes('global-gaming-citizens') ||
+    s.includes('fan-creation')
+  ) {
+    return 'creator';
+  }
   return 'game';
 }
 

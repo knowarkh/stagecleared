@@ -406,27 +406,27 @@
       "description": "Récompense le développement continu remarquable et le renouvellement de contenu au fil des saisons.",
       "nominees": [
         {
-          "igdbId": 347077,
-          "title": "No Man's Sky: Beacon",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9wtp.jpg",
-          "releaseYear": 2025,
+          "igdbId": 3225,
+          "title": "No Man's Sky",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocnm2.jpg",
+          "releaseYear": 2016,
           "winner": true
         },
         {
-          "igdbId": 322502,
-          "title": "Final Fantasy XIV Mobile",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9270.jpg",
-          "releaseYear": 2025
+          "igdbId": 143232,
+          "title": "Final Fantasy XIV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
+          "releaseYear": 2013
         },
         {
-          "igdbId": 324915,
+          "igdbId": 1905,
           "title": "Fortnite",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co94re.jpg",
-          "releaseYear": 2024
+          "releaseYear": 2017
         },
         {
           "igdbId": 250616,
-          "title": "Helldivers II",
+          "title": "Helldivers 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coabbf.jpg",
           "releaseYear": 2024
         },
@@ -451,28 +451,28 @@
           "winner": true
         },
         {
-          "igdbId": 259338,
-          "title": "Final Fantasy XIV: Dawntrail",
+          "igdbId": 143232,
+          "title": "Final Fantasy XIV",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
-          "releaseYear": 2024
+          "releaseYear": 2013
         },
         {
-          "igdbId": 324915,
+          "igdbId": 1905,
           "title": "Fortnite",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co94re.jpg",
-          "releaseYear": 2024
+          "releaseYear": 2017
         },
         {
           "igdbId": 250616,
-          "title": "Helldivers II",
+          "title": "Helldivers 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coabbf.jpg",
           "releaseYear": 2024
         },
         {
-          "igdbId": 347077,
-          "title": "No Man's Sky: Beacon",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9wtp.jpg",
-          "releaseYear": 2025
+          "igdbId": 3225,
+          "title": "No Man's Sky",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocnm2.jpg",
+          "releaseYear": 2016
         }
       ]
     },
@@ -502,7 +502,7 @@
         },
         {
           "igdbId": 300454,
-          "title": "Sonic Rumble Party",
+          "title": "Sonic Rumble",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobsbn.jpg",
           "releaseYear": 2025
         },
@@ -913,7 +913,7 @@
       "nominees": [
         {
           "igdbId": 879951,
-          "title": "The Last of Us",
+          "title": "The Last of Us: Season 2",
           "coverUrl": "",
           "releaseYear": 2025,
           "winner": true
@@ -1007,10 +1007,10 @@
           "releaseYear": 2025
         },
         {
-          "igdbId": 326604,
-          "title": "Genshin Impact: Incandescent Ode of Resurrection",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co96xq.jpg",
-          "releaseYear": 2025
+          "igdbId": 256960,
+          "title": "Genshin Impact",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 115289,
@@ -1026,10 +1026,10 @@
       "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
       "nominees": [
         {
-          "igdbId": 217505,
-          "title": "Metal Suits: Counter-Attack",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co92k1.jpg",
-          "releaseYear": 2025,
+          "igdbId": 242408,
+          "title": "Counter-Strike 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaczd.jpg",
+          "releaseYear": 2023,
           "winner": true
         },
         {
@@ -1051,10 +1051,10 @@
           "releaseYear": 2016
         },
         {
-          "igdbId": 174596,
-          "title": "Valorant Mobile",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaasc.jpg",
-          "releaseYear": 2025
+          "igdbId": 126459,
+          "title": "Valorant",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqbp.jpg",
+          "releaseYear": 2020
         }
       ]
     },
@@ -1064,27 +1064,39 @@
       "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
-          "igdbId": 859364,
-          "title": "League of Legends",
+          "igdbId": 873262,
+          "title": "Jung \"Chovy\" Ji-hoon (Gen.G – League of Legends)",
           "coverUrl": "",
           "releaseYear": 2025,
           "winner": true
         },
         {
           "igdbId": 863147,
-          "title": "Valorant",
+          "title": "Brock \"brawk\" Somerhalder (NRG – Valorant)",
+          "coverUrl": "",
+          "releaseYear": 2025
+        },
+        {
+          "igdbId": 863148,
+          "title": "Jason \"f0rsakeN\" Susanto (Paper Rex – Valorant)",
           "coverUrl": "",
           "releaseYear": 2025
         },
         {
           "igdbId": 898702,
-          "title": "Street Fighter",
+          "title": "Kakeru Watanabe (ZETA DIVISION – Street Fighter 6)",
           "coverUrl": "",
           "releaseYear": 2025
         },
         {
-          "igdbId": 864822,
-          "title": "Counter",
+          "igdbId": 898703,
+          "title": "Saul \"MenaRD\" Leonardo (Weibo Gaming – Street Fighter 6)",
+          "coverUrl": "",
+          "releaseYear": 2025
+        },
+        {
+          "igdbId": 844290,
+          "title": "Mathieu \"ZywOo\" Herbaut (Team Vitality – Counter-Strike 2)",
           "coverUrl": "",
           "releaseYear": 2025
         }
@@ -1097,32 +1109,32 @@
       "nominees": [
         {
           "igdbId": 880148,
-          "title": "Counter",
+          "title": "Team Vitality (Counter-Strike 2)",
           "coverUrl": "",
           "releaseYear": 2025,
           "winner": true
         },
         {
           "igdbId": 828514,
-          "title": "League of Legends",
+          "title": "Gen.G (League of Legends)",
           "coverUrl": "",
           "releaseYear": 2025
         },
         {
           "igdbId": 823379,
-          "title": "Valorant",
-          "coverUrl": "",
-          "releaseYear": 2025
-        },
-        {
-          "igdbId": 834782,
-          "title": "Mobile Legends: Bang Bang",
+          "title": "NRG (Valorant)",
           "coverUrl": "",
           "releaseYear": 2025
         },
         {
           "igdbId": 840986,
-          "title": "Dota 2",
+          "title": "Team Falcons (Dota 2)",
+          "coverUrl": "",
+          "releaseYear": 2025
+        },
+        {
+          "igdbId": 834782,
+          "title": "Team Liquid PH (Mobile Legends: Bang Bang)",
           "coverUrl": "",
           "releaseYear": 2025
         }

@@ -169,7 +169,7 @@
     {
       "slug": "best-score-music",
       "name": "Best Score/Music",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Score/Music.",
+      "description": "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
       "nominees": [
         {
           "igdbId": 19564,
@@ -355,14 +355,14 @@
           "releaseYear": 2017
         },
         {
-          "igdbId": 112412,
-          "title": "Final Fantasy XIV: Shadowbringers",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjge.jpg",
-          "releaseYear": 2019
+          "igdbId": 143232,
+          "title": "Final Fantasy XIV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
+          "releaseYear": 2013
         },
         {
           "igdbId": 129902,
-          "title": "Tom Clancy's Rainbow Six Siege: Operation Ember Rise",
+          "title": "Tom Clancy's Rainbow Six Siege",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1z7z.jpg",
           "releaseYear": 2019
         }
@@ -687,7 +687,7 @@
     {
       "slug": "best-strategy-game",
       "name": "Best Strategy Game",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Strategy Game.",
+      "description": "Célèbre le meilleur jeu de réflexion, de gestion ou de stratégie tactique.",
       "nominees": [
         {
           "igdbId": 26845,
@@ -807,7 +807,7 @@
     {
       "slug": "fresh-indie-game",
       "name": "Fresh Indie Game",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Fresh Indie Game.",
+      "description": "Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.",
       "nominees": [
         {
           "igdbId": 26472,
@@ -867,10 +867,10 @@
           "releaseYear": 2019
         },
         {
-          "igdbId": 112412,
-          "title": "Final Fantasy XIV: Shadowbringers",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjge.jpg",
-          "releaseYear": 2019
+          "igdbId": 143232,
+          "title": "Final Fantasy XIV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
+          "releaseYear": 2013
         },
         {
           "igdbId": 231090,
@@ -880,7 +880,7 @@
         },
         {
           "igdbId": 129902,
-          "title": "Tom Clancy's Rainbow Six Siege: Operation Ember Rise",
+          "title": "Tom Clancy's Rainbow Six Siege",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1z7z.jpg",
           "releaseYear": 2019
         }
@@ -889,7 +889,7 @@
     {
       "slug": "player-s-voice",
       "name": "Player's Voice",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Player's Voice.",
+      "description": "Récompense 100% élue par les votes directs des joueurs à travers le monde.",
       "nominees": [
         {
           "igdbId": 26845,
@@ -931,10 +931,10 @@
           "winner": true
         },
         {
-          "igdbId": 346794,
-          "title": "Coin Counter",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9wlv.jpg",
-          "releaseYear": 2018
+          "igdbId": 172876,
+          "title": "Counter-Strike: Global Offensive",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co68ai.jpg",
+          "releaseYear": 2012
         },
         {
           "igdbId": 2963,
@@ -959,30 +959,36 @@
     {
       "slug": "best-esports-player",
       "name": "Best Esports Player",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Player.",
+      "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
-          "igdbId": 850531,
-          "title": "Fortnite",
+          "igdbId": 854957,
+          "title": "Kyle \"Bugha\" Giersdorf (Immortal – Fortnite)",
           "coverUrl": "",
           "releaseYear": 2019,
           "winner": true
         },
         {
-          "igdbId": 835097,
-          "title": "Coin Counter",
+          "igdbId": 835227,
+          "title": "Lee \"Faker\" Sang-hyeok (SK Telecom T1 – League of Legends)",
           "coverUrl": "",
           "releaseYear": 2019
         },
         {
-          "igdbId": 857762,
-          "title": "League of Legends",
+          "igdbId": 850593,
+          "title": "Luka \"Perkz\" Perković (G2 Esports – League of Legends)",
           "coverUrl": "",
           "releaseYear": 2019
         },
         {
-          "igdbId": 865952,
-          "title": "Jay \"Sinatraa\" Won (San Francisco Shock, Overwatch League)",
+          "igdbId": 826607,
+          "title": "Oleksandr \"s1mple\" Kostyliev (Natus Vincere – Counter-Strike: Global Offensive)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 811514,
+          "title": "Jay \"Sinatraa\" Won (San Francisco Shock – Overwatch)",
           "coverUrl": "",
           "releaseYear": 2019
         }
@@ -994,27 +1000,33 @@
       "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
         {
-          "igdbId": 828514,
-          "title": "League of Legends",
+          "igdbId": 892286,
+          "title": "G2 Esports (League of Legends)",
           "coverUrl": "",
           "releaseYear": 2019,
           "winner": true
         },
         {
-          "igdbId": 868957,
-          "title": "Coin Counter",
+          "igdbId": 868259,
+          "title": "Astralis (Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2019
         },
         {
-          "igdbId": 840986,
-          "title": "Dota 2",
+          "igdbId": 869807,
+          "title": "OG (Dota 2)",
           "coverUrl": "",
           "releaseYear": 2019
         },
         {
           "igdbId": 895035,
           "title": "San Francisco Shock (Overwatch League)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 804009,
+          "title": "Team Liquid (Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2019
         }
@@ -1026,21 +1038,39 @@
       "description": "Récompense l’entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.",
       "nominees": [
         {
-          "igdbId": 889052,
-          "title": "Coin Counter",
+          "igdbId": 845968,
+          "title": "Danny \"zonic\" Sørensen (Astralis – Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2019,
           "winner": true
         },
         {
-          "igdbId": 877655,
-          "title": "League of Legends",
+          "igdbId": 831577,
+          "title": "Eric \"adreN\" Hoag (Team Liquid – Counter-Strike: Global Offensive)",
           "coverUrl": "",
           "releaseYear": 2019
         },
         {
-          "igdbId": 801247,
-          "title": "Dota 2",
+          "igdbId": 807830,
+          "title": "Nu-ri \"Cain\" Jang (Team Liquid – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 826462,
+          "title": "Fabian \"GrabbZ\" Lohmann (G2 Esports – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 810836,
+          "title": "Kim \"kkOma\" Jeong-gyun (SK Telecom T1 – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 815673,
+          "title": "Titouan \"Sockshka\" Merloz (OG – Dota 2)",
           "coverUrl": "",
           "releaseYear": 2019
         }
@@ -1093,37 +1123,37 @@
     {
       "slug": "best-esports-host",
       "name": "Best Esports Host",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best Esports Host.",
+      "description": "Récompense l’animateur, commentateur ou analyste ayant sublimé les retransmissions eSport.",
       "nominees": [
         {
-          "igdbId": 745195,
+          "igdbId": 832686,
           "title": "Eefje \"Sjokz\" Depoortere",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019,
           "winner": true
         },
         {
-          "igdbId": 483518,
+          "igdbId": 871337,
           "title": "Paul \"Redeye\" Chaloner",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019
         },
         {
-          "igdbId": 396672,
+          "igdbId": 815329,
           "title": "Alex \"Goldenboy\" Mendez",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019
         },
         {
-          "igdbId": 884435,
+          "igdbId": 825531,
           "title": "Alex \"Machine\" Richardson",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "coverUrl": "",
           "releaseYear": 2019
         },
         {
-          "igdbId": 802703,
-          "title": "Duan \"Candice\" Yu",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 810245,
+          "title": "Duan \"Candice\" Yu-霜",
+          "coverUrl": "",
           "releaseYear": 2019
         }
       ]
@@ -1169,37 +1199,37 @@
     {
       "slug": "global-gaming-citizens",
       "name": "Global Gaming Citizens",
-      "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Global Gaming Citizens.",
+      "description": "Honore les personnalités et initiatives utilisant le jeu vidéo pour générer un changement social positif.",
       "nominees": [
         {
-          "igdbId": 919006,
-          "title": "Fereshteh Forough, Code to Inspire",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 860119,
+          "title": "Fereshteh Forough (Code to Inspire)",
+          "coverUrl": "",
           "releaseYear": 2019,
           "winner": true
         },
         {
-          "igdbId": 220633,
-          "title": "Damon Packwood, Gameheads",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 810329,
+          "title": "Damon Packwood (Gameheads)",
+          "coverUrl": "",
           "releaseYear": 2019
         },
         {
-          "igdbId": 844431,
-          "title": "Luke, Let's Be Well",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 824610,
+          "title": "Luke (Let's Be Well)",
+          "coverUrl": "",
           "releaseYear": 2019
         },
         {
-          "igdbId": 954911,
-          "title": "Vanessa Gill, Social Cipher",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 850858,
+          "title": "Vanessa Gill (Social Cipher)",
+          "coverUrl": "",
           "releaseYear": 2019
         },
         {
-          "igdbId": 407128,
-          "title": "Stephen Machuga and Mat Bergendahl, StackUp",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "igdbId": 871330,
+          "title": "Stephen Machuga and Mat Bergendahl (StackUp)",
+          "coverUrl": "",
           "releaseYear": 2019
         }
       ]
