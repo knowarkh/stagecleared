@@ -145,9 +145,25 @@ Afin de supprimer les doublons et les sauts d'interface lors de la navigation en
   - Cette architecture garantit que le classement exact du Podium (`🥇 #1`, `🥈 #2`, `🥉 #3`) est inclus nativement dans les exports JSON (`stagecleared-backup.json`) et la synchronisation Google Drive, avec migration transparente *one-shot* d'éventuelles anciennes clés `localStorage`.
 - **Suppression du doublon cognitif « Cœur » vs « Candidat GOTY » :**
   - L'ancien vote isolé `goty-pretender` (bouton « Cœur » limité à un seul jeu et décorrélé de la ludothèque) est fusionné avec le système de **Candidat GOTY** (`UserGame.isGotyCandidate`).
-  - Sur chaque carte de *Meilleures Évaluations Presse*, le bouton **`+ GOTY` / `GOTY ✓`** permet en **1 seul clic** de taguer un jeu comme Candidat GOTY (en l'ajoutant automatiquement à la ludothèque en statut `backlog` s'il n'y figurait pas encore), tandis que les médailles du Podium (`🥇 #1`, `🥈 #2`, `🥉 #3`) s'affichent dynamiquement sur les jaquettes.
+  - Sur chaque carte du *Radar des Prétendants GOTY*, le bouton **`+ GOTY` / `GOTY ✓`** permet en **1 seul clic** de taguer un jeu comme Candidat GOTY (en l'ajoutant automatiquement à la ludothèque en statut `backlog` s'il n'y figurait pas encore), tandis que les médailles du Podium (`🥇 #1`, `🥈 #2`, `🥉 #3`) s'affichent dynamiquement sur les jaquettes.
 - **Raffinement de la requête IGDB (`/api/games?type=pretenders`) & Filtres Client :**
   - Côté proxy (`api/games.ts`), filtrage strict sur `version_parent = null` (exclusion des bundles/éditions Deluxe), seuil de fiabilité critique (`(aggregated_rating >= 80 & aggregated_rating_count >= 2) | (total_rating >= 80 & total_rating_count >= 5)`), dédoublonnage par titre de base et tri composite départagé par le volume de critiques.
   - Côté client (`src/components/tga/tga-view.tsx`), ajout d'une barre de filtrage instantané (*Tous*, *Dans ma ludothèque*, *À découvrir*, *Mes Candidats GOTY*) et d'un sélecteur de tri (*Note Presse*, *Popularité Presse*, *Ma Note*).
+
+### G. Pronostics Anticipés sur les 10 Grandes Catégories Permanentes & Rapprochement A Posteriori
+- **Constante `CORE_RECURRING_TGA_CATEGORIES` (`src/lib/tga-constants.ts`) :**
+  - Définit les 10 grandes catégories phares présentes chaque année aux Game Awards (`game-of-the-year`, `best-game-direction`, `best-narrative`, `best-art-direction`, `best-score-and-music`, `best-audio-design`, `best-independent-game`, `best-action-game`, `best-action-adventure-game`, `best-role-playing-game`) avec leurs slugs canoniques et affinités de genres IGDB (`genreHints`).
+- **Sélecteur Réutilisable Élégant (`CustomSelect`) avec Groupes et Pictos :**
+  - Dans l'en-tête de chaque catégorie en mode pronostics anticipés, intégration du composant réutilisable `CustomSelect` (`src/components/ui/select.tsx`) étendu avec support des en-têtes de groupes (`group`).
+  - Le dropdown affiche un rendu glassmorphism élégant avec chevron animé, retour haptique, pictos au début de chaque entrée et badges de notes :
+    - `🎮 Dans ma ludothèque` (jeux de la collection, triés par titre avec note joueur `★ X`).
+    - `🔖 Dans ma wishlist` (jeux en attente, triés par titre).
+    - `🔥 Prétendants Presse` (jeux IGDB éligibles $\ge 80$, triés par note critique avec badge score).
+- **Rapprochement *a posteriori* automatique :**
+  - Dès que `src/data/tga/{year}.json` reçoit les nominés officiels, les votes stockés dans IndexedDB (`[categorySlug, year]`) s'alignent automatiquement par `igdbId`.
+  - Si un jeu pronostiqué en anticipé ne fait pas partie des 6 retenus par l'académie, le bandeau contextuel `📌 Votre pronostic anticipé [Titre] n'a pas été retenu par le jury dans cette catégorie` s'affiche au-dessus de la catégorie pour reporter sa voix en 1 clic.
+- **Filigrane Dynamique Contextuel :**
+  - Suppression de la mention anachronique « Grille officielle TGA 2026 » au profit d'une dénomination adaptative selon l'état de l'édition : *« Pronostics TGA 2026 »* en phase pré-cérémonie, *« Grille des Pronostics TGA {year} »* post-annonces, et *« The Game Awards {year} • Palmarès Officiel »* pour les archives.
+
 
 

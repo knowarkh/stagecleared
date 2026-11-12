@@ -10,7 +10,12 @@ import {
   type NomineeItem,
   type CategoryItem,
 } from '@/data/tga';
-import { getLocalizedCategory, getCategoryType, isNonGameCategory } from '@/lib/tga-constants';
+import {
+  getLocalizedCategory,
+  getCategoryType,
+  isNonGameCategory,
+  CORE_RECURRING_TGA_CATEGORIES,
+} from '@/lib/tga-constants';
 import { useTgaPredictions, useUserGames } from '@/db/hooks';
 import { saveTgaPrediction, addGame, updateGame } from '@/db/operations';
 import { getGotyPretenders } from '@/services/igdb';
@@ -21,6 +26,7 @@ import { haptics } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
+import { CustomSelect, type SelectOption } from '@/components/ui/select';
 import { Top3GotyModal, PERSONAL_GOTY_PODIUM_SLUG } from './top3-goty-modal';
 import {
   Trophy,
@@ -206,23 +212,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
       });
   }, [userGames, selectedYear, podiumIdsForYear]);
 
-  // Ensemble des igdbId nommés officiellement dans l'édition
-  const officialNomineeIgdbIds = useMemo(() => {
-    const set = new Set<number>();
-    for (const cat of categories) {
-      for (const nom of cat.nominees) {
-        set.add(nom.igdbId);
-      }
-    }
-    return set;
-  }, [categories]);
-
-  // Jeux du joueur tagués GOTY qui n'ont pas été nommés par l'académie ("Les Oubliés des TGA")
-  const snubbedGames = useMemo(() => {
-    if (categories.length === 0) return [];
-    return myGotyGamesForYear.filter((g) => !officialNomineeIgdbIds.has(g.igdbId));
-  }, [myGotyGamesForYear, officialNomineeIgdbIds, categories]);
-
   // Mode de sous-onglet : 'pretenders' (course en cours), 'official' (palmarès officiel), 'hall-of-fame' (histoire des GOTY)
   const [activeSubView, setActiveSubView] = useState<'pretenders' | 'official' | 'hall-of-fame'>(
     isCurrentTgaYear(CURRENT_TGA_YEAR) ? 'pretenders' : 'official'
@@ -246,6 +235,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
       setActiveSubView('official');
       setCeremonyMode(true);
     } else {
+      setCeremonyMode(false);
       setActiveSubView((prev) => (prev === 'hall-of-fame' ? 'pretenders' : prev));
     }
   };
@@ -255,6 +245,243 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   const [isLoadingPretenders, setIsLoadingPretenders] = useState<boolean>(false);
   const [pretendersError, setPretendersError] = useState<string | null>(null);
   const [addingWishlistId, setAddingWishlistId] = useState<number | null>(null);
+
+  // Pool unifié de tous les jeux candidats de l'année (Ludothèque locale + Prétendants IGDB)
+  const candidatePoolForYear = useMemo<
+    Array<{
+      igdbId: number;
+      title: string;
+      coverUrl: string;
+      releaseYear: number;
+      genres: string[];
+      criticRating?: number;
+      criticRatingCount?: number;
+    }>
+  >(() => {
+    const map = new Map<
+      number,
+      {
+        igdbId: number;
+        title: string;
+        coverUrl: string;
+        releaseYear: number;
+        genres: string[];
+        criticRating?: number;
+        criticRatingCount?: number;
+      }
+    >();
+
+    // 1. Jeux de l'année présents dans la ludothèque (Candidats GOTY et mieux notés en tête)
+    const libraryYearGames = (userGames || [])
+      .filter((g) => g.releaseYear === selectedYear)
+      .sort((a, b) => {
+        if (a.isGotyCandidate && !b.isGotyCandidate) return -1;
+        if (!a.isGotyCandidate && b.isGotyCandidate) return 1;
+        return (b.rating || 0) - (a.rating || 0);
+      });
+
+    for (const g of libraryYearGames) {
+      map.set(g.igdbId, {
+        igdbId: g.igdbId,
+        title: g.title,
+        coverUrl: g.coverUrl,
+        releaseYear: g.releaseYear,
+        genres: g.genres || [],
+        criticRating: g.criticRating,
+      });
+    }
+
+    // 2. Prétendants IGDB de l'année
+    for (const p of pretenders) {
+      if (!map.has(p.igdbId)) {
+        map.set(p.igdbId, {
+          igdbId: p.igdbId,
+          title: p.title,
+          coverUrl: p.coverUrl,
+          releaseYear: p.releaseYear,
+          genres: p.genres || [],
+          criticRating: p.criticRating,
+          criticRatingCount: p.criticRatingCount,
+        });
+      }
+    }
+
+    return Array.from(map.values());
+  }, [userGames, pretenders, selectedYear]);
+
+  // Séparation du pool de candidats par provenance (Ludothèque 🎮, Wishlist 🔖, Prétendants Presse 🔥)
+  const { libraryCandidateGames, wishlistCandidateGames, pretenderCandidateGames } = useMemo(() => {
+    const lib: typeof candidatePoolForYear = [];
+    const wish: typeof candidatePoolForYear = [];
+    const pret: typeof candidatePoolForYear = [];
+
+    for (const g of candidatePoolForYear) {
+      const local = userGamesMap.get(g.igdbId);
+      if (local) {
+        if (local.status === 'wishlist') {
+          wish.push(g);
+        } else {
+          lib.push(g);
+        }
+      } else {
+        pret.push(g);
+      }
+    }
+
+    lib.sort((a, b) => a.title.localeCompare(b.title));
+    wish.sort((a, b) => a.title.localeCompare(b.title));
+    pret.sort((a, b) => (b.criticRating || 0) - (a.criticRating || 0) || a.title.localeCompare(b.title));
+
+    return {
+      libraryCandidateGames: lib,
+      wishlistCandidateGames: wish,
+      pretenderCandidateGames: pret,
+    };
+  }, [candidatePoolForYear, userGamesMap]);
+
+  // Options enrichies pour le composant CustomSelect des pronostics anticipés
+  const candidateSelectOptions = useMemo<SelectOption<string>[]>(() => {
+    const opts: SelectOption<string>[] = [];
+
+    if (libraryCandidateGames.length > 0) {
+      for (const g of libraryCandidateGames) {
+        const local = userGamesMap.get(g.igdbId);
+        opts.push({
+          value: String(g.igdbId),
+          label: g.title,
+          icon: <span className="text-xs leading-none">🎮</span>,
+          badge: local?.rating ? `★ ${local.rating}` : undefined,
+          group: isEn ? '🎮 In My Library' : '🎮 Dans ma ludothèque',
+        });
+      }
+    }
+
+    if (wishlistCandidateGames.length > 0) {
+      for (const g of wishlistCandidateGames) {
+        opts.push({
+          value: String(g.igdbId),
+          label: g.title,
+          icon: <span className="text-xs leading-none">🔖</span>,
+          badge: isEn ? 'Wishlist' : 'Wishlist',
+          group: isEn ? '🔖 In My Wishlist' : '🔖 Dans ma wishlist',
+        });
+      }
+    }
+
+    if (pretenderCandidateGames.length > 0) {
+      for (const g of pretenderCandidateGames) {
+        opts.push({
+          value: String(g.igdbId),
+          label: g.title,
+          icon: <span className="text-xs leading-none">🔥</span>,
+          badge: g.criticRating ? `${g.criticRating}` : undefined,
+          group: isEn ? '🔥 Press Pretenders' : '🔥 Prétendants Presse',
+        });
+      }
+    }
+
+    return opts;
+  }, [libraryCandidateGames, wishlistCandidateGames, pretenderCandidateGames, userGamesMap, isEn]);
+
+  // Mode Pronostics Anticipés : actif quand l'édition courante n'a pas encore publié ses nominations officielles
+  const isEarlyPredictionMode =
+    categories.length === 0 && isCurrentTgaYear(selectedYear);
+
+  // Catégories effectives : Grille officielle si publiée, sinon les 10 Grandes Catégories Permanentes
+  const effectiveCategories = useMemo<CategoryItem[]>(() => {
+    if (categories.length > 0) {
+      return categories;
+    }
+
+    if (!isCurrentTgaYear(selectedYear)) return [];
+
+    return CORE_RECURRING_TGA_CATEGORIES.map((tpl) => {
+      const pred = predictionsMap.get(tpl.slug);
+      const pinnedIds = new Set<number>();
+      if (pred?.favoriteGameId) pinnedIds.add(pred.favoriteGameId);
+      if (pred?.predictedGameId) pinnedIds.add(pred.predictedGameId);
+
+      // Filtrer par affinité de genre si la catégorie en possède
+      const matchingGenrePool = tpl.genreHints?.length
+        ? candidatePoolForYear.filter((g) =>
+            g.genres.some((genre) =>
+              tpl.genreHints!.some((hint) => genre.toLowerCase().includes(hint.toLowerCase()))
+            )
+          )
+        : candidatePoolForYear;
+
+      const selectedNominees: NomineeItem[] = [];
+      const usedIds = new Set<number>();
+
+      // Inclure les jeux déjà votés par l'utilisateur
+      for (const pinnedId of pinnedIds) {
+        const found = candidatePoolForYear.find((g) => g.igdbId === pinnedId);
+        if (found && !usedIds.has(found.igdbId)) {
+          usedIds.add(found.igdbId);
+          selectedNominees.push({
+            igdbId: found.igdbId,
+            title: found.title,
+            coverUrl: found.coverUrl,
+            releaseYear: found.releaseYear,
+          });
+        }
+      }
+
+      // Ajouter les candidats correspondant au genre de la catégorie
+      for (const g of matchingGenrePool) {
+        if (selectedNominees.length >= 6) break;
+        if (!usedIds.has(g.igdbId)) {
+          usedIds.add(g.igdbId);
+          selectedNominees.push({
+            igdbId: g.igdbId,
+            title: g.title,
+            coverUrl: g.coverUrl,
+            releaseYear: g.releaseYear,
+          });
+        }
+      }
+
+      // Compléter jusqu'à 6 avec le pool général si nécessaire
+      for (const g of candidatePoolForYear) {
+        if (selectedNominees.length >= 6) break;
+        if (!usedIds.has(g.igdbId)) {
+          usedIds.add(g.igdbId);
+          selectedNominees.push({
+            igdbId: g.igdbId,
+            title: g.title,
+            coverUrl: g.coverUrl,
+            releaseYear: g.releaseYear,
+          });
+        }
+      }
+
+      return {
+        slug: tpl.slug,
+        name: tpl.name,
+        description: tpl.description,
+        nominees: selectedNominees,
+      };
+    });
+  }, [categories, selectedYear, candidatePoolForYear, predictionsMap]);
+
+  const effectiveCeremonyMode = ceremonyMode;
+
+  // Ensemble des igdbId nommés dans la grille active
+  const officialNomineeIgdbIds = useMemo(() => {
+    const set = new Set<number>();
+    for (const cat of effectiveCategories) {
+      for (const nom of cat.nominees) {
+        set.add(nom.igdbId);
+      }
+    }
+    return set;
+  }, [effectiveCategories]);
+
+  // Jeux du joueur tagués GOTY qui n'ont pas été nommés par l'académie ("Les Oubliés des TGA")
+  const snubbedGames = useMemo(() => {
+    if (effectiveCategories.length === 0) return [];
+    return myGotyGamesForYear.filter((g) => !officialNomineeIgdbIds.has(g.igdbId));
+  }, [myGotyGamesForYear, officialNomineeIgdbIds, effectiveCategories]);
 
   // Références DOM pour export d'images HD
   const hallOfFameExportRef = useRef<HTMLDivElement>(null);
@@ -450,13 +677,17 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
     }
   };
 
-  // Calcul du score en mode cérémonie
+  // Calcul du score en mode cérémonie (officiel ou simulé) et du nombre de catégories votées
   let correctCount = 0;
   let totalEvaluated = 0;
+  let votedCategoriesCount = 0;
 
-  for (const cat of categories) {
+  for (const cat of effectiveCategories) {
     const winner = cat.nominees.find((n) => n.winner);
     const pred = predictionsMap.get(cat.slug);
+    if (pred?.predictedGameId || pred?.favoriteGameId) {
+      votedCategoriesCount++;
+    }
     if (winner && pred?.predictedGameId) {
       totalEvaluated++;
       if (pred.predictedGameId === winner.igdbId) {
@@ -758,9 +989,9 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                     ? t.tga.tabOfficialGrid
                     : `Palmarès ${selectedYear}`}
                 </span>
-                {categories.length > 0 && (
+                {effectiveCategories.length > 0 && (
                   <span className="px-1.5 py-0.2 rounded-md text-[10px] bg-neutral-950/20 font-mono font-bold">
-                    {categories.length}
+                    {effectiveCategories.length}
                   </span>
                 )}
               </Button>
@@ -909,13 +1140,13 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 <h3 className="text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
                   <Flame className="w-5 h-5 text-amber-500" />
                   {isEn
-                    ? `Top Rated Contenders of ${selectedYear}`
-                    : `Meilleures Évaluations Presse ${selectedYear}`}
+                    ? `GOTY Contenders Radar ${selectedYear}`
+                    : `Radar des Prétendants GOTY ${selectedYear}`}
                 </h3>
                 <p className="text-xs text-muted-foreground">
                   {isEn
-                    ? 'Main releases of the year with verified press consensus (score ≥ 80).'
-                    : 'Sorties majeures de l’année avec consensus critique vérifié (moyenne ≥ 80).'}
+                    ? 'Main releases of the year, verified press ratings, and your library favorites.'
+                    : 'Sorties majeures de l’année, consensus critique presse et sélection de vos favoris.'}
                 </p>
               </div>
 
@@ -1259,49 +1490,47 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
       {/* ======================================================== */}
       {activeSubView === 'official' && (
         <div className="space-y-6">
-          {/* Cas de l'édition 2026 : Nominations officielles non encore publiées */}
-          {categories.length === 0 && (
-            <div className="p-8 sm:p-12 rounded-3xl bg-card border border-border shadow-sm text-center space-y-4">
-              <div className="w-16 h-16 rounded-3xl bg-amber-500/10 border border-amber-500/20 text-amber-500 flex items-center justify-center mx-auto">
-                <Trophy className="w-8 h-8" />
-              </div>
-              <div className="space-y-1.5 max-w-xl mx-auto">
-                <h3 className="text-xl font-bold text-foreground">
-                  {t.tga.officialPendingTitle}
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  {t.tga.officialPendingDesc}
+          {/* Bandeau Mode Pronostics Anticipés (10 Grandes Catégories Permanentes) & Simulation Cérémonie */}
+          {isCurrentTgaYear(selectedYear) && (
+            <div className="p-4 sm:p-5 rounded-3xl bg-linear-to-r from-amber-500/10 via-card to-card border border-amber-500/30 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-amber-500" />
+                  <h3 className="text-sm sm:text-base font-bold text-foreground">
+                    {isEarlyPredictionMode
+                      ? isEn
+                        ? `Early Predictions • 10 Recurring Flagship Categories (${selectedYear})`
+                        : `Pronostics Anticipés • 10 Grandes Catégories Permanentes (${selectedYear})`
+                      : isEn
+                      ? `Official Nominations Grid (${selectedYear})`
+                      : `Grille Officielle des Nominés (${selectedYear})`}
+                  </h3>
+                  <Badge
+                    variant="outline"
+                    className="text-[10px] border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono font-bold"
+                  >
+                    {votedCategoriesCount} / {effectiveCategories.length}{' '}
+                    {isEn ? 'categories voted' : 'catégories votées'}
+                  </Badge>
+                </div>
+                <p className="text-xs text-muted-foreground max-w-2xl">
+                  {isEarlyPredictionMode
+                    ? isEn
+                      ? 'Lock in your Heart ❤️ and Bet 🏆 picks now on the 10 recurring categories. Your choices are saved for automatic reconciliation once official nominees and winners drop.'
+                      : 'Votez dès maintenant (Cœur ❤️ et Pari 🏆) sur les 10 grandes catégories récurrentes : le rapprochement se fera automatiquement à la publication des nominés et résultats officiels.'
+                    : isEn
+                    ? 'Your early picks have been automatically reconciled with the official Academy nominations.'
+                    : 'Vos pronostics anticipés ont été rapprochés automatiquement avec la sélection officielle de l’académie.'}
                 </p>
-              </div>
-
-              {/* Raccourcis vers les archives officielles ou prétendants */}
-              <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
-                <Button
-                  size="sm"
-                  onClick={() => setActiveSubView('pretenders')}
-                  className="rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold"
-                >
-                  <Sparkles className="w-4 h-4 mr-1.5" />
-                  {isEn ? `View ${CURRENT_TGA_YEAR} Pretenders` : `Voir les Prétendants ${CURRENT_TGA_YEAR}`}
-                </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => handleSelectYear(LAST_COMPLETED_TGA_YEAR)}
-                  className="rounded-xl border-border"
-                >
-                  <History className="w-4 h-4 mr-1.5" />
-                  {isEn ? `Explore ${LAST_COMPLETED_TGA_YEAR} Palmarès` : `Explorer le Palmarès ${LAST_COMPLETED_TGA_YEAR}`}
-                </Button>
               </div>
             </div>
           )}
 
-          {/* Bannière récapitulative Mode Cérémonie (uniquement pour l'édition courante avec votes évalués) */}
-          {isCurrentTgaYear(selectedYear) && categories.length > 0 && ceremonyMode && totalEvaluated > 0 && (
+          {/* Bannière récapitulative Mode Cérémonie (taux de réussite et score) */}
+          {isCurrentTgaYear(selectedYear) && effectiveCategories.length > 0 && effectiveCeremonyMode && totalEvaluated > 0 && (
             <div className="p-5 rounded-2xl bg-card border border-amber-500/40 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500">
+                <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500 shrink-0">
                   <Trophy className="w-6 h-6" />
                 </div>
                 <div>
@@ -1377,12 +1606,12 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
             </div>
           )}
 
-          {/* Grille des Catégories Officielles */}
-          {categories.length > 0 && (
+          {/* Grille des Catégories (Officielles ou 10 Grandes Catégories Permanentes) */}
+          {effectiveCategories.length > 0 && (
             <div
               className="space-y-10 p-3 sm:p-5 rounded-3xl bg-card border border-border shadow-sm dark:bg-neutral-950/90 dark:border-neutral-800/80"
             >
-              {categories.map((category) => {
+              {effectiveCategories.map((category) => {
                 const userPred = predictionsMap.get(category.slug);
                 const isMostAnticipated = category.slug === 'most-anticipated-game';
                 const filteredNominees = category.nominees.filter((nominee) => {
@@ -1393,6 +1622,16 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                   return true;
                 });
                 const officialWinner = filteredNominees.find((n) => n.winner);
+
+                // Détection de rapprochement a posteriori : si l'utilisateur avait pronostiqué en anticipé
+                // un jeu qui ne figure finalement pas parmi les nominés officiels de cette catégorie
+                const unnominatedPredictedGame =
+                  !isEarlyPredictionMode &&
+                  userPred?.predictedGameId &&
+                  !filteredNominees.some((n) => n.igdbId === userPred.predictedGameId)
+                    ? candidatePoolForYear.find((g) => g.igdbId === userPred.predictedGameId) ||
+                      userGamesMap.get(userPred.predictedGameId)
+                    : null;
 
                 // Traduction française dynamique de la catégorie
                 const locCat = getLocalizedCategory(
@@ -1407,7 +1646,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                     key={category.slug}
                     className="p-5 sm:p-6 rounded-3xl border border-border bg-muted/40 dark:bg-neutral-900/30 dark:border-neutral-800/80 space-y-4"
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border dark:border-neutral-800/80 pb-3">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-border dark:border-neutral-800/80 pb-3">
                       <div>
                         <h3 className="text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
                           <Sparkles className="w-4 h-4 text-amber-500 dark:text-amber-400" />
@@ -1416,16 +1655,91 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                         <p className="text-xs text-muted-foreground mt-0.5">{locCat.description}</p>
                       </div>
 
-                      {ceremonyMode && officialWinner && (
-                        <Badge
-                          variant="outline"
-                          className="text-xs border-amber-500/50 bg-amber-500/10 text-amber-600 dark:bg-amber-950/40 dark:text-amber-300 flex items-center gap-1 self-start sm:self-auto font-semibold"
-                        >
-                          <Trophy className="w-3.5 h-3.5 text-amber-500" />{' '}
-                          {isEn ? 'Winner' : 'Lauréat'} : {officialWinner.title}
-                        </Badge>
-                      )}
+                      <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
+                        {/* Sélecteur custom stylé en mode Pronostics Anticipés */}
+                        {isEarlyPredictionMode && candidateSelectOptions.length > 0 && (
+                          <div data-export-ignore="true">
+                            <CustomSelect
+                              value=""
+                              onChange={(pickedId) => {
+                                if (pickedId) {
+                                  void handleVoteOfficial(category.slug, 'prediction', Number(pickedId));
+                                }
+                              }}
+                              options={candidateSelectOptions}
+                              placeholder={
+                                isEn
+                                  ? '+ Pick another game (Bet 🏆)...'
+                                  : '+ Choisir un autre jeu (Pari 🏆)...'
+                              }
+                              icon={<Plus className="w-3.5 h-3.5 text-amber-500" />}
+                              className="border-amber-500/40 hover:border-amber-500/70 text-xs rounded-xl"
+                              dropdownClassName="w-72 sm:w-80 max-h-80"
+                              align="right"
+                              size="sm"
+                              title={isEn ? 'Add or bet on another 2026 game' : 'Ajouter ou parier sur un autre jeu 2026'}
+                            />
+                          </div>
+                        )}
+
+                        {/* Badge de résultat pour cette catégorie en mode cérémonie */}
+                        {effectiveCeremonyMode && userPred?.predictedGameId && officialWinner && (
+                          <Badge
+                            variant="outline"
+                            className={`text-xs flex items-center gap-1 font-bold ${
+                              userPred.predictedGameId === officialWinner.igdbId
+                                ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                                : 'border-rose-500/50 bg-rose-500/10 text-rose-600 dark:text-rose-400'
+                            }`}
+                          >
+                            {userPred.predictedGameId === officialWinner.igdbId ? (
+                              <>
+                                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                                <span>{isEn ? 'Exact (+1)' : 'Exact (+1)'}</span>
+                              </>
+                            ) : (
+                              <>
+                                <XCircle className="w-3.5 h-3.5 text-rose-500" />
+                                <span>{isEn ? 'Missed' : 'Manqué'}</span>
+                              </>
+                            )}
+                          </Badge>
+                        )}
+
+                        {effectiveCeremonyMode && officialWinner && (
+                          <Badge
+                            variant="outline"
+                            className="text-xs border-amber-500/50 bg-amber-500/10 text-amber-600 dark:bg-amber-950/40 dark:text-amber-300 flex items-center gap-1 font-semibold"
+                          >
+                            <Trophy className="w-3.5 h-3.5 text-amber-500" />{' '}
+                            {isEn ? 'Winner' : 'Lauréat'} : {officialWinner.title}
+                          </Badge>
+                        )}
+                      </div>
                     </div>
+
+                    {/* Alerte de rapprochement a posteriori si le pari anticipé n'a pas été nommé par le jury */}
+                    {unnominatedPredictedGame && (
+                      <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span className="text-foreground">
+                          📌{' '}
+                          {isEn ? (
+                            <>
+                              Your early prediction <strong>{unnominatedPredictedGame.title}</strong> was not nominated by the jury in this category.
+                            </>
+                          ) : (
+                            <>
+                              Votre pronostic anticipé <strong>{unnominatedPredictedGame.title}</strong> n’a pas été retenu par le jury dans cette catégorie.
+                            </>
+                          )}
+                        </span>
+                        <span className="text-[11px] text-muted-foreground">
+                          {isEn
+                            ? 'Click any official nominee below to transfer your bet.'
+                            : 'Cliquez sur un nominé officiel ci-dessous pour reporter votre pari.'}
+                        </span>
+                      </div>
+                    )}
 
                     {/* Liste des Nommés */}
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
@@ -1440,7 +1754,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
 
                         let borderClass =
                           'border-border bg-card dark:border-neutral-800/80 dark:bg-neutral-900/40 shadow-xs';
-                        if (ceremonyMode) {
+                        if (effectiveCeremonyMode) {
                           if (isWinner) {
                             borderClass =
                               'border-amber-500/80 bg-amber-500/15 dark:bg-amber-950/20 shadow-md shadow-amber-500/10';
@@ -1465,7 +1779,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                 title={nominee.title}
                                 categorySlug={category.slug}
                                 winner={isWinner}
-                                ceremonyMode={ceremonyMode}
+                                ceremonyMode={effectiveCeremonyMode}
                                 isEn={isEn}
                               />
 
@@ -1629,7 +1943,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                               )}
 
                               {/* Indicateur résultat en mode cérémonie pour l'édition courante */}
-                              {!isArchiveYear && ceremonyMode && isPredicted && (
+                              {!isArchiveYear && effectiveCeremonyMode && isPredicted && (
                                 <div className="mt-2 pt-1 text-[10px] font-bold flex items-center justify-center gap-1">
                                   {isWinner ? (
                                     <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
@@ -1657,9 +1971,17 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
               <div className="pt-4 border-t border-border dark:border-neutral-900 text-center text-xs text-muted-foreground flex items-center justify-center gap-2">
                 <Flame className="w-3.5 h-3.5 text-amber-500" />
                 <span>
-                  {isEn
-                    ? `TGA ${selectedYear} Official Grid • Generated on StageCleared.com`
-                    : `Grille officielle TGA ${selectedYear} • Généré sur StageCleared.com`}
+                  {isEarlyPredictionMode
+                    ? isEn
+                      ? `TGA ${selectedYear} Predictions • Generated on StageCleared.com`
+                      : `Pronostics TGA ${selectedYear} • Généré sur StageCleared.com`
+                    : isArchiveTgaYear(selectedYear)
+                    ? isEn
+                      ? `The Game Awards ${selectedYear} • Official Palmarès • Generated on StageCleared.com`
+                      : `The Game Awards ${selectedYear} • Palmarès Officiel • Généré sur StageCleared.com`
+                    : isEn
+                    ? `TGA ${selectedYear} Predictions Grid • Generated on StageCleared.com`
+                    : `Grille des Pronostics TGA ${selectedYear} • Généré sur StageCleared.com`}
                 </span>
               </div>
             </div>

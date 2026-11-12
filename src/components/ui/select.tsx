@@ -8,6 +8,7 @@ export interface SelectOption<T extends string = string> {
   label: string;
   icon?: ReactNode;
   badge?: string;
+  group?: string;
 }
 
 export interface CustomSelectProps<T extends string = string> {
@@ -162,41 +163,53 @@ export function CustomSelect<T extends string = string>({
             tabIndex={-1}
             className="max-h-64 overflow-y-auto overflow-x-hidden space-y-0.5 focus:outline-none"
           >
-            {options.map((option) => {
+            {options.map((option, idx) => {
               const isSelected = option.value === value;
-              return (
-                <li
-                  key={option.value}
-                  role="option"
-                  aria-selected={isSelected}
-                  onClick={() => handleSelect(option.value)}
-                  className={cn(
-                    'group/item relative flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-xs font-medium cursor-pointer transition-all select-none',
-                    isSelected
-                      ? 'bg-brand/15 text-brand font-semibold shadow-xs'
-                      : 'text-foreground hover:bg-muted/80 hover:text-foreground'
-                  )}
-                >
-                  <div className="flex items-center gap-2 min-w-0">
-                    {option.icon && (
-                      <span className="shrink-0 flex items-center justify-center text-muted-foreground group-hover/item:text-foreground">
-                        {option.icon}
-                      </span>
-                    )}
-                    <span className="truncate">{option.label}</span>
-                  </div>
+              const showGroupHeader =
+                Boolean(option.group && (idx === 0 || options[idx - 1].group !== option.group));
 
-                  <div className="flex items-center gap-1.5 shrink-0 ml-2">
-                    {option.badge && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-muted text-muted-foreground font-mono">
-                        {option.badge}
-                      </span>
+              return (
+                <div key={option.value || `opt-${idx}`}>
+                  {showGroupHeader && (
+                    <div
+                      className="px-2.5 pt-2 pb-1 text-[10px] font-bold text-muted-foreground uppercase tracking-wider select-none border-t border-border/40 first:border-t-0 first:pt-1"
+                      role="presentation"
+                    >
+                      {option.group}
+                    </div>
+                  )}
+                  <li
+                    role="option"
+                    aria-selected={isSelected}
+                    onClick={() => handleSelect(option.value)}
+                    className={cn(
+                      'group/item relative flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-xs font-medium cursor-pointer transition-all select-none',
+                      isSelected
+                        ? 'bg-brand/15 text-brand font-semibold shadow-xs'
+                        : 'text-foreground hover:bg-muted/80 hover:text-foreground'
                     )}
-                    {isSelected && (
-                      <Check className="w-3.5 h-3.5 text-brand shrink-0" />
-                    )}
-                  </div>
-                </li>
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      {option.icon && (
+                        <span className="shrink-0 flex items-center justify-center text-muted-foreground group-hover/item:text-foreground">
+                          {option.icon}
+                        </span>
+                      )}
+                      <span className="truncate">{option.label}</span>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 shrink-0 ml-2">
+                      {option.badge && (
+                        <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-muted text-muted-foreground font-mono">
+                          {option.badge}
+                        </span>
+                      )}
+                      {isSelected && (
+                        <Check className="w-3.5 h-3.5 text-brand shrink-0" />
+                      )}
+                    </div>
+                  </li>
+                </div>
               );
             })}
           </ul>

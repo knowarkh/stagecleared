@@ -384,3 +384,74 @@ export function getLocalizedCategory(
     description: englishDescription || `Récompense l'excellence dans la catégorie ${cleanEnglishName}.`,
   };
 }
+
+export interface RecurringTgaCategoryTemplate {
+  slug: string;
+  name: string;
+  description: string;
+  /** Mots-clés de genres IGDB optionnels pour prioriser les prétendants pertinents */
+  genreHints?: string[];
+}
+
+/**
+ * Les 10 grandes catégories phares récurrentes chaque année aux Game Awards.
+ * Leurs slugs sont 100% alignés avec le pipeline sync-tga.ts et les archives 2014-2025,
+ * garantissant un rapprochement automatique a posteriori dans IndexedDB (db.predictions).
+ */
+export const CORE_RECURRING_TGA_CATEGORIES: RecurringTgaCategoryTemplate[] = [
+  {
+    slug: 'game-of-the-year',
+    name: 'Game of the Year',
+    description: 'Recognizing a game that delivers the absolute best experience across all creative and technical fields.',
+  },
+  {
+    slug: 'best-game-direction',
+    name: 'Best Game Direction',
+    description: 'Awarded for outstanding creative vision and innovation in game direction and design.',
+  },
+  {
+    slug: 'best-narrative',
+    name: 'Best Narrative',
+    description: 'For outstanding storytelling and narrative development in a game.',
+  },
+  {
+    slug: 'best-art-direction',
+    name: 'Best Art Direction',
+    description: 'For outstanding creative and/or technical achievement in artistic design and animation.',
+  },
+  {
+    slug: 'best-score-and-music',
+    name: 'Best Score and Music',
+    description: 'For outstanding music, inclusive of score, original song and/or licensed soundtrack.',
+  },
+  {
+    slug: 'best-audio-design',
+    name: 'Best Audio Design',
+    description: 'Recognizing the best in-game audio and sound design.',
+  },
+  {
+    slug: 'best-independent-game',
+    name: 'Best Independent Game',
+    description: 'For outstanding creative and technical achievement in a game made outside the traditional publisher system.',
+    genreHints: ['Indie'],
+  },
+  {
+    slug: 'best-action-game',
+    name: 'Best Action Game',
+    description: 'For the best game in the action genre focused primarily on combat.',
+    genreHints: ['Shooter', 'Hack and slash', 'Arcade', 'Fighting'],
+  },
+  {
+    slug: 'best-action-adventure-game',
+    name: 'Best Action / Adventure Game',
+    description: 'For the best action/adventure game, combining combat with traversal and puzzle solving.',
+    genreHints: ['Adventure', 'Platform'],
+  },
+  {
+    slug: 'best-role-playing-game',
+    name: 'Best Role Playing Game',
+    description: 'For the best game designed with rich player character customization and progression.',
+    genreHints: ['Role-playing (RPG)', 'Tactical', 'Strategy'],
+  },
+];
+
