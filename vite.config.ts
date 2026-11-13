@@ -1,6 +1,6 @@
 import path from "path"
 import react from "@vitejs/plugin-react"
-import { defineConfig, loadEnv, type Plugin } from "vite"
+import { defineConfig, loadEnv, type Plugin, type Connect } from "vite"
 import { VitePWA } from "vite-plugin-pwa"
 import gamesHandler from "./api/games.ts"
 
@@ -9,24 +9,29 @@ import gamesHandler from "./api/games.ts"
  * en local sans avoir besoin de faire tourner `vercel dev`.
  */
 function apiDevPlugin(env: Record<string, string>): Plugin {
+  const middleware: Connect.NextHandleFunction = async (req, res, next) => {
+    if (req.url && req.url.startsWith("/api/games")) {
+      // Injection des identifiants Twitch depuis .env.local
+      Object.assign(process.env, env)
+      try {
+        await gamesHandler(req, res)
+      } catch (err) {
+        console.error("[Vite Proxy] Erreur traitement /api/games:", err)
+        res.statusCode = 500
+        res.end(JSON.stringify({ error: "Erreur interne du proxy Vite" }))
+      }
+      return
+    }
+    next()
+  }
+
   return {
     name: "api-dev-server",
     configureServer(server) {
-      server.middlewares.use(async (req, res, next) => {
-        if (req.url && req.url.startsWith("/api/games")) {
-          // Injection des identifiants Twitch depuis .env.local
-          Object.assign(process.env, env)
-          try {
-            await gamesHandler(req, res)
-          } catch (err) {
-            console.error("[Vite Dev Proxy] Erreur traitement /api/games:", err)
-            res.statusCode = 500
-            res.end(JSON.stringify({ error: "Erreur interne du proxy de développement Vite" }))
-          }
-          return
-        }
-        next()
-      })
+      server.middlewares.use(middleware)
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(middleware)
     },
   }
 }
