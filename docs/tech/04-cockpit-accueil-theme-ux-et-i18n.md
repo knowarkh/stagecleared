@@ -18,6 +18,7 @@ Le système de thèmes ([`src/lib/theme.ts`](../../src/lib/theme.ts)) dissocie :
 
 - **Navigation duale :** barre d’onglets desktop en en-tête ([`App.tsx`](../../src/App.tsx)) et dock flottant inférieur sur mobile ([`BottomDock`](../../src/components/layout/bottom-dock.tsx)) respectant `env(safe-area-inset-bottom)` pour une prise en main à une main.
 - **Raccourci clavier global :** `⌘K` / `Ctrl+K` ouvre instantanément la recherche IGDB ([`GameSearchDialog`](../../src/components/game/game-search-dialog.tsx)).
+- **Aide rapide & Onboarding Local-First (`HelpDialog`) :** bouton `?` discret dans l’en-tête ouvrant [`HelpDialog`](../../src/components/layout/help-dialog.tsx) (`Dialog` shadcn/Base UI) pour rappeler le modèle sans compte, le raccourci vers l’onglet *Données* des réglages (`initialTab="data"`), la boucle en 3 étapes, le barème colorimétrique (`/100` + $\Delta$) et l’installation PWA.
 - **Retours haptiques (`src/lib/haptics.ts`) :** encapsulation sécurisée de `navigator.vibrate` avec profils dédiés (`selection`, `slider`, `toggle`, `vote`, `success`, `warning`), activable/désactivable dans les Préférences.
 - **Toasts & Skeletons :** notifications découplées (`src/lib/toast.ts` + `src/components/ui/toast.tsx`) et états de chargement `Skeleton` ([`src/components/ui/skeleton.tsx`](../../src/components/ui/skeleton.tsx)) évitant le *Flash of Empty State* pendant la résolution asynchrone d’IndexedDB ou d’IGDB.
 
