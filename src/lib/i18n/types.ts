@@ -331,8 +331,30 @@ export interface TranslationSchema {
       localFirstDesc: string;
       igdbTitle: string;
       igdbDesc: string;
+      architectureTitle: string;
+      exportTitle: string;
+      exportDesc: string;
       version: string;
+      buildLabel: string;
       license: string;
+      channels: {
+        alpha: string;
+        beta: string;
+        rc: string;
+        stable: string;
+      };
+      changelogTitle: string;
+      changelogSubtitle: string;
+      changelogCurrentBadge: string;
+      changelogEmpty: string;
+      showAllReleases: string;
+      showLatestOnly: string;
+      changelogTypes: {
+        feat: string;
+        fix: string;
+        perf: string;
+        docs: string;
+      };
       sponsorsTitle: string;
       sponsorsDesc: string;
       sponsorsButton: string;

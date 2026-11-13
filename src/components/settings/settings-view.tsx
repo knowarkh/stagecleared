@@ -12,6 +12,12 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
+import {
+  APP_CHANGELOG,
+  getReleaseChannel,
+  type ChangelogChangeType,
+  type ReleaseChannel,
+} from '@/data/changelog';
 import { ContactSupportSection } from './contact-support-section';
 import {
   Palette,
@@ -39,7 +45,24 @@ import {
   Laptop,
   Home,
   Globe,
+  History,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
+
+const CHANNEL_BADGE_STYLES: Record<ReleaseChannel, string> = {
+  alpha: 'border-rose-500/40 text-rose-600 dark:text-rose-400 bg-rose-500/10',
+  beta: 'border-amber-500/40 text-amber-600 dark:text-amber-400 bg-amber-500/10',
+  rc: 'border-sky-500/40 text-sky-600 dark:text-sky-400 bg-sky-500/10',
+  stable: 'border-emerald-500/40 text-emerald-600 dark:text-emerald-400 bg-emerald-500/10',
+};
+
+const CHANGE_TYPE_STYLES: Record<ChangelogChangeType, string> = {
+  feat: 'bg-brand/15 text-brand border-brand/30',
+  fix: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
+  perf: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+  docs: 'bg-muted text-muted-foreground border-border',
+};
 
 export type SettingsTab = 'appearance' | 'preferences' | 'data' | 'about';
 
@@ -50,9 +73,17 @@ interface SettingsViewProps {
 
 export function SettingsView({ onBackToLibrary, initialTab = 'appearance' }: SettingsViewProps) {
   const [activeTab, setActiveTab] = useState<SettingsTab>(initialTab);
+  const [showAllChangelog, setShowAllChangelog] = useState(false);
   const { settings, updateSettings, resolvedTheme } = useAppSettings();
-  const { t, language, setLanguage, resolvedLanguage } = useTranslation();
+  const { t, language, setLanguage, resolvedLanguage, formatDate } = useTranslation();
   const isEn = resolvedLanguage === 'en';
+
+  const appVersion = __APP_VERSION__;
+  const buildYear = __BUILD_YEAR__;
+  const buildDate = __BUILD_DATE__;
+  const commitSha = __GIT_COMMIT_SHA__;
+  const releaseChannel = getReleaseChannel(appVersion);
+  const visibleReleases = showAllChangelog ? APP_CHANGELOG : APP_CHANGELOG.slice(0, 1);
 
   const tabs: Array<{ id: SettingsTab; label: string; icon: typeof Palette }> = [
     { id: 'appearance', label: t.settings.tabs.appearance, icon: Palette },
@@ -899,15 +930,22 @@ export function SettingsView({ onBackToLibrary, initialTab = 'appearance' }: Set
         {activeTab === 'about' && (
           <div className="space-y-4">
             <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <div>
+              <div className="flex items-start justify-between gap-2">
+                <div className="space-y-1">
                   <h4 className="text-sm font-bold text-foreground">StageCleared PWA</h4>
-                  <span className="text-xs text-muted-foreground font-mono">
-                    {t.settings.about.version} 1.0.0-beta.1 • Local-First • © 2026 ({t.settings.about.license})
-                  </span>
+                  <p className="text-xs text-muted-foreground font-mono">
+                    {t.settings.about.version} {appVersion} • Local-First • © {buildYear} ({t.settings.about.license})
+                  </p>
+                  <p className="text-[11px] text-muted-foreground/80 font-mono">
+                    {t.settings.about.buildLabel} {formatDate(buildDate, { year: 'numeric', month: 'short', day: 'numeric' })}
+                    {commitSha ? ` • #${commitSha}` : ''}
+                  </p>
                 </div>
-                <Badge variant="outline" className="border-amber-500/40 text-amber-600 dark:text-amber-400 bg-amber-500/10 text-xs shrink-0">
-                  Bêta
+                <Badge
+                  variant="outline"
+                  className={`${CHANNEL_BADGE_STYLES[releaseChannel]} text-xs shrink-0`}
+                >
+                  {t.settings.about.channels[releaseChannel]}
                 </Badge>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
@@ -915,9 +953,95 @@ export function SettingsView({ onBackToLibrary, initialTab = 'appearance' }: Set
               </p>
             </div>
 
+            {/* Notes de version dynamiques */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h5 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                    <History className="w-3.5 h-3.5 text-brand" />
+                    {t.settings.about.changelogTitle}
+                  </h5>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                    {t.settings.about.changelogSubtitle}
+                  </p>
+                </div>
+                {APP_CHANGELOG.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      haptics.selection();
+                      setShowAllChangelog((prev) => !prev);
+                    }}
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-brand hover:underline shrink-0"
+                  >
+                    <span>
+                      {showAllChangelog ? t.settings.about.showLatestOnly : t.settings.about.showAllReleases}
+                    </span>
+                    {showAllChangelog ? (
+                      <ChevronUp className="w-3.5 h-3.5" />
+                    ) : (
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                )}
+              </div>
+
+              {visibleReleases.length === 0 ? (
+                <p className="text-xs text-muted-foreground">{t.settings.about.changelogEmpty}</p>
+              ) : (
+                <div className="space-y-3">
+                  {visibleReleases.map((release) => {
+                    const isCurrent = release.version === appVersion;
+                    return (
+                      <div
+                        key={release.version}
+                        className="rounded-2xl border border-border/80 bg-muted/30 p-3.5 space-y-2.5"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="text-xs font-bold font-mono text-foreground">
+                              v{release.version}
+                            </span>
+                            {isCurrent && (
+                              <Badge
+                                variant="outline"
+                                className="text-[10px] px-1.5 py-0 border-brand/30 bg-brand/10 text-brand"
+                              >
+                                {t.settings.about.changelogCurrentBadge}
+                              </Badge>
+                            )}
+                          </div>
+                          <span className="text-[11px] text-muted-foreground font-mono">
+                            {formatDate(release.date, { year: 'numeric', month: 'short', day: 'numeric' })}
+                          </span>
+                        </div>
+
+                        <p className="text-xs font-semibold text-foreground">
+                          {release.title[resolvedLanguage]}
+                        </p>
+
+                        <ul className="space-y-1.5">
+                          {release.changes.map((item, idx) => (
+                            <li key={`${release.version}-${idx}`} className="flex items-start gap-2 text-xs text-muted-foreground leading-relaxed">
+                              <span
+                                className={`mt-0.5 inline-flex items-center px-1.5 py-0.5 rounded-md border text-[10px] font-semibold uppercase tracking-wide shrink-0 ${CHANGE_TYPE_STYLES[item.type]}`}
+                              >
+                                {t.settings.about.changelogTypes[item.type]}
+                              </span>
+                              <span>{item[resolvedLanguage]}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
             <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-2.5">
               <h5 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                Invariants d&apos;Architecture
+                {t.settings.about.architectureTitle}
               </h5>
               <ul className="text-xs text-muted-foreground space-y-2">
                 <li className="flex items-center gap-2">
@@ -930,7 +1054,7 @@ export function SettingsView({ onBackToLibrary, initialTab = 'appearance' }: Set
                 </li>
                 <li className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span><strong>Export Visuel Client-Side :</strong> Génération HD Retina sans serveur Chromium.</span>
+                  <span><strong>{t.settings.about.exportTitle} :</strong> {t.settings.about.exportDesc}</span>
                 </li>
               </ul>
             </div>
