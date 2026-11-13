@@ -41,6 +41,7 @@ export interface TranslationSchema {
     tga: string;
     wrapped: string;
     settings: string;
+    help: string;
   };
   status: {
     playing: string;
@@ -330,8 +331,30 @@ export interface TranslationSchema {
       localFirstDesc: string;
       igdbTitle: string;
       igdbDesc: string;
+      architectureTitle: string;
+      exportTitle: string;
+      exportDesc: string;
       version: string;
+      buildLabel: string;
       license: string;
+      channels: {
+        alpha: string;
+        beta: string;
+        rc: string;
+        stable: string;
+      };
+      changelogTitle: string;
+      changelogSubtitle: string;
+      changelogCurrentBadge: string;
+      changelogEmpty: string;
+      showAllReleases: string;
+      showLatestOnly: string;
+      changelogTypes: {
+        feat: string;
+        fix: string;
+        perf: string;
+        docs: string;
+      };
       sponsorsTitle: string;
       sponsorsDesc: string;
       sponsorsButton: string;
@@ -364,6 +387,29 @@ export interface TranslationSchema {
       errorMessage: string;
       validationError: string;
     };
+  };
+  help: {
+    title: string;
+    subtitle: string;
+    localFirstTitle: string;
+    localFirstDesc: string;
+    localFirstBackupHint: string;
+    backupCta: string;
+    workflowTitle: string;
+    step1Title: string;
+    step1Desc: string;
+    step2Title: string;
+    step2Desc: string;
+    step3Title: string;
+    step3Desc: string;
+    ratingsTitle: string;
+    tierEmerald: string;
+    tierAmber: string;
+    tierRose: string;
+    deltaNote: string;
+    pwaTitle: string;
+    pwaIos: string;
+    pwaAndroidDesktop: string;
   };
   toasts: {
     gameAdded: string;

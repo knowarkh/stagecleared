@@ -34,3 +34,9 @@ Implémentée dans [`ContactSupportSection`](../../src/components/settings/conta
    - **Rate Limiting :** temporisation de 60 secondes persistée dans `sessionStorage` après un message envoyé.
 2. **Canal public ([`.github/ISSUE_TEMPLATE/`](../../.github/ISSUE_TEMPLATE/)) & Soutien ([`.github/FUNDING.yml`](../../.github/FUNDING.yml)) :** prêts côté dépôt et activés dans l’interface dès que `FEATURE_FLAGS.publicRepoLinks` passe à `true` lors de la mise en public `v1.0.0` (lien direct vers GitHub Issues et GitHub Sponsors sans script tiers embarqué).
 
+## 5. Versionnage Dynamique au Build & Changelog In-App
+
+Pour conserver une seule source de vérité sans dépendre d’appels réseau GitHub (compatibilité **offline PWA** et dépôt privé) :
+- [`vite.config.ts`](../../vite.config.ts) lit `version` depuis [`package.json`](../../package.json) et injecte au build `__APP_VERSION__`, `__BUILD_YEAR__`, `__BUILD_DATE__` et `__GIT_COMMIT_SHA__` (`VERCEL_GIT_COMMIT_SHA`, déclarés dans [`src/vite-env.d.ts`](../../src/vite-env.d.ts)).
+- [`src/data/changelog.ts`](../../src/data/changelog.ts) fournit `getReleaseChannel()` (détection automatique `alpha` / `beta` / `rc` / `stable` depuis le suffixe SemVer) et le journal typé `APP_CHANGELOG` (FR/EN), consommés dynamiquement par l’onglet **Paramètres → À propos** dans [`SettingsView`](../../src/components/settings/settings-view.tsx).
+
