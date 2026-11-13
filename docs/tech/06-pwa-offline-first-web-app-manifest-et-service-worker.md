@@ -114,3 +114,4 @@ Le fichier `vercel.json` applique les meilleures pratiques de mise en cache HTTP
 2. **Conformité DevSecOps :**
    - En-têtes HTTP stricts déclarés dans `vercel.json`.
    - Zéro fuite de secret : les identifiants Twitch / IGDB restent strictement confinés dans la Serverless Function `/api/games`.
+

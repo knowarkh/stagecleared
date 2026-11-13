@@ -320,7 +320,7 @@ export function HomeView({
                   haptics.selection();
                   onOpenSearch();
                 }}
-                className="rounded-full bg-brand text-white text-xs flex items-center gap-1.5"
+                className="rounded-full bg-brand text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm"
               >
                 <Search className="w-3.5 h-3.5" />
                 <span>{t.home.searchButton}</span>

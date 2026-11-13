@@ -376,6 +376,8 @@ export default function App() {
           <Button
             size="sm"
             variant="default"
+            aria-label={t.common.search}
+            title={t.common.search}
             onClick={() => {
               haptics.selection();
               setSearchOpen(true);
