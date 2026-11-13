@@ -83,3 +83,4 @@ jobs:
           git add src/data/tga/
           git commit -m "chore(tga): synchronisation automatique nominés et palmarès TGA [skip ci]"
           git push
+
