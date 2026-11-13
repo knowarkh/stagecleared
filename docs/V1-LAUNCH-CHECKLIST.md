@@ -27,8 +27,8 @@
 - [ ] **Stratégie de versionnage (SemVer) & Livraison automatisée :**
   - Cycle : `v1.0.0-beta.1` → `v1.0.0-beta.N` → `v1.0.0` (MEP publique), puis `v1.0.x` (patchs correctifs) et `v1.x.0` (nouvelles fonctionnalités).
   - Automatiser la création des **GitHub Releases** sur push de tag `v*` avec génération automatique des **Release Notes** à partir des Conventional Commits / PRs.
-- [ ] **Changelog In-App (Notes de version côté utilisateur) :**
-  - Ajouter un module léger `src/data/changelog.ts` (structuré par version : *Nouveautés* / *Améliorations* / *Correctifs*) consultable depuis **Paramètres → À propos** (et/ou toast discret lors d’une montée de version PWA).
+- [x] **Changelog In-App (Notes de version côté utilisateur) :**
+  - Module [`src/data/changelog.ts`](../src/data/changelog.ts) en place avec injection automatique de `package.json.version`, badge canal SemVer (`alpha` / `beta` / `rc` / `stable`) et historique bilingue dans **Paramètres → À propos** *(à enrichir à chaque release ; toast optionnel lors d’une montée de version PWA si souhaité)*.
 - [ ] **Sauvegarde des dépôts GitHub sur NAS :**
   - Mettre en place un script cron sur le NAS (`git clone --mirror` + `git remote update`) pour sauvegarder régulièrement l’ensemble des dépôts privés/publics (`stagecleared`, `solarsystem3d`, `innersleeve`, etc.).
 
@@ -64,7 +64,7 @@
 ## 5. Bascule Ouverture Publique (`v1.0.0`) & GitHub Sponsors
 
 - [ ] Passer `FEATURE_FLAGS.publicRepoLinks` à `true` dans [`src/lib/feature-flags.ts`](../src/lib/feature-flags.ts) (active GitHub Issues & GitHub Sponsors dans l’UI).
-- [ ] Passer la version à `1.0.0` dans [`package.json`](../package.json), [`src/components/settings/settings-view.tsx`](../src/components/settings/settings-view.tsx) et [`README.md`](../README.md) (retirer le statut Bêta).
+- [ ] Passer la version à `1.0.0` dans [`package.json`](../package.json), [`src/data/changelog.ts`](../src/data/changelog.ts) et [`README.md`](../README.md) (`SettingsView` récupère la version et le badge `Stable` automatiquement au build).
 - [ ] Valider `npm run build` et `npm run lint` (0 erreur, 0 warning).
 - [ ] **GitHub Sponsors :**
   - Finaliser l’onboarding sur [github.com/sponsors/accounts](https://github.com/sponsors/accounts) (`knowarkh`), connecter **Stripe Express**, signer le formulaire fiscal **W-8BEN** et définir les paliers.

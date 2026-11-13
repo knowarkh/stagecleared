@@ -1,8 +1,23 @@
+import fs from "fs"
 import path from "path"
 import react from "@vitejs/plugin-react"
 import { defineConfig, loadEnv, type Plugin, type Connect } from "vite"
 import { VitePWA } from "vite-plugin-pwa"
 import gamesHandler from "./api/games.ts"
+
+interface PackageManifest {
+  version?: string
+}
+
+function readPackageVersion(): string {
+  try {
+    const raw = fs.readFileSync(new URL("./package.json", import.meta.url), "utf-8")
+    const parsed = JSON.parse(raw) as PackageManifest
+    return parsed.version?.trim() || "0.0.0"
+  } catch {
+    return "0.0.0"
+  }
+}
 
 /**
  * Plugin de développement Vite permettant d'émuler la Serverless Function Vercel /api/games
@@ -39,8 +54,19 @@ function apiDevPlugin(env: Record<string, string>): Plugin {
 export default defineConfig(({ mode }) => {
   // Charge toutes les variables d'environnement (y compris non préfixées par VITE_) depuis .env.local
   const env = loadEnv(mode, process.cwd(), "")
+  const appVersion = readPackageVersion()
+  const now = new Date()
+  const buildYear = String(now.getFullYear())
+  const buildDate = now.toISOString().slice(0, 10)
+  const commitSha = (env.VERCEL_GIT_COMMIT_SHA || process.env.VERCEL_GIT_COMMIT_SHA || "").slice(0, 7)
 
   return {
+    define: {
+      __APP_VERSION__: JSON.stringify(appVersion),
+      __BUILD_YEAR__: JSON.stringify(buildYear),
+      __BUILD_DATE__: JSON.stringify(buildDate),
+      __GIT_COMMIT_SHA__: JSON.stringify(commitSha),
+    },
     plugins: [
       react(),
       apiDevPlugin(env),
