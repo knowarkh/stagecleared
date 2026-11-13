@@ -1,0 +1,49 @@
+name: Rapport de bug
+description: Signaler une anomalie ou un comportement inattendu dans StageCleared
+title: "[Bug] : "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de prendre le temps de signaler ce problème ! Aucune donnée personnelle n’est collectée par StageCleared : plus votre description est précise, plus la correction sera rapide.
+  - type: input
+    id: version
+    attributes:
+      label: Version de l’application
+      description: Visible dans Paramètres > À propos (ex. 1.0.0-beta.1)
+      placeholder: "1.0.0-beta.1"
+    validations:
+      required: false
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Environnement / Appareil
+      options:
+        - Mobile (iOS / Safari PWA)
+        - Mobile (Android / Chrome PWA)
+        - Desktop (Chrome / Edge / Brave)
+        - Desktop (Firefox)
+        - Desktop (Safari)
+        - Autre
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description du problème
+      description: Que s’est-il passé et quel comportement attendiez-vous ?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Étapes pour reproduire
+      description: Listez les actions permettant de reproduire l’anomalie.
+      placeholder: |
+        1. Ouvrir l’onglet...
+        2. Cliquer sur...
+        3. Constater que...
+    validations:
+      required: false
+

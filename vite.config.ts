@@ -1,0 +1,159 @@
+import path from "path"
+import react from "@vitejs/plugin-react"
+import { defineConfig, loadEnv, type Plugin, type Connect } from "vite"
+import { VitePWA } from "vite-plugin-pwa"
+import gamesHandler from "./api/games.ts"
+
+/**
+ * Plugin de développement Vite permettant d'émuler la Serverless Function Vercel /api/games
+ * en local sans avoir besoin de faire tourner `vercel dev`.
+ */
+function apiDevPlugin(env: Record<string, string>): Plugin {
+  const middleware: Connect.NextHandleFunction = async (req, res, next) => {
+    if (req.url && req.url.startsWith("/api/games")) {
+      // Injection des identifiants Twitch depuis .env.local
+      Object.assign(process.env, env)
+      try {
+        await gamesHandler(req, res)
+      } catch (err) {
+        console.error("[Vite Proxy] Erreur traitement /api/games:", err)
+        res.statusCode = 500
+        res.end(JSON.stringify({ error: "Erreur interne du proxy Vite" }))
+      }
+      return
+    }
+    next()
+  }
+
+  return {
+    name: "api-dev-server",
+    configureServer(server) {
+      server.middlewares.use(middleware)
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(middleware)
+    },
+  }
+}
+
+export default defineConfig(({ mode }) => {
+  // Charge toutes les variables d'environnement (y compris non préfixées par VITE_) depuis .env.local
+  const env = loadEnv(mode, process.cwd(), "")
+
+  return {
+    plugins: [
+      react(),
+      apiDevPlugin(env),
+      VitePWA({
+        registerType: "autoUpdate",
+        includeAssets: [
+          "favicon.svg",
+          "icons.svg",
+          "apple-touch-icon.png",
+          "pwa-192x192.png",
+          "pwa-512x512.png",
+          "pwa-maskable-512x512.png",
+          "pwa-192x192-v2.png",
+          "pwa-512x512-v2.png",
+          "pwa-maskable-512x512-v2.png",
+        ],
+        manifest: {
+          name: "StageCleared • Tracker de Ludothèque & Pronostics TGA",
+          short_name: "StageCleared",
+          description:
+            "Tracker de ludothèque Local-First souverain, Radar de sorties IGDB, Pronostics The Game Awards & Bilan Annuel Game Wrapped.",
+          theme_color: "#0a0a0a",
+          background_color: "#0a0a0a",
+          display: "standalone",
+          orientation: "portrait-primary",
+          categories: ["games", "entertainment", "utilities"],
+          icons: [
+            {
+              src: "/pwa-192x192-v2.png",
+              sizes: "192x192",
+              type: "image/png",
+            },
+            {
+              src: "/pwa-512x512-v2.png",
+              sizes: "512x512",
+              type: "image/png",
+            },
+            {
+              src: "/pwa-maskable-512x512-v2.png",
+              sizes: "512x512",
+              type: "image/png",
+              purpose: "maskable",
+            },
+            {
+              src: "/pwa-512x512-v2.png",
+              sizes: "512x512",
+              type: "image/png",
+              purpose: "any",
+            },
+            {
+              src: "/favicon.svg",
+              sizes: "any",
+              type: "image/svg+xml",
+              purpose: "any",
+            },
+          ],
+          shortcuts: [
+            {
+              name: "Ma Ludothèque",
+              short_name: "Ludothèque",
+              description: "Accéder directement à votre collection de jeux",
+              url: "/?view=library",
+              icons: [{ src: "/pwa-192x192-v2.png", sizes: "192x192" }],
+            },
+            {
+              name: "Radar de Sorties",
+              short_name: "Radar",
+              description: "Consulter le calendrier des sorties et comptes à rebours",
+              url: "/?view=radar",
+              icons: [{ src: "/pwa-192x192-v2.png", sizes: "192x192" }],
+            },
+            {
+              name: "The Game Awards",
+              short_name: "TGA",
+              description: "Pronostics et palmarès The Game Awards",
+              url: "/?view=tga",
+              icons: [{ src: "/pwa-192x192-v2.png", sizes: "192x192" }],
+            },
+            {
+              name: "Game Wrapped",
+              short_name: "Bilan",
+              description: "Consulter et exporter votre rétrospective annuelle",
+              url: "/?view=wrapped",
+              icons: [{ src: "/pwa-192x192-v2.png", sizes: "192x192" }],
+            },
+          ],
+        },
+        workbox: {
+          globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
+          runtimeCaching: [
+            {
+              // Cache des jaquettes IGDB avec politique Stale-While-Revalidate
+              urlPattern: /^https:\/\/images\.igdb\.com\/igdb\/image\/upload\/.*/i,
+              handler: "StaleWhileRevalidate",
+              options: {
+                cacheName: "igdb-images-cache",
+                expiration: {
+                  maxEntries: 120,
+                  maxAgeSeconds: 30 * 24 * 60 * 60, // 30 jours
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+          ],
+        },
+      }),
+    ],
+    resolve: {
+      alias: {
+        "@": path.resolve(import.meta.dirname, "./src"),
+      },
+    },
+  }
+})

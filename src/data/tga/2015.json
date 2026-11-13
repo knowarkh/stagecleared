@@ -1,0 +1,844 @@
+{
+  "year": 2015,
+  "updatedAt": "2026-11-10T15:14:13.337Z",
+  "categories": [
+    {
+      "slug": "game-of-the-year",
+      "name": "Game of the Year",
+      "description": "Récompense le jeu offrant la meilleure expérience absolue dans tous les domaines créatifs et techniques.",
+      "nominees": [
+        {
+          "igdbId": 1942,
+          "title": "The Witcher 3: Wild Hunt",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 7334,
+          "title": "Bloodborne",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob99l.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 9630,
+          "title": "Fallout 4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1yc6.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 1985,
+          "title": "Metal Gear Solid V: The Phantom Pain",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1v85.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 7339,
+          "title": "Super Mario Maker",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21vl.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "developer-of-the-year",
+      "name": "Developer of the Year",
+      "description": "Récompense le studio ayant fait preuve d’une créativité et d’une maîtrise technique exceptionnelles.",
+      "nominees": [
+        {
+          "igdbId": 844842,
+          "title": "CD Projekt Red",
+          "coverUrl": "",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 828922,
+          "title": "Bethesda Game Studios",
+          "coverUrl": "",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 862716,
+          "title": "FromSoftware",
+          "coverUrl": "",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 891908,
+          "title": "Kojima Productions",
+          "coverUrl": "",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 893608,
+          "title": "Nintendo",
+          "coverUrl": "",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "best-independent-game",
+      "name": "Best Independent Game",
+      "description": "Distingue la réalisation créative et technique exceptionnelle d’un studio indépendant.",
+      "nominees": [
+        {
+          "igdbId": 11198,
+          "title": "Rocket League",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocyri.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 8652,
+          "title": "Axiom Verge",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1kml.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 11346,
+          "title": "Her Story",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gzl.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 7344,
+          "title": "Ori and the Blind Forest",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1y41.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 12517,
+          "title": "Undertale",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob1t2.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "best-mobile-handheld-game",
+      "name": "Best Mobile/Handheld Game",
+      "description": "Célèbre le meilleur jeu conçu pour smartphones, tablettes ou consoles nomades.",
+      "nominees": [
+        {
+          "igdbId": 11592,
+          "title": "Lara Croft Go",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1xo1.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 13677,
+          "title": "Downwell",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co284e.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 11119,
+          "title": "Fallout Shelter",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6p4w.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 6440,
+          "title": "Monster Hunter 4 Ultimate",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gkk.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 14701,
+          "title": "Pac-Man 256",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1mw3.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "best-narrative",
+      "name": "Best Narrative",
+      "description": "Distingue une écriture scénaristique et un développement narratif exceptionnels dans un jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 11346,
+          "title": "Her Story",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gzl.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 7599,
+          "title": "Life Is Strange",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r8e.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 6707,
+          "title": "Tales from the Borderlands",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co20tr.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 1942,
+          "title": "The Witcher 3: Wild Hunt",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 7609,
+          "title": "Until Dawn",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2s5q.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "best-art-direction",
+      "name": "Best Art Direction",
+      "description": "Salue les accomplissements artistiques exceptionnels en matière de design, d'animation et de direction visuelle.",
+      "nominees": [
+        {
+          "igdbId": 7344,
+          "title": "Ori and the Blind Forest",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1y41.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 5503,
+          "title": "Batman: Arkham Knight",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coagib.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 7334,
+          "title": "Bloodborne",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob99l.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 1985,
+          "title": "Metal Gear Solid V: The Phantom Pain",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1v85.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 1942,
+          "title": "The Witcher 3: Wild Hunt",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "best-score-soundtrack",
+      "name": "Best Score/Soundtrack",
+      "description": "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 1985,
+          "title": "Metal Gear Solid V: The Phantom Pain",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1v85.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 9630,
+          "title": "Fallout 4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1yc6.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 6803,
+          "title": "Halo 5: Guardians",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1xhg.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 7344,
+          "title": "Ori and the Blind Forest",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1y41.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 1942,
+          "title": "The Witcher 3: Wild Hunt",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "best-performance",
+      "name": "Best Performance",
+      "description": "Distingue la meilleure interprétation d'un comédien ou doubleur en motion capture et voix.",
+      "nominees": [
+        {
+          "igdbId": 11346,
+          "title": "Viva Seifert as Hannah Smith – Her Story",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gzl.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 7599,
+          "title": "Ashly Burch as Chloe Price – Life Is Strange",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r8e.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 7323,
+          "title": "Camilla Luddington as Lara Croft – Rise of the Tomb Raider",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rqa.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 1942,
+          "title": "Doug Cockle as Geralt of Rivia – The Witcher 3: Wild Hunt",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 5503,
+          "title": "Mark Hamill as the Joker – Batman: Arkham Knight",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coagib.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "games-for-impact",
+      "name": "Games for Impact",
+      "description": "Récompense un jeu stimulant la réflexion doté d’un message social ou écologique marquant.",
+      "nominees": [
+        {
+          "igdbId": 7599,
+          "title": "Life Is Strange",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r8e.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 14702,
+          "title": "Cibele",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1nsp.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 11346,
+          "title": "Her Story",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gzl.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 14703,
+          "title": "Sunset",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6v5m.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 12517,
+          "title": "Undertale",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob1t2.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "best-shooter",
+      "name": "Best Shooter",
+      "description": "Célèbre le meilleur jeu de tir à la première ou troisième personne centré sur l'action et la précision.",
+      "nominees": [
+        {
+          "igdbId": 7335,
+          "title": "Splatoon",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob8ra.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 136212,
+          "title": "Call of Duty: Black Ops III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co60bm.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 11174,
+          "title": "Destiny: The Taken King",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1z9q.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 6803,
+          "title": "Halo 5: Guardians",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1xhg.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 2113,
+          "title": "Star Wars Battlefront",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2res.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "best-action-adventure",
+      "name": "Best Action/Adventure",
+      "description": "Récompense la combinaison parfaite entre mécaniques d'action et exploration scénarisée.",
+      "nominees": [
+        {
+          "igdbId": 1985,
+          "title": "Metal Gear Solid V: The Phantom Pain",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1v85.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 8263,
+          "title": "Assassin's Creed Syndicate",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1xis.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 5503,
+          "title": "Batman: Arkham Knight",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coagib.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 7344,
+          "title": "Ori and the Blind Forest",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1y41.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 7323,
+          "title": "Rise of the Tomb Raider",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rqa.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "best-role-playing-game",
+      "name": "Best Role Playing Game",
+      "description": "Distingue le meilleur jeu de rôle offrant une progression riche et un univers profond.",
+      "nominees": [
+        {
+          "igdbId": 1942,
+          "title": "The Witcher 3: Wild Hunt",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 7334,
+          "title": "Bloodborne",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob99l.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 9630,
+          "title": "Fallout 4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1yc6.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 1593,
+          "title": "Pillars of Eternity",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8tzg.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 12517,
+          "title": "Undertale",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob1t2.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "best-fighting-game",
+      "name": "Best Fighting Game",
+      "description": "Salue le meilleur jeu de combat en un-contre-un compétitif et technique.",
+      "nominees": [
+        {
+          "igdbId": 7292,
+          "title": "Mortal Kombat X",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1y08.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 13620,
+          "title": "Guilty Gear Xrd: Revelator",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2zs0.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 14704,
+          "title": "Rise of Incarnates",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rbl.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 14705,
+          "title": "Rising Thunder",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1w74.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "best-family-game",
+      "name": "Best Family Game",
+      "description": "Distingue le meilleur jeu accessible, convivial et rassembleur pour tous les âges et en famille.",
+      "nominees": [
+        {
+          "igdbId": 7339,
+          "title": "Super Mario Maker",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21vl.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 11083,
+          "title": "Disney Infinity 3.0",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2sbu.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 11077,
+          "title": "LEGO Dimensions",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8ghf.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 317015,
+          "title": "Skylanders: SuperChargers",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod6hl.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 7335,
+          "title": "Splatoon",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob8ra.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "best-sports-racing-game",
+      "name": "Best Sports/Racing Game",
+      "description": "Distingue le meilleur jeu de simulation sportive traditionnelle ou de course automobile.",
+      "nominees": [
+        {
+          "igdbId": 11198,
+          "title": "Rocket League",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocyri.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 11071,
+          "title": "FIFA 16",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co206v.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 8558,
+          "title": "Forza Motorsport 6",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2q6p.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 11525,
+          "title": "NBA 2K16",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co257u.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 11185,
+          "title": "Pro Evolution Soccer 2016",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1ugx.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "best-multiplayer",
+      "name": "Best Multiplayer",
+      "description": "Salue l’excellence du gameplay multijoueur coopératif ou compétitif en ligne.",
+      "nominees": [
+        {
+          "igdbId": 7335,
+          "title": "Splatoon",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob8ra.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 136212,
+          "title": "Call of Duty: Black Ops III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co60bm.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 11174,
+          "title": "Destiny: The Taken King",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1z9q.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 6803,
+          "title": "Halo 5: Guardians",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1xhg.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 11198,
+          "title": "Rocket League",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocyri.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "most-anticipated-game",
+      "name": "Most Anticipated Game",
+      "description": "Récompense le jeu en cours de développement suscitant la plus forte attente auprès du public.",
+      "nominees": [
+        {
+          "igdbId": 3225,
+          "title": "No Man's Sky",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocnm2.jpg",
+          "releaseYear": 2016,
+          "winner": true
+        },
+        {
+          "igdbId": 11156,
+          "title": "Horizon Zero Dawn",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2una.jpg",
+          "releaseYear": 2017
+        },
+        {
+          "igdbId": 3750,
+          "title": "Quantum Break",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8gsr.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 117,
+          "title": "The Last Guardian",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co271e.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 7331,
+          "title": "Uncharted 4: A Thief's End",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7h.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "esports-player-of-the-year",
+      "name": "Esports Player of the Year",
+      "description": "Récompense le joueur professionnel ayant dominé la scène compétitive internationale.",
+      "nominees": [
+        {
+          "igdbId": 805265,
+          "title": "Kenny \"kennyS\" Schrub (Team EnVyUs – Counter-Strike: Global Offensive)",
+          "coverUrl": "",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 888172,
+          "title": "Lee \"Faker\" Sang-hyeok (SK Telecom T1 – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 828487,
+          "title": "Olof \"olofmeister\" Kajbjer (Fnatic – Counter-Strike: Global Offensive)",
+          "coverUrl": "",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 821653,
+          "title": "Peter \"ppd\" Dager (Evil Geniuses – Dota 2)",
+          "coverUrl": "",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 807899,
+          "title": "Syed Sumail \"SumaiL\" Hassan (Evil Geniuses – Dota 2)",
+          "coverUrl": "",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "esports-team-of-the-year",
+      "name": "Esports Team of the Year",
+      "description": "Salue l’équipe ayant remporté les titres majeurs de la scène compétitive.",
+      "nominees": [
+        {
+          "igdbId": 862649,
+          "title": "OpTic Gaming",
+          "coverUrl": "",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 838310,
+          "title": "Evil Geniuses",
+          "coverUrl": "",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 831092,
+          "title": "Fnatic",
+          "coverUrl": "",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 847209,
+          "title": "SK Telecom T1",
+          "coverUrl": "",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 842493,
+          "title": "Team SoloMid",
+          "coverUrl": "",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "esports-game-of-the-year",
+      "name": "Esports Game of the Year",
+      "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
+      "nominees": [
+        {
+          "igdbId": 172876,
+          "title": "Counter-Strike: Global Offensive",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co68ai.jpg",
+          "releaseYear": 2012,
+          "winner": true
+        },
+        {
+          "igdbId": 6632,
+          "title": "Call of Duty: Advanced Warfare",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1wky.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 2963,
+          "title": "Dota 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod313.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 1279,
+          "title": "Hearthstone",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vg0.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 115,
+          "title": "League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
+          "releaseYear": 2009
+        }
+      ]
+    },
+    {
+      "slug": "trending-gamer",
+      "name": "Trending Gamer",
+      "description": "Salue une personnalité marquante du streaming ou de la création de contenu vidéo gaming.",
+      "nominees": [
+        {
+          "igdbId": 822261,
+          "title": "Greg Miller",
+          "coverUrl": "",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 895188,
+          "title": "TotalBiscuit",
+          "coverUrl": "",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 822392,
+          "title": "Christopher \"MonteCristo\" Mykles",
+          "coverUrl": "",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 867941,
+          "title": "Markiplier",
+          "coverUrl": "",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 855097,
+          "title": "PewDiePie",
+          "coverUrl": "",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "best-fan-creation",
+      "name": "Best Fan Creation",
+      "description": "Salue les mods, courts-métrages ou projets amateurs exceptionnels créés par la communauté.",
+      "nominees": [
+        {
+          "igdbId": 824347,
+          "title": "Portal Stories: Mel (Prism Studios)",
+          "coverUrl": "",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 893301,
+          "title": "GTA V – Targets (Hoodoo Operator)",
+          "coverUrl": "",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 890064,
+          "title": "Real GTA (Corridor Digital)",
+          "coverUrl": "",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 801063,
+          "title": "Twitch Plays Dark Souls",
+          "coverUrl": "",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "industry-icon-award",
+      "name": "Industry Icon Award",
+      "description": "Hommage d’honneur saluant une personnalité ayant marqué à jamais l’histoire du jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 844038,
+          "title": "Brett Sperry and Louis Castle (Westwood Studios)",
+          "coverUrl": "",
+          "releaseYear": 2015,
+          "winner": true
+        }
+      ]
+    }
+  ]
+}

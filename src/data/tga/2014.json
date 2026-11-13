@@ -1,0 +1,818 @@
+{
+  "year": 2014,
+  "updatedAt": "2026-11-10T15:14:13.333Z",
+  "categories": [
+    {
+      "slug": "game-of-the-year",
+      "name": "Game of the Year",
+      "description": "Récompense le jeu offrant la meilleure expérience absolue dans tous les domaines créatifs et techniques.",
+      "nominees": [
+        {
+          "igdbId": 1887,
+          "title": "Dragon Age: Inquisition",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2mvy.jpg",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 2135,
+          "title": "Bayonetta 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9e9.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 2368,
+          "title": "Dark Souls II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobysr.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 1279,
+          "title": "Hearthstone",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1sh2.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 371500,
+          "title": "Middle-earth: Shadow of Mordor",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coam8a.jpg",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "developer-of-the-year",
+      "name": "Developer of the Year",
+      "description": "Récompense le studio ayant fait preuve d’une créativité et d’une maîtrise technique exceptionnelles.",
+      "nominees": [
+        {
+          "igdbId": 893608,
+          "title": "Nintendo",
+          "coverUrl": "",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 846673,
+          "title": "Blizzard Entertainment",
+          "coverUrl": "",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 897889,
+          "title": "Monolith Productions",
+          "coverUrl": "",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 820011,
+          "title": "Telltale Games",
+          "coverUrl": "",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 818163,
+          "title": "Ubisoft Montreal",
+          "coverUrl": "",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "best-independent-game",
+      "name": "Best Independent Game",
+      "description": "Distingue la réalisation créative et technique exceptionnelle d’un studio indépendant.",
+      "nominees": [
+        {
+          "igdbId": 7444,
+          "title": "Shovel Knight",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobaa7.jpg",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 531594,
+          "title": "Broken Age Act I",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 8900,
+          "title": "Monument Valley",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaeoe.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 3022,
+          "title": "Transistor",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob23o.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 2939,
+          "title": "The Vanishing of Ethan Carter",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7q.jpg",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "best-mobile-handheld-game",
+      "name": "Best Mobile/Handheld Game",
+      "description": "Célèbre le meilleur jeu conçu pour smartphones, tablettes ou consoles nomades.",
+      "nominees": [
+        {
+          "igdbId": 1279,
+          "title": "Hearthstone",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1sh2.jpg",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 4700,
+          "title": "Bravely Default",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co25nj.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 8900,
+          "title": "Monument Valley",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaeoe.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 178316,
+          "title": "Super Smash Bros. for Nintendo 3DS",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co45qo.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 9054,
+          "title": "Threes!",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2hvl.jpg",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "best-narrative",
+      "name": "Best Narrative",
+      "description": "Distingue une écriture scénaristique et un développement narratif exceptionnels dans un jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 7327,
+          "title": "Valiant Hearts: The Great War",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co25zo.jpg",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 1262,
+          "title": "South Park: The Stick of Truth",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1v8x.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 3097,
+          "title": "The Walking Dead: Season Two",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2k36.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 2993,
+          "title": "The Wolf Among Us",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rcy.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 2031,
+          "title": "Wolfenstein: The New Order",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21c0.jpg",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "best-score-soundtrack",
+      "name": "Best Score/Soundtrack",
+      "description": "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 1939,
+          "title": "Destiny",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rco.jpg",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 4754,
+          "title": "Alien: Isolation",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vzu.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 4756,
+          "title": "Child of Light",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21q2.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 3247,
+          "title": "Sunset Overdrive",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co20td.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 3022,
+          "title": "Transistor",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob23o.jpg",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "best-performance",
+      "name": "Best Performance",
+      "description": "Distingue la meilleure interprétation d'un comédien ou doubleur en motion capture et voix.",
+      "nominees": [
+        {
+          "igdbId": 1262,
+          "title": "Trey Parker as Various Voices – South Park: The Stick of Truth",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1v8x.jpg",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 2993,
+          "title": "Adam Harrington as Bigby Wolf – The Wolf Among Us",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rcy.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 6632,
+          "title": "Kevin Spacey as Jonathan Irons – Call of Duty: Advanced Warfare",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1wky.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 3097,
+          "title": "Melissa Hutchison as Clementine – The Walking Dead: Season Two",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2k36.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 371500,
+          "title": "Troy Baker as Talion – Middle-earth: Shadow of Mordor",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coam8a.jpg",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "games-for-change",
+      "name": "Games for Change",
+      "description": "Récompense un jeu stimulant la réflexion doté d’un message social ou humain profond.",
+      "nominees": [
+        {
+          "igdbId": 7327,
+          "title": "Valiant Hearts: The Great War",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co25zo.jpg",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 11736,
+          "title": "Mountain",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co86z2.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 273575,
+          "title": "Never Alone",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7a26.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 11790,
+          "title": "The Last of Us: Left Behind",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5xg8.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 7706,
+          "title": "This War of Mine",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3ans.jpg",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "best-shooter",
+      "name": "Best Shooter",
+      "description": "Célèbre le meilleur jeu de tir à la première ou troisième personne centré sur l'action et la précision.",
+      "nominees": [
+        {
+          "igdbId": 6801,
+          "title": "Far Cry 4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2npa.jpg",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 6632,
+          "title": "Call of Duty: Advanced Warfare",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1wky.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 1939,
+          "title": "Destiny",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rco.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 2115,
+          "title": "Titanfall",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wo1.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 2031,
+          "title": "Wolfenstein: The New Order",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21c0.jpg",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "best-action-adventure",
+      "name": "Best Action/Adventure",
+      "description": "Récompense la combinaison parfaite entre mécaniques d'action et exploration scénarisée.",
+      "nominees": [
+        {
+          "igdbId": 371500,
+          "title": "Middle-earth: Shadow of Mordor",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coam8a.jpg",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 5606,
+          "title": "Assassin's Creed Unity",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1xiq.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 4754,
+          "title": "Alien: Isolation",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vzu.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 2135,
+          "title": "Bayonetta 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9e9.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 3247,
+          "title": "Sunset Overdrive",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co20td.jpg",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "best-role-playing-game",
+      "name": "Best Role Playing Game",
+      "description": "Distingue le meilleur jeu de rôle offrant une progression riche et un univers profond.",
+      "nominees": [
+        {
+          "igdbId": 1887,
+          "title": "Dragon Age: Inquisition",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2mvy.jpg",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 4700,
+          "title": "Bravely Default",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co25nj.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 2368,
+          "title": "Dark Souls II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobysr.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 5082,
+          "title": "Divinity: Original Sin",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2axn.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 1262,
+          "title": "South Park: The Stick of Truth",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1v8x.jpg",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "best-fighting-game",
+      "name": "Best Fighting Game",
+      "description": "Salue le meilleur jeu de combat en un-contre-un compétitif et technique.",
+      "nominees": [
+        {
+          "igdbId": 9602,
+          "title": "Super Smash Bros. for Wii U",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co213x.jpg",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 106235,
+          "title": "Killer Instinct",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4vdv.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 11445,
+          "title": "Persona 4 Arena Ultimax",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5k1y.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 178316,
+          "title": "Super Smash Bros. for Nintendo 3DS",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co45qo.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 6656,
+          "title": "Ultra Street Fighter IV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1w4s.jpg",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "best-family-game",
+      "name": "Best Family Game",
+      "description": "Distingue le meilleur jeu accessible, convivial et rassembleur pour tous les âges et en famille.",
+      "nominees": [
+        {
+          "igdbId": 2350,
+          "title": "Mario Kart 8",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co213q.jpg",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 17818,
+          "title": "Disney Infinity 2.0: Marvel Super Heroes",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1wcv.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 83509,
+          "title": "Fantasia: Music Evolved",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vym.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 256683,
+          "title": "Skylanders: Trap Team",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9ft0.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 6403,
+          "title": "Tomodachi Life",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6tg3.jpg",
+          "releaseYear": 2013
+        }
+      ]
+    },
+    {
+      "slug": "best-sports-racing-game",
+      "name": "Best Sports/Racing Game",
+      "description": "Distingue le meilleur jeu de simulation sportive traditionnelle ou de course automobile.",
+      "nominees": [
+        {
+          "igdbId": 2350,
+          "title": "Mario Kart 8",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co213q.jpg",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 240426,
+          "title": "FIFA 15",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co68kb.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 7326,
+          "title": "Forza Horizon 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2f5s.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 7614,
+          "title": "NBA 2K15",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wi2.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 3191,
+          "title": "Trials Fusion",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2b6x.jpg",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "best-online-experience",
+      "name": "Best Online Experience",
+      "description": "Salue l’excellence du gameplay multijoueur connecté et des fonctionnalités en ligne.",
+      "nominees": [
+        {
+          "igdbId": 1939,
+          "title": "Destiny",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rco.jpg",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 6632,
+          "title": "Call of Duty: Advanced Warfare",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1wky.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 2368,
+          "title": "Dark Souls II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobysr.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 1279,
+          "title": "Hearthstone",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1sh2.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 2115,
+          "title": "Titanfall",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wo1.jpg",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "best-remaster",
+      "name": "Best Remaster",
+      "description": "Distingue la meilleure remise au goût du jour technique et visuelle d’un classique du jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 239064,
+          "title": "Grand Theft Auto V",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9751.jpg",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 7348,
+          "title": "Halo: The Master Chief Collection",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1t95.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 182585,
+          "title": "Pokémon Omega Ruby and Alpha Sapphire",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 6036,
+          "title": "The Last of Us Remastered",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5zks.jpg",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 19965,
+          "title": "Tomb Raider: Definitive Edition",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co268v.jpg",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "most-anticipated-game",
+      "name": "Most Anticipated Game",
+      "description": "Récompense le jeu en cours de développement suscitant la plus forte attente auprès du public.",
+      "nominees": [
+        {
+          "igdbId": 1942,
+          "title": "The Witcher 3: Wild Hunt",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
+        {
+          "igdbId": 5503,
+          "title": "Batman: Arkham Knight",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coagib.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 7331,
+          "title": "Uncharted 4: A Thief's End",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7h.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 3770,
+          "title": "Evolve",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa2ha.jpg",
+          "releaseYear": 2015
+        },
+        {
+          "igdbId": 7334,
+          "title": "Bloodborne",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob99l.jpg",
+          "releaseYear": 2015
+        }
+      ]
+    },
+    {
+      "slug": "esports-player-of-the-year",
+      "name": "Esports Player of the Year",
+      "description": "Récompense le joueur professionnel ayant dominé la scène compétitive internationale.",
+      "nominees": [
+        {
+          "igdbId": 831500,
+          "title": "Matt \"NaDeSHoT\" Haag",
+          "coverUrl": "",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 954735,
+          "title": "Christopher \"GeT RiGhT\" Alesund",
+          "coverUrl": "",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 957474,
+          "title": "Martin \"Rekkles\" Larsson",
+          "coverUrl": "",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 899631,
+          "title": "James \"Firebat\" Kostesich",
+          "coverUrl": "",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 901103,
+          "title": "Xu \"Fy\" Linsen",
+          "coverUrl": "",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "esports-team-of-the-year",
+      "name": "Esports Team of the Year",
+      "description": "Salue l’équipe ayant remporté les titres majeurs de la scène compétitive.",
+      "nominees": [
+        {
+          "igdbId": 875932,
+          "title": "Ninjas in Pyjamas",
+          "coverUrl": "",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 838310,
+          "title": "Evil Geniuses",
+          "coverUrl": "",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 885100,
+          "title": "Samsung White",
+          "coverUrl": "",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 871591,
+          "title": "Newbee",
+          "coverUrl": "",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 896963,
+          "title": "Edward Gaming",
+          "coverUrl": "",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "trending-gamer",
+      "name": "Trending Gamer",
+      "description": "Salue une personnalité marquante du streaming ou de la création de contenu vidéo gaming.",
+      "nominees": [
+        {
+          "igdbId": 895188,
+          "title": "TotalBiscuit",
+          "coverUrl": "",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 820770,
+          "title": "Evan \"VanossGaming\" Fong",
+          "coverUrl": "",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 867349,
+          "title": "Jeff Gerstmann",
+          "coverUrl": "",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 855097,
+          "title": "PewDiePie",
+          "coverUrl": "",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 822617,
+          "title": "StampyLongHead",
+          "coverUrl": "",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "best-fan-creation",
+      "name": "Best Fan Creation",
+      "description": "Salue les mods, courts-métrages ou projets amateurs exceptionnels créés par la communauté.",
+      "nominees": [
+        {
+          "igdbId": 869726,
+          "title": "Twitch Plays Pokémon",
+          "coverUrl": "",
+          "releaseYear": 2014,
+          "winner": true
+        },
+        {
+          "igdbId": 869219,
+          "title": "Luigi Death Stare (CZBwoi and Rizupicorr)",
+          "coverUrl": "",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 814713,
+          "title": "It's Dangerous to Go Alone (Starbomb)",
+          "coverUrl": "",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 848110,
+          "title": "Minecraft – Titan City (Colonial Puppet)",
+          "coverUrl": "",
+          "releaseYear": 2014
+        },
+        {
+          "igdbId": 821682,
+          "title": "Mine the Diamond (Toby Turner)",
+          "coverUrl": "",
+          "releaseYear": 2014
+        }
+      ]
+    },
+    {
+      "slug": "industry-icon-award",
+      "name": "Industry Icon Award",
+      "description": "Hommage d’honneur saluant une personnalité ayant marqué à jamais l’histoire du jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 880026,
+          "title": "Ken and Roberta Williams (Sierra Entertainment)",
+          "coverUrl": "",
+          "releaseYear": 2014,
+          "winner": true
+        }
+      ]
+    }
+  ]
+}

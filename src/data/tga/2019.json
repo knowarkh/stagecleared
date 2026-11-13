@@ -1,0 +1,1238 @@
+{
+  "year": 2019,
+  "updatedAt": "2026-11-10T15:14:13.345Z",
+  "categories": [
+    {
+      "slug": "game-of-the-year",
+      "name": "Game of the Year",
+      "description": "Récompense le jeu offrant la meilleure expérience absolue dans tous les domaines créatifs et techniques.",
+      "nominees": [
+        {
+          "igdbId": 76882,
+          "title": "Sekiro: Shadows Die Twice",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2a23.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 103329,
+          "title": "Control",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2evj.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 19564,
+          "title": "Death Stranding",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocsvh.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 113114,
+          "title": "The Outer Worlds",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2eew.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 19686,
+          "title": "Resident Evil 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1ir3.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 90101,
+          "title": "Super Smash Bros. Ultimate",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2255.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-game-direction",
+      "name": "Best Game Direction",
+      "description": "Récompense la vision créative exceptionnelle et l'innovation dans la conception et la réalisation du jeu.",
+      "nominees": [
+        {
+          "igdbId": 19564,
+          "title": "Death Stranding",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocsvh.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 103329,
+          "title": "Control",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2evj.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 11737,
+          "title": "Outer Wilds",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co65ac.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 19686,
+          "title": "Resident Evil 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1ir3.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 76882,
+          "title": "Sekiro: Shadows Die Twice",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2a23.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-narrative",
+      "name": "Best Narrative",
+      "description": "Distingue une écriture scénaristique et un développement narratif exceptionnels dans un jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 26472,
+          "title": "Disco Elysium",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1sfj.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 27316,
+          "title": "A Plague Tale: Innocence",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1lat.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 103329,
+          "title": "Control",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2evj.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 19564,
+          "title": "Death Stranding",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocsvh.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 113114,
+          "title": "The Outer Worlds",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2eew.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-art-direction",
+      "name": "Best Art Direction",
+      "description": "Salue les accomplissements artistiques exceptionnels en matière de design, d'animation et de direction visuelle.",
+      "nominees": [
+        {
+          "igdbId": 103329,
+          "title": "Control",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2evj.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 19564,
+          "title": "Death Stranding",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocsvh.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 22917,
+          "title": "Gris",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1qv5.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 115284,
+          "title": "The Legend of Zelda: Link's Awakening",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1qve.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 113107,
+          "title": "Sayonara Wild Hearts",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gx1.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 76882,
+          "title": "Sekiro: Shadows Die Twice",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2a23.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-score-music",
+      "name": "Best Score/Music",
+      "description": "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 19564,
+          "title": "Death Stranding",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocsvh.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 116419,
+          "title": "Cadence of Hyrule: Crypt of the NecroDancer Featuring the Legend of Zelda",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob88s.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 76253,
+          "title": "Devil May Cry 5",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rb4.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 2933,
+          "title": "Kingdom Hearts III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1tpy.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 113107,
+          "title": "Sayonara Wild Hearts",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gx1.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-audio-design",
+      "name": "Best Audio Design",
+      "description": "Récompense l'excellence de la conception sonore, des effets audio ambiants et du mixage immersif.",
+      "nominees": [
+        {
+          "igdbId": 119177,
+          "title": "Call of Duty: Modern Warfare",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rsg.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 103329,
+          "title": "Control",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2evj.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 19564,
+          "title": "Death Stranding",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocsvh.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 103292,
+          "title": "Gears 5",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2oz5.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 19686,
+          "title": "Resident Evil 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1ir3.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 76882,
+          "title": "Sekiro: Shadows Die Twice",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2a23.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-performance",
+      "name": "Best Performance",
+      "description": "Distingue la meilleure interprétation d'un comédien ou doubleur en motion capture et voix.",
+      "nominees": [
+        {
+          "igdbId": 19564,
+          "title": "Mads Mikkelsen as Cliff – Death Stranding",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocsvh.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 103292,
+          "title": "Laura Bailey as Kait Diaz – Gears 5",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2oz5.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 113114,
+          "title": "Ashly Burch as Parvati Holcomb – The Outer Worlds",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2eew.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 103329,
+          "title": "Courtney Hope as Jesse Faden – Control",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2evj.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 103329,
+          "title": "Matthew Porretta as Dr. Casper Darling – Control",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2evj.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 19564,
+          "title": "Norman Reedus as Sam Porter Bridges – Death Stranding",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocsvh.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "games-for-impact",
+      "name": "Games for Impact",
+      "description": "Récompense un jeu stimulant la réflexion doté d’un message social ou écologique marquant.",
+      "nominees": [
+        {
+          "igdbId": 22917,
+          "title": "Gris",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1qv5.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 75238,
+          "title": "Concrete Genie",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3u25.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 120646,
+          "title": "Kind Words",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q4r.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 62151,
+          "title": "Life Is Strange 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7p.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 26298,
+          "title": "Sea of Solitude",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1m4m.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-ongoing-game",
+      "name": "Best Ongoing Game",
+      "description": "Récompense le développement continu remarquable et le renouvellement de contenu au fil des saisons.",
+      "nominees": [
+        {
+          "igdbId": 231090,
+          "title": "Fortnite",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ztm.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 114795,
+          "title": "Apex Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqh2.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 25657,
+          "title": "Destiny 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc89g.jpg",
+          "releaseYear": 2017
+        },
+        {
+          "igdbId": 143232,
+          "title": "Final Fantasy XIV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 129902,
+          "title": "Tom Clancy's Rainbow Six Siege",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1z7z.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-independent-game",
+      "name": "Best Independent Game",
+      "description": "Distingue la réalisation créative et technique exceptionnelle d’un studio indépendant.",
+      "nominees": [
+        {
+          "igdbId": 26472,
+          "title": "Disco Elysium",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1sfj.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 76638,
+          "title": "Baba Is You",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2hqt.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 20150,
+          "title": "Katana Zero",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1isp.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 11737,
+          "title": "Outer Wilds",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co65ac.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 72813,
+          "title": "Untitled Goose Game",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vqc.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-mobile-game",
+      "name": "Best Mobile Game",
+      "description": "Célèbre le meilleur jeu conçu prioritairement pour smartphones et tablettes.",
+      "nominees": [
+        {
+          "igdbId": 106805,
+          "title": "Call of Duty: Mobile",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vqe.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 124031,
+          "title": "Grindstone",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2f2q.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 113107,
+          "title": "Sayonara Wild Hearts",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gx1.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 65503,
+          "title": "Sky: Children of the Light",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocxvo.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 87983,
+          "title": "What the Golf?",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rgr.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-vr-ar-game",
+      "name": "Best VR/AR Game",
+      "description": "Récompense la meilleure expérience en réalité virtuelle ou réalité augmentée.",
+      "nominees": [
+        {
+          "igdbId": 83731,
+          "title": "Beat Saber",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod6xb.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 115031,
+          "title": "Asgard's Wrath",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co980d.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 75242,
+          "title": "Blood & Truth",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rh8.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 3225,
+          "title": "No Man's Sky",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocnm2.jpg",
+          "releaseYear": 2016
+        },
+        {
+          "igdbId": 103331,
+          "title": "Trover Saves the Universe",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4v3y.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-action-game",
+      "name": "Best Action Game",
+      "description": "Célèbre le meilleur jeu d'action centré sur le combat et l'intensité des mécaniques de jeu.",
+      "nominees": [
+        {
+          "igdbId": 76253,
+          "title": "Devil May Cry 5",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rb4.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 114795,
+          "title": "Apex Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqh2.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 115283,
+          "title": "Astral Chain",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobd39.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 119177,
+          "title": "Call of Duty: Modern Warfare",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rsg.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 103292,
+          "title": "Gears 5",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2oz5.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 37016,
+          "title": "Metro Exodus",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaroh.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-action-adventure-game",
+      "name": "Best Action/Adventure Game",
+      "description": "Récompense la combinaison parfaite entre mécaniques d'action et exploration scénarisée.",
+      "nominees": [
+        {
+          "igdbId": 76882,
+          "title": "Sekiro: Shadows Die Twice",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2a23.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 19164,
+          "title": "Borderlands 3",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co20r3.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 103329,
+          "title": "Control",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2evj.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 19564,
+          "title": "Death Stranding",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocsvh.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 115284,
+          "title": "The Legend of Zelda: Link's Awakening",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1qve.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 19686,
+          "title": "Resident Evil 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1ir3.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-role-playing-game",
+      "name": "Best Role Playing Game",
+      "description": "Distingue le meilleur jeu de rôle offrant une progression riche et un univers profond.",
+      "nominees": [
+        {
+          "igdbId": 26472,
+          "title": "Disco Elysium",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1sfj.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 112412,
+          "title": "Final Fantasy XIV: Shadowbringers",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjge.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 2933,
+          "title": "Kingdom Hearts III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1tpy.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 113344,
+          "title": "Monster Hunter: World - Iceborne",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1pds.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 113114,
+          "title": "The Outer Worlds",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2eew.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-fighting-game",
+      "name": "Best Fighting Game",
+      "description": "Salue le meilleur jeu de combat en un-contre-un compétitif et technique.",
+      "nominees": [
+        {
+          "igdbId": 90101,
+          "title": "Super Smash Bros. Ultimate",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2255.jpg",
+          "releaseYear": 2018,
+          "winner": true
+        },
+        {
+          "igdbId": 103269,
+          "title": "Dead or Alive 6",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1nzf.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 103288,
+          "title": "Jump Force",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2qgv.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 112916,
+          "title": "Mortal Kombat 11",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co20mh.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 109277,
+          "title": "Samurai Shodown",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1m9a.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-family-game",
+      "name": "Best Family Game",
+      "description": "Distingue le meilleur jeu accessible, convivial et rassembleur pour tous les âges et en famille.",
+      "nominees": [
+        {
+          "igdbId": 109455,
+          "title": "Luigi's Mansion 3",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co22a9.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 122338,
+          "title": "Ring Fit Adventure",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobcnq.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 115276,
+          "title": "Super Mario Maker 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21vy.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 90101,
+          "title": "Super Smash Bros. Ultimate",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2255.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 37135,
+          "title": "Yoshi's Crafted World",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobav7.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-strategy-game",
+      "name": "Best Strategy Game",
+      "description": "Célèbre le meilleur jeu de réflexion, de gestion ou de stratégie tactique.",
+      "nominees": [
+        {
+          "igdbId": 26845,
+          "title": "Fire Emblem: Three Houses",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1n8t.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 102057,
+          "title": "Age of Wonders: Planetfall",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r6n.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 55036,
+          "title": "Anno 1800",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r67.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 80961,
+          "title": "Total War: Three Kingdoms",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc2o2.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 36649,
+          "title": "Tropico 6",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1idx.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 27441,
+          "title": "Wargroove",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4hgb.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-sports-racing-game",
+      "name": "Best Sports/Racing Game",
+      "description": "Distingue le meilleur jeu de simulation sportive traditionnelle ou de course automobile.",
+      "nominees": [
+        {
+          "igdbId": 113113,
+          "title": "Crash Team Racing Nitro-Fueled",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2wvy.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 110411,
+          "title": "Dirt Rally 2.0",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1sro.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 712583,
+          "title": "eFootball Pro Evolution Soccer 2020",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 116667,
+          "title": "F1 2019",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1n7i.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 114287,
+          "title": "FIFA 20",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co206p.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-multiplayer-game",
+      "name": "Best Multiplayer Game",
+      "description": "Salue l’excellence du gameplay multijoueur coopératif ou compétitif en ligne.",
+      "nominees": [
+        {
+          "igdbId": 114795,
+          "title": "Apex Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqh2.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 19164,
+          "title": "Borderlands 3",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co20r3.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 119177,
+          "title": "Call of Duty: Modern Warfare",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rsg.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 115282,
+          "title": "Tetris 99",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cock8f.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 90099,
+          "title": "Tom Clancy's The Division 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1xrm.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "fresh-indie-game",
+      "name": "Fresh Indie Game",
+      "description": "Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.",
+      "nominees": [
+        {
+          "igdbId": 26472,
+          "title": "Disco Elysium",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1sfj.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 22917,
+          "title": "Gris",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1qv5.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 25901,
+          "title": "My Friend Pedro",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa4j0.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 11737,
+          "title": "Outer Wilds",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co65ac.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 40477,
+          "title": "Slay the Spire",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1iyf.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 72813,
+          "title": "Untitled Goose Game",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vqc.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-community-support",
+      "name": "Best Community Support",
+      "description": "Salue la transparence, l'écoute et l'animation exemplaire de la communauté par les développeurs.",
+      "nominees": [
+        {
+          "igdbId": 25657,
+          "title": "Destiny 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc89g.jpg",
+          "releaseYear": 2017,
+          "winner": true
+        },
+        {
+          "igdbId": 114795,
+          "title": "Apex Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqh2.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 143232,
+          "title": "Final Fantasy XIV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 231090,
+          "title": "Fortnite",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ztm.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 129902,
+          "title": "Tom Clancy's Rainbow Six Siege",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1z7z.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "player-s-voice",
+      "name": "Player's Voice",
+      "description": "Récompense 100% élue par les votes directs des joueurs à travers le monde.",
+      "nominees": [
+        {
+          "igdbId": 26845,
+          "title": "Fire Emblem: Three Houses",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1n8t.jpg",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 90101,
+          "title": "Super Smash Bros. Ultimate",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2255.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 74701,
+          "title": "Star Wars Jedi: Fallen Order",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rbi.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 19564,
+          "title": "Death Stranding",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocsvh.jpg",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-game",
+      "name": "Best Esports Game",
+      "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
+      "nominees": [
+        {
+          "igdbId": 115,
+          "title": "League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
+          "releaseYear": 2009,
+          "winner": true
+        },
+        {
+          "igdbId": 172876,
+          "title": "Counter-Strike: Global Offensive",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co68ai.jpg",
+          "releaseYear": 2012
+        },
+        {
+          "igdbId": 2963,
+          "title": "Dota 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod313.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 231090,
+          "title": "Fortnite",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ztm.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 8173,
+          "title": "Overwatch",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rcb.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-player",
+      "name": "Best Esports Player",
+      "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
+      "nominees": [
+        {
+          "igdbId": 854957,
+          "title": "Kyle \"Bugha\" Giersdorf (Immortal – Fortnite)",
+          "coverUrl": "",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 835227,
+          "title": "Lee \"Faker\" Sang-hyeok (SK Telecom T1 – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 850593,
+          "title": "Luka \"Perkz\" Perković (G2 Esports – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 826607,
+          "title": "Oleksandr \"s1mple\" Kostyliev (Natus Vincere – Counter-Strike: Global Offensive)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 811514,
+          "title": "Jay \"Sinatraa\" Won (San Francisco Shock – Overwatch)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-team",
+      "name": "Best Esports Team",
+      "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
+      "nominees": [
+        {
+          "igdbId": 892286,
+          "title": "G2 Esports (League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 868259,
+          "title": "Astralis (Counter-Strike: Global Offensive)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 869807,
+          "title": "OG (Dota 2)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 895035,
+          "title": "San Francisco Shock (Overwatch League)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 804009,
+          "title": "Team Liquid (Counter-Strike: Global Offensive)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-coach",
+      "name": "Best Esports Coach",
+      "description": "Récompense l’entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.",
+      "nominees": [
+        {
+          "igdbId": 845968,
+          "title": "Danny \"zonic\" Sørensen (Astralis – Counter-Strike: Global Offensive)",
+          "coverUrl": "",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 831577,
+          "title": "Eric \"adreN\" Hoag (Team Liquid – Counter-Strike: Global Offensive)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 807830,
+          "title": "Nu-ri \"Cain\" Jang (Team Liquid – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 826462,
+          "title": "Fabian \"GrabbZ\" Lohmann (G2 Esports – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 810836,
+          "title": "Kim \"kkOma\" Jeong-gyun (SK Telecom T1 – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 815673,
+          "title": "Titouan \"Sockshka\" Merloz (OG – Dota 2)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-event",
+      "name": "Best Esports Event",
+      "description": "Salue le tournoi ou championnat majeur offrant la production et le spectacle les plus mémorables.",
+      "nominees": [
+        {
+          "igdbId": 821656,
+          "title": "2019 League of Legends World Championship",
+          "coverUrl": "",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 857894,
+          "title": "2019 Overwatch League Grand Finals",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 889025,
+          "title": "EVO 2019",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 880770,
+          "title": "Fortnite World Cup",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 893115,
+          "title": "IEM Katowice 2019",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 836751,
+          "title": "The International 2019",
+          "coverUrl": "",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-host",
+      "name": "Best Esports Host",
+      "description": "Récompense l’animateur, commentateur ou analyste ayant sublimé les retransmissions eSport.",
+      "nominees": [
+        {
+          "igdbId": 832686,
+          "title": "Eefje \"Sjokz\" Depoortere",
+          "coverUrl": "",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 871337,
+          "title": "Paul \"Redeye\" Chaloner",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 815329,
+          "title": "Alex \"Goldenboy\" Mendez",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 825531,
+          "title": "Alex \"Machine\" Richardson",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 810245,
+          "title": "Duan \"Candice\" Yu-霜",
+          "coverUrl": "",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "content-creator-of-the-year",
+      "name": "Content Creator of the Year",
+      "description": "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
+      "nominees": [
+        {
+          "igdbId": 866187,
+          "title": "Michael \"Shroud\" Grzesiek",
+          "coverUrl": "",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 842786,
+          "title": "Jack \"CouRage\" Dunlop",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 827091,
+          "title": "Benjamin \"DrLupo\" Lupo",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 841036,
+          "title": "David \"Grefg\" Martínez",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 816253,
+          "title": "Soleil \"EwOk\" Wheeler",
+          "coverUrl": "",
+          "releaseYear": 2019
+        }
+      ]
+    },
+    {
+      "slug": "global-gaming-citizens",
+      "name": "Global Gaming Citizens",
+      "description": "Honore les personnalités et initiatives utilisant le jeu vidéo pour générer un changement social positif.",
+      "nominees": [
+        {
+          "igdbId": 860119,
+          "title": "Fereshteh Forough (Code to Inspire)",
+          "coverUrl": "",
+          "releaseYear": 2019,
+          "winner": true
+        },
+        {
+          "igdbId": 810329,
+          "title": "Damon Packwood (Gameheads)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 824610,
+          "title": "Luke (Let's Be Well)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 850858,
+          "title": "Vanessa Gill (Social Cipher)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 871330,
+          "title": "Stephen Machuga and Mat Bergendahl (StackUp)",
+          "coverUrl": "",
+          "releaseYear": 2019
+        }
+      ]
+    }
+  ]
+}

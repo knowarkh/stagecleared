@@ -1,0 +1,202 @@
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  .theme {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', sans-serif
+  }
+
+  /* Palette Primary Dynamique (data-primary) */
+  :root, :root[data-primary="indigo"] {
+    --brand-primary: 79 70 229;
+    --brand-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #9333ea 100%);
+    --brand-shadow: rgba(79, 70, 229, 0.4);
+  }
+  :root[data-primary="emerald"] {
+    --brand-primary: 16 185 129;
+    --brand-gradient: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+    --brand-shadow: rgba(16, 185, 129, 0.4);
+  }
+  :root[data-primary="blue"] {
+    --brand-primary: 37 99 235;
+    --brand-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
+    --brand-shadow: rgba(37, 99, 235, 0.4);
+  }
+  :root[data-primary="rose"] {
+    --brand-primary: 244 63 94;
+    --brand-gradient: linear-gradient(135deg, #f43f5e 0%, #e11d48 50%, #be123c 100%);
+    --brand-shadow: rgba(244, 63, 94, 0.4);
+  }
+  :root[data-primary="amber"] {
+    --brand-primary: 245 158 11;
+    --brand-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+    --brand-shadow: rgba(245, 158, 11, 0.4);
+  }
+  :root[data-primary="fuchsia"] {
+    --brand-primary: 217 70 239;
+    --brand-gradient: linear-gradient(135deg, #d946ef 0%, #c026d3 50%, #9333ea 100%);
+    --brand-shadow: rgba(217, 70, 239, 0.4);
+  }
+
+  :root {
+    --background: oklch(0.985 0.005 260);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: rgb(var(--brand-primary, 99 102 241));
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.96 0.005 260);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.96 0.005 260);
+    --muted-foreground: oklch(0.48 0.01 260);
+    --accent: oklch(0.95 0.01 260);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.9 0.005 260);
+    --input: oklch(0.9 0.005 260);
+    --ring: rgb(var(--brand-primary, 99 102 241));
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.75rem;
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: rgb(var(--brand-primary, 99 102 241));
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: rgb(var(--brand-primary, 99 102 241));
+  }
+  .dark {
+    --background: oklch(0.13 0.005 260);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.17 0.008 260);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.17 0.008 260);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: rgb(var(--brand-primary, 99 102 241));
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.22 0.008 260);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.22 0.008 260);
+    --muted-foreground: oklch(0.7 0.01 260);
+    --accent: oklch(0.22 0.008 260);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: rgb(var(--brand-primary, 99 102 241));
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.75rem;
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --sidebar: oklch(0.17 0.008 260);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: rgb(var(--brand-primary, 99 102 241));
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.22 0.008 260);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: rgb(var(--brand-primary, 99 102 241));
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  /* Évitement des barres de navigation et encoches systèmes */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .pl-safe {
+    padding-left: env(safe-area-inset-left, 0px);
+  }
+  .pr-safe {
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  /* Scrollbar sombre discrète pour le thème gaming */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  /* Micro-animations Gaming Gear & Lévitation pour Empty State */
+  @keyframes gaming-float {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-8px) rotate(2deg);
+    }
+  }
+
+  @keyframes gaming-float-alt {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-6px) rotate(-3deg);
+    }
+  }
+
+  .animate-float {
+    animation: gaming-float 4s ease-in-out infinite;
+  }
+
+  .animate-float-alt {
+    animation: gaming-float-alt 4.5s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: gaming-float 5s ease-in-out 1s infinite;
+  }
+
+  /* Effet de pression physique bouton d'arcade mécanique */
+  .arcade-btn {
+    transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.1s ease;
+  }
+  .arcade-btn:active {
+    transform: translateY(2px) scale(0.985);
+  }
+}

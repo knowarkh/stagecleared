@@ -1,0 +1,135 @@
+name: Synchronisation Automatique The Game Awards (TGA) 🏆
+
+on:
+  # Déclenchement automatique planifié entre le 15 novembre et le 15 décembre
+  schedule:
+    # Tous les jours à 03h00 UTC du 15 au 30 novembre
+    - cron: '0 3 15-30 11 *'
+    # Tous les jours à 03h00 UTC du 1er au 15 décembre
+    - cron: '0 3 1-15 12 *'
+
+  # Permet également le déclenchement manuel en 1 clic depuis l'onglet Actions de GitHub
+  workflow_dispatch:
+    inputs:
+      year:
+        description: 'Édition TGA cible (laisser vide pour année courante)'
+        required: false
+        default: ''
+      force_igdb:
+        description: 'Forcer la résolution dynamique IGDB pour toutes les jaquettes'
+        type: boolean
+        default: false
+
+# Droits d'écriture nécessaires pour committer les données ET créer des alertes dans les Issues
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sync-tga:
+    name: Ingestion Nominés & Palmarès TGA
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Récupération du code source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: ⚙️ Configuration de l'environnement Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: 📦 Installation des dépendances
+        run: npm ci
+
+      - name: 🎮 Exécution du pipeline de synchronisation TGA
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+        run: |
+          TARGET_YEAR="${{ github.event.inputs.year }}"
+          FORCE_IGDB="${{ github.event.inputs.force_igdb }}"
+
+          ARGS=""
+          if [ -n "$TARGET_YEAR" ]; then
+            ARGS="$ARGS --year=$TARGET_YEAR"
+          fi
+          if [ "$FORCE_IGDB" = "true" ]; then
+            ARGS="$ARGS --force-igdb"
+          fi
+
+          echo "Lancement de sync:tga avec arguments : $ARGS"
+          npm run sync:tga -- $ARGS
+
+      - name: 🔍 Détection des modifications de données
+        id: git_status
+        run: |
+          CHANGES=$(git status --porcelain src/data/tga/)
+          if [ -n "$CHANGES" ]; then
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+            echo "✨ Nouveaux nominés ou mises à jour détectés dans src/data/tga/ !"
+          else
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+            echo "ℹ️ Aucune modification détectée (données déjà à jour)."
+          fi
+
+      - name: 🚀 Commit et Push des mises à jour sur le dépôt
+        if: steps.git_status.outputs.has_changes == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/tga/
+          git commit -m "chore(tga): synchronisation automatique nominés et palmarès TGA [skip ci]"
+          git push
+
+      - name: 📋 Rapport d'exécution (Job Summary)
+        if: always()
+        run: |
+          echo "## 🎮 Résumé d'Exécution : Synchronisation The Game Awards" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Métrique | Valeur |" >> $GITHUB_STEP_SUMMARY
+          echo "| :--- | :--- |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Date & Heure** | $(date -u '+%Y-%m-%d %H:%M:%S UTC') |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Statut du Pipeline** | ${{ job.status == 'success' && '✅ Succès' || '❌ Échec' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Données Modifiées** | ${{ steps.git_status.outputs.has_changes == 'true' && '✨ Oui (mise à jour détectée)' || 'ℹ️ Non (données déjà à jour)' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Événement Déclencheur** | \`${{ github.event_name }}\` |" >> $GITHUB_STEP_SUMMARY
+
+      - name: 📢 Alerte GitHub Issue (En cas de nouvelles données détectées)
+        if: success() && steps.git_status.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DATE_STR="$(date -u '+%d/%m/%Y à %H:%M UTC')"
+          gh issue create \
+            --title "🏆 [TGA] Nouveaux nominés ou palmarès détectés ($DATE_STR)" \
+            --body "### 🎮 Synchronisation The Game Awards Réussie !
+
+          Le pipeline d'automatisation a détecté et synchronisé de nouvelles données pour les Game Awards.
+
+          - **Date d'exécution :** $DATE_STR
+          - **Déclencheur :** \`${{ github.event_name }}\`
+          - **Fichiers actualisés :** \`src/data/tga/\`
+          - **Déploiement Vercel :** Déclenché automatiquement en production.
+
+          > Les catégories officielles et le palmarès de l'application sont désormais à jour !"
+
+      - name: 🚨 Alerte GitHub Issue (En cas d'échec / plantage)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DATE_STR="$(date -u '+%d/%m/%Y à %H:%M UTC')"
+          gh issue create \
+            --title "🚨 [Alerte TGA] Échec de la synchronisation automatique ($DATE_STR)" \
+            --body "### ❌ Incident lors de la synchronisation The Game Awards
+
+          Une erreur est survenue lors de l'exécution automatique du pipeline TGA.
+
+          - **Date :** $DATE_STR
+          - **Lien vers les logs de l'incident :** [Consulter les logs d'exécution](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+          - **Déclencheur :** \`${{ github.event_name }}\`
+
+          *Veuillez vérifier les identifiants Twitch / IGDB ou l'état de l'API MediaWiki Wikipédia.*"

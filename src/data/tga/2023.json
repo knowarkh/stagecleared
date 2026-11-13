@@ -1,0 +1,1252 @@
+{
+  "year": 2023,
+  "updatedAt": "2026-11-10T13:45:18.490Z",
+  "categories": [
+    {
+      "slug": "game-of-the-year",
+      "name": "Game of the Year",
+      "description": "Récompense le jeu offrant la meilleure expérience absolue dans tous les domaines créatifs et techniques.",
+      "nominees": [
+        {
+          "igdbId": 119171,
+          "title": "Baldur's Gate III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co670h.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 185246,
+          "title": "Alan Wake 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jar.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 119388,
+          "title": "The Legend of Zelda: Tears of the Kingdom",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5vmg.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 127044,
+          "title": "Marvel's Spider-Man 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobg1k.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 132181,
+          "title": "Resident Evil 4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6bo0.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 254339,
+          "title": "Super Mario Bros. Wonder",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6nnl.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-game-direction",
+      "name": "Best Game Direction",
+      "description": "Récompense la vision créative exceptionnelle et l'innovation dans la conception et la réalisation du jeu.",
+      "nominees": [
+        {
+          "igdbId": 185246,
+          "title": "Alan Wake 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jar.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 119171,
+          "title": "Baldur's Gate III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co670h.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 119388,
+          "title": "The Legend of Zelda: Tears of the Kingdom",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5vmg.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 127044,
+          "title": "Marvel's Spider-Man 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobg1k.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 254339,
+          "title": "Super Mario Bros. Wonder",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6nnl.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-narrative",
+      "name": "Best Narrative",
+      "description": "Distingue une écriture scénaristique et un développement narratif exceptionnels dans un jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 185246,
+          "title": "Alan Wake 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jar.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 119171,
+          "title": "Baldur's Gate III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co670h.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 215769,
+          "title": "Cyberpunk 2077: Phantom Liberty",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7566.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 31551,
+          "title": "Final Fantasy XVI",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobd9i.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 127044,
+          "title": "Marvel's Spider-Man 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobg1k.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-art-direction",
+      "name": "Best Art Direction",
+      "description": "Salue les accomplissements artistiques exceptionnels en matière de design, d'animation et de direction visuelle.",
+      "nominees": [
+        {
+          "igdbId": 185246,
+          "title": "Alan Wake 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jar.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 233585,
+          "title": "Hi-Fi Rush",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6219.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 119388,
+          "title": "The Legend of Zelda: Tears of the Kingdom",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5vmg.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 148241,
+          "title": "Lies of P",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6lxr.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 254339,
+          "title": "Super Mario Bros. Wonder",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6nnl.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-score-and-music",
+      "name": "Best Score and Music",
+      "description": "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 31551,
+          "title": "Final Fantasy XVI",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobd9i.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 185246,
+          "title": "Alan Wake 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jar.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 119171,
+          "title": "Baldur's Gate III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co670h.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 233585,
+          "title": "Hi-Fi Rush",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6219.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 119388,
+          "title": "The Legend of Zelda: Tears of the Kingdom",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5vmg.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-audio-design",
+      "name": "Best Audio Design",
+      "description": "Récompense l'excellence de la conception sonore, des effets audio ambiants et du mixage immersif.",
+      "nominees": [
+        {
+          "igdbId": 233585,
+          "title": "Hi-Fi Rush",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6219.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 185246,
+          "title": "Alan Wake 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jar.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 159119,
+          "title": "Dead Space",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobkv5.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 127044,
+          "title": "Marvel's Spider-Man 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobg1k.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 132181,
+          "title": "Resident Evil 4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6bo0.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-performance",
+      "name": "Best Performance",
+      "description": "Distingue la meilleure interprétation d'un comédien ou doubleur en motion capture et voix.",
+      "nominees": [
+        {
+          "igdbId": 119171,
+          "title": "Neil Newbon as Astarion – Baldur's Gate 3",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co670h.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 215769,
+          "title": "Idris Elba as Solomon Reed – Cyberpunk 2077: Phantom Liberty",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7566.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 185246,
+          "title": "Melanie Liburd as Saga Anderson – Alan Wake 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jar.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 127044,
+          "title": "Yuri Lowenthal as Peter Parker / Spider-Man – Marvel's Spider-Man 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobg1k.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 201156,
+          "title": "Cameron Monaghan as Cal Kestis – Star Wars Jedi: Survivor",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5uzk.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 31551,
+          "title": "Ben Starr as Clive Rosfield – Final Fantasy XVI",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobd9i.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "games-for-impact",
+      "name": "Games for Impact",
+      "description": "Récompense un jeu stimulant la réflexion doté d’un message social ou écologique marquant.",
+      "nominees": [
+        {
+          "igdbId": 134324,
+          "title": "Tchia",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co62l2.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 110039,
+          "title": "A Space for the Unbound",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co62kn.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 198499,
+          "title": "Chants of Sennaar",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9mjo.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 134589,
+          "title": "Goodbye Volcano High",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co29m3.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 152424,
+          "title": "Terra Nil",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co66nn.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 141704,
+          "title": "Venba",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6vn4.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-independent-game",
+      "name": "Best Independent Game",
+      "description": "Distingue la réalisation créative et technique exceptionnelle d’un studio indépendant.",
+      "nominees": [
+        {
+          "igdbId": 131890,
+          "title": "Sea of Stars",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co215b.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 204627,
+          "title": "Cocoon",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4v2z.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 203722,
+          "title": "Dave the Diver",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocdlv.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 164867,
+          "title": "Dredge",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9kyk.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 142549,
+          "title": "Viewfinder",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaev1.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-debut-indie-game",
+      "name": "Best Debut Indie Game",
+      "description": "Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.",
+      "nominees": [
+        {
+          "igdbId": 204627,
+          "title": "Cocoon",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4v2z.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 164867,
+          "title": "Dredge",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9kyk.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 135818,
+          "title": "Pizza Tower",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5uu1.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 141704,
+          "title": "Venba",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6vn4.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 142549,
+          "title": "Viewfinder",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaev1.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-ongoing-game",
+      "name": "Best Ongoing Game",
+      "description": "Récompense le développement continu remarquable et le renouvellement de contenu au fil des saisons.",
+      "nominees": [
+        {
+          "igdbId": 1877,
+          "title": "Cyberpunk 2077",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaih8.jpg",
+          "releaseYear": 2020,
+          "winner": true
+        },
+        {
+          "igdbId": 114795,
+          "title": "Apex Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqh2.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 143232,
+          "title": "Final Fantasy XIV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 1905,
+          "title": "Fortnite",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocxbi.jpg",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 256960,
+          "title": "Genshin Impact",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
+          "releaseYear": 2020
+        }
+      ]
+    },
+    {
+      "slug": "best-community-support",
+      "name": "Best Community Support",
+      "description": "Salue la transparence, l'écoute et l'animation exemplaire de la communauté par les développeurs.",
+      "nominees": [
+        {
+          "igdbId": 119171,
+          "title": "Baldur's Gate III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co670h.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 1877,
+          "title": "Cyberpunk 2077",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaih8.jpg",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 134832,
+          "title": "Destiny 2: Lightfall",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co548x.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 143232,
+          "title": "Final Fantasy XIV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 3225,
+          "title": "No Man's Sky",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocnm2.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-mobile-game",
+      "name": "Best Mobile Game",
+      "description": "Célèbre le meilleur jeu conçu prioritairement pour smartphones et tablettes.",
+      "nominees": [
+        {
+          "igdbId": 178282,
+          "title": "Honkai: Star Rail",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod0ux.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 144040,
+          "title": "Final Fantasy VII: Ever Crisis",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6x3j.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 254871,
+          "title": "Hello Kitty Island Adventure",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coauri.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 207388,
+          "title": "Monster Hunter Rise + Sunbreak",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7i5f.jpg",
+          "releaseYear": 2022
+        },
+        {
+          "igdbId": 152424,
+          "title": "Terra Nil",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co66nn.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-vr-ar-game",
+      "name": "Best VR / AR Game",
+      "description": "Récompense la meilleure expérience en réalité virtuelle ou réalité augmentée.",
+      "nominees": [
+        {
+          "igdbId": 55163,
+          "title": "Resident Evil Village",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coab9q.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 101006,
+          "title": "Gran Turismo 7",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2g84.jpg",
+          "releaseYear": 2022
+        },
+        {
+          "igdbId": 122565,
+          "title": "Humanity",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co66z7.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 186309,
+          "title": "Horizon Call of the Mountain",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4ti4.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 239381,
+          "title": "Synapse",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6z2p.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-action-game",
+      "name": "Best Action Game",
+      "description": "Célèbre le meilleur jeu d'action centré sur le combat et l'intensité des mécaniques de jeu.",
+      "nominees": [
+        {
+          "igdbId": 228542,
+          "title": "Armored Core VI: Fires of Rubicon",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc408.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 7329,
+          "title": "Dead Island 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5469.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 250617,
+          "title": "Ghostrunner 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co97mh.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 233585,
+          "title": "Hi-Fi Rush",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6219.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 228535,
+          "title": "Remnant II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6lnp.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-action-adventure-game",
+      "name": "Best Action / Adventure Game",
+      "description": "Récompense la combinaison parfaite entre mécaniques d'action et exploration scénarisée.",
+      "nominees": [
+        {
+          "igdbId": 119388,
+          "title": "The Legend of Zelda: Tears of the Kingdom",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5vmg.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 185246,
+          "title": "Alan Wake 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6jar.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 127044,
+          "title": "Marvel's Spider-Man 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobg1k.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 132181,
+          "title": "Resident Evil 4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6bo0.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 201156,
+          "title": "Star Wars Jedi: Survivor",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5uzk.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-role-playing-game",
+      "name": "Best Role Playing Game",
+      "description": "Distingue le meilleur jeu de rôle offrant une progression riche et un univers profond.",
+      "nominees": [
+        {
+          "igdbId": 119171,
+          "title": "Baldur's Gate III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co670h.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 31551,
+          "title": "Final Fantasy XVI",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobd9i.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 148241,
+          "title": "Lies of P",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6lxr.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 131890,
+          "title": "Sea of Stars",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co215b.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 96437,
+          "title": "Starfield",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39vv.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-fighting-game",
+      "name": "Best Fighting Game",
+      "description": "Salue le meilleur jeu de combat en un-contre-un compétitif et technique.",
+      "nominees": [
+        {
+          "igdbId": 191692,
+          "title": "Street Fighter 6",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9wxo.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 214507,
+          "title": "God of Rock",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co54f2.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 239392,
+          "title": "Mortal Kombat 1",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9b8f.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 259206,
+          "title": "Nickelodeon All-Star Brawl 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co756t.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 145354,
+          "title": "Pocket Bravery",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6z2h.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-family-game",
+      "name": "Best Family Game",
+      "description": "Distingue le meilleur jeu accessible, convivial et rassembleur pour tous les âges et en famille.",
+      "nominees": [
+        {
+          "igdbId": 254339,
+          "title": "Super Mario Bros. Wonder",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6nnl.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 216278,
+          "title": "Disney Illusion Island",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6vch.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 137989,
+          "title": "Party Animals",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ljw.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 59843,
+          "title": "Pikmin 4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba9h.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 252478,
+          "title": "Sonic Superstars",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobbw4.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-sim-strategy-game",
+      "name": "Best Sim / Strategy Game",
+      "description": "Célèbre le meilleur jeu de réflexion, de gestion économique ou de stratégie tactique.",
+      "nominees": [
+        {
+          "igdbId": 59843,
+          "title": "Pikmin 4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba9h.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 152360,
+          "title": "Advance Wars 1+2: Re-Boot Camp",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobblq.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 240902,
+          "title": "Cities: Skylines II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaasz.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 156150,
+          "title": "Company of Heroes 3",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9gf4.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 217550,
+          "title": "Fire Emblem Engage",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc5d3.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-sports-racing-game",
+      "name": "Best Sports / Racing Game",
+      "description": "Distingue le meilleur jeu de simulation sportive traditionnelle ou de course automobile.",
+      "nominees": [
+        {
+          "igdbId": 78511,
+          "title": "Forza Motorsport",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6lzd.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 256092,
+          "title": "EA Sports FC 24",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6qqa.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 240558,
+          "title": "F1 23",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6g3a.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 251471,
+          "title": "Hot Wheels Unleashed 2: Turbocharged",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6kko.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 234256,
+          "title": "The Crew Motorfest",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6pe2.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-multiplayer-game",
+      "name": "Best Multiplayer Game",
+      "description": "Salue l’excellence du gameplay multijoueur coopératif ou compétitif en ligne.",
+      "nominees": [
+        {
+          "igdbId": 119171,
+          "title": "Baldur's Gate III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co670h.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 125165,
+          "title": "Diablo IV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co69sm.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 137989,
+          "title": "Party Animals",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ljw.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 191692,
+          "title": "Street Fighter 6",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9wxo.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 254339,
+          "title": "Super Mario Bros. Wonder",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6nnl.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "innovation-in-accessibility",
+      "name": "Innovation in Accessibility",
+      "description": "Honore le jeu ou la technologie faisant progresser l'accessibilité logicielle et matérielle pour tous.",
+      "nominees": [
+        {
+          "igdbId": 78511,
+          "title": "Forza Motorsport",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6lzd.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 125165,
+          "title": "Diablo IV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co69sm.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 233585,
+          "title": "Hi-Fi Rush",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6219.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 127044,
+          "title": "Marvel's Spider-Man 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobg1k.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 239392,
+          "title": "Mortal Kombat 1",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9b8f.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 191692,
+          "title": "Street Fighter 6",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9wxo.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-adaptation",
+      "name": "Best Adaptation",
+      "description": "Honore la meilleure adaptation d'une franchise de jeu vidéo en film, série ou média dérivé.",
+      "nominees": [
+        {
+          "igdbId": 879951,
+          "title": "The Last of Us",
+          "coverUrl": "",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 842348,
+          "title": "Castlevania: Nocturne",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 820040,
+          "title": "Gran Turismo",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 882985,
+          "title": "The Super Mario Bros. Movie",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 818230,
+          "title": "Twisted Metal",
+          "coverUrl": "",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "most-anticipated-game",
+      "name": "Most Anticipated Game",
+      "description": "Récompense le jeu en cours de développement suscitant la plus forte attente auprès du public.",
+      "nominees": [
+        {
+          "igdbId": 133236,
+          "title": "Final Fantasy VII Rebirth",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9k6.jpg",
+          "releaseYear": 2024,
+          "winner": true
+        },
+        {
+          "igdbId": 228525,
+          "title": "Hades II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaknx.jpg",
+          "releaseYear": 2025
+        },
+        {
+          "igdbId": 217623,
+          "title": "Like a Dragon: Infinite Wealth",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8356.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 252827,
+          "title": "Star Wars Outlaws",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9nh7.jpg",
+          "releaseYear": 2024
+        },
+        {
+          "igdbId": 217590,
+          "title": "Tekken 8",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7lbb.jpg",
+          "releaseYear": 2024
+        }
+      ]
+    },
+    {
+      "slug": "players-voice",
+      "name": "Players' Voice",
+      "description": "Récompense 100% élue par les votes directs des joueurs à travers le monde.",
+      "nominees": [
+        {
+          "igdbId": 119171,
+          "title": "Baldur's Gate III",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co670h.jpg",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 215769,
+          "title": "Cyberpunk 2077: Phantom Liberty",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7566.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 256960,
+          "title": "Genshin Impact",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 119388,
+          "title": "The Legend of Zelda: Tears of the Kingdom",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5vmg.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 127044,
+          "title": "Marvel's Spider-Man 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobg1k.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-game",
+      "name": "Best Esports Game",
+      "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
+      "nominees": [
+        {
+          "igdbId": 126459,
+          "title": "Valorant",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqbp.jpg",
+          "releaseYear": 2020,
+          "winner": true
+        },
+        {
+          "igdbId": 242408,
+          "title": "Counter-Strike 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaczd.jpg",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 2963,
+          "title": "Dota 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod313.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 115,
+          "title": "League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
+          "releaseYear": 2009
+        },
+        {
+          "igdbId": 95340,
+          "title": "PUBG Mobile",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1njn.jpg",
+          "releaseYear": 2018
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-athlete",
+      "name": "Best Esports Athlete",
+      "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
+      "nominees": [
+        {
+          "igdbId": 846970,
+          "title": "Lee \"Faker\" Sang-hyeok (T1 – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 817414,
+          "title": "Mathieu \"ZywOo\" Herbaut (Team Vitality – Counter-Strike 2)",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 857184,
+          "title": "Max \"Demon1\" Mazanov (Evil Geniuses – Valorant)",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 899345,
+          "title": "Paco \"HyDra\" Rusiewiez (New York Subliners – Call of Duty)",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 888617,
+          "title": "Park \"Ruler\" Jae-hyuk (JD Gaming – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 804233,
+          "title": "Phillip \"ImperialHal\" Dosen (TSM – Apex Legends)",
+          "coverUrl": "",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-team",
+      "name": "Best Esports Team",
+      "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
+      "nominees": [
+        {
+          "igdbId": 863000,
+          "title": "JD Gaming (League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 850461,
+          "title": "Evil Geniuses (Valorant)",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 858983,
+          "title": "Fnatic (Valorant)",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 856370,
+          "title": "Gaimin Gladiators (Dota 2)",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 869655,
+          "title": "Team Vitality (Counter-Strike 2)",
+          "coverUrl": "",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-coach",
+      "name": "Best Esports Coach",
+      "description": "Récompense l’entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.",
+      "nominees": [
+        {
+          "igdbId": 865942,
+          "title": "Christine \"potter\" Chi (Evil Geniuses – Valorant)",
+          "coverUrl": "",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 883796,
+          "title": "Danny \"zonic\" Sørensen (Team Vitality – Counter-Strike 2)",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 895701,
+          "title": "Jordan \"Gunba\" Graham (Florida Mayhem – Overwatch 2)",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 807983,
+          "title": "Rémy \"XTQZZZ\" Quoniam (Team Vitality – Counter-Strike 2)",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 829199,
+          "title": "Yoon \"Homme\" Sung-young (JD Gaming – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-event",
+      "name": "Best Esports Event",
+      "description": "Salue le tournoi ou championnat majeur offrant la production et le spectacle les plus mémorables.",
+      "nominees": [
+        {
+          "igdbId": 872655,
+          "title": "2023 League of Legends World Championship",
+          "coverUrl": "",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 867028,
+          "title": "BLAST.tv Paris Major 2023",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 889000,
+          "title": "EVO 2023",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 879209,
+          "title": "The International 2023",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 839685,
+          "title": "Valorant Champions 2023",
+          "coverUrl": "",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "content-creator-of-the-year",
+      "name": "Content Creator of the Year",
+      "description": "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
+      "nominees": [
+        {
+          "igdbId": 866888,
+          "title": "Ironmouse",
+          "coverUrl": "",
+          "releaseYear": 2023,
+          "winner": true
+        },
+        {
+          "igdbId": 860699,
+          "title": "People Make Games",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 803246,
+          "title": "Quackity",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 892898,
+          "title": "Spreen",
+          "coverUrl": "",
+          "releaseYear": 2023
+        },
+        {
+          "igdbId": 812341,
+          "title": "SypherPK",
+          "coverUrl": "",
+          "releaseYear": 2023
+        }
+      ]
+    }
+  ]
+}

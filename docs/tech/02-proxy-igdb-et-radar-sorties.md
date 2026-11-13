@@ -1,0 +1,40 @@
+# 02 — Proxy Serverless IGDB & Radar de Sorties
+
+## 1. Problématique & Sécurité des accès
+
+L’enrichissement du catalogue vidéo-ludique repose sur l’API **IGDB v4**, protégée par authentification **Twitch OAuth2 (`client_credentials`)**.
+Exposer `TWITCH_CLIENT_ID` ou `TWITCH_CLIENT_SECRET` dans le bundle client Vite (via un préfixe `VITE_`) entraînerait une fuite immédiate des identifiants dans le code JavaScript livré au navigateur.
+
+**Invariant DevSecOps :** aucun appel direct à IGDB depuis `src/` ; toutes les requêtes transitent par la route `/api/games`.
+
+## 2. Reverse-Proxy Serverless (`api/games.ts`)
+
+Le handler [`api/games.ts`](../../api/games.ts) opère comme passerelle stateless compatible Node.js / Vercel Serverless :
+
+1. **Cache mémoire du token OAuth (`getTwitchAccessToken`) :**
+   - Stocke le token en variable module avec une marge de sécurité de **60 secondes** avant expiration (`expiresAt > now + 60000`).
+   - Évite de solliciter `id.twitch.tv/oauth2/token` à chaque recherche utilisateur.
+2. **Quatre modes d’interrogation APICalypse :**
+   - `id=<igdbId>` : fiche détaillée d’un titre.
+   - `q=<query>` : recherche textuelle avec échappement des guillemets (`limit` borné entre `1` et `100`).
+   - `type=upcoming` : sorties annoncées sur `days` jours (`7` à `180`, défaut `90`) filtrées sur `version_parent = null & cover != null & hypes != null`.
+   - `type=pretenders` : prétendants GOTY de l’année `year` (`(aggregated_rating >= 80 & aggregated_rating_count >= 2) | (total_rating >= 80 & total_rating_count >= 5)`), dédoublonnés sur le titre de base (retrait des éditions *Deluxe*, *Collector*, *GOTY*, etc.).
+3. **Cache HTTP Edge :**
+   - En-tête `Cache-Control: public, s-maxage=3600, stale-while-revalidate=7200` permettant au CDN Vercel de servir les réponses répétées à latence minimale.
+4. **Environnement hybride local (`vite.config.ts`) :**
+   - Un plugin Vite (`apiDevPlugin` dans [`vite.config.ts`](../../vite.config.ts)) monte le même handler sur `configureServer` et `configurePreviewServer`, en injectant `.env.local` via `loadEnv` sans exposer ces clés au client.
+
+## 3. Normalisation IGDB & Jaquettes HD (`src/services/igdb.ts` & `src/lib/igdb-utils.ts`)
+
+Les réponses brutes sont normalisées côté client dans [`src/services/igdb.ts`](../../src/services/igdb.ts) et [`src/lib/igdb-utils.ts`](../../src/lib/igdb-utils.ts) (`NormalizedGame` dans [`src/types/igdb.ts`](../../src/types/igdb.ts)) :
+- Transformation des jaquettes en format vertical haute définition `t_cover_big` (`https://images.igdb.com/igdb/image/upload/t_cover_big/{image_id}.jpg`).
+- Extraction de `releaseDateUnix`, `releaseDateText` lisible, `criticRating` arrondi, `genres` et `platforms`.
+
+## 4. Radar de Sorties & Compte à Rebours (`src/components/radar/radar-view.tsx`)
+
+Le module [`RadarView`](../../src/components/radar/radar-view.tsx) croise deux flux :
+- **Radar Global :** flux IGDB `type=upcoming` sur 30 ou 90 jours, filtrable par plateforme et basculable entre vue Grille et vue Liste (`radarLayout` dans `AppSettings`).
+- **Mon Radar Perso :** jeux en statut `wishlist` issus d’IndexedDB, ordonnés par proximité de sortie.
+- **Compte à rebours (`getReleaseCountdown` dans [`src/lib/date-utils.ts`](../../src/lib/date-utils.ts)) :** calcul dynamique du nombre de jours restants avec badges d’urgence (*Aujourd’hui*, *Demain*, *J-X*, *Disponible*).
+- **Tri hybride instantané :** le basculement *Hypes* ↔ *Date* s’effectue en mémoire sur le dataset déjà chargé (avec `sort=date` également supporté côté proxy) pour une réactivité sans attente réseau.
+

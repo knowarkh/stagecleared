@@ -1,0 +1,34 @@
+name: Proposition d’amélioration
+description: Suggérer une nouvelle fonctionnalité ou une amélioration d’ergonomie
+title: "[Feature] : "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module concerné
+      options:
+        - Accueil (Cockpit)
+        - Ludothèque & Notation
+        - Radar de Sorties
+        - Game Wrapped & Export HD
+        - The Game Awards (TGA)
+        - Paramètres / Sauvegarde JSON / PWA
+        - Autre
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Besoin ou problème identifié
+      description: Quelle situation ou frustration souhaitez-vous résoudre ?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Piste d’amélioration proposée
+      description: Comment imaginez-vous cette fonctionnalité dans l’interface (mobile ou desktop) ?
+    validations:
+      required: false
+

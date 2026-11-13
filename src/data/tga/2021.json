@@ -1,0 +1,1234 @@
+{
+  "year": 2021,
+  "updatedAt": "2026-11-10T15:14:13.349Z",
+  "categories": [
+    {
+      "slug": "game-of-the-year",
+      "name": "Game of the Year",
+      "description": "Récompense le jeu offrant la meilleure expérience absolue dans tous les domaines créatifs et techniques.",
+      "nominees": [
+        {
+          "igdbId": 135243,
+          "title": "It Takes Two",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob22v.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 113598,
+          "title": "Deathloop",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4nzt.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 15698,
+          "title": "Metroid Dread",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba9g.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 14741,
+          "title": "Psychonauts 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob7mx.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 134582,
+          "title": "Ratchet & Clank: Rift Apart",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2str.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 55163,
+          "title": "Resident Evil Village",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coab9q.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-game-direction",
+      "name": "Best Game Direction",
+      "description": "Récompense la vision créative exceptionnelle et l'innovation dans la conception et la réalisation du jeu.",
+      "nominees": [
+        {
+          "igdbId": 113598,
+          "title": "Deathloop",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4nzt.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 135243,
+          "title": "It Takes Two",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob22v.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 14741,
+          "title": "Psychonauts 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob7mx.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 134582,
+          "title": "Ratchet & Clank: Rift Apart",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2str.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 134584,
+          "title": "Returnal",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wc1.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-narrative",
+      "name": "Best Narrative",
+      "description": "Distingue une écriture scénaristique et un développement narratif exceptionnels dans un jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 152249,
+          "title": "Marvel's Guardians of the Galaxy",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39pu.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 113598,
+          "title": "Deathloop",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4nzt.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 135243,
+          "title": "It Takes Two",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob22v.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 144765,
+          "title": "Life is Strange: True Colors",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2vpp.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 14741,
+          "title": "Psychonauts 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob7mx.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-art-direction",
+      "name": "Best Art Direction",
+      "description": "Salue les accomplissements artistiques exceptionnels en matière de design, d'animation et de direction visuelle.",
+      "nominees": [
+        {
+          "igdbId": 113598,
+          "title": "Deathloop",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4nzt.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 134588,
+          "title": "Kena: Bridge of Spirits",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9hwy.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 14741,
+          "title": "Psychonauts 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob7mx.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 134582,
+          "title": "Ratchet & Clank: Rift Apart",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2str.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 25935,
+          "title": "The Artful Escape",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2e3n.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-score-and-music",
+      "name": "Best Score and Music",
+      "description": "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
+      "nominees": [
+        {
+          "igdbId": 139071,
+          "title": "NieR Replicant ver.1.22474487139...",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2h4a.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 1877,
+          "title": "Cyberpunk 2077",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaih8.jpg",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 113598,
+          "title": "Deathloop",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4nzt.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 152249,
+          "title": "Marvel's Guardians of the Galaxy",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39pu.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 25935,
+          "title": "The Artful Escape",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2e3n.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-audio-design",
+      "name": "Best Audio Design",
+      "description": "Récompense l'excellence de la conception sonore, des effets audio ambiants et du mixage immersif.",
+      "nominees": [
+        {
+          "igdbId": 141503,
+          "title": "Forza Horizon 5",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3ofx.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 113598,
+          "title": "Deathloop",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4nzt.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 134582,
+          "title": "Ratchet & Clank: Rift Apart",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2str.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 55163,
+          "title": "Resident Evil Village",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coab9q.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 134584,
+          "title": "Returnal",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wc1.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-performance",
+      "name": "Best Performance",
+      "description": "Distingue la meilleure interprétation d'un comédien ou doubleur en motion capture et voix.",
+      "nominees": [
+        {
+          "igdbId": 55163,
+          "title": "Maggie Robertson as Lady Dimitrescu – Resident Evil Village",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coab9q.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 144765,
+          "title": "Erika Mori as Alex Chen – Life Is Strange: True Colors",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2vpp.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 126290,
+          "title": "Giancarlo Esposito as Antón Castillo – Far Cry 6",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2npg.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 113598,
+          "title": "Jason E. Kelley as Colt Vahn – Deathloop",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4nzt.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 113598,
+          "title": "Ozioma Akagha as Juliana Blake – Deathloop",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4nzt.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "games-for-impact",
+      "name": "Games for Impact",
+      "description": "Récompense un jeu stimulant la réflexion doté d’un message social ou écologique marquant.",
+      "nominees": [
+        {
+          "igdbId": 144765,
+          "title": "Life is Strange: True Colors",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2vpp.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 91477,
+          "title": "Before Your Eyes",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc2zr.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 74692,
+          "title": "Boyfriend Dungeon",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1xvt.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 117266,
+          "title": "Chicory: A Colorful Tale",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coayhk.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 116408,
+          "title": "No Longer Home",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6l5y.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-ongoing-game",
+      "name": "Best Ongoing Game",
+      "description": "Récompense le développement continu remarquable et le renouvellement de contenu au fil des saisons.",
+      "nominees": [
+        {
+          "igdbId": 143232,
+          "title": "Final Fantasy XIV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
+          "releaseYear": 2013,
+          "winner": true
+        },
+        {
+          "igdbId": 114795,
+          "title": "Apex Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqh2.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 217815,
+          "title": "Call of Duty: Warzone",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa8id.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 231090,
+          "title": "Fortnite",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ztm.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 256960,
+          "title": "Genshin Impact",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
+          "releaseYear": 2020
+        }
+      ]
+    },
+    {
+      "slug": "best-independent-game",
+      "name": "Best Independent Game",
+      "description": "Distingue la réalisation créative et technique exceptionnelle d’un studio indépendant.",
+      "nominees": [
+        {
+          "igdbId": 134588,
+          "title": "Kena: Bridge of Spirits",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9hwy.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 16612,
+          "title": "Twelve Minutes",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co77xc.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 145099,
+          "title": "Death's Door",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co45xc.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 139090,
+          "title": "Inscryption",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co401c.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 141533,
+          "title": "Loop Hero",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2mfy.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-mobile-game",
+      "name": "Best Mobile Game",
+      "description": "Célèbre le meilleur jeu conçu prioritairement pour smartphones et tablettes.",
+      "nominees": [
+        {
+          "igdbId": 256960,
+          "title": "Genshin Impact",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6ru6.jpg",
+          "releaseYear": 2020,
+          "winner": true
+        },
+        {
+          "igdbId": 116588,
+          "title": "Fantasian",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6vh0.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 124700,
+          "title": "League of Legends: Wild Rift",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1s08.jpg",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 131743,
+          "title": "Marvel Future Revolution",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3dk9.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 135381,
+          "title": "Pokémon Unite",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9avm.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-community-support",
+      "name": "Best Community Support",
+      "description": "Salue la transparence, l'écoute et l'animation exemplaire de la communauté par les développeurs.",
+      "nominees": [
+        {
+          "igdbId": 143232,
+          "title": "Final Fantasy XIV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjbh.jpg",
+          "releaseYear": 2013,
+          "winner": true
+        },
+        {
+          "igdbId": 114795,
+          "title": "Apex Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqh2.jpg",
+          "releaseYear": 2019
+        },
+        {
+          "igdbId": 134830,
+          "title": "Destiny 2: Beyond Light",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co29qc.jpg",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 231090,
+          "title": "Fortnite",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ztm.jpg",
+          "releaseYear": 2018
+        },
+        {
+          "igdbId": 3225,
+          "title": "No Man's Sky",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocnm2.jpg",
+          "releaseYear": 2016
+        }
+      ]
+    },
+    {
+      "slug": "best-vr-ar-game",
+      "name": "Best VR / AR Game",
+      "description": "Récompense la meilleure expérience en réalité virtuelle ou réalité augmentée.",
+      "nominees": [
+        {
+          "igdbId": 132181,
+          "title": "Resident Evil 4",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6bo0.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 134595,
+          "title": "Hitman 3",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co29lt.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 152218,
+          "title": "I Expect You to Die 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39sr.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 117277,
+          "title": "Lone Echo II",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3ofn.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 116466,
+          "title": "Sniper Elite VR",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3dd5.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "innovation-in-accessibility",
+      "name": "Innovation in Accessibility",
+      "description": "Honore le jeu ou la technologie faisant progresser l'accessibilité logicielle et matérielle pour tous.",
+      "nominees": [
+        {
+          "igdbId": 141503,
+          "title": "Forza Horizon 5",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3ofx.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 126290,
+          "title": "Far Cry 6",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2npg.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 152249,
+          "title": "Marvel's Guardians of the Galaxy",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39pu.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 134582,
+          "title": "Ratchet & Clank: Rift Apart",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2str.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 165212,
+          "title": "The Vale: Shadow of the Crown",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wyk.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-action-game",
+      "name": "Best Action Game",
+      "description": "Célèbre le meilleur jeu d'action centré sur le combat et l'intensité des mécaniques de jeu.",
+      "nominees": [
+        {
+          "igdbId": 134584,
+          "title": "Returnal",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3wc1.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 116200,
+          "title": "Back 4 Blood",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2mhj.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 119342,
+          "title": "Chivalry 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2yqh.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 113598,
+          "title": "Deathloop",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4nzt.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 126290,
+          "title": "Far Cry 6",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2npg.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-action-adventure-game",
+      "name": "Best Action / Adventure Game",
+      "description": "Récompense la combinaison parfaite entre mécaniques d'action et exploration scénarisée.",
+      "nominees": [
+        {
+          "igdbId": 15698,
+          "title": "Metroid Dread",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba9g.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 152249,
+          "title": "Marvel's Guardians of the Galaxy",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39pu.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 14741,
+          "title": "Psychonauts 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob7mx.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 134582,
+          "title": "Ratchet & Clank: Rift Apart",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2str.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 55163,
+          "title": "Resident Evil Village",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coab9q.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-role-playing-game",
+      "name": "Best Role Playing Game",
+      "description": "Distingue le meilleur jeu de rôle offrant une progression riche et un univers profond.",
+      "nominees": [
+        {
+          "igdbId": 119270,
+          "title": "Tales of Arise",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ls2.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 1877,
+          "title": "Cyberpunk 2077",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaih8.jpg",
+          "releaseYear": 2020
+        },
+        {
+          "igdbId": 138950,
+          "title": "Monster Hunter Rise",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3uzk.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 133302,
+          "title": "Scarlet Nexus",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3b6l.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 26775,
+          "title": "Shin Megami Tensei V",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39zk.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-fighting-game",
+      "name": "Best Fighting Game",
+      "description": "Salue le meilleur jeu de combat en un-contre-un compétitif et technique.",
+      "nominees": [
+        {
+          "igdbId": 125764,
+          "title": "Guilty Gear: Strive",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2lby.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 153054,
+          "title": "Demon Slayer: Kimetsu no Yaiba - The Hinokami Chronicles",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3dlc.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 145017,
+          "title": "Melty Blood: Type Lumina",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2w8y.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 156151,
+          "title": "Nickelodeon All-Star Brawl",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4upo.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 148696,
+          "title": "Virtua Fighter 5: Ultimate Showdown",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3186.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-family-game",
+      "name": "Best Family Game",
+      "description": "Distingue le meilleur jeu accessible, convivial et rassembleur pour tous les âges et en famille.",
+      "nominees": [
+        {
+          "igdbId": 135243,
+          "title": "It Takes Two",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob22v.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 152354,
+          "title": "Mario Party Superstars",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob9yl.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 135142,
+          "title": "New Pokémon Snap",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2oil.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 138227,
+          "title": "Super Mario 3D World + Bowser's Fury",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobb2d.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 152358,
+          "title": "WarioWare: Get It Together!",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba9o.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-sports-racing-game",
+      "name": "Best Sports / Racing Game",
+      "description": "Distingue le meilleur jeu de simulation sportive traditionnelle ou de course automobile.",
+      "nominees": [
+        {
+          "igdbId": 141503,
+          "title": "Forza Horizon 5",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3ofx.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 145838,
+          "title": "F1 2021",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co31gd.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 154986,
+          "title": "FIFA 22",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3dsm.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 144072,
+          "title": "Hot Wheels Unleashed",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2u4x.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 138766,
+          "title": "Riders Republic",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod5xy.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-sim-strategy-game",
+      "name": "Best Sim / Strategy Game",
+      "description": "Célèbre le meilleur jeu de réflexion, de gestion économique ou de stratégie tactique.",
+      "nominees": [
+        {
+          "igdbId": 55029,
+          "title": "Age of Empires IV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39tg.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 44074,
+          "title": "Evil Genius 2: World Domination",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2urs.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 121731,
+          "title": "Humankind",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1xs1.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 139090,
+          "title": "Inscryption",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co401c.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 119295,
+          "title": "Microsoft Flight Simulator",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2dqk.jpg",
+          "releaseYear": 2020
+        }
+      ]
+    },
+    {
+      "slug": "best-multiplayer-game",
+      "name": "Best Multiplayer Game",
+      "description": "Salue l’excellence du gameplay multijoueur coopératif ou compétitif en ligne.",
+      "nominees": [
+        {
+          "igdbId": 135243,
+          "title": "It Takes Two",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob22v.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 116200,
+          "title": "Back 4 Blood",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2mhj.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 143615,
+          "title": "Knockout City",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2tvg.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 138950,
+          "title": "Monster Hunter Rise",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3uzk.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 263768,
+          "title": "New World",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7043.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 104967,
+          "title": "Valheim",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocygu.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-debut-indie-game",
+      "name": "Best Debut Indie Game",
+      "description": "Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.",
+      "nominees": [
+        {
+          "igdbId": 134588,
+          "title": "Kena: Bridge of Spirits",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9hwy.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 79995,
+          "title": "Sable",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3yzs.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 25935,
+          "title": "The Artful Escape",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2e3n.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 103320,
+          "title": "The Forgotten City",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3muu.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 104967,
+          "title": "Valheim",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocygu.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "most-anticipated-game",
+      "name": "Most Anticipated Game",
+      "description": "Récompense le jeu en cours de développement suscitant la plus forte attente auprès du public.",
+      "nominees": [
+        {
+          "igdbId": 119133,
+          "title": "Elden Ring",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg",
+          "releaseYear": 2022,
+          "winner": true
+        },
+        {
+          "igdbId": 112875,
+          "title": "God of War Ragnarök",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg",
+          "releaseYear": 2022
+        },
+        {
+          "igdbId": 112874,
+          "title": "Horizon Forbidden West",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2gvu.jpg",
+          "releaseYear": 2022
+        },
+        {
+          "igdbId": 7346,
+          "title": "The Legend of Zelda: Breath of the Wild",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3p2d.jpg",
+          "releaseYear": 2017
+        },
+        {
+          "igdbId": 96437,
+          "title": "Starfield",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co39vv.jpg",
+          "releaseYear": 2023
+        }
+      ]
+    },
+    {
+      "slug": "players-voice",
+      "name": "Players' Voice",
+      "description": "Récompense 100% élue par les votes directs des joueurs à travers le monde.",
+      "nominees": [
+        {
+          "igdbId": 103281,
+          "title": "Halo Infinite",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2dto.jpg",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 141503,
+          "title": "Forza Horizon 5",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3ofx.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 135243,
+          "title": "It Takes Two",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob22v.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 15698,
+          "title": "Metroid Dread",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba9g.jpg",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 55163,
+          "title": "Resident Evil Village",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coab9q.jpg",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-game",
+      "name": "Best Esports Game",
+      "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
+      "nominees": [
+        {
+          "igdbId": 115,
+          "title": "League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
+          "releaseYear": 2009,
+          "winner": true
+        },
+        {
+          "igdbId": 621,
+          "title": "Call of Duty",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2n19.jpg",
+          "releaseYear": 2003
+        },
+        {
+          "igdbId": 172876,
+          "title": "Counter-Strike: Global Offensive",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co68ai.jpg",
+          "releaseYear": 2012
+        },
+        {
+          "igdbId": 2963,
+          "title": "Dota 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod313.jpg",
+          "releaseYear": 2013
+        },
+        {
+          "igdbId": 126459,
+          "title": "Valorant",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocqbp.jpg",
+          "releaseYear": 2020
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-player",
+      "name": "Best Esports Player",
+      "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
+      "nominees": [
+        {
+          "igdbId": 877239,
+          "title": "Oleksandr \"s1mple\" Kostyliev",
+          "coverUrl": "",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 836551,
+          "title": "Chris \"Simp\" Lehr",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 849567,
+          "title": "Heo \"ShowMaker\" Su",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 809181,
+          "title": "Magomed \"Collapse\" Khalilov",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 882112,
+          "title": "Tyson \"TenZ\" Ngo",
+          "coverUrl": "",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-team",
+      "name": "Best Esports Team",
+      "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
+      "nominees": [
+        {
+          "igdbId": 865895,
+          "title": "Natus Vincere (Counter-Strike: Global Offensive)",
+          "coverUrl": "",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 836767,
+          "title": "Atlanta FaZe (Call of Duty)",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 812970,
+          "title": "DWG KIA (League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 813599,
+          "title": "Sentinels (Valorant)",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 867565,
+          "title": "Team Spirit (Dota 2)",
+          "coverUrl": "",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-coach",
+      "name": "Best Esports Coach",
+      "description": "Récompense l’entraîneur dont la stratégie et le leadership ont mené son équipe au sommet.",
+      "nominees": [
+        {
+          "igdbId": 808469,
+          "title": "Kim \"kkOma\" Jeong-gyun (DWG KIA – League of Legends)",
+          "coverUrl": "",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 881975,
+          "title": "Airat \"Silent\" Gaziev (Team Spirit – Dota 2)",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 862188,
+          "title": "Andrii \"B1ad3\" Horodenskyi (Natus Vincere – Counter-Strike: Global Offensive)",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 871472,
+          "title": "Andrey \"Engh\" Sholokhov (Gambit Esports – Valorant)",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 820821,
+          "title": "James \"Crowder\" Crowder (Atlanta FaZe – Call of Duty)",
+          "coverUrl": "",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "best-esports-event",
+      "name": "Best Esports Event",
+      "description": "Salue le tournoi ou championnat majeur offrant la production et le spectacle les plus mémorables.",
+      "nominees": [
+        {
+          "igdbId": 835343,
+          "title": "2021 League of Legends World Championship",
+          "coverUrl": "",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 822580,
+          "title": "The International 2021 (The International 10)",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 899400,
+          "title": "PGL Major Stockholm 2021",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 872025,
+          "title": "PUBG Mobile Global Championship 2020",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 864668,
+          "title": "2021 Valorant Champions Tour: Stage 2 Masters",
+          "coverUrl": "",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "content-creator-of-the-year",
+      "name": "Content Creator of the Year",
+      "description": "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
+      "nominees": [
+        {
+          "igdbId": 856418,
+          "title": "Dream",
+          "coverUrl": "",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 814662,
+          "title": "Leslie \"Fuslie\" Fu",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 868185,
+          "title": "Alexandre \"Gaules\" Borba",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 835765,
+          "title": "Ibai Llanos",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 892080,
+          "title": "David \"TheGrefg\" Cánovas",
+          "coverUrl": "",
+          "releaseYear": 2021
+        }
+      ]
+    },
+    {
+      "slug": "global-gaming-citizens",
+      "name": "Global Gaming Citizens",
+      "description": "Honore les personnalités et initiatives utilisant le jeu vidéo pour générer un changement social positif.",
+      "nominees": [
+        {
+          "igdbId": 875258,
+          "title": "The Drag Stream Community",
+          "coverUrl": "",
+          "releaseYear": 2021,
+          "winner": true
+        },
+        {
+          "igdbId": 846018,
+          "title": "Keisha Howard (Sugar Gamers)",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 818479,
+          "title": "Samira Close",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 853967,
+          "title": "Kahlief Adams (Spawn On Me)",
+          "coverUrl": "",
+          "releaseYear": 2021
+        },
+        {
+          "igdbId": 895256,
+          "title": "Anisa Sanusi (Limit Break)",
+          "coverUrl": "",
+          "releaseYear": 2021
+        }
+      ]
+    }
+  ]
+}

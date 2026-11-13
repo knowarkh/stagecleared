@@ -1,0 +1,943 @@
+import { useState, useRef } from 'react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Switch } from '@/components/ui/switch';
+import { useAppSettings, PRIMARY_PALETTES, type PrimaryColor, type ThemeMode } from '@/lib/theme';
+import { DEFAULT_PLATFORM_OPTIONS } from '@/types/game';
+import { downloadBackupFile, importBackupJson, type ImportResult } from '@/db/backup';
+import { useLibraryStats } from '@/db/hooks';
+import { clearAllLocalData } from '@/db/operations';
+import { db } from '@/db';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { haptics } from '@/lib/haptics';
+import { toast } from '@/lib/toast';
+import { useTranslation } from '@/lib/i18n';
+import { ContactSupportSection } from './contact-support-section';
+import {
+  Palette,
+  Sliders,
+  Settings,
+  HardDrive,
+  Info,
+  Check,
+  Download,
+  Upload,
+  AlertTriangle,
+  FileJson,
+  Loader2,
+  Gamepad2,
+  Trophy,
+  Sparkles,
+  ShieldCheck,
+  Vibrate,
+  Activity,
+  Flame,
+  Calendar,
+  ArrowLeft,
+  Moon,
+  Sun,
+  Laptop,
+  Home,
+  Globe,
+} from 'lucide-react';
+
+interface SettingsViewProps {
+  onBackToLibrary?: () => void;
+}
+
+type SettingsTab = 'appearance' | 'preferences' | 'data' | 'about';
+
+export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
+  const [activeTab, setActiveTab] = useState<SettingsTab>('appearance');
+  const { settings, updateSettings, resolvedTheme } = useAppSettings();
+  const { t, language, setLanguage, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
+
+  const tabs: Array<{ id: SettingsTab; label: string; icon: typeof Palette }> = [
+    { id: 'appearance', label: t.settings.tabs.appearance, icon: Palette },
+    { id: 'preferences', label: t.settings.tabs.preferences, icon: Sliders },
+    { id: 'data', label: t.settings.tabs.data, icon: HardDrive },
+    { id: 'about', label: t.settings.tabs.about, icon: Info },
+  ];
+
+  const themeOptions: Array<{
+    id: ThemeMode;
+    label: string;
+    badge: string;
+    icon: typeof Moon;
+    description: string;
+  }> = [
+    {
+      id: 'dark',
+      label: t.settings.appearance.darkLabel,
+      badge: t.settings.appearance.darkBadge,
+      icon: Moon,
+      description: t.settings.appearance.darkDesc,
+    },
+    {
+      id: 'light',
+      label: t.settings.appearance.lightLabel,
+      badge: t.settings.appearance.lightBadge,
+      icon: Sun,
+      description: t.settings.appearance.lightDesc,
+    },
+    {
+      id: 'system',
+      label: t.settings.appearance.systemLabel,
+      badge: t.settings.appearance.systemBadge,
+      icon: Laptop,
+      description: t.settings.appearance.systemDesc,
+    },
+  ];
+
+  // Données et statistiques de la base locale
+  const stats = useLibraryStats();
+  const predictionsCount = useLiveQuery(() => db.predictions.count()) ?? 0;
+
+  // État pour l'import de données
+  const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [fileContent, setFileContent] = useState<string | null>(null);
+  const [previewInfo, setPreviewInfo] = useState<{ gamesCount: number; predictionsCount: number } | null>(null);
+  const [isImporting, setIsImporting] = useState<boolean>(false);
+  const [importResult, setImportResult] = useState<ImportResult | null>(null);
+  const [exportNotice, setExportNotice] = useState<boolean>(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleExport = async () => {
+    haptics.selection();
+    try {
+      await downloadBackupFile();
+      toast.success('Sauvegarde exportée', {
+        description: 'Le fichier stagecleared-backup.json a été téléchargé avec succès.',
+      });
+      setExportNotice(true);
+      setTimeout(() => setExportNotice(false), 3000);
+    } catch (err) {
+      console.error('Erreur export sauvegarde:', err);
+      toast.error('Échec de l\'exportation', {
+        description: 'Impossible de générer le fichier de sauvegarde JSON.',
+      });
+    }
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    haptics.selection();
+    setSelectedFile(file);
+    setImportResult(null);
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      try {
+        const text = event.target?.result as string;
+        setFileContent(text);
+        const parsed = JSON.parse(text);
+        const gamesCount = Array.isArray(parsed?.games) ? parsed.games.length : 0;
+        const predsCount = Array.isArray(parsed?.predictions) ? parsed.predictions.length : 0;
+        setPreviewInfo({ gamesCount, predictionsCount: predsCount });
+      } catch {
+        setPreviewInfo(null);
+        setImportResult({
+          success: false,
+          importedGames: 0,
+          importedPredictions: 0,
+          message: "Le fichier sélectionné n'est pas un JSON valide.",
+        });
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  const handleRunImport = async () => {
+    if (!fileContent) return;
+
+    if (importMode === 'replace') {
+      const confirmReplace = window.confirm(
+        'ATTENTION : Le mode "Écraser" va effacer vos jeux et pronostics actuels avant d\'importer ce fichier. Souhaitez-vous continuer ?'
+      );
+      if (!confirmReplace) return;
+    }
+
+    setIsImporting(true);
+    try {
+      const result = await importBackupJson(fileContent, importMode);
+      setImportResult(result);
+      if (result.success) {
+        toast.success('Données restaurées', {
+          description: result.message,
+        });
+        setSelectedFile(null);
+        setFileContent(null);
+        setPreviewInfo(null);
+        if (fileInputRef.current) fileInputRef.current.value = '';
+      } else {
+        toast.error('Échec de l\'import', {
+          description: result.message,
+        });
+      }
+    } catch (err) {
+      setImportResult({
+        success: false,
+        importedGames: 0,
+        importedPredictions: 0,
+        message: err instanceof Error ? err.message : 'Erreur inattendue.',
+      });
+      haptics.warning();
+    } finally {
+      setIsImporting(false);
+    }
+  };
+
+  const handleClearAll = async () => {
+    haptics.warning();
+    const confirmed = window.confirm(
+      'Action irréversible : Voulez-vous vraiment effacer l\'intégralité de vos jeux et pronostics locaux ? Pensez à faire une sauvegarde avant.'
+    );
+    if (!confirmed) return;
+
+    const secondConfirm = window.confirm('Confirmez-vous la remise à zéro complète ?');
+    if (secondConfirm) {
+      await clearAllLocalData();
+      haptics.success();
+      alert('Toutes les données locales ont été réinitialisées.');
+    }
+  };
+
+  return (
+    <div className="space-y-6 max-w-4xl mx-auto">
+      {/* 1. Bouton Retour en haut, découplé de la card */}
+      {onBackToLibrary && (
+        <div className="flex items-center">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onBackToLibrary}
+            className="group -ml-2 text-xs font-medium text-muted-foreground hover:text-foreground flex items-center gap-2 rounded-xl px-3 py-2 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+            <span>Retour à la ludothèque</span>
+          </Button>
+        </div>
+      )}
+
+      {/* 2. En-tête concis */}
+      <div className="flex items-center gap-3">
+        <div className="w-10 h-10 rounded-2xl bg-brand/10 border border-brand/25 flex items-center justify-center text-brand shrink-0 shadow-sm">
+          <Settings className="w-5 h-5" />
+        </div>
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+            {t.settings.title}
+          </h1>
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            {t.settings.subtitle}
+          </p>
+        </div>
+      </div>
+
+      {/* 3. Navigation par onglets responsive (Mobile swipe rail / Desktop grille équilibrée) */}
+      <div className="p-1.5 bg-muted/70 border border-border rounded-2xl">
+        <div className="flex sm:grid sm:grid-cols-4 gap-1.5 overflow-x-auto no-scrollbar scroll-smooth">
+          {tabs.map((tab) => {
+            const isActive = activeTab === tab.id;
+            const Icon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  haptics.selection();
+                  setActiveTab(tab.id);
+                }}
+                className={`min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-2 shrink-0 sm:shrink ${
+                  isActive
+                    ? 'bg-card text-foreground font-semibold shadow-sm border border-border/80'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-card/40'
+                }`}
+              >
+                <Icon className={`w-4 h-4 ${isActive ? 'text-brand' : 'text-muted-foreground'}`} />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Contenu de l'onglet actif */}
+      <div className="space-y-6">
+        {/* ONGLET 1 : APPARENCE */}
+        {activeTab === 'appearance' && (
+          <div className="space-y-6">
+            {/* Mode d'affichage avec 3 options : Sombre, Clair, Système */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-3">
+              <div>
+                <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
+                  {t.settings.appearance.themeTitle}
+                  <Badge variant="outline" className="text-[10px] py-0 border-border">
+                    {settings.theme === 'system'
+                      ? `${t.settings.appearance.systemLabel} (${resolvedTheme === 'dark' ? t.settings.appearance.darkLabel : t.settings.appearance.lightLabel})`
+                      : settings.theme === 'dark'
+                      ? t.settings.appearance.darkBadge
+                      : t.settings.appearance.lightBadge}
+                  </Badge>
+                </h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {t.settings.appearance.themeDesc}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                {themeOptions.map((opt) => {
+                  const isSelected = settings.theme === opt.id;
+                  const Icon = opt.icon;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => {
+                        haptics.selection();
+                        updateSettings({ theme: opt.id });
+                      }}
+                      className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between ${
+                        isSelected
+                          ? 'border-foreground bg-muted/80 shadow-md ring-2 ring-brand/30'
+                          : 'border-border bg-card hover:bg-muted/40'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div
+                          className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                            isSelected
+                              ? 'bg-brand/15 text-brand border border-brand/30'
+                              : 'bg-muted text-muted-foreground'
+                          }`}
+                        >
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        {isSelected && <Check className="w-4 h-4 text-foreground" />}
+                      </div>
+                      <div className="mt-3">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs font-bold text-foreground">{opt.label}</span>
+                          <span className="text-[10px] text-muted-foreground">({opt.badge})</span>
+                        </div>
+                        <p className="text-[11px] text-muted-foreground mt-1 leading-snug">
+                          {opt.description}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Sélecteur de couleur Primary */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-4">
+              <div>
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-brand" />
+                  Couleur d'Accentuation Principale (Primary)
+                </h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Personnalisez les halos, boutons, jauges et le médaillon du logo officiel en temps réel.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {PRIMARY_PALETTES.map((pal) => {
+                  const isSelected = settings.primaryColor === pal.id;
+                  return (
+                    <button
+                      key={pal.id}
+                      type="button"
+                      onClick={() => {
+                        haptics.selection();
+                        updateSettings({ primaryColor: pal.id as PrimaryColor });
+                      }}
+                      className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between ${
+                        isSelected
+                          ? 'border-foreground bg-muted/80 shadow-md ring-2 ring-brand/30'
+                          : 'border-border bg-card hover:bg-muted/40'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span
+                          className="w-5 h-5 rounded-full shadow-inner border border-white/20 shrink-0"
+                          style={{ backgroundColor: pal.colorHex }}
+                        />
+                        {isSelected && <Check className="w-4 h-4 text-foreground" />}
+                      </div>
+                      <div className="mt-3">
+                        <div className="text-xs font-bold text-foreground">{pal.label}</div>
+                        <div className="text-[10px] text-muted-foreground line-clamp-1 mt-0.5">
+                          {pal.description}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ONGLET 2 : PRÉFÉRENCES */}
+        {activeTab === 'preferences' && (
+          <div className="space-y-4">
+            {/* Langue de l'interface (FR / EN / Système) */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <Globe className="w-4 h-4 text-brand" />
+                  {t.settings.preferences.languageTitle}
+                </h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {t.settings.preferences.languageDesc}
+                </p>
+              </div>
+              <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border shrink-0 self-start sm:self-auto">
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    setLanguage('fr');
+                  }}
+                  className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                    language === 'fr'
+                      ? 'bg-card text-foreground font-semibold shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <span>🇫🇷</span>
+                  <span>{t.settings.preferences.langFr}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    setLanguage('en');
+                  }}
+                  className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                    language === 'en'
+                      ? 'bg-card text-foreground font-semibold shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <span>🇬🇧</span>
+                  <span>{t.settings.preferences.langEn}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    setLanguage('system');
+                  }}
+                  className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                    language === 'system'
+                      ? 'bg-card text-foreground font-semibold shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <span>🌐</span>
+                  <span>{t.settings.preferences.langSystem}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Écran de Démarrage (Vue au démarrage) */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
+              <div>
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <Home className="w-4 h-4 text-brand" />
+                  {t.settings.preferences.startViewTitle}
+                </h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {t.settings.preferences.startViewDesc}
+                </p>
+              </div>
+              <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    updateSettings({ defaultStartView: 'home' });
+                  }}
+                  className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                    (settings.defaultStartView || 'home') === 'home'
+                      ? 'bg-card text-foreground font-semibold shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <Home className="w-3 h-3 text-brand" />
+                  <span>{t.settings.preferences.viewHome}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    updateSettings({ defaultStartView: 'library' });
+                  }}
+                  className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                    settings.defaultStartView === 'library'
+                      ? 'bg-card text-foreground font-semibold shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <Gamepad2 className="w-3 h-3 text-brand" />
+                  <span>{t.settings.preferences.viewLibrary}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Module The Game Awards & Événements */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
+              <div>
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <Trophy className="w-4 h-4 text-amber-500" />
+                  {isEn ? 'The Game Awards Module' : 'Module The Game Awards'}
+                </h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {isEn
+                    ? 'Show or hide The Game Awards tab and predictions (ideal if you only use the app as a personal video game tracker).'
+                    : 'Affiche ou masque l’onglet The Game Awards et ses pronostics (idéal si vous utilisez l\'application uniquement comme un tracker de jeux personnel).'}
+                </p>
+              </div>
+              <Switch
+                checked={settings.enableTgaModule !== false}
+                onCheckedChange={(checked) => updateSettings({ enableTgaModule: checked })}
+                aria-label={isEn ? 'Toggle The Game Awards module' : 'Bascule du module The Game Awards'}
+              />
+            </div>
+
+            {/* Plateforme préférée par défaut */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-2">
+              <div>
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <Gamepad2 className="w-4 h-4 text-brand" />
+                  Plateforme Préférée par Défaut
+                </h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {settings.defaultPlatform === 'Aucune'
+                    ? 'Aucune sélection automatique (utilise la première plateforme du catalogue IGDB).'
+                    : `Présélectionne automatiquement « ${settings.defaultPlatform} » lors de l'ajout d'un jeu.`}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5 pt-2">
+                {DEFAULT_PLATFORM_OPTIONS.map((plat) => (
+                  <button
+                    key={plat}
+                    type="button"
+                    onClick={() => {
+                      haptics.selection();
+                      updateSettings({ defaultPlatform: plat });
+                    }}
+                    className={`text-xs px-2.5 py-1 rounded-xl border transition-all ${
+                      settings.defaultPlatform === plat
+                        ? 'bg-foreground text-background font-semibold border-foreground shadow-sm'
+                        : 'bg-card text-muted-foreground hover:text-foreground border-border'
+                    }`}
+                  >
+                    {plat}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Tri par défaut du Radar */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
+              <div>
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <Activity className="w-4 h-4 text-brand" />
+                  {t.settings.preferences.radarSortTitle}
+                </h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {t.settings.preferences.radarSortDesc}
+                </p>
+              </div>
+              <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    updateSettings({ defaultRadarSort: 'hypes' });
+                  }}
+                  className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition-colors ${
+                    settings.defaultRadarSort === 'hypes'
+                      ? 'bg-card text-foreground font-semibold shadow-sm'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <Flame className="w-3 h-3 text-amber-500" /> Hypes
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    updateSettings({ defaultRadarSort: 'date' });
+                  }}
+                  className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition-colors ${
+                    settings.defaultRadarSort === 'date'
+                      ? 'bg-card text-foreground font-semibold shadow-sm'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <Calendar className="w-3 h-3" /> Date
+                </button>
+              </div>
+            </div>
+
+            {/* Double Jauge & Delta Critique */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
+              <div>
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-brand" />
+                  {t.settings.preferences.deltaTitle}
+                </h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {t.settings.preferences.deltaDesc}
+                </p>
+              </div>
+              <Switch
+                checked={settings.showDelta}
+                onCheckedChange={(checked) => updateSettings({ showDelta: checked })}
+                aria-label={t.settings.preferences.deltaTitle}
+              />
+            </div>
+
+            {/* Options Bilan Annuel Game Wrapped */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-4">
+              <div>
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <Palette className="w-4 h-4 text-brand" />
+                  Bilan Annuel Game Wrapped (Export HD)
+                </h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Personnalisez l'ambiance par défaut et le contenu affiché sur votre carte de rétrospective.
+                </p>
+              </div>
+
+              <div className="space-y-3 pt-1 border-t border-border/60">
+                <div className="flex items-center justify-between">
+                  <div className="text-xs text-foreground font-medium">
+                    Ambiance de fond par défaut
+                  </div>
+                  <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        haptics.selection();
+                        updateSettings({ wrappedTheme: 'dark' });
+                      }}
+                      className={`text-[11px] px-2.5 py-1 rounded-lg font-medium transition-colors ${
+                        settings.wrappedTheme === 'dark'
+                          ? 'bg-card text-foreground font-semibold shadow-xs'
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      Obsidian Sombre
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        haptics.selection();
+                        updateSettings({ wrappedTheme: 'brand' });
+                      }}
+                      className={`text-[11px] px-2.5 py-1 rounded-lg font-medium transition-colors flex items-center gap-1.5 ${
+                        settings.wrappedTheme === 'brand'
+                          ? 'bg-brand text-white font-semibold shadow-xs'
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      <span className="w-2 h-2 rounded-full bg-current shadow-xs" />
+                      <span>Couleur Thème</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-1">
+                  <div>
+                    <div className="text-xs text-foreground font-medium">Afficher le temps de jeu</div>
+                    <div className="text-[11px] text-muted-foreground">Inclure le total d'heures estimées dans le bilan</div>
+                  </div>
+                  <Switch
+                    checked={settings.wrappedShowHours !== false}
+                    onCheckedChange={(checked) => updateSettings({ wrappedShowHours: checked })}
+                    aria-label="Afficher le temps de jeu sur le Wrapped"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between pt-1">
+                  <div>
+                    <div className="text-xs text-foreground font-medium">Afficher la plateforme reine</div>
+                    <div className="text-[11px] text-muted-foreground">Mettre en avant la console ou machine dominante</div>
+                  </div>
+                  <Switch
+                    checked={settings.wrappedShowPlatform !== false}
+                    onCheckedChange={(checked) => updateSettings({ wrappedShowPlatform: checked })}
+                    aria-label="Afficher la plateforme reine sur le Wrapped"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between pt-1">
+                  <div>
+                    <div className="text-xs text-foreground font-medium">Afficher les divergences critiques</div>
+                    <div className="text-[11px] text-muted-foreground">Mettre en avant le Jeu Totem et la Désillusion</div>
+                  </div>
+                  <Switch
+                    checked={settings.wrappedShowDelta !== false}
+                    onCheckedChange={(checked) => updateSettings({ wrappedShowDelta: checked })}
+                    aria-label="Afficher les divergences critiques sur le Wrapped"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Retours Haptiques (Vibrations mobiles) */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
+              <div>
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <Vibrate className="w-4 h-4 text-brand" />
+                  {t.settings.preferences.hapticsTitle}
+                </h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {t.settings.preferences.hapticsDesc}
+                </p>
+              </div>
+              <Switch
+                checked={settings.enableHaptics}
+                onCheckedChange={(checked) => updateSettings({ enableHaptics: checked })}
+                aria-label={t.settings.preferences.hapticsTitle}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* ONGLET 3 : DONNÉES */}
+        {activeTab === 'data' && (
+          <div className="space-y-6">
+            {/* Statistiques locales */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="p-4 rounded-2xl border border-border bg-card shadow-sm">
+                <div className="text-xs text-muted-foreground flex items-center gap-1.5">
+                  <Gamepad2 className="w-3.5 h-3.5 text-brand" />
+                  Jeux enregistrés
+                </div>
+                <div className="text-xl font-bold mt-1 text-foreground">
+                  {stats?.totalGames || 0}
+                </div>
+              </div>
+
+              <div className="p-4 rounded-2xl border border-border bg-card shadow-sm">
+                <div className="text-xs text-muted-foreground flex items-center gap-1.5">
+                  <Trophy className="w-3.5 h-3.5 text-amber-500" />
+                  Pronostics TGA
+                </div>
+                <div className="text-xl font-bold mt-1 text-foreground">
+                  {predictionsCount}
+                </div>
+              </div>
+
+              <div className="p-4 rounded-2xl border border-border bg-card shadow-sm col-span-2 sm:col-span-1">
+                <div className="text-xs text-muted-foreground flex items-center gap-1.5">
+                  <HardDrive className="w-3.5 h-3.5 text-blue-500" />
+                  Moteur Local
+                </div>
+                <div className="text-xs font-semibold mt-1 text-foreground">
+                  Dexie / IndexedDB
+                </div>
+              </div>
+            </div>
+
+            {/* Export JSON */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 className="text-sm font-semibold">Exporter une Sauvegarde Complète</h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Téléchargez un fichier JSON universel contenant toute votre bibliothèque et vos votes.
+                </p>
+              </div>
+              <Button
+                size="sm"
+                onClick={handleExport}
+                className="bg-brand hover:brightness-110 text-white flex items-center gap-1.5 text-xs rounded-xl shadow-md shrink-0"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Exporter JSON</span>
+              </Button>
+            </div>
+
+            {exportNotice && (
+              <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-medium text-center">
+                ✨ Fichier de sauvegarde téléchargé avec succès !
+              </div>
+            )}
+
+            {/* Import JSON */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-4">
+              <div>
+                <h4 className="text-sm font-semibold">Restaurer ou Importer un Fichier JSON</h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Importez une sauvegarde issue de StageCleared pour la transférer sur cet appareil.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".json,application/json"
+                  onChange={handleFileChange}
+                  className="hidden"
+                  id="settings-backup-input"
+                />
+                <label
+                  htmlFor="settings-backup-input"
+                  className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border bg-muted hover:bg-muted/80 text-foreground text-xs font-medium transition-colors"
+                >
+                  <FileJson className="w-4 h-4 text-brand" />
+                  <span>{selectedFile ? selectedFile.name : 'Choisir un fichier JSON...'}</span>
+                </label>
+
+                {previewInfo && (
+                  <div className="flex items-center gap-2">
+                    <div className="inline-flex p-1 bg-muted rounded-xl border border-border">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          haptics.selection();
+                          setImportMode('merge');
+                        }}
+                        className={`text-xs px-2.5 py-1.5 rounded-lg font-medium transition-colors ${
+                          importMode === 'merge'
+                            ? 'bg-card text-foreground font-semibold shadow-sm'
+                            : 'text-muted-foreground hover:text-foreground'
+                        }`}
+                      >
+                        Fusionner
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          haptics.selection();
+                          setImportMode('replace');
+                        }}
+                        className={`text-xs px-2.5 py-1.5 rounded-lg font-medium transition-colors ${
+                          importMode === 'replace'
+                            ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 font-semibold shadow-sm'
+                            : 'text-muted-foreground hover:text-foreground'
+                        }`}
+                      >
+                        Écraser
+                      </button>
+                    </div>
+
+                    <Button
+                      size="sm"
+                      disabled={isImporting}
+                      onClick={handleRunImport}
+                      className="bg-brand hover:brightness-110 text-white flex items-center gap-1 text-xs rounded-xl h-9"
+                    >
+                      {isImporting ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <Upload className="w-3.5 h-3.5" />
+                      )}
+                      <span>Importer</span>
+                    </Button>
+                  </div>
+                )}
+              </div>
+
+              {previewInfo && (
+                <div className="text-xs text-muted-foreground flex items-center gap-3">
+                  <span>🎮 {previewInfo.gamesCount} jeu(x) détecté(s)</span>
+                  <span>🏆 {previewInfo.predictionsCount} pronostic(s)</span>
+                </div>
+              )}
+
+              {importResult && (
+                <div
+                  className={`p-3 rounded-xl border text-xs ${
+                    importResult.success
+                      ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
+                      : 'bg-rose-500/15 border-rose-500/30 text-rose-700 dark:text-rose-300'
+                  }`}
+                >
+                  {importResult.message}
+                </div>
+              )}
+            </div>
+
+            {/* Zone de Danger */}
+            <div className="p-5 rounded-3xl border border-rose-500/20 bg-rose-500/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 className="text-xs font-bold text-rose-500 flex items-center gap-1">
+                  <AlertTriangle className="w-3.5 h-3.5" /> Réinitialisation Locale
+                </h4>
+                <p className="text-[11px] text-muted-foreground mt-0.5">
+                  Efface tous les jeux et pronostics de la base IndexedDB locale de votre navigateur.
+                </p>
+              </div>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={handleClearAll}
+                className="text-xs border-rose-500/30 text-rose-500 hover:bg-rose-500/10 rounded-xl shrink-0"
+              >
+                Tout effacer
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {/* ONGLET 4 : À PROPOS */}
+        {activeTab === 'about' && (
+          <div className="space-y-4">
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h4 className="text-sm font-bold text-foreground">StageCleared PWA</h4>
+                  <span className="text-xs text-muted-foreground font-mono">
+                    {t.settings.about.version} 1.0.0-beta.1 • Local-First • © 2026 ({t.settings.about.license})
+                  </span>
+                </div>
+                <Badge variant="outline" className="border-amber-500/40 text-amber-600 dark:text-amber-400 bg-amber-500/10 text-xs shrink-0">
+                  Bêta
+                </Badge>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                {t.settings.about.appDescription}
+              </p>
+            </div>
+
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-2.5">
+              <h5 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Invariants d&apos;Architecture
+              </h5>
+              <ul className="text-xs text-muted-foreground space-y-2">
+                <li className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <span><strong>{t.settings.about.localFirstTitle} :</strong> {t.settings.about.localFirstDesc}</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <span><strong>{t.settings.about.igdbTitle} :</strong> {t.settings.about.igdbDesc}</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <span><strong>Export Visuel Client-Side :</strong> Génération HD Retina sans serveur Chromium.</span>
+                </li>
+              </ul>
+            </div>
+
+            <ContactSupportSection />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

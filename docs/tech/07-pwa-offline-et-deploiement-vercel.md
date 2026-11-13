@@ -1,0 +1,28 @@
+# 07 — PWA Offline-First, Manifest & Déploiement Vercel
+
+## 1. Configuration PWA (`vite.config.ts`)
+
+StageCleared utilise `vite-plugin-pwa` (`registerType: "autoUpdate"`) dans [`vite.config.ts`](../../vite.config.ts) pour offrir une installation native sur iOS, Android et Desktop :
+- **Web App Manifest :**
+  - `display: "standalone"`, `orientation: "portrait-primary"`, `theme_color: "#0a0a0a"`, `background_color: "#0a0a0a"`.
+  - **Raccourcis applicatifs (`shortcuts`) :** accès direct via appui long sur l’icône à *Ma Ludothèque* (`/?view=library`), *Radar de Sorties* (`/?view=radar`), *The Game Awards* (`/?view=tga`) et *Game Wrapped* (`/?view=wrapped`), gérés au démarrage dans [`src/App.tsx`](../../src/App.tsx).
+- **Icônes de marque :**
+  - Générées via Sharp dans [`scripts/generate-brand-icons.mjs`](../../scripts/generate-brand-icons.mjs) (SVG vectoriel `public/favicon.svg`, `apple-touch-icon.png` 180×180, PNG `192×192`, `512×512` et `maskable` 512×512 avec chemins cache-bustés `*-v2.png`).
+
+## 2. Stratégie de cache Workbox
+
+Le Service Worker généré (`sw.js`) combine :
+1. **Precache statique (`globPatterns`):** `**/*.{js,css,html,svg,png,woff2}` (polices `@fontsource-variable/geist` incluses localement dans le bundle pour un rendu 100 % hors-ligne).
+2. **Runtime Caching (`StaleWhileRevalidate`) :** mise en cache locale des jaquettes `https://images.igdb.com/igdb/image/upload/.*` (`igdb-images-cache`, 120 entrées max, TTL 30 jours, statuts `[0, 200]`).
+
+## 3. Routage & En-têtes Vercel (`vercel.json`)
+
+Le fichier [`vercel.json`](../../vercel.json) sécurise le déploiement SPA + Serverless :
+- **Rewrites :**
+  - `/api/games` → `/api/games.ts` (Serverless Function).
+  - `/((?!api/).*)` → `/index.html` (fallback SPA sans intercepter l’API).
+- **Politiques de cache critiques :**
+  - `/sw.js` : `public, max-age=0, must-revalidate` (évite tout blocage sur un ancien Service Worker).
+  - `/assets/(.*)` et `/workbox-(.*).js` : `public, max-age=31536000, immutable`.
+- **En-têtes de sécurité HTTP :** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `X-XSS-Protection: 1; mode=block`, `Referrer-Policy: strict-origin-when-cross-origin`.
+

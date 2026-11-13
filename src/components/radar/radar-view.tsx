@@ -1,0 +1,634 @@
+import { useState, useEffect, useTransition, useMemo } from 'react';
+import { getUpcomingIgdbGames } from '@/services/igdb';
+import { useUserGames } from '@/db/hooks';
+import { addGame } from '@/db/operations';
+import { getReleaseCountdown, formatReadableDate } from '@/lib/date-utils';
+import { useAppSettings } from '@/lib/theme';
+import { useTranslation } from '@/lib/i18n';
+import { haptics } from '@/lib/haptics';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+import { CustomSelect, type SelectOption } from '@/components/ui/select';
+import { RadarGlobalListItem, RadarPersonalListItem } from './radar-list-item';
+import {
+  Compass,
+  Bookmark,
+  Calendar,
+  Flame,
+  Plus,
+  Check,
+  Loader2,
+  AlertCircle,
+  Clock,
+  ArrowUpDown,
+  Gamepad2,
+  LayoutGrid,
+  List,
+} from 'lucide-react';
+import type { NormalizedGame } from '@/types/igdb';
+import type { LibraryLayoutMode } from '@/types/game';
+
+interface RadarViewProps {
+  onOpenGameDetail?: (igdbId: number) => void;
+}
+
+export function RadarView({ onOpenGameDetail }: RadarViewProps) {
+  const [subTab, setSubTab] = useState<'global' | 'personal'>('global');
+  const [days, setDays] = useState<number>(90);
+  const [sortOrder, setSortOrder] = useState<'date' | 'hypes'>('hypes');
+  const [platformFilter, setPlatformFilter] = useState<string>('all');
+
+  const { settings, updateSettings } = useAppSettings();
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
+  const layoutMode: LibraryLayoutMode = settings.radarLayout || 'grid';
+
+  const sortOptions: SelectOption<string>[] = useMemo(
+    () => [
+      { value: 'hypes', label: t.radar.sortHypes, icon: '🔥' },
+      { value: 'date', label: t.radar.sortDate, icon: '📅' },
+    ],
+    [t]
+  );
+
+  const radarPlatforms: SelectOption<string>[] = useMemo(
+    () => [
+      { value: 'all', label: t.radar.allPlatforms },
+      { value: 'PS5', label: 'PlayStation 5' },
+      { value: 'Switch 2', label: 'Nintendo Switch 2' },
+      { value: 'PC', label: 'PC (Windows)' },
+      { value: 'Xbox', label: 'Xbox Series' },
+      { value: 'Switch', label: 'Nintendo Switch' },
+    ],
+    [t]
+  );
+
+  const [globalGames, setGlobalGames] = useState<NormalizedGame[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
+  const [addingId, setAddingId] = useState<number | null>(null);
+
+  // Jeux de la base locale pour comparaison
+  const localGames = useUserGames();
+  const localIgdbMap = new Map(localGames?.map((g) => [g.igdbId, g]) || []);
+
+  // Chargement du Radar Global lors du changement d'univers ou d'horizon temporel
+  useEffect(() => {
+    if (subTab !== 'global') return;
+
+    startTransition(async () => {
+      const res = await getUpcomingIgdbGames({ days, limit: 50 });
+      if (res.error) {
+        setError(res.error);
+        setGlobalGames([]);
+      } else {
+        setError(null);
+        setGlobalGames(res.games);
+      }
+    });
+  }, [subTab, days]);
+
+  const handleAddToWishlist = async (game: NormalizedGame) => {
+    setAddingId(game.igdbId);
+    try {
+      await addGame({
+        igdbId: game.igdbId,
+        title: game.title,
+        coverUrl: game.coverUrl,
+        releaseYear: game.releaseYear,
+        releaseDateUnix: game.releaseDateUnix,
+        releaseDateText: game.releaseDateText,
+        status: 'wishlist',
+        rating: 0,
+        criticRating: game.criticRating,
+        platform: game.platforms[0] || 'PC',
+        hoursPlayed: 0,
+        genres: game.genres,
+        isGotyCandidate: false,
+      });
+      haptics.success();
+    } catch (err) {
+      console.error('Erreur ajout Wishlist:', err);
+    } finally {
+      setAddingId(null);
+    }
+  };
+
+  // Filtrage intelligent par plateforme et tri cohérent
+  const filteredGlobalGames = useMemo(() => {
+    const list = globalGames.filter((g) => {
+      if (platformFilter === 'all') return true;
+      const filterLower = platformFilter.toLowerCase();
+
+      return g.platforms.some((p) => {
+        const pLower = p.toLowerCase();
+        if (filterLower === 'switch 2') {
+          return pLower.includes('switch 2');
+        }
+        if (filterLower === 'switch') {
+          return pLower.includes('switch') && !pLower.includes('switch 2');
+        }
+        if (filterLower === 'ps5') {
+          return pLower.includes('ps5') || pLower.includes('playstation 5');
+        }
+        if (filterLower === 'xbox') {
+          return pLower.includes('xbox');
+        }
+        if (filterLower === 'pc') {
+          return pLower.includes('pc') || pLower.includes('windows');
+        }
+        return pLower.includes(filterLower);
+      });
+    });
+
+    if (sortOrder === 'date') {
+      return [...list].sort((a, b) => {
+        const dateDiff = (a.releaseDateUnix || 0) - (b.releaseDateUnix || 0);
+        if (dateDiff !== 0) return dateDiff;
+        return (b.hypes || 0) - (a.hypes || 0);
+      });
+    }
+
+    return [...list].sort((a, b) => (b.hypes || 0) - (a.hypes || 0));
+  }, [globalGames, platformFilter, sortOrder]);
+
+  // Heure de référence figée pour le rendu pur
+  const [currentTimestamp] = useState(() => Date.now());
+
+  // Jeux pour "Mon Radar Perso" (jeux en Wishlist ou futurs non parus)
+  const personalRadarGames = useMemo(() => {
+    return (localGames || [])
+      .filter((g) => g.status === 'wishlist' || (g.releaseDateUnix && g.releaseDateUnix > currentTimestamp))
+      .sort((a, b) => (a.releaseDateUnix || 9999999999999) - (b.releaseDateUnix || 9999999999999));
+  }, [localGames, currentTimestamp]);
+
+  const handleSubTabChange = (tab: 'global' | 'personal') => {
+    haptics.selection();
+    setSubTab(tab);
+  };
+
+  const handleLayoutModeChange = (mode: LibraryLayoutMode) => {
+    haptics.selection();
+    updateSettings({ radarLayout: mode });
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Panneau de Contrôle Radar : Univers (Ligne 1) & Filtres/Tris/Vue (Ligne 2) */}
+      <section className="relative z-20 rounded-2xl border border-border/80 bg-card/60 dark:bg-neutral-900/40 p-2.5 sm:p-3 space-y-2.5 backdrop-blur-sm shadow-xs">
+        {/* Ligne 1 : Les 2 Univers du Radar */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
+          <Button
+            size="sm"
+            variant={subTab === 'global' ? 'default' : 'outline'}
+            onClick={() => handleSubTabChange('global')}
+            className={`h-8 text-xs rounded-xl transition-all shrink-0 select-none flex items-center gap-2 ${
+              subTab === 'global'
+                ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
+                : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:bg-muted'
+            }`}
+          >
+            <Compass className={`w-3.5 h-3.5 ${subTab === 'global' ? 'text-white' : 'text-brand'}`} />
+            <span>{isEn ? 'Global Releases (Discover)' : 'Sorties Mondiales (Découverte)'}</span>
+          </Button>
+
+          <Button
+            size="sm"
+            variant={subTab === 'personal' ? 'default' : 'outline'}
+            onClick={() => handleSubTabChange('personal')}
+            className={`h-8 text-xs rounded-xl transition-all shrink-0 select-none flex items-center gap-2 ${
+              subTab === 'personal'
+                ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
+                : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:bg-muted'
+            }`}
+          >
+            <Bookmark className={`w-3.5 h-3.5 ${subTab === 'personal' ? 'text-white' : 'text-brand'}`} />
+            <span>{t.radar.tabPersonal}</span>
+            <span
+              className={`px-1.5 py-0.2 rounded-md text-[11px] font-mono font-bold ${
+                subTab === 'personal'
+                  ? 'bg-white/20 text-white'
+                  : 'bg-muted text-muted-foreground'
+              }`}
+            >
+              {personalRadarGames.length}
+            </span>
+          </Button>
+        </div>
+
+        {/* Séparateur discret */}
+        <div className="border-t border-border/60" />
+
+        {/* Ligne 2 : Outils de Tri, Filtres & Bascule Grille/Liste */}
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          {subTab === 'global' ? (
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              {/* Fenêtre temporelle 30j / 60j / 90j (Pills tactiles rapides) */}
+              <div
+                className="flex items-center gap-0.5 bg-card dark:bg-neutral-900/60 p-0.5 rounded-xl border border-border shadow-xs shrink-0"
+                title={isEn ? 'Upcoming releases window' : 'Période des sorties à venir'}
+              >
+                {[30, 60, 90].map((d) => {
+                  const isSelected = days === d;
+                  return (
+                    <button
+                      key={d}
+                      type="button"
+                      onClick={() => {
+                        haptics.selection();
+                        setDays(d);
+                      }}
+                      className={`text-xs font-semibold px-2.5 py-1 rounded-lg transition-all cursor-pointer select-none ${
+                        isSelected
+                          ? 'bg-brand text-white shadow-xs'
+                          : 'text-muted-foreground hover:text-foreground hover:bg-muted/70'
+                      }`}
+                    >
+                      {d} {isEn ? 'd' : 'j'}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Sélecteur de Tri */}
+              <CustomSelect
+                value={sortOrder}
+                onChange={(val) => setSortOrder(val as 'date' | 'hypes')}
+                options={sortOptions}
+                icon={<ArrowUpDown className="w-3.5 h-3.5" />}
+                title={isEn ? 'Sort releases by' : 'Ordre de classement des sorties'}
+              />
+
+              {/* Sélecteur de Plateforme */}
+              <CustomSelect
+                value={platformFilter}
+                onChange={setPlatformFilter}
+                options={radarPlatforms}
+                icon={<Gamepad2 className="w-3.5 h-3.5" />}
+                isActive={platformFilter !== 'all'}
+                title={isEn ? 'Filter by gaming platform' : 'Filtrer par plateforme de jeu'}
+              />
+            </div>
+          ) : (
+            <div className="text-xs text-muted-foreground">
+              {isEn
+                ? 'Personal countdowns from your local Wishlist.'
+                : 'Comptes à rebours personnalisés issus de votre Wishlist locale.'}
+            </div>
+          )}
+
+          {/* Côté Droit : Bascule Grille/Liste & Compteur */}
+          <div className="flex items-center gap-2.5 ml-auto">
+            {/* Bascule Grille / Liste */}
+            <div className="flex items-center bg-muted/60 dark:bg-neutral-900/70 p-0.5 rounded-xl border border-border shrink-0 shadow-inner">
+              <button
+                type="button"
+                onClick={() => handleLayoutModeChange('grid')}
+                className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                  layoutMode === 'grid'
+                    ? 'bg-card text-foreground font-semibold shadow-xs'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+                title={isEn ? 'Grid cover view' : 'Affichage en Grille de jaquettes'}
+                aria-label={isEn ? 'Grid cover view' : 'Affichage en Grille de jaquettes'}
+              >
+                <LayoutGrid className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleLayoutModeChange('list')}
+                className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                  layoutMode === 'list'
+                    ? 'bg-card text-foreground font-semibold shadow-xs'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+                title={isEn ? 'Detailed list view' : 'Affichage en Liste détaillée'}
+                aria-label={isEn ? 'Detailed list view' : 'Affichage en Liste détaillée'}
+              >
+                <List className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {/* Compteur de sorties */}
+            <div className="text-[11px] text-muted-foreground font-medium shrink-0">
+              {subTab === 'global' ? (
+                isPending ? (
+                  <span className="flex items-center gap-1.5 text-muted-foreground">
+                    <Loader2 className="w-3 h-3 animate-spin text-brand" /> {isEn ? 'Scanning...' : 'Scan...'}
+                  </span>
+                ) : (
+                  <span>
+                    <strong className="text-foreground font-semibold">{filteredGlobalGames.length}</strong>{' '}
+                    {isEn
+                      ? filteredGlobalGames.length > 1
+                        ? 'releases'
+                        : 'release'
+                      : 'sorties'}
+                  </span>
+                )
+              ) : (
+                <span>
+                  <strong className="text-foreground font-semibold">{personalRadarGames.length}</strong>{' '}
+                  {isEn
+                    ? personalRadarGames.length > 1
+                      ? 'games'
+                      : 'game'
+                    : personalRadarGames.length > 1
+                    ? 'jeux'
+                    : 'jeu'}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Affichage : Radar Global */}
+      {subTab === 'global' && (
+        <div className="relative z-0">
+          {isPending && (
+            <div className="space-y-4">
+              <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-brand/20 bg-brand/5 text-xs text-brand font-medium">
+                <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
+                <span>
+                  {isEn
+                    ? `Scanning IGDB global releases over ${days} days...`
+                    : `Scan des sorties mondiales IGDB sur ${days} jours en cours...`}
+                </span>
+              </div>
+
+              {layoutMode === 'list' ? (
+                /* Skeletons Liste Radar Global */
+                <div className="flex flex-col gap-2 sm:gap-2.5">
+                  {Array.from({ length: 8 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="flex items-center justify-between gap-3 p-2.5 sm:p-3 rounded-2xl border border-border bg-card/60 shadow-xs"
+                    >
+                      <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                        <Skeleton className="w-12 h-16 sm:w-14 sm:h-18 rounded-xl shrink-0" />
+                        <div className="min-w-0 flex-1 space-y-2">
+                          <Skeleton className="h-4 w-44 max-w-[70%]" />
+                          <div className="flex items-center gap-2">
+                            <Skeleton className="h-3 w-16" />
+                            <Skeleton className="h-3 w-28" />
+                          </div>
+                        </div>
+                      </div>
+                      <Skeleton className="h-8 w-24 rounded-xl shrink-0" />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                /* Skeletons Grille Radar Global */
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
+                  {Array.from({ length: 12 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="flex flex-col rounded-2xl border border-border bg-card overflow-hidden shadow-sm"
+                    >
+                      <div className="relative aspect-[3/4] w-full">
+                        <Skeleton className="w-full h-full rounded-none" />
+                        <div className="absolute top-2 left-2">
+                          <Skeleton className="h-4 w-12 rounded-md" />
+                        </div>
+                      </div>
+                      <div className="p-3 space-y-2">
+                        <Skeleton className="h-3.5 w-4/5" />
+                        <Skeleton className="h-3 w-1/2" />
+                        <div className="pt-2 flex justify-between items-center">
+                          <Skeleton className="h-6 w-16 rounded-md" />
+                          <Skeleton className="h-7 w-7 rounded-lg" />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {error && !isPending && (
+            <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300 flex items-start gap-3">
+              <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+              <div>
+                <p className="font-medium text-sm">{isEn ? 'Unable to load Radar' : 'Impossible de charger le Radar'}</p>
+                <p className="text-muted-foreground text-xs mt-1">{error}</p>
+              </div>
+            </div>
+          )}
+
+          {!isPending && !error && filteredGlobalGames.length === 0 && (
+            <div className="py-20 text-center text-muted-foreground text-sm">
+              {isEn
+                ? 'No releases found for this time window and filter.'
+                : 'Aucun lancement trouvé pour cette période et ce filtre.'}
+            </div>
+          )}
+
+          {!isPending && !error && filteredGlobalGames.length > 0 && (
+            layoutMode === 'list' ? (
+              /* Vue Liste Détaillée Radar Global */
+              <div className="flex flex-col gap-2 sm:gap-2.5">
+                {filteredGlobalGames.map((game) => (
+                  <RadarGlobalListItem
+                    key={game.igdbId}
+                    game={game}
+                    localGame={localIgdbMap.get(game.igdbId)}
+                    isAdding={addingId === game.igdbId}
+                    onAddToWishlist={handleAddToWishlist}
+                    onOpenGameDetail={onOpenGameDetail}
+                  />
+                ))}
+              </div>
+            ) : (
+              /* Vue Grille de Jaquettes HD Radar Global */
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
+                {filteredGlobalGames.map((game) => {
+                  const countdown = getReleaseCountdown(game.releaseDateUnix, resolvedLanguage);
+                  const localGame = localIgdbMap.get(game.igdbId);
+                  const isAdding = addingId === game.igdbId;
+
+                  return (
+                    <div
+                      key={game.igdbId}
+                      className="group relative flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-brand/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10 shadow-sm"
+                    >
+                      <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden">
+                        <img
+                          src={game.coverUrl}
+                          alt={game.title}
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                        {/* Badge Compte à Rebours */}
+                        <div className="absolute top-2 left-2 right-2 flex items-center justify-between">
+                          <span
+                            className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border backdrop-blur-md shadow-sm ${countdown.badgeClass}`}
+                          >
+                            {countdown.text}
+                          </span>
+
+                          {game.hypes !== undefined && game.hypes > 0 && (
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border backdrop-blur-md bg-amber-500/90 text-neutral-950 border-amber-400 flex items-center gap-1 shadow-sm">
+                              <Flame className="w-3 h-3 text-neutral-950" />
+                              {game.hypes}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="p-3 flex-1 flex flex-col justify-between">
+                        <div>
+                          <h4 className="font-semibold text-xs sm:text-sm text-card-foreground line-clamp-1" title={game.title}>
+                            {game.title}
+                          </h4>
+                          <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1">
+                            <Clock className="w-3 h-3 text-brand" />
+                            <span>{formatReadableDate(game.releaseDateUnix, resolvedLanguage)}</span>
+                          </p>
+                        </div>
+
+                        <div className="mt-3 pt-2.5 border-t border-border/80 flex items-center justify-between text-xs gap-2">
+                          <span
+                            className="text-[11px] text-muted-foreground font-medium truncate max-w-[95px]"
+                            title={game.platforms.join(', ')}
+                          >
+                            {game.platforms
+                              .map((p) => {
+                                if (p.includes('Switch 2')) return 'Switch 2';
+                                if (p.includes('PlayStation 5') || p.includes('PS5')) return 'PS5';
+                                if (p.includes('Xbox Series')) return 'Xbox';
+                                if (p.includes('Nintendo Switch')) return 'Switch';
+                                if (p.includes('PC')) return 'PC';
+                                return p;
+                              })
+                              .slice(0, 2)
+                              .join(', ')}
+                          </span>
+
+                          {localGame ? (
+                            <Badge
+                              variant="outline"
+                              className="text-[10px] px-2.5 py-1 rounded-xl text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1 font-medium shadow-xs"
+                            >
+                              <Check className="w-3.5 h-3.5" /> {t.radar.alreadyInLibrary}
+                            </Badge>
+                          ) : (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              disabled={isAdding}
+                              onClick={() => handleAddToWishlist(game)}
+                              className="h-7 text-xs rounded-xl border-brand/40 bg-brand/10 hover:bg-brand/20 text-brand font-medium flex items-center gap-1.5 px-2.5 cursor-pointer shadow-xs transition-all hover:scale-[1.02] active:scale-95"
+                            >
+                              {isAdding ? (
+                                <Loader2 className="w-3 h-3 animate-spin" />
+                              ) : (
+                                <Plus className="w-3 h-3" />
+                              )}
+                              Wishlist
+                            </Button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )
+          )}
+        </div>
+      )}
+
+      {/* Affichage : Mon Radar Perso */}
+      {subTab === 'personal' && (
+        <div className="relative z-0">
+          {personalRadarGames.length === 0 ? (
+            <div className="py-20 text-center flex flex-col items-center justify-center border border-dashed border-border rounded-3xl p-8 bg-card/60 dark:bg-neutral-900/20">
+              <div className="w-16 h-16 rounded-2xl bg-brand/10 border border-brand/25 flex items-center justify-center text-brand mb-4 shadow-sm">
+                <Bookmark className="w-8 h-8" />
+              </div>
+              <h3 className="text-lg font-semibold text-foreground">{t.radar.emptyWishlistTitle}</h3>
+              <p className="text-sm text-muted-foreground max-w-md mt-1 mb-6">
+                {t.radar.emptyWishlistDesc}
+              </p>
+              <Button
+                onClick={() => setSubTab('global')}
+                className="bg-brand hover:brightness-110 text-white flex items-center gap-2 shadow-md shadow-brand/25"
+              >
+                <Compass className="w-4 h-4" />
+                <span>{isEn ? 'Explore Global Radar' : 'Explorer le Radar Global'}</span>
+              </Button>
+            </div>
+          ) : layoutMode === 'list' ? (
+            /* Vue Liste Détaillée Mon Radar Perso */
+            <div className="flex flex-col gap-2 sm:gap-2.5">
+              {personalRadarGames.map((game) => (
+                <RadarPersonalListItem
+                  key={game.id}
+                  game={game}
+                  onOpenGameDetail={onOpenGameDetail}
+                />
+              ))}
+            </div>
+          ) : (
+            /* Vue Grille Mon Radar Perso */
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
+              {personalRadarGames.map((game) => {
+                const countdown = getReleaseCountdown(game.releaseDateUnix, resolvedLanguage);
+
+                return (
+                  <div
+                    key={game.id}
+                    onClick={() => onOpenGameDetail?.(game.igdbId)}
+                    className="group relative flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-brand/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10 cursor-pointer shadow-sm"
+                  >
+                    <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden">
+                      <img
+                        src={game.coverUrl}
+                        alt={game.title}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <div className="absolute top-2 left-2">
+                        <span
+                          className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border backdrop-blur-md shadow-sm ${countdown.badgeClass}`}
+                        >
+                          {countdown.text}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-3 flex-1 flex flex-col justify-between">
+                      <div>
+                        <h4 className="font-semibold text-xs sm:text-sm text-card-foreground line-clamp-1" title={game.title}>
+                          {game.title}
+                        </h4>
+                        <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1">
+                          <Calendar className="w-3 h-3 text-brand" />
+                          <span>{game.releaseDateText || formatReadableDate(game.releaseDateUnix, resolvedLanguage)}</span>
+                        </p>
+                      </div>
+
+                      <div className="mt-3 pt-2.5 border-t border-border/80 flex items-center justify-between text-xs text-muted-foreground">
+                        <span className="font-medium text-foreground/80">{game.platform}</span>
+                        <Badge
+                          variant="secondary"
+                          className="text-[10px] px-2 py-0.5 rounded-lg bg-muted text-foreground border border-border/80 font-medium"
+                        >
+                          {t.status[game.status] || game.status}
+                        </Badge>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

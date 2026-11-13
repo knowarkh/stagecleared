@@ -1,0 +1,538 @@
+import { useState, useEffect, useTransition } from 'react';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Search, Loader2, Plus, Check, AlertCircle, Sparkles, Flame, X, Clock } from 'lucide-react';
+import { searchIgdbGames } from '@/services/igdb';
+import { addGame } from '@/db/operations';
+import { useUserGames } from '@/db/hooks';
+import { useAppSettings } from '@/lib/theme';
+import { useTranslation } from '@/lib/i18n';
+import { haptics } from '@/lib/haptics';
+import { toast } from '@/lib/toast';
+import type { NormalizedGame } from '@/types/igdb';
+import type { GameStatus } from '@/types/game';
+
+const RECENT_SEARCHES_KEY = 'stagecleared-recent-searches-v1';
+
+const QUICK_SUGGESTIONS = ['Zelda', 'GTA', 'Half-Life', 'Halo', 'Minecraft'] as const;
+
+function getStoredRecentSearches(): string[] {
+  try {
+    const raw = localStorage.getItem(RECENT_SEARCHES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveStoredRecentSearches(searches: string[]) {
+  try {
+    localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(searches.slice(0, 6)));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function getPlatformBadgeStyle(plat: string) {
+  const lower = plat.toLowerCase();
+  if (lower.includes('switch 2')) {
+    return 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/40 font-semibold';
+  }
+  if (lower.includes('switch')) {
+    return 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/40';
+  }
+  if (lower.includes('playstation 5') || lower.includes('ps5')) {
+    return 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/40 font-semibold';
+  }
+  if (lower.includes('playstation') || lower.includes('ps4')) {
+    return 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30';
+  }
+  if (lower.includes('xbox')) {
+    return 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40 font-semibold';
+  }
+  if (lower.includes('pc') || lower.includes('windows')) {
+    return 'bg-neutral-500/15 text-neutral-700 dark:text-neutral-300 border-neutral-500/30';
+  }
+  return 'bg-muted text-muted-foreground border-border';
+}
+
+interface GameSearchDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onGameAdded?: (igdbId: number) => void;
+  onOpenGameDetail?: (igdbId: number) => void;
+}
+
+export function GameSearchDialog({
+  open,
+  onOpenChange,
+  onGameAdded,
+  onOpenGameDetail,
+}: GameSearchDialogProps) {
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState<NormalizedGame[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
+  const [addingId, setAddingId] = useState<number | null>(null);
+  const [addedGameId, setAddedGameId] = useState<number | null>(null);
+  const [recentSearches, setRecentSearches] = useState<string[]>(() => getStoredRecentSearches());
+  const { settings } = useAppSettings();
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
+
+  const addRecentSearch = (term: string) => {
+    const clean = term.trim();
+    if (clean.length < 2) return;
+    setRecentSearches((prev) => {
+      const filtered = prev.filter((s) => s.toLowerCase() !== clean.toLowerCase());
+      const updated = [clean, ...filtered].slice(0, 6);
+      saveStoredRecentSearches(updated);
+      return updated;
+    });
+  };
+
+  const removeRecentSearch = (term: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    haptics.selection();
+    setRecentSearches((prev) => {
+      const updated = prev.filter((s) => s.toLowerCase() !== term.toLowerCase());
+      saveStoredRecentSearches(updated);
+      return updated;
+    });
+  };
+
+  const clearRecentSearches = () => {
+    haptics.selection();
+    setRecentSearches([]);
+    try {
+      localStorage.removeItem(RECENT_SEARCHES_KEY);
+    } catch {
+      // Ignore
+    }
+  };
+
+  // Liste des jeux déjà présents en base pour afficher l'indicateur "Déjà ajouté"
+  const existingGames = useUserGames();
+  const existingIgdbIds = new Set(existingGames?.map((g) => g.igdbId) || []);
+
+  const handleOpenChange = (newOpen: boolean) => {
+    if (!newOpen) {
+      setQuery('');
+      setResults([]);
+      setError(null);
+    }
+    onOpenChange(newOpen);
+  };
+
+  const handleQueryChange = (val: string) => {
+    setQuery(val);
+    if (!val.trim()) {
+      setResults([]);
+      setError(null);
+    }
+  };
+
+  // Débounce de la recherche à 350ms
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (!trimmed) return;
+
+    const timer = setTimeout(() => {
+      startTransition(async () => {
+        const res = await searchIgdbGames(trimmed, 25);
+        if (res.error) {
+          setError(res.error);
+          setResults([]);
+        } else {
+          setError(null);
+          setResults(res.games);
+          if (res.games.length > 0) {
+            addRecentSearch(trimmed);
+          }
+        }
+      });
+    }, 350);
+
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  const handleQuickAdd = async (game: NormalizedGame, defaultStatus: GameStatus = 'backlog') => {
+    setAddingId(game.igdbId);
+    try {
+      const resolvedPlatform =
+        settings.defaultPlatform && settings.defaultPlatform !== 'Aucune'
+          ? settings.defaultPlatform
+          : game.platforms[0] || 'PC';
+
+      await addGame({
+        igdbId: game.igdbId,
+        title: game.title,
+        coverUrl: game.coverUrl,
+        releaseYear: game.releaseYear,
+        releaseDateUnix: game.releaseDateUnix,
+        releaseDateText: game.releaseDateText,
+        status: defaultStatus,
+        rating: 0,
+        criticRating: game.criticRating,
+        platform: resolvedPlatform,
+        hoursPlayed: 0,
+        genres: game.genres,
+        isGotyCandidate: false,
+      });
+
+      // 1. Déclenchement du Toast Gaming immédiat (haute visibilité au premier plan)
+      toast.success(game.title, {
+        description: isEn ? 'Added to your Backlog successfully.' : 'Ajouté à votre Backlog avec succès.',
+        imageUrl: game.coverUrl,
+        action: onOpenGameDetail
+          ? {
+              label: isEn ? 'View game' : 'Voir la fiche',
+              onClick: () => {
+                onOpenChange(false);
+                onOpenGameDetail(game.igdbId);
+              },
+            }
+          : undefined,
+      });
+
+      // 2. Feedback visuel immédiat dans la carte
+      setAddedGameId(game.igdbId);
+      haptics.success();
+      addRecentSearch(game.title);
+      onGameAdded?.(game.igdbId);
+
+      // 3. Fermeture fluide de la modal
+      setTimeout(() => {
+        onOpenChange(false);
+        setAddedGameId(null);
+        setQuery('');
+        setResults([]);
+      }, 400);
+    } catch (err) {
+      console.error('Erreur ajout jeu:', err);
+      toast.error(isEn ? 'Error adding game' : 'Erreur lors de l\'ajout', {
+        description: isEn ? 'Unable to add this game to the local database.' : 'Impossible d\'ajouter ce jeu à la base locale.',
+      });
+    } finally {
+      setAddingId(null);
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      <DialogContent className="w-full sm:max-w-3xl lg:max-w-4xl max-h-[85vh] flex flex-col p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl rounded-3xl">
+        <DialogHeader className="p-4 sm:p-6 border-b border-border bg-muted/40">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-brand" />
+            <DialogTitle className="text-lg font-semibold tracking-tight text-foreground">
+              {isEn ? 'Search video games' : 'Rechercher un jeu vidéo'}
+            </DialogTitle>
+          </div>
+          <DialogDescription className="text-sm text-muted-foreground">
+            {isEn
+              ? 'Twitch / IGDB v4 official catalog with HD covers and critic scores.'
+              : 'Catalogue officiel Twitch / IGDB v4 avec jaquettes haute définition et notes presse.'}
+          </DialogDescription>
+
+          <div className="relative mt-3">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input
+              value={query}
+              onChange={(e) => handleQueryChange(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && query.trim()) {
+                  addRecentSearch(query.trim());
+                }
+              }}
+              placeholder={t.home.searchPlaceholder}
+              className="pl-10 pr-12 bg-muted/60 border-border text-foreground placeholder:text-muted-foreground focus-visible:ring-brand text-xs sm:text-sm"
+              autoFocus
+            />
+            <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
+              {isPending && (
+                <Loader2 className="w-4 h-4 text-muted-foreground animate-spin" />
+              )}
+              {query.length > 0 && !isPending && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    handleQueryChange('');
+                  }}
+                  className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                  title={isEn ? 'Clear search' : 'Effacer la recherche'}
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+        </DialogHeader>
+
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 divide-y divide-border">
+          {error && (
+            <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300 flex items-start gap-3">
+              <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+              <div className="text-sm">
+                <p className="font-medium">{isEn ? 'Search failed' : 'Échec de la recherche'}</p>
+                <p className="text-muted-foreground text-xs mt-1">{error}</p>
+                {error.includes('TWITCH') && (
+                  <p className="text-xs text-muted-foreground mt-2">
+                    {isEn
+                      ? '💡 Make sure your TWITCH_CLIENT_ID and TWITCH_CLIENT_SECRET keys are set in your .env.local file.'
+                      : '💡 Assurez-vous d\'avoir configuré vos clés TWITCH_CLIENT_ID et TWITCH_CLIENT_SECRET dans votre fichier .env.local.'}
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+
+          {!error && query.trim() && !isPending && results.length === 0 && (
+            <div className="text-center py-12 text-muted-foreground text-sm">
+              {isEn ? `No results found for "${query}".` : `Aucun résultat trouvé pour « ${query} ».`}
+            </div>
+          )}
+
+          {!error && !query.trim() && (
+            <div className="py-6 px-1 space-y-6">
+              {recentSearches.length > 0 && (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5 uppercase tracking-wider font-mono">
+                      <Clock className="w-3.5 h-3.5 text-brand" />
+                      {t.home.recentSearches}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={clearRecentSearches}
+                      className="text-xs text-muted-foreground hover:text-foreground hover:underline transition-colors select-none cursor-pointer"
+                    >
+                      {t.home.clearRecentSearches}
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {recentSearches.map((term) => (
+                      <div
+                        key={term}
+                        onClick={() => {
+                          haptics.selection();
+                          handleQueryChange(term);
+                        }}
+                        className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-card border border-border hover:border-brand/50 hover:bg-muted/80 text-foreground text-xs font-medium cursor-pointer transition-all shadow-2xs hover:scale-102"
+                      >
+                        <Search className="w-3 h-3 text-muted-foreground group-hover:text-brand transition-colors" />
+                        <span>{term}</span>
+                        <button
+                          type="button"
+                          onClick={(e) => removeRecentSearch(term, e)}
+                          className="text-muted-foreground hover:text-foreground p-0.5 rounded-md hover:bg-muted cursor-pointer"
+                          title="Supprimer cette recherche"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Suggestions rapides : Grands noms du jeu vidéo */}
+              <div className="space-y-2.5">
+                <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5 uppercase tracking-wider font-mono">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                  {t.home.quickSuggestions}
+                </span>
+
+                <div className="flex flex-wrap gap-2">
+                  {QUICK_SUGGESTIONS.map((name) => (
+                    <button
+                      key={name}
+                      type="button"
+                      onClick={() => {
+                        haptics.selection();
+                        handleQueryChange(name);
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-muted/60 hover:bg-brand/10 border border-border hover:border-brand/40 text-xs font-medium text-foreground hover:text-brand transition-all shadow-2xs cursor-pointer active:scale-95"
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Skeletons de chargement pour la première recherche */}
+          {!error && isPending && results.length === 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {Array.from({ length: 4 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="flex gap-3.5 p-3 rounded-2xl border border-border bg-card shadow-xs"
+                >
+                  <Skeleton className="w-24 sm:w-28 md:w-32 aspect-[3/4] rounded-xl shrink-0" />
+                  <div className="flex flex-col justify-between flex-1 min-w-0 py-0.5 space-y-2">
+                    <div className="space-y-1.5">
+                      <Skeleton className="h-4 w-3/4 rounded-md" />
+                      <div className="flex items-center gap-2">
+                        <Skeleton className="h-3 w-10 rounded-md" />
+                        <Skeleton className="h-3 w-14 rounded-full" />
+                      </div>
+                      <div className="flex gap-1 pt-1">
+                        <Skeleton className="h-4 w-12 rounded-lg" />
+                        <Skeleton className="h-4 w-14 rounded-lg" />
+                      </div>
+                    </div>
+                    <div className="flex justify-end">
+                      <Skeleton className="h-7 w-20 rounded-xl" />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Grille des résultats */}
+          {results.length > 0 && (
+            <div
+              className={`grid grid-cols-1 sm:grid-cols-2 gap-3 transition-opacity duration-200 ${
+                isPending ? 'opacity-60 pointer-events-none' : 'opacity-100'
+              }`}
+            >
+              {results.map((game) => {
+                const isAlreadyAdded = existingIgdbIds.has(game.igdbId);
+                const isAdding = addingId === game.igdbId;
+
+                return (
+                  <div
+                    key={game.igdbId}
+                    className="group flex gap-3.5 p-3 rounded-2xl border border-border bg-card hover:bg-muted/30 transition-all shadow-xs hover:border-brand/40"
+                  >
+                    <div className="relative w-24 sm:w-28 md:w-32 aspect-[3/4] rounded-xl overflow-hidden bg-muted shrink-0 shadow-md shadow-black/20 border border-border/80">
+                      <img
+                        src={game.coverUrl}
+                        alt={game.title}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="flex flex-col justify-between flex-1 min-w-0">
+                      <div>
+                        <h4 className="font-semibold text-sm text-card-foreground truncate" title={game.title}>
+                          {game.title}
+                        </h4>
+                        <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
+                          <span className="font-medium text-foreground">{game.releaseYear}</span>
+                          {game.hypes !== undefined && game.hypes > 0 && (
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-amber-500/90 text-neutral-950 border-amber-400 flex items-center gap-1 shadow-xs">
+                              <Flame className="w-3 h-3 text-neutral-950" />
+                              {game.hypes}
+                            </span>
+                          )}
+                          {game.criticRating !== undefined && (
+                            <span
+                              className={`px-2 py-0.5 rounded-lg text-[10px] font-bold shadow-xs border ${
+                                game.criticRating >= 75
+                                  ? 'bg-emerald-500/90 text-white border-emerald-400/50'
+                                  : game.criticRating >= 50
+                                  ? 'bg-amber-500/90 text-neutral-950 border-amber-400/50'
+                                  : 'bg-rose-500/90 text-white border-rose-400/50'
+                              }`}
+                            >
+                              {game.criticRating}/100
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Badges Plateformes explicites (Switch 2, PS5, etc.) */}
+                        {game.platforms.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 mt-2">
+                            {game.platforms.slice(0, 3).map((plat) => (
+                              <Badge
+                                key={plat}
+                                variant="outline"
+                                className={`text-[10px] px-2 py-0.5 rounded-lg border shadow-xs ${getPlatformBadgeStyle(plat)}`}
+                              >
+                                {plat}
+                              </Badge>
+                            ))}
+                            {game.platforms.length > 3 && (
+                              <span className="text-[10px] text-muted-foreground self-center">
+                                +{game.platforms.length - 3}
+                              </span>
+                            )}
+                          </div>
+                        )}
+
+                        {/* Badges Genres */}
+                        {game.genres.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 mt-1.5">
+                            {game.genres.slice(0, 2).map((genre) => (
+                              <Badge
+                                key={genre}
+                                variant="secondary"
+                                className="text-[10px] px-2 py-0.5 rounded-lg bg-muted/80 text-muted-foreground border border-border/80 font-medium"
+                              >
+                                {genre}
+                              </Badge>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="mt-2.5 flex items-center justify-end">
+                        {isAlreadyAdded ? (
+                          <Badge
+                            variant="outline"
+                            className="text-[11px] px-2.5 py-1 rounded-xl text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1.5 font-medium shadow-xs"
+                          >
+                            <Check className="w-3.5 h-3.5" /> {t.radar.alreadyInLibrary}
+                          </Badge>
+                        ) : addedGameId === game.igdbId ? (
+                          <Button
+                            size="sm"
+                            disabled
+                            className="h-7 text-xs rounded-xl bg-emerald-600 text-white font-medium flex items-center gap-1.5 px-3 shadow-xs transition-all animate-in zoom-in-95"
+                          >
+                            <Check className="w-3.5 h-3.5" />
+                            {isEn ? 'Added!' : 'Ajouté !'}
+                          </Button>
+                        ) : (
+                          <Button
+                            size="sm"
+                            disabled={isAdding}
+                            onClick={() => handleQuickAdd(game, 'backlog')}
+                            className="h-7 text-xs rounded-xl bg-brand hover:brightness-110 text-white font-medium flex items-center gap-1.5 px-3 shadow-sm shadow-brand/25 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
+                          >
+                            {isAdding ? (
+                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                            ) : (
+                              <Plus className="w-3.5 h-3.5" />
+                            )}
+                            {isEn ? 'Add' : 'Ajouter'}
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+          </div>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
