@@ -193,9 +193,11 @@ npm run sync:tga  # Synchronisation manuelle des nominés/lauréats TGA
 
 ## 🤝 Contact, Anomalies & Soutien
 
-- **Signaler un bug ou proposer une idée :** [Ouvrir une GitHub Issue](https://github.com/knowarkh/stagecleared/issues/new/choose).
-- **Message privé (sans compte GitHub) :** Accessible directement dans l’application via **Paramètres → À propos** (relais sans serveur protégé par honeypot, contrôle de vélocité et temporisation locale).
-- **Soutenir le projet :** Via [GitHub Sponsors](https://github.com/sponsors/knowarkh) (0 % de commission GitHub sur les contributions individuelles).
+- **Bêta privée en cours (`v1.0.0-beta.1`) :**
+  - **Formulaire de contact privé :** Accessible directement dans l’application via **Paramètres → À propos** (relais sans serveur protégé par honeypot, contrôle de vélocité et temporisation locale).
+- **À l’ouverture publique (`v1.0.0`) :**
+  - **Signaler un bug ou proposer une idée :** via GitHub Issues (modèles prêts dans `.github/ISSUE_TEMPLATE/`).
+  - **Soutenir le projet :** via GitHub Sponsors (`.github/FUNDING.yml`, 0 % de commission GitHub sur les contributions individuelles).
 
 ---
 
