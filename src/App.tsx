@@ -5,11 +5,12 @@ import { GameEmptyState } from '@/components/game/game-empty-state';
 import { GameSortFilterBar } from '@/components/game/game-sort-filter-bar';
 import { GameListItem } from '@/components/game/game-list-item';
 import { GameDeleteConfirmDialog } from '@/components/game/game-delete-confirm-dialog';
-import { SettingsView } from '@/components/settings/settings-view';
+import { SettingsView, type SettingsTab } from '@/components/settings/settings-view';
 import { HomeView } from '@/components/home/home-view';
 import { Toaster } from '@/components/ui/toast';
 import { toast } from '@/lib/toast';
 import { BottomDock, type ActiveView } from '@/components/layout/bottom-dock';
+import { HelpDialog } from '@/components/layout/help-dialog';
 import { StageClearedLogo } from '@/components/brand/logo';
 import { RadarView } from '@/components/radar/radar-view';
 import { TgaView } from '@/components/tga/tga-view';
@@ -27,6 +28,7 @@ import {
   Gamepad2,
   Search,
   Settings,
+  HelpCircle,
   Trash2,
   Clock,
   Sparkles,
@@ -72,6 +74,11 @@ export default function App() {
   const currentView: ActiveView =
     activeView === 'tga' && settings.enableTgaModule === false ? 'library' : activeView;
   const [searchOpen, setSearchOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const [settingsTabKey, setSettingsTabKey] = useState<{ tab: SettingsTab; key: number }>({
+    tab: 'appearance',
+    key: 0,
+  });
   const [selectedGame, setSelectedGame] = useState<UserGame | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<GameStatus | 'all'>('all');
@@ -351,13 +358,29 @@ export default function App() {
           )}
         </div>
 
-        {/* Actions droite : Paramètres & Recherche */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Actions droite : Aide (?), Paramètres & Recherche */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Bouton Aide rapide (?) */}
+          <Button
+            size="sm"
+            variant="outline"
+            aria-label={t.nav.help}
+            title={t.nav.help}
+            onClick={() => {
+              haptics.selection();
+              setHelpOpen(true);
+            }}
+            className="h-9 w-9 p-0 flex items-center justify-center rounded-xl shrink-0 border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground transition-colors shadow-sm"
+          >
+            <HelpCircle className="w-4 h-4 text-brand" />
+          </Button>
+
           {/* Bouton Paramètres (icône roue crantée + masquage texte sur mobile) */}
           <Button
             size="sm"
             onClick={() => {
               haptics.selection();
+              setSettingsTabKey((prev) => ({ tab: 'appearance', key: prev.key + 1 }));
               setActiveView(currentView === 'settings' ? 'library' : 'settings');
             }}
             variant={currentView === 'settings' ? 'default' : 'outline'}
@@ -412,7 +435,11 @@ export default function App() {
         )}
 
         {currentView === 'settings' && (
-          <SettingsView onBackToLibrary={() => setActiveView(settings.defaultStartView || 'home')} />
+          <SettingsView
+            key={settingsTabKey.key}
+            initialTab={settingsTabKey.tab}
+            onBackToLibrary={() => setActiveView(settings.defaultStartView || 'home')}
+          />
         )}
 
         {currentView === 'radar' && (
@@ -829,6 +856,16 @@ export default function App() {
         }}
         game={gameToDelete}
         onConfirm={handleConfirmDelete}
+      />
+
+      {/* Modale d'aide rapide (?) */}
+      <HelpDialog
+        open={helpOpen}
+        onOpenChange={setHelpOpen}
+        onOpenDataSettings={() => {
+          setSettingsTabKey((prev) => ({ tab: 'data', key: prev.key + 1 }));
+          setActiveView('settings');
+        }}
       />
 
       {/* Système de Toasts Gaming global */}

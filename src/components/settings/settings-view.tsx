@@ -41,14 +41,15 @@ import {
   Globe,
 } from 'lucide-react';
 
+export type SettingsTab = 'appearance' | 'preferences' | 'data' | 'about';
+
 interface SettingsViewProps {
   onBackToLibrary?: () => void;
+  initialTab?: SettingsTab;
 }
 
-type SettingsTab = 'appearance' | 'preferences' | 'data' | 'about';
-
-export function SettingsView({ onBackToLibrary }: SettingsViewProps) {
-  const [activeTab, setActiveTab] = useState<SettingsTab>('appearance');
+export function SettingsView({ onBackToLibrary, initialTab = 'appearance' }: SettingsViewProps) {
+  const [activeTab, setActiveTab] = useState<SettingsTab>(initialTab);
   const { settings, updateSettings, resolvedTheme } = useAppSettings();
   const { t, language, setLanguage, resolvedLanguage } = useTranslation();
   const isEn = resolvedLanguage === 'en';
