@@ -27,11 +27,10 @@ StageCleared adopte un modèle **code source visible mais propriétaire** ([`LIC
 
 ## 4. Stratégie de Contact Anti-Spam & GitHub Sponsors
 
-Implémentée dans [`ContactSupportSection`](../../src/components/settings/contact-support-section.tsx) (onglet **Paramètres → À propos**) et `.github/` :
-1. **Canal public ([`.github/ISSUE_TEMPLATE/`](../../.github/ISSUE_TEMPLATE/)) :** lien direct vers GitHub Issues avec modèles guidés (`bug_report.yml`, `feature_request.yml`).
-2. **Canal privé sans serveur (Web3Forms) :** masque l’adresse e-mail personnelle du mainteneur tout en évitant tout captcha visuel grâce à 3 filtres 100 % côté client :
+Implémentée dans [`ContactSupportSection`](../../src/components/settings/contact-support-section.tsx) (onglet **Paramètres → À propos**), pilotée par [`FEATURE_FLAGS`](../../src/lib/feature-flags.ts) et `.github/` :
+1. **Canal privé sans serveur (Web3Forms — actif dès la Bêta) :** masque l’adresse e-mail personnelle du mainteneur tout en évitant tout captcha visuel grâce à 3 filtres 100 % côté client :
    - **Honeypot :** champ caché hors-écran interrompant l’envoi avant tout appel réseau s’il est rempli.
    - **Time Trap :** rejet silencieux de toute soumission effectuée en moins de 3,5 secondes après montage du formulaire.
    - **Rate Limiting :** temporisation de 60 secondes persistée dans `sessionStorage` après un message envoyé.
-3. **Soutien volontaire ([`.github/FUNDING.yml`](../../.github/FUNDING.yml)) :** lien externe natif vers GitHub Sponsors (zéro script tiers embarqué dans la PWA).
+2. **Canal public ([`.github/ISSUE_TEMPLATE/`](../../.github/ISSUE_TEMPLATE/)) & Soutien ([`.github/FUNDING.yml`](../../.github/FUNDING.yml)) :** prêts côté dépôt et activés dans l’interface dès que `FEATURE_FLAGS.publicRepoLinks` passe à `true` lors de la mise en public `v1.0.0` (lien direct vers GitHub Issues et GitHub Sponsors sans script tiers embarqué).
 
