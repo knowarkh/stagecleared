@@ -192,3 +192,19 @@ npm run sync:tga
 # Ingestion ciblée sur une année spécifique
 npm run sync:tga -- --year=2024
 ```
+
+---
+
+## ⏰ 9. Automatisation Planifiée via GitHub Actions Cron (`.github/workflows/sync-tga.yml`)
+
+Pour garantir une actualisation sans intervention humaine pendant la période critique des Game Awards :
+1. **Période active (15 novembre au 15 décembre) :**
+   Un workflow GitHub Actions s'exécute automatiquement tous les jours à 03h00 UTC :
+   - `0 3 15-30 11 *` (du 15 au 30 novembre).
+   - `0 3 1-15 12 *` (du 1er au 15 décembre).
+2. **Exécution & Push Git :**
+   Le runner GitHub Actions installe l'environnement Node.js, lance `npm run sync:tga` avec les secrets `TWITCH_CLIENT_ID` et `TWITCH_CLIENT_SECRET`. Si de nouveaux nominés ou les lauréats de la soirée sont détectés dans `src/data/tga/`, le bot committe et pousse les modifications sur Git.
+3. **Déploiement Continu Automatique :**
+   Vercel détecte le commit sur le dépôt et déclenche instantanément un nouveau build de production, mettant à jour la PWA en moins de 40 secondes, sans qu'aucune base de données distante ne soit requise.
+4. **Déclenchement Manuel (`workflow_dispatch`) :**
+   L'administrateur peut également forcer la synchronisation en 1 clic depuis l'interface GitHub Actions (par exemple en direct le soir de la cérémonie).
