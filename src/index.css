@@ -13,9 +13,9 @@
 
   /* Palette Primary Dynamique (data-primary) */
   :root, :root[data-primary="indigo"] {
-    --brand-primary: 99 102 241;
-    --brand-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
-    --brand-shadow: rgba(99, 102, 241, 0.4);
+    --brand-primary: 79 70 229;
+    --brand-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #9333ea 100%);
+    --brand-shadow: rgba(79, 70, 229, 0.4);
   }
   :root[data-primary="emerald"] {
     --brand-primary: 16 185 129;

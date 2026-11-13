@@ -31,7 +31,7 @@ Ces fiches détaillent les concepts clés de notre stack, les compromis techniqu
 | **03** | [Système de Notation Centésimale & Calcul du Delta Critique ($\Delta$)](./tech/03-systeme-notation-centesimale-double-jauge.md) | UX / Algorithme | ✅ Terminé |
 | **04** | [Radar de Sorties & Calculateur de Compte à Rebours Hype](./tech/04-radar-sorties-hype-countdown.md) | Intégration API / UX | ✅ Terminé |
 | **05** | [Moteur d'Export Visuel HD Canvas (9:16 & 1:1) sans Serveur](./tech/05-moteur-export-visuel-canvas-hd.md) | Partage Social / Canvas | ✅ Terminé |
-| **06** | PWA Offline-First, Web App Manifest & Service Worker | PWA & Mobile | ⏳ Prévu |
+| **06** | [PWA Offline-First, Web App Manifest & Service Worker](./tech/06-pwa-offline-first-web-app-manifest-et-service-worker.md) | PWA & Mobile | ✅ Terminé |
 | **07** | [Ergonomie Mobile-First, Dock Flottant, Retours Haptiques & Restauration JSON](./tech/07-ergonomie-mobile-dock-haptique-et-restauration-json.md) | UX / Ergonomie & Souveraineté | ✅ Terminé |
 | **08** | [Gouvernance des Dépendances & DevSecOps avec Dependabot](./tech/08-gouvernance-dependances-dependabot-devsecops.md) | Sécurité & CI/CD | ✅ Terminé |
 | **09** | [Moteur de Thèmes Bivalent, Switch Joystick & Ergonomie Adaptative](./tech/09-theme-moteur-joystick-et-adaptabilite-claire-sombre.md) | Design System & Accessibilité | ✅ Terminé |

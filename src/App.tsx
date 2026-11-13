@@ -53,7 +53,21 @@ export default function App() {
   const { settings, updateSettings } = useAppSettings();
   const { t, resolvedLanguage } = useTranslation();
   const isEn = resolvedLanguage === 'en';
-  const [activeView, setActiveView] = useState<ActiveView>(() => settings.defaultStartView || 'home');
+  const [activeView, setActiveView] = useState<ActiveView>(() => {
+    // Prise en charge des raccourcis PWA (ex: ?view=radar ou ?view=library)
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const viewParam = params.get('view') as ActiveView | null;
+      if (
+        viewParam &&
+        ['home', 'library', 'radar', 'tga', 'wrapped', 'settings'].includes(viewParam)
+      ) {
+        if (viewParam === 'tga' && settings.enableTgaModule === false) return 'library';
+        return viewParam;
+      }
+    }
+    return settings.defaultStartView || 'home';
+  });
   // Dérivation réactive de la vue courante (redirection automatique si module TGA désactivé)
   const currentView: ActiveView =
     activeView === 'tga' && settings.enableTgaModule === false ? 'library' : activeView;
@@ -362,6 +376,8 @@ export default function App() {
           <Button
             size="sm"
             variant="default"
+            aria-label={t.common.search}
+            title={t.common.search}
             onClick={() => {
               haptics.selection();
               setSearchOpen(true);
