@@ -46,17 +46,25 @@ async function run() {
   const circleBuffer = Buffer.from(blackAndWhiteCircleSvg);
   const squareBuffer = Buffer.from(blackAndWhiteSquareSvg);
 
-  // pwa-512x512.png
+  // pwa-512x512.png et v2
   await sharp(circleBuffer)
     .resize(512, 512)
     .png()
     .toFile('public/pwa-512x512.png');
+  await sharp(circleBuffer)
+    .resize(512, 512)
+    .png()
+    .toFile('public/pwa-512x512-v2.png');
 
-  // pwa-192x192.png
+  // pwa-192x192.png et v2
   await sharp(circleBuffer)
     .resize(192, 192)
     .png()
     .toFile('public/pwa-192x192.png');
+  await sharp(circleBuffer)
+    .resize(192, 192)
+    .png()
+    .toFile('public/pwa-192x192-v2.png');
 
   // apple-touch-icon.png (180x180 sur fond noir plein pour iOS)
   await sharp(squareBuffer)
@@ -64,11 +72,15 @@ async function run() {
     .png()
     .toFile('public/apple-touch-icon.png');
 
-  // pwa-maskable-512x512.png (fond noir plein bord-à-bord, découpable en squircle/cercle par Android)
+  // pwa-maskable-512x512.png et v2 (fond noir plein bord-à-bord, découpable en squircle/cercle par Android)
   await sharp(squareBuffer)
     .resize(512, 512)
     .png()
     .toFile('public/pwa-maskable-512x512.png');
+  await sharp(squareBuffer)
+    .resize(512, 512)
+    .png()
+    .toFile('public/pwa-maskable-512x512-v2.png');
 
   console.log('✅ Toutes les icônes PWA Noir & Blanc ont été générées avec succès !');
 }
