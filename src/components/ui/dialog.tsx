@@ -41,9 +41,11 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  mobileSheet = false,
   ...props
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
+  mobileSheet?: boolean
 }) {
   return (
     <DialogPortal>
@@ -51,7 +53,9 @@ function DialogContent({
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-3xl bg-card p-4 sm:p-6 text-sm text-card-foreground border border-border shadow-2xl duration-200 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-1.5rem)] sm:max-w-[calc(100%-2rem)] max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-3xl bg-card p-4 sm:p-6 text-sm text-card-foreground border border-border shadow-2xl duration-200 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          mobileSheet &&
+            "max-sm:top-auto max-sm:bottom-0 max-sm:left-0 max-sm:right-0 max-sm:max-w-full max-sm:max-h-[92dvh] max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-t-3xl max-sm:rounded-b-none max-sm:pb-safe max-sm:data-open:zoom-in-100 max-sm:data-open:slide-in-from-bottom-4 max-sm:data-closed:zoom-out-100 max-sm:data-closed:slide-out-to-bottom-4",
           (typeof className !== "string" || !className.includes("max-w-")) && "sm:max-w-lg",
           className
         )}
@@ -61,7 +65,7 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            className="absolute top-3.5 right-3.5 rounded-full p-2 text-muted-foreground hover:text-foreground bg-muted/70 hover:bg-muted border border-border/60 transition-all active:scale-90 cursor-pointer shadow-sm"
+            className="absolute top-3 right-3 sm:top-3.5 sm:right-3.5 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full p-2 text-muted-foreground hover:text-foreground bg-muted/70 hover:bg-muted border border-border/60 transition-all active:scale-90 cursor-pointer shadow-sm"
           >
             <XIcon className="w-4 h-4" />
             <span className="sr-only">Fermer</span>
