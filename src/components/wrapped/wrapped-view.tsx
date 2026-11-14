@@ -1,9 +1,10 @@
 import { useState, useRef, useMemo, useEffect } from 'react';
 import { useCompletedGamesForYear, useUserGames } from '@/db/hooks';
-import { captureElementToPng, downloadDataUrl, copyImageToClipboard } from '@/lib/export-image';
+import { captureElementToPng, downloadDataUrl, shareOrCopyImage } from '@/lib/export-image';
 import { useAppSettings, PRIMARY_PALETTES } from '@/lib/theme';
 import { useTranslation } from '@/lib/i18n';
 import { haptics } from '@/lib/haptics';
+import { toast } from '@/lib/toast';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
@@ -226,6 +227,7 @@ export function WrappedView() {
     } catch (err) {
       console.error('Erreur export Wrapped:', err);
       haptics.warning();
+      toast.error(isEn ? 'Unable to generate HD image' : 'Impossible de générer l’image HD');
     } finally {
       setIsExporting(false);
     }
@@ -237,23 +239,32 @@ export function WrappedView() {
     try {
       const exportWidth = format === 'post' ? BASE_POST_SIZE : BASE_STORY_WIDTH;
       const exportHeight = format === 'post' ? BASE_POST_SIZE : BASE_STORY_HEIGHT;
+      const fileName = `stagecleared-wrapped-${selectedYear}-${format}`;
       const dataUrl = await captureElementToPng(exportCardRef.current, {
         pixelRatio: 2,
         width: exportWidth,
         height: exportHeight,
       });
-      const copied = await copyImageToClipboard(dataUrl);
+      const outcome = await shareOrCopyImage(
+        dataUrl,
+        fileName,
+        `StageCleared • Game Wrapped ${selectedYear}`
+      );
+      if (outcome === 'cancelled') return;
+
       haptics.success();
-      if (copied) {
+      if (outcome === 'shared') {
+        setCopyFeedback(isEn ? 'Shared!' : 'Partagé !');
+      } else if (outcome === 'copied') {
         setCopyFeedback(isEn ? 'HD image copied to clipboard!' : 'Image HD copiée dans le presse-papier !');
       } else {
-        downloadDataUrl(dataUrl, `stagecleared-wrapped-${selectedYear}-${format}.png`);
         setCopyFeedback(isEn ? 'Downloaded as PNG!' : 'Téléchargé en PNG !');
       }
       setTimeout(() => setCopyFeedback(null), 3000);
     } catch (err) {
       console.error('Erreur copie:', err);
       haptics.warning();
+      toast.error(isEn ? 'Unable to share image' : 'Impossible de partager l’image');
     } finally {
       setIsExporting(false);
     }

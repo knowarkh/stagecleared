@@ -19,10 +19,11 @@ import {
 import { useTgaPredictions, useUserGames } from '@/db/hooks';
 import { saveTgaPrediction, addGame, updateGame } from '@/db/operations';
 import { getGotyPretenders } from '@/services/igdb';
-import { captureElementToPng, downloadDataUrl, copyImageToClipboard } from '@/lib/export-image';
+import { captureElementToPng, downloadDataUrl, shareOrCopyImage } from '@/lib/export-image';
 import { calculateCriticDelta, getRatingTier } from '@/lib/rating-utils';
 import { useTranslation } from '@/lib/i18n';
 import { haptics } from '@/lib/haptics';
+import { toast } from '@/lib/toast';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -677,33 +678,49 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
       });
       downloadDataUrl(dataUrl, `${fileName}.png`);
       haptics.success();
+      toast.success(
+        isEn ? 'Hall of Fame HD image downloaded!' : 'Image HD du Hall of Fame téléchargée !'
+      );
     } catch (err) {
       console.error('Erreur export TGA:', err);
       haptics.warning();
+      toast.error(
+        isEn ? 'Unable to generate HD image' : 'Impossible de générer l’image HD'
+      );
     } finally {
       setIsExporting(false);
     }
   };
 
-  // Copie dans le presse-papier depuis un élément cible (Hall of Fame)
+  // Partage natif mobile / copie presse-papier depuis un élément cible (Hall of Fame)
   const handleCopyClipboardTarget = async (targetElement: HTMLElement, fileName: string) => {
     setIsExporting(true);
     try {
       const dataUrl = await captureElementToPng(targetElement, { pixelRatio: 2 });
-      const copied = await copyImageToClipboard(dataUrl);
+      const outcome = await shareOrCopyImage(
+        dataUrl,
+        fileName,
+        'StageCleared • Hall of Fame GOTY'
+      );
+      if (outcome === 'cancelled') return;
+
       haptics.success();
-      if (copied) {
+      if (outcome === 'shared') {
+        setCopyFeedback(isEn ? 'Shared!' : 'Partagé !');
+      } else if (outcome === 'copied') {
         setCopyFeedback(
           isEn ? 'Image copied to clipboard!' : 'Image copiée dans le presse-papier !'
         );
       } else {
-        downloadDataUrl(dataUrl, `${fileName}.png`);
         setCopyFeedback(isEn ? 'Downloaded as PNG!' : 'Téléchargé en PNG !');
       }
       setTimeout(() => setCopyFeedback(null), 3000);
     } catch (err) {
-      console.error('Erreur copie:', err);
+      console.error('Erreur partage/copie TGA:', err);
       haptics.warning();
+      toast.error(
+        isEn ? 'Unable to share image on this device' : 'Impossible de partager l’image sur cet appareil'
+      );
     } finally {
       setIsExporting(false);
     }
@@ -2288,7 +2305,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
               </div>
 
               {/* Boutons d'exportation HD du Hall of Fame (remplaçant le badge) */}
-              <div className="flex items-center gap-2 self-start sm:self-auto" data-export-ignore="true">
+              <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto" data-export-ignore="true">
                 <Button
                   size="sm"
                   variant="outline"
@@ -2328,8 +2345,8 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                       <img
                         src={entry.winner.coverUrl}
                         alt={entry.winner.title}
+                        crossOrigin="anonymous"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        loading="lazy"
                       />
 
                       {/* Badge Année & Couronne */}

@@ -20,8 +20,9 @@ import { Badge } from '@/components/ui/badge';
 import type { UserGame } from '@/types/game';
 import { useTgaPredictions } from '@/db/hooks';
 import { saveTgaPrediction } from '@/db/operations';
-import { captureElementToPng, downloadDataUrl, copyImageToClipboard } from '@/lib/export-image';
+import { captureElementToPng, downloadDataUrl, shareOrCopyImage } from '@/lib/export-image';
 import { haptics } from '@/lib/haptics';
+import { toast } from '@/lib/toast';
 
 export const PERSONAL_GOTY_PODIUM_SLUG = 'personal-goty-podium';
 
@@ -261,6 +262,7 @@ export function Top3GotyModal({
     } catch (err) {
       console.error('Erreur export podium:', err);
       haptics.warning();
+      toast.error('Impossible de générer l’image HD');
     } finally {
       setIsExporting(false);
     }
@@ -272,18 +274,26 @@ export function Top3GotyModal({
     try {
       const fileName = `stagecleared-goty-${year}`;
       const dataUrl = await captureElementToPng(podiumCardRef.current, { pixelRatio: 2 });
-      const copied = await copyImageToClipboard(dataUrl);
+      const outcome = await shareOrCopyImage(
+        dataUrl,
+        fileName,
+        `StageCleared • Top 3 GOTY ${year}`
+      );
+      if (outcome === 'cancelled') return;
+
       haptics.success();
-      if (copied) {
+      if (outcome === 'shared') {
+        setFeedback('Visuel partagé !');
+      } else if (outcome === 'copied') {
         setFeedback('Visuel copié dans le presse-papier !');
       } else {
-        downloadDataUrl(dataUrl, `${fileName}.png`);
         setFeedback('Téléchargé en PNG !');
       }
       setTimeout(() => setFeedback(null), 3000);
     } catch (err) {
       console.error('Erreur copie podium:', err);
       haptics.warning();
+      toast.error('Impossible de partager l’image');
     } finally {
       setIsExporting(false);
     }
