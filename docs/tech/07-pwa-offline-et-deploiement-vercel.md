@@ -2,7 +2,7 @@
 
 ## 1. Configuration PWA (`vite.config.ts`)
 
-StageCleared utilise `vite-plugin-pwa` (`registerType: "autoUpdate"`) dans [`vite.config.ts`](../../vite.config.ts) pour offrir une installation native sur iOS, Android et Desktop :
+StageCleared utilise `vite-plugin-pwa` (`registerType: "prompt"`) dans [`vite.config.ts`](../../vite.config.ts) pour offrir une installation native sur iOS, Android et Desktop sans interrompre une saisie en cours :
 - **Web App Manifest :**
   - `display: "standalone"`, `orientation: "portrait-primary"`, `theme_color: "#0a0a0a"`, `background_color: "#0a0a0a"`.
   - **Raccourcis applicatifs (`shortcuts`) :** accès direct via appui long sur l’icône à *Ma Ludothèque* (`/?view=library`), *Radar de Sorties* (`/?view=radar`), *The Game Awards* (`/?view=tga`) et *Game Wrapped* (`/?view=wrapped`), gérés au démarrage dans [`src/App.tsx`](../../src/App.tsx).
@@ -11,9 +11,10 @@ StageCleared utilise `vite-plugin-pwa` (`registerType: "autoUpdate"`) dans [`vit
 
 ## 2. Stratégie de cache Workbox
 
-Le Service Worker généré (`sw.js`) combine :
+Le Service Worker généré (`sw.js`, avec `cleanupOutdatedCaches: true`) combine :
 1. **Precache statique (`globPatterns`):** `**/*.{js,css,html,svg,png,woff2}` (polices `@fontsource-variable/geist` incluses localement dans le bundle pour un rendu 100 % hors-ligne).
 2. **Runtime Caching (`StaleWhileRevalidate`) :** mise en cache locale des jaquettes `https://images.igdb.com/igdb/image/upload/.*` (`igdb-images-cache`, 120 entrées max, TTL 30 jours, statuts `[0, 200]`).
+3. **Détection & Notification de mise à jour (`PwaUpdatePrompt`) :** [`src/components/layout/pwa-update-prompt.tsx`](../../src/components/layout/pwa-update-prompt.tsx) utilise `useRegisterSW` (`virtual:pwa-register/react`), vérifie `registration.update()` toutes les heures ainsi qu’au retour au premier plan (`visibilitychange` / `focus`), propose un bandeau non intrusif *« Actualiser »* (`updateServiceWorker(true)`) et déclenche après rechargement un toast pointant vers les notes de version.
 
 ## 3. Routage & En-têtes Vercel (`vercel.json`)
 
@@ -22,7 +23,7 @@ Le fichier [`vercel.json`](../../vercel.json) sécurise le déploiement SPA + Se
   - `/api/games` → `/api/games.ts` (Serverless Function).
   - `/((?!api/).*)` → `/index.html` (fallback SPA sans intercepter l’API).
 - **Politiques de cache critiques :**
-  - `/sw.js` : `public, max-age=0, must-revalidate` (évite tout blocage sur un ancien Service Worker).
+  - `/sw.js`, `/registerSW.js`, `/index.html` et `/manifest.webmanifest` : `public, max-age=0, must-revalidate` (évite tout blocage sur un ancien Service Worker ou shell HTML).
   - `/assets/(.*)` et `/workbox-(.*).js` : `public, max-age=31536000, immutable`.
 - **En-têtes de sécurité HTTP :** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `X-XSS-Protection: 1; mode=block`, `Referrer-Policy: strict-origin-when-cross-origin`.
 

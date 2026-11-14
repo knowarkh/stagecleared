@@ -199,4 +199,23 @@
   .arcade-btn:active {
     transform: translateY(2px) scale(0.985);
   }
+
+  /* Animation confettis pixels 8/16-bit pour l'easter egg Konami */
+  @keyframes pixel-confetti-burst {
+    0% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(0.6) rotate(0deg);
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--tx, 0px), var(--ty, -120px), 0) scale(1.1) rotate(var(--rot, 180deg));
+    }
+  }
+
+  .animate-pixel-burst {
+    animation: pixel-confetti-burst 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
 }
