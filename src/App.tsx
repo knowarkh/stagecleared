@@ -365,7 +365,7 @@ export default function App() {
 
         {/* Actions droite : Aide (?), Paramètres & Recherche */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Bouton Aide rapide (?) */}
+          {/* Bouton Aide rapide (? uniquement sur mobile, ? + libellé dès sm) */}
           <Button
             size="sm"
             variant="outline"
@@ -375,9 +375,10 @@ export default function App() {
               haptics.selection();
               setHelpOpen(true);
             }}
-            className="h-9 w-9 p-0 flex items-center justify-center rounded-xl shrink-0 border-border bg-card hover:bg-muted text-muted-foreground hover:text-foreground transition-colors shadow-sm"
+            className="h-9 w-9 p-0 sm:w-auto sm:px-3 flex items-center justify-center gap-1.5 text-xs rounded-xl shrink-0 border-border bg-card hover:bg-muted text-foreground transition-colors shadow-sm"
           >
             <HelpCircle className="w-4 h-4 text-brand" />
+            <span className="hidden sm:inline">{t.nav.help}</span>
           </Button>
 
           {/* Bouton Paramètres (icône roue crantée + masquage texte sur mobile) */}
