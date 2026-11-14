@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ArrowUpDown,
   Gamepad2,
@@ -7,6 +7,8 @@ import {
   RotateCcw,
   LayoutGrid,
   List,
+  SlidersHorizontal,
+  ChevronDown,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CustomSelect, type SelectOption } from '@/components/ui/select';
@@ -51,6 +53,13 @@ export function GameSortFilterBar({
 }: GameSortFilterBarProps) {
   const { t, resolvedLanguage } = useTranslation();
   const isEn = resolvedLanguage === 'en';
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  const activeFiltersCount =
+    (sortOption !== 'updatedAt-desc' ? 1 : 0) +
+    (platformFilter !== 'all' ? 1 : 0) +
+    (yearFilter !== 'all' ? 1 : 0) +
+    (gotyOnly ? 1 : 0);
 
   const sortOptions: SelectOption<LibrarySortOption>[] = useMemo(() => [
     { value: 'updatedAt-desc', label: t.library.sortOptions.updatedAtDesc, icon: '🕒' },
@@ -95,9 +104,91 @@ export function GameSortFilterBar({
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-      {/* Contrôles modernes de tri et filtres */}
-      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+    <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 text-xs">
+      {/* Ligne compacte mobile : bouton Filtres & Tri + Bascule Grille/Liste & Compteur */}
+      <div className="flex items-center justify-between gap-2 sm:hidden">
+        <Button
+          type="button"
+          size="sm"
+          variant={activeFiltersCount > 0 || mobileFiltersOpen ? 'default' : 'outline'}
+          onClick={() => {
+            haptics.selection();
+            setMobileFiltersOpen((prev) => !prev);
+          }}
+          className={`h-9 text-xs rounded-xl px-3 flex items-center gap-1.5 ${
+            activeFiltersCount > 0
+              ? 'bg-brand/15 text-brand border-brand/40 hover:bg-brand/20 font-semibold'
+              : 'border-border bg-card text-foreground hover:bg-muted'
+          }`}
+        >
+          <SlidersHorizontal className="w-3.5 h-3.5" />
+          <span>{isEn ? 'Sort & Filters' : 'Tri & Filtres'}</span>
+          {activeFiltersCount > 0 && (
+            <span className="px-1.5 py-0.2 rounded-full bg-brand text-white text-[10px] font-bold">
+              {activeFiltersCount}
+            </span>
+          )}
+          <ChevronDown
+            className={`w-3.5 h-3.5 transition-transform duration-200 ${
+              mobileFiltersOpen ? 'rotate-180' : ''
+            }`}
+          />
+        </Button>
+
+        <div className="flex items-center gap-2">
+          <div className="flex items-center bg-muted/60 dark:bg-neutral-900/70 p-0.5 rounded-xl border border-border shrink-0 shadow-inner">
+            <button
+              type="button"
+              onClick={() => {
+                haptics.selection();
+                onLayoutModeChange('grid');
+              }}
+              className={`min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg transition-all cursor-pointer ${
+                layoutMode === 'grid'
+                  ? 'bg-card text-foreground font-semibold shadow-xs'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+              title={isEn ? 'Grid display' : 'Affichage en Grille de jaquettes'}
+              aria-label={isEn ? 'Grid display' : 'Affichage en Grille de jaquettes'}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                haptics.selection();
+                onLayoutModeChange('list');
+              }}
+              className={`min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg transition-all cursor-pointer ${
+                layoutMode === 'list'
+                  ? 'bg-card text-foreground font-semibold shadow-xs'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+              title={isEn ? 'Detailed list display' : 'Affichage en Liste détaillée'}
+              aria-label={isEn ? 'Detailed list display' : 'Affichage en Liste détaillée'}
+            >
+              <List className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="text-[11px] text-muted-foreground font-medium shrink-0">
+            {hasActiveFilters ? (
+              <span>
+                <strong className="text-foreground font-semibold">{filteredCount}</strong>/{totalCount}
+              </span>
+            ) : (
+              <span>{totalCount}</span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Contrôles modernes de tri et filtres (pliables sur mobile, toujours visibles dès sm) */}
+      <div
+        className={`${
+          mobileFiltersOpen ? 'flex' : 'hidden'
+        } sm:flex flex-wrap items-center gap-1.5 sm:gap-2 pt-1 sm:pt-0`}
+      >
         {/* Sélecteur de Tri */}
         <CustomSelect<LibrarySortOption>
           value={sortOption}
@@ -135,7 +226,7 @@ export function GameSortFilterBar({
           size="sm"
           variant={gotyOnly ? 'default' : 'outline'}
           onClick={handleToggleGoty}
-          className={`h-8 text-xs rounded-xl px-2.5 flex items-center gap-1.5 transition-all select-none ${
+          className={`h-9 sm:h-8 text-xs rounded-xl px-2.5 flex items-center gap-1.5 transition-all select-none ${
             gotyOnly
               ? 'bg-amber-500 text-neutral-950 font-bold border-amber-400 shadow-md shadow-amber-500/20 hover:bg-amber-400'
               : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:border-amber-500/40'
@@ -153,17 +244,17 @@ export function GameSortFilterBar({
             size="sm"
             variant="ghost"
             onClick={handleReset}
-            className="h-8 text-xs px-2 text-muted-foreground hover:text-foreground rounded-xl flex items-center gap-1 hover:bg-muted"
+            className="h-9 sm:h-8 text-xs px-2.5 text-muted-foreground hover:text-foreground rounded-xl flex items-center gap-1 hover:bg-muted"
             title={t.library.resetFilters}
           >
             <RotateCcw className="w-3 h-3" />
-            <span className="hidden sm:inline">{t.library.resetFilters}</span>
+            <span>{t.library.resetFilters}</span>
           </Button>
         )}
       </div>
 
-      {/* Côté Droit : Sélecteur Grille/Liste & Indicateur de comptage */}
-      <div className="flex items-center gap-2.5 ml-auto">
+      {/* Côté Droit Desktop : Sélecteur Grille/Liste & Indicateur de comptage */}
+      <div className="hidden sm:flex items-center gap-2.5 ml-auto">
         {/* Bascule Grille / Liste */}
         <div className="flex items-center bg-muted/60 dark:bg-neutral-900/70 p-0.5 rounded-xl border border-border shrink-0 shadow-inner">
           <button

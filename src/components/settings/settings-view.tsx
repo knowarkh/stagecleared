@@ -516,7 +516,7 @@ export function SettingsView({
             </div>
 
             {/* Écran de Démarrage (Vue au démarrage) */}
-            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h4 className="text-sm font-semibold flex items-center gap-2">
                   <Home className="w-4 h-4 text-brand" />
@@ -526,7 +526,7 @@ export function SettingsView({
                   {t.settings.preferences.startViewDesc}
                 </p>
               </div>
-              <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
+              <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border self-start sm:self-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => {
@@ -561,7 +561,7 @@ export function SettingsView({
             </div>
 
             {/* Module The Game Awards & Événements */}
-            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between gap-3">
               <div>
                 <h4 className="text-sm font-semibold flex items-center gap-2">
                   <Trophy className="w-4 h-4 text-amber-500" />
@@ -616,7 +616,7 @@ export function SettingsView({
             </div>
 
             {/* Tri par défaut du Radar */}
-            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h4 className="text-sm font-semibold flex items-center gap-2">
                   <Activity className="w-4 h-4 text-brand" />
@@ -626,7 +626,7 @@ export function SettingsView({
                   {t.settings.preferences.radarSortDesc}
                 </p>
               </div>
-              <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
+              <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border self-start sm:self-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => {
@@ -659,7 +659,7 @@ export function SettingsView({
             </div>
 
             {/* Double Jauge & Delta Critique */}
-            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between gap-3">
               <div>
                 <h4 className="text-sm font-semibold flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-brand" />
@@ -689,11 +689,11 @@ export function SettingsView({
               </div>
 
               <div className="space-y-3 pt-1 border-t border-border/60">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <div className="text-xs text-foreground font-medium">
                     Ambiance de fond par défaut
                   </div>
-                  <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
+                  <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border self-start sm:self-auto shrink-0">
                     <button
                       type="button"
                       onClick={() => {
@@ -726,7 +726,7 @@ export function SettingsView({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-1">
+                <div className="flex items-center justify-between gap-3 pt-1">
                   <div>
                     <div className="text-xs text-foreground font-medium">Afficher le temps de jeu</div>
                     <div className="text-[11px] text-muted-foreground">Inclure le total d'heures estimées dans le bilan</div>
@@ -738,7 +738,7 @@ export function SettingsView({
                   />
                 </div>
 
-                <div className="flex items-center justify-between pt-1">
+                <div className="flex items-center justify-between gap-3 pt-1">
                   <div>
                     <div className="text-xs text-foreground font-medium">Afficher la plateforme reine</div>
                     <div className="text-[11px] text-muted-foreground">Mettre en avant la console ou machine dominante</div>
@@ -750,7 +750,7 @@ export function SettingsView({
                   />
                 </div>
 
-                <div className="flex items-center justify-between pt-1">
+                <div className="flex items-center justify-between gap-3 pt-1">
                   <div>
                     <div className="text-xs text-foreground font-medium">Afficher les divergences critiques</div>
                     <div className="text-[11px] text-muted-foreground">Mettre en avant le Jeu Totem et la Désillusion</div>
@@ -765,7 +765,7 @@ export function SettingsView({
             </div>
 
             {/* Retours Haptiques (Vibrations mobiles) */}
-            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between">
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between gap-3">
               <div>
                 <h4 className="text-sm font-semibold flex items-center gap-2">
                   <Vibrate className="w-4 h-4 text-brand" />

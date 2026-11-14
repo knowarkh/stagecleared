@@ -16,11 +16,14 @@ Le handler [`api/games.ts`](../../api/games.ts) opère comme passerelle stateles
    - Évite de solliciter `id.twitch.tv/oauth2/token` à chaque recherche utilisateur.
 2. **Quatre modes d’interrogation APICalypse :**
    - `id=<igdbId>` : fiche détaillée d’un titre.
-   - `q=<query>` : recherche textuelle avec échappement des guillemets (`limit` borné entre `1` et `100`).
+   - `q=<query>` : recherche textuelle priorisée par **double requête parallèle** et **scoring composite** (`computeSearchRelevanceScore`) :
+     - *Problème IGDB résolu :* APICalypse ignore toute clause `sort` lorsqu’on utilise `search "..."`, ce qui peut noyer les jeux principaux (*Half-Life 2*, *Half-Life: Alyx*) sous des dizaines de mods.
+     - *Solution :* fusion dédoublonnée d’une requête **canonique** (`where game_type = (0, 2, 4, 8, 9) & version_parent = null`) et d’une requête **large** (`search` sans filtre), puis classement par poids de `game_type` (`main_game > remake/remaster > standalone_expansion > expansion/bundle > dlc > mod/pack`), statut canonique (`version_parent`, `parent_game`), proximité exacte/préfixe du titre normalisé et notoriété logarithmique (`total_rating_count`, `aggregated_rating_count`, `hypes`, `cover`).
    - `type=upcoming` : sorties annoncées sur `days` jours (`7` à `180`, défaut `90`) filtrées sur `version_parent = null & cover != null & hypes != null`.
    - `type=pretenders` : prétendants GOTY de l’année `year` (`(aggregated_rating >= 80 & aggregated_rating_count >= 2) | (total_rating >= 80 & total_rating_count >= 5)`), dédoublonnés sur le titre de base (retrait des éditions *Deluxe*, *Collector*, *GOTY*, etc.).
-3. **Cache HTTP Edge :**
-   - En-tête `Cache-Control: public, s-maxage=3600, stale-while-revalidate=7200` permettant au CDN Vercel de servir les réponses répétées à latence minimale.
+3. **Cache à deux niveaux (Mémoire + HTTP Edge) :**
+   - Pour les recherches textuelles (`q=`) : cache mémoire LRU/TTL côté handler (`10 min`, max `150` entrées, en-tête de diagnostic `X-Search-Cache`) couplé à un `Cache-Control: public, s-maxage=900, stale-while-revalidate=3600` (15 min Edge + 1 h stale) afin d’absorber instantanément les requêtes fréquentes et suggestions rapides sans bloquer les nouveautés.
+   - Pour les flux catalogue (`id`, `upcoming`, `pretenders`) : `Cache-Control: public, s-maxage=3600, stale-while-revalidate=7200` (1 h Edge + 2 h stale).
 4. **Environnement hybride local (`vite.config.ts`) :**
    - Un plugin Vite (`apiDevPlugin` dans [`vite.config.ts`](../../vite.config.ts)) monte le même handler sur `configureServer` et `configurePreviewServer`, en injectant `.env.local` via `loadEnv` sans exposer ces clés au client.
 
@@ -28,7 +31,7 @@ Le handler [`api/games.ts`](../../api/games.ts) opère comme passerelle stateles
 
 Les réponses brutes sont normalisées côté client dans [`src/services/igdb.ts`](../../src/services/igdb.ts) et [`src/lib/igdb-utils.ts`](../../src/lib/igdb-utils.ts) (`NormalizedGame` dans [`src/types/igdb.ts`](../../src/types/igdb.ts)) :
 - Transformation des jaquettes en format vertical haute définition `t_cover_big` (`https://images.igdb.com/igdb/image/upload/t_cover_big/{image_id}.jpg`).
-- Extraction de `releaseDateUnix`, `releaseDateText` lisible, `criticRating` arrondi, `genres` et `platforms`.
+- Extraction de `releaseDateUnix`, `releaseDateText` lisible, `criticRating` arrondi, `genres`, `platforms` et `gameType` (`getGameTypeBadgeInfo` pour afficher un badge discret `Mod`, `DLC`, `Extension`, `Remake`, `Remaster` dans [`GameSearchDialog`](../../src/components/game/game-search-dialog.tsx), avec filtre rapide *Tous* / *Jeux principaux*).
 
 ## 4. Radar de Sorties & Compte à Rebours (`src/components/radar/radar-view.tsx`)
 
