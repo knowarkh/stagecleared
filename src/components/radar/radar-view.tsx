@@ -239,7 +239,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                         haptics.selection();
                         setDays(d);
                       }}
-                      className={`text-xs font-semibold px-2.5 py-1 rounded-lg transition-all cursor-pointer select-none ${
+                      className={`text-xs font-semibold px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg transition-all cursor-pointer select-none ${
                         isSelected
                           ? 'bg-brand text-white shadow-xs'
                           : 'text-muted-foreground hover:text-foreground hover:bg-muted/70'
@@ -285,7 +285,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
               <button
                 type="button"
                 onClick={() => handleLayoutModeChange('grid')}
-                className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                className={`min-w-[34px] min-h-[34px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-1.5 rounded-lg transition-all cursor-pointer ${
                   layoutMode === 'grid'
                     ? 'bg-card text-foreground font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -298,7 +298,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
               <button
                 type="button"
                 onClick={() => handleLayoutModeChange('list')}
-                className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                className={`min-w-[34px] min-h-[34px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-1.5 rounded-lg transition-all cursor-pointer ${
                   layoutMode === 'list'
                     ? 'bg-card text-foreground font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -453,7 +453,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                   return (
                     <div
                       key={game.igdbId}
-                      className="group relative flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-brand/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10 shadow-sm"
+                      className="group relative flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-brand/50 transition-all md:hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10 shadow-sm"
                     >
                       <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden">
                         <img
@@ -521,7 +521,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                               variant="outline"
                               disabled={isAdding}
                               onClick={() => handleAddToWishlist(game)}
-                              className="h-7 text-xs rounded-xl border-brand/40 bg-brand/10 hover:bg-brand/20 text-brand font-medium flex items-center gap-1.5 px-2.5 cursor-pointer shadow-xs transition-all hover:scale-[1.02] active:scale-95"
+                              className="h-8 sm:h-7 text-xs rounded-xl border-brand/40 bg-brand/10 hover:bg-brand/20 text-brand font-medium flex items-center gap-1.5 px-3 sm:px-2.5 cursor-pointer shadow-xs transition-all hover:scale-[1.02] active:scale-95"
                             >
                               {isAdding ? (
                                 <Loader2 className="w-3 h-3 animate-spin" />
@@ -583,7 +583,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                   <div
                     key={game.id}
                     onClick={() => onOpenGameDetail?.(game.igdbId)}
-                    className="group relative flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-brand/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10 cursor-pointer shadow-sm"
+                    className="group relative flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-brand/50 transition-all md:hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10 cursor-pointer shadow-sm"
                   >
                     <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden">
                       <img

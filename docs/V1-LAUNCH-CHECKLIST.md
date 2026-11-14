@@ -7,14 +7,16 @@
 
 ## 1. Chantiers Produit & UX Bêta (sur branche `dev`)
 
-- [ ] **Ergonomie mobile :** passe complète sur toutes les vues (Cockpit Accueil, Ludothèque, modale fiche jeu, Radar, TGA, Wrapped, Paramètres) sur petits écrans (`360px`–`390px`) et zones `safe-area-inset-*`.
-- [ ] **Pertinence des résultats de recherche IGDB (`api/games.ts` & `src/services/igdb.ts`) :**
-  - Prioriser les jeux principaux (`version_parent = null` / catégorie jeu principal) et la correspondance exacte/préfixe sur le titre plutôt que les DLC, éditions secondaires ou mods.
+- [x] **Ergonomie mobile :** passe complète sur toutes les vues (Cockpit Accueil, Ludothèque, modales en *bottom-sheets*, prévention du zoom iOS, cibles tactiles élargies, paliers de note `-5/-1/+1/+5`, filtres repliables, Radar, TGA, Hall of Fame GOTY + export/partage Web Share mobile, Paramètres) sur petits écrans (`360px`–`390px`) et zones `safe-area-inset-*`.
+- [x] **Pertinence des résultats de recherche IGDB ([`api/games.ts`](../api/games.ts), [`src/lib/igdb-utils.ts`](../src/lib/igdb-utils.ts) & [`GameSearchDialog`](../src/components/game/game-search-dialog.tsx)) :**
+  - Double requête parallèle (canonique `game_type = (0, 2, 4, 8, 9) & version_parent = null` + pool large) et scoring composite validé en live (`Half-Life`, `GTA`).
+  - Cache mémoire TTL (`10 min`) + `Cache-Control: public, s-maxage=900, stale-while-revalidate=3600` sur `q=`, badges `gameType` (`Mod`, `DLC`, `Stand-alone`, `Remake`, `Remaster`) et filtre rapide *Tous / Jeux principaux*.
 - [x] **Easter egg :** Konami Code (`↑ ↑ ↓ ↓ ← → ← → B A`) via clavier + mini manette HUD ou 7 appuis sur la version dans **À propos** (manette tactile mobile), animation confettis pixels `STAGE CLEARED !`, jingle chiptune Web Audio API et skin export HD **16-Bit Arcade** (`wrappedTheme: 'retro16bit'`).
-- [ ] **Relais Web3Forms (test bêta) :**
+- [ ] **Relais Web3Forms (test bêta) :** *(implémentation prête dans [`ContactSupportSection`](../src/components/settings/contact-support-section.tsx) avec `FEATURE_FLAGS.privateContactForm = true`)*
   - Générer la clé publique sur [web3forms.com](https://web3forms.com).
   - Renseigner `VITE_WEB3FORMS_ACCESS_KEY` dans `.env.local` et sur **Vercel (Preview & Production)**.
   - Valider l’envoi réel depuis **Paramètres → À propos** (réception mail + Honeypot + Time Trap `< 3,5 s` + cooldown `60 s`).
+- [ ] **Livraison Bêta sur `main` :** pousser `dev`, vérifier le déploiement Preview, puis merger `dev` → `main` (et incrémenter si souhaité `1.0.0-beta.2` dans `package.json` + [`src/data/changelog.ts`](../src/data/changelog.ts) pour que la modale PWA + toast post-MAJ reflètent toutes les nouveautés).
 
 ---
 
@@ -45,7 +47,7 @@
   - Étudier le routage DNS **Wildcard (`*.<domaine>`)** vs enregistrements `CNAME` explicites : vérifier que chaque sous-domaine reste isolé par la *Same-Origin Policy* (chaque app conserve son propre `IndexedDB` et `localStorage` sans collision).
 - [ ] **Monitoring, Quotas & Trafic :**
   - Configurer les alertes et tableaux de bord Vercel (erreurs Serverless `/api/games`, bande passante, limites du plan Hobby/Pro).
-  - Contrôler le trafic et les quotas IGDB/Twitch (rate limit 4 req/s, efficacité du cache Edge `s-maxage=3600, stale-while-revalidate=7200`).
+  - Contrôler le trafic et les quotas IGDB/Twitch (rate limit 4 req/s, efficacité du cache Edge `s-maxage=900` pour `q=` et `s-maxage=3600` pour `id`/`upcoming`/`pretenders`).
   - *(Note multi-projets : StageCleared est 100 % Local-First sans base distante ; penser au cron anti-pause Supabase uniquement sur les autres projets qui utilisent Supabase).*
 
 ---

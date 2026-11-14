@@ -122,6 +122,10 @@
   * {
     @apply border-border;
   }
+  html, body {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
   body {
     @apply bg-background text-foreground;
   }
@@ -131,6 +135,15 @@
 }
 
 @layer utilities {
+  /* Masquer les barres de défilement sur les rubans tactiles horizontaux */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Évitement des barres de navigation et encoches systèmes */
   .pb-safe {
     padding-bottom: env(safe-area-inset-bottom, 0px);

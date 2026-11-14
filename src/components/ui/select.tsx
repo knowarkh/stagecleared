@@ -39,6 +39,7 @@ export function CustomSelect<T extends string = string>({
   size = 'sm',
 }: CustomSelectProps<T>) {
   const [isOpen, setIsOpen] = useState(false);
+  const [resolvedAlign, setResolvedAlign] = useState<'left' | 'right'>(align);
   const containerRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const triggerId = useId();
@@ -75,7 +76,21 @@ export function CustomSelect<T extends string = string>({
 
   const handleToggle = () => {
     haptics.selection();
-    setIsOpen((prev) => !prev);
+    setIsOpen((prev) => {
+      const next = !prev;
+      if (next && containerRef.current && typeof window !== 'undefined') {
+        const rect = containerRef.current.getBoundingClientRect();
+        const minMenuWidth = 226;
+        if (align === 'right') {
+          setResolvedAlign(rect.right < minMenuWidth ? 'left' : 'right');
+        } else {
+          setResolvedAlign(window.innerWidth - rect.left < minMenuWidth ? 'right' : 'left');
+        }
+      } else {
+        setResolvedAlign(align);
+      }
+      return next;
+    });
   };
 
   const handleSelect = (val: T) => {
@@ -110,7 +125,7 @@ export function CustomSelect<T extends string = string>({
           className?.includes('w-full') ? 'w-full flex' : 'inline-flex',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1 focus-visible:ring-offset-background',
           'active:translate-y-0.5 active:scale-[0.985]',
-          isSmall ? 'h-8 px-2.5 py-1' : 'h-9 px-3 py-1.5',
+          isSmall ? 'h-9 sm:h-8 px-2.5 py-1' : 'h-10 sm:h-9 px-3 py-1.5',
           // État actif / stylé
           isActive
             ? 'bg-brand/10 border-brand/40 text-brand font-semibold shadow-sm shadow-brand/10 hover:bg-brand/15'
@@ -155,7 +170,7 @@ export function CustomSelect<T extends string = string>({
           className={cn(
             'absolute z-50 mt-1.5 min-w-[210px] max-w-[calc(100vw-2rem)] rounded-2xl border border-border/80 bg-card/95 dark:bg-neutral-900/95 backdrop-blur-xl shadow-2xl p-1',
             'animate-in fade-in-0 zoom-in-95 duration-150',
-            align === 'right' ? 'right-0' : 'left-0',
+            resolvedAlign === 'right' ? 'right-0' : 'left-0',
             dropdownClassName
           )}
         >
@@ -185,7 +200,7 @@ export function CustomSelect<T extends string = string>({
                     aria-selected={isSelected}
                     onClick={() => handleSelect(option.value)}
                     className={cn(
-                      'group/item relative flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-xs font-medium cursor-pointer transition-all select-none',
+                      'group/item relative flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium cursor-pointer transition-all select-none',
                       isSelected
                         ? 'bg-brand/15 text-brand font-semibold shadow-xs'
                         : 'text-foreground hover:bg-muted/80 hover:text-foreground'

@@ -7,6 +7,9 @@ export interface IgdbRawGame {
   id: number;
   name: string;
   summary?: string;
+  game_type?: number;       // Classification IGDB (0 = main_game, 1 = dlc, 2 = expansion, 5 = mod, 8 = remake, 9 = remaster, etc.)
+  version_parent?: number;  // ID du jeu parent si cette entrée est une édition alternative (GOTY, Deluxe, Collector)
+  parent_game?: number;     // ID du jeu de base si cette entrée est un DLC, une extension ou un mod
   first_release_date?: number; // Timestamp Unix en secondes
   total_rating?: number;       // Note moyenne globale presse/joueurs (0 à 100)
   total_rating_count?: number; // Nombre de tests agrégés
@@ -47,4 +50,5 @@ export interface NormalizedGame {
   platforms: string[];
   hypes?: number;
   franchise?: string;
+  gameType?: number;
 }

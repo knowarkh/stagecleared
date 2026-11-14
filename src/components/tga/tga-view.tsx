@@ -19,10 +19,11 @@ import {
 import { useTgaPredictions, useUserGames } from '@/db/hooks';
 import { saveTgaPrediction, addGame, updateGame } from '@/db/operations';
 import { getGotyPretenders } from '@/services/igdb';
-import { captureElementToPng, downloadDataUrl, copyImageToClipboard } from '@/lib/export-image';
+import { captureElementToPng, downloadDataUrl, shareOrCopyImage } from '@/lib/export-image';
 import { calculateCriticDelta, getRatingTier } from '@/lib/rating-utils';
 import { useTranslation } from '@/lib/i18n';
 import { haptics } from '@/lib/haptics';
+import { toast } from '@/lib/toast';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -677,33 +678,49 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
       });
       downloadDataUrl(dataUrl, `${fileName}.png`);
       haptics.success();
+      toast.success(
+        isEn ? 'Hall of Fame HD image downloaded!' : 'Image HD du Hall of Fame téléchargée !'
+      );
     } catch (err) {
       console.error('Erreur export TGA:', err);
       haptics.warning();
+      toast.error(
+        isEn ? 'Unable to generate HD image' : 'Impossible de générer l’image HD'
+      );
     } finally {
       setIsExporting(false);
     }
   };
 
-  // Copie dans le presse-papier depuis un élément cible (Hall of Fame)
+  // Partage natif mobile / copie presse-papier depuis un élément cible (Hall of Fame)
   const handleCopyClipboardTarget = async (targetElement: HTMLElement, fileName: string) => {
     setIsExporting(true);
     try {
       const dataUrl = await captureElementToPng(targetElement, { pixelRatio: 2 });
-      const copied = await copyImageToClipboard(dataUrl);
+      const outcome = await shareOrCopyImage(
+        dataUrl,
+        fileName,
+        'StageCleared • Hall of Fame GOTY'
+      );
+      if (outcome === 'cancelled') return;
+
       haptics.success();
-      if (copied) {
+      if (outcome === 'shared') {
+        setCopyFeedback(isEn ? 'Shared!' : 'Partagé !');
+      } else if (outcome === 'copied') {
         setCopyFeedback(
           isEn ? 'Image copied to clipboard!' : 'Image copiée dans le presse-papier !'
         );
       } else {
-        downloadDataUrl(dataUrl, `${fileName}.png`);
         setCopyFeedback(isEn ? 'Downloaded as PNG!' : 'Téléchargé en PNG !');
       }
       setTimeout(() => setCopyFeedback(null), 3000);
     } catch (err) {
-      console.error('Erreur copie:', err);
+      console.error('Erreur partage/copie TGA:', err);
       haptics.warning();
+      toast.error(
+        isEn ? 'Unable to share image on this device' : 'Impossible de partager l’image sur cet appareil'
+      );
     } finally {
       setIsExporting(false);
     }
@@ -1059,8 +1076,10 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                       <div className="flex items-center justify-between text-[10px] text-muted-foreground mt-0.5">
                         <span className="font-mono">★ {g.rating > 0 ? `${g.rating}/100` : (isEn ? 'Unrated' : 'Non noté')}</span>
                         <button
+                          type="button"
                           onClick={() => handleToggleLibraryGotyCandidate(g)}
-                          className="text-muted-foreground hover:text-rose-500 ml-1"
+                          aria-label={t.tga.removeFromGotyTop}
+                          className="min-w-[28px] min-h-[28px] -mr-1 flex items-center justify-center rounded-lg text-muted-foreground hover:text-rose-500 hover:bg-muted ml-1"
                           title={t.tga.removeFromGotyTop}
                         >
                           ✕
@@ -1204,7 +1223,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                   <span className="text-[11px] text-muted-foreground font-medium">
                     {isEn ? 'Sort:' : 'Tri :'}
                   </span>
-                  <div className="flex items-center gap-1 bg-muted/50 p-1 rounded-xl border border-border/70">
+                  <div className="flex flex-wrap items-center gap-1 bg-muted/50 p-1 rounded-xl border border-border/70">
                     {(
                       [
                         { id: 'critic', label: isEn ? 'Critic Score' : 'Note Presse' },
@@ -1214,11 +1233,12 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                     ).map((s) => (
                       <button
                         key={s.id}
+                        type="button"
                         onClick={() => {
                           haptics.selection();
                           setPretenderSort(s.id);
                         }}
-                        className={`px-2 py-0.5 rounded-lg text-[11px] font-semibold transition-all ${
+                        className={`px-2.5 py-1.5 sm:py-0.5 rounded-lg text-xs sm:text-[11px] font-semibold transition-all ${
                           pretenderSort === s.id
                             ? 'bg-card text-foreground shadow-xs font-bold'
                             : 'text-muted-foreground hover:text-foreground'
@@ -1398,11 +1418,13 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
 
                             {onOpenGameDetail && (
                               <button
+                                type="button"
                                 onClick={() => onOpenGameDetail(game.igdbId)}
-                                className="text-muted-foreground hover:text-foreground transition-colors p-0.5"
+                                aria-label={isEn ? 'View Game Sheet' : 'Accéder à la fiche'}
+                                className="min-w-[28px] min-h-[28px] -mr-1.5 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
                                 title={isEn ? 'View Game Sheet' : 'Accéder à la fiche'}
                               >
-                                <ExternalLink className="w-3 h-3" />
+                                <ExternalLink className="w-3.5 h-3.5" />
                               </button>
                             )}
                           </div>
@@ -1411,9 +1433,10 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                         {/* Boutons d'Action Unifiés (Candidat GOTY en 1 clic + Wishlist) */}
                         <div className="pt-2 border-t border-border/70 flex items-center gap-1" data-export-ignore="true">
                           <button
+                            type="button"
                             onClick={() => handleTogglePretenderGoty(game)}
                             disabled={isTogglingGoty}
-                            className={`flex-1 py-1 px-1.5 rounded-lg text-[10px] font-semibold flex items-center justify-center gap-1 transition-all ${
+                            className={`flex-1 min-h-[34px] sm:min-h-0 py-1.5 sm:py-1 px-1.5 rounded-lg text-[11px] sm:text-[10px] font-semibold flex items-center justify-center gap-1 transition-all ${
                               isLibraryGoty
                                 ? 'bg-amber-500 text-neutral-950 font-bold shadow-xs'
                                 : 'bg-muted text-muted-foreground hover:text-amber-500 hover:bg-muted/80'
@@ -1430,9 +1453,10 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
 
                           {!localUserGame && (
                             <button
+                              type="button"
                               onClick={() => handleAddPretenderToWishlist(game)}
                               disabled={isAddingWishlist}
-                              className="px-2 py-1 rounded-lg text-[10px] font-semibold bg-muted text-muted-foreground hover:text-foreground hover:bg-muted/80 flex items-center justify-center gap-0.5 transition-all"
+                              className="min-h-[34px] sm:min-h-0 px-2 py-1.5 sm:py-1 rounded-lg text-[11px] sm:text-[10px] font-semibold bg-muted text-muted-foreground hover:text-foreground hover:bg-muted/80 flex items-center justify-center gap-0.5 transition-all"
                               title={t.tga.addQuick}
                             >
                               {isAddingWishlist ? (
@@ -1440,7 +1464,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                               ) : (
                                 <Plus className="w-3 h-3" />
                               )}
-                              <span className="text-[9px]">Wishlist</span>
+                              <span className="text-[10px] sm:text-[9px]">Wishlist</span>
                             </button>
                           )}
                         </div>
@@ -2161,14 +2185,18 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                         variant="outline"
                                         onClick={() => handleAddNomineeToLibrary(nominee)}
                                         disabled={addingNomineeId === nominee.igdbId}
-                                        className="w-full h-7 text-[10px] rounded-lg border-border hover:bg-muted font-medium flex items-center justify-center gap-1 text-muted-foreground hover:text-foreground"
+                                        title={isEn ? 'Add to Library' : 'Ajouter à ma ludothèque'}
+                                        className="w-full min-w-0 h-8 sm:h-7 px-2 text-[11px] sm:text-[10px] rounded-lg border-border hover:bg-muted font-medium flex items-center justify-center gap-1 text-muted-foreground hover:text-foreground"
                                       >
                                         {addingNomineeId === nominee.igdbId ? (
-                                          <Loader2 className="w-3 h-3 animate-spin" />
+                                          <Loader2 className="w-3 h-3 shrink-0 animate-spin" />
                                         ) : (
-                                          <Plus className="w-3 h-3" />
+                                          <Plus className="w-3 h-3 shrink-0" />
                                         )}
-                                        <span>{isEn ? 'Add to Library' : 'Ajouter à ma ludothèque'}</span>
+                                        <span className="sm:hidden">{isEn ? 'Add' : 'Ajouter'}</span>
+                                        <span className="hidden sm:inline truncate">
+                                          {isEn ? 'Add to Library' : 'Ajouter à ma ludothèque'}
+                                        </span>
                                       </Button>
                                     )}
                                   </div>
@@ -2288,7 +2316,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
               </div>
 
               {/* Boutons d'exportation HD du Hall of Fame (remplaçant le badge) */}
-              <div className="flex items-center gap-2 self-start sm:self-auto" data-export-ignore="true">
+              <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto" data-export-ignore="true">
                 <Button
                   size="sm"
                   variant="outline"
@@ -2328,8 +2356,8 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                       <img
                         src={entry.winner.coverUrl}
                         alt={entry.winner.title}
+                        crossOrigin="anonymous"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        loading="lazy"
                       />
 
                       {/* Badge Année & Couronne */}
@@ -2379,14 +2407,18 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                             variant="outline"
                             onClick={() => handleAddNomineeToLibrary(entry.winner)}
                             disabled={isAdding}
-                            className="w-full h-7 text-[10px] rounded-lg border-border hover:bg-muted font-medium flex items-center justify-center gap-1 text-muted-foreground hover:text-foreground"
+                            title={isEn ? 'Add to Library' : 'Ajouter à ma ludothèque'}
+                            className="w-full min-w-0 h-8 sm:h-7 px-2 text-[11px] sm:text-[10px] rounded-lg border-border hover:bg-muted font-medium flex items-center justify-center gap-1 text-muted-foreground hover:text-foreground"
                           >
                             {isAdding ? (
-                              <Loader2 className="w-3 h-3 animate-spin" />
+                              <Loader2 className="w-3 h-3 shrink-0 animate-spin" />
                             ) : (
-                              <Plus className="w-3 h-3" />
+                              <Plus className="w-3 h-3 shrink-0" />
                             )}
-                            <span>{isEn ? 'Add to Library' : 'Ajouter à ma ludothèque'}</span>
+                            <span className="sm:hidden">{isEn ? 'Add' : 'Ajouter'}</span>
+                            <span className="hidden sm:inline truncate">
+                              {isEn ? 'Add to Library' : 'Ajouter à ma ludothèque'}
+                            </span>
                           </Button>
                         )}
 

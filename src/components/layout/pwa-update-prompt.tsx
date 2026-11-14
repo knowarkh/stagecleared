@@ -46,6 +46,12 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
       if (!registration) return;
       registrationRef.current = registration;
 
+      // Si un Service Worker est déjà en attente au lancement (ex. préchargé en arrière-plan),
+      // on affiche immédiatement le bandeau d'actualisation.
+      if (registration.waiting) {
+        setNeedRefresh(true);
+      }
+
       const checkForUpdate = () => {
         if (typeof navigator !== 'undefined' && !navigator.onLine) return;
         const now = Date.now();
@@ -55,6 +61,9 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
           // Mode hors-ligne ou erreur réseau transitoire : ignoré silencieusement
         });
       };
+
+      // Vérification immédiate au démarrage (utile lors d'un lancement à froid en PWA mobile)
+      checkForUpdate();
 
       const handleVisibilityChange = () => {
         if (document.visibilityState === 'visible') {
@@ -81,15 +90,17 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
     };
   }, []);
 
-  // Détecte une montée de version effective après rechargement (hors premier lancement)
+  // Détecte une montée de version ou de build effective après rechargement (hors premier lancement)
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
       const currentVersion = __APP_VERSION__;
-      const previousVersion = window.localStorage.getItem(LAST_SEEN_VERSION_KEY);
-      window.localStorage.setItem(LAST_SEEN_VERSION_KEY, currentVersion);
+      const buildSha = __GIT_COMMIT_SHA__;
+      const buildFingerprint = buildSha ? `${currentVersion}+${buildSha}` : currentVersion;
+      const previousFingerprint = window.localStorage.getItem(LAST_SEEN_VERSION_KEY);
+      window.localStorage.setItem(LAST_SEEN_VERSION_KEY, buildFingerprint);
 
-      if (previousVersion && previousVersion !== currentVersion) {
+      if (previousFingerprint && previousFingerprint !== buildFingerprint) {
         const copy = translationRef.current;
         toast.info(copy.updatedToastTitle(currentVersion), {
           description: copy.updatedToastDesc,

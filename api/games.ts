@@ -5,7 +5,201 @@ interface TwitchTokenCache {
   expiresAt: number;
 }
 
+interface SearchCacheEntry {
+  games: IgdbSearchCandidate[];
+  expiresAt: number;
+}
+
+interface IgdbSearchCandidate {
+  id?: number;
+  name?: string;
+  game_type?: number;
+  version_parent?: number;
+  parent_game?: number;
+  cover?: { id?: number; image_id?: string; url?: string };
+  first_release_date?: number;
+  hypes?: number;
+  aggregated_rating?: number;
+  aggregated_rating_count?: number;
+  total_rating?: number;
+  total_rating_count?: number;
+}
+
+const SEARCH_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes en mémoire serverless/dev
+const SEARCH_CACHE_MAX_ENTRIES = 150;
+const searchCache = new Map<string, SearchCacheEntry>();
+
 let cachedTwitchToken: TwitchTokenCache | null = null;
+
+/**
+ * Normalise une chaîne pour comparer des titres indépendamment de la ponctuation ou des accents
+ */
+function normalizeTitleForMatch(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[:\-–—_'".,!?/\\]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Pondération de type IGDB v4 (game_type) :
+ * 0 = main_game, 8 = remake, 9 = remaster, 4 = standalone_expansion,
+ * 2 = expansion, 3 = bundle, 1 = dlc_addon, 5 = mod, etc.
+ */
+function getGameTypeWeight(gameType?: number): number {
+  switch (gameType) {
+    case 0: // main_game
+      return 120;
+    case 8: // remake
+    case 9: // remaster
+      return 105;
+    case 4: // standalone_expansion
+      return 95;
+    case 2: // expansion
+      return 75;
+    case 3: // bundle
+      return 55;
+    case 10: // expanded_game
+    case 11: // port
+      return 40;
+    case 1: // dlc_addon
+    case 6: // episode
+    case 7: // season
+      return 15;
+    case 5: // mod
+    case 12: // fork
+    case 13: // pack
+    case 14: // update
+      return -100;
+    default:
+      return 0;
+  }
+}
+
+/**
+ * Calcule un score composite de pertinence pour ordonner les résultats d'une recherche IGDB :
+ * place les épisodes principaux et canoniques avant les mods, packs et éditions dérivées.
+ */
+function computeSearchRelevanceScore(
+  game: IgdbSearchCandidate,
+  normalizedQuery: string,
+  broadRankIndex?: number
+): number {
+  let score = getGameTypeWeight(game.game_type);
+
+  // Bonus pour version canonique (hors éditions Deluxe/GOTY/Collector)
+  if (game.version_parent == null) {
+    score += 15;
+  } else {
+    score -= 25;
+  }
+
+  // Ne pénaliser parent_game que pour les entrées secondaires non autonomes (DLC, mod, pack, update),
+  // pas pour les expansions reconnues (types 2 et 4) qui ont toujours un parent_game.
+  const isExpansionType = game.game_type === 2 || game.game_type === 4;
+  if (game.parent_game == null) {
+    score += 10;
+  } else if (!isExpansionType) {
+    score -= 15;
+  }
+
+  // Correspondance textuelle sur le titre normalisé
+  if (game.name && normalizedQuery.length > 0) {
+    const normalizedTitle = normalizeTitleForMatch(game.name);
+    if (normalizedTitle === normalizedQuery) {
+      score += 90;
+    } else if (
+      normalizedTitle.startsWith(`${normalizedQuery} `) ||
+      normalizedTitle.startsWith(`${normalizedQuery}:`)
+    ) {
+      score += 55;
+    } else if (normalizedTitle.startsWith(normalizedQuery)) {
+      score += 45;
+    } else if (normalizedTitle.includes(normalizedQuery)) {
+      score += 20;
+    }
+  }
+
+  // Signal de notoriété logarithmique : distingue les sorties établies des fiches sans avis / vaporware
+  const totalCount = Math.max(0, game.total_rating_count ?? 0);
+  const pressCount = Math.max(0, game.aggregated_rating_count ?? 0);
+  const hypes = Math.max(0, game.hypes ?? 0);
+
+  score += 28 * Math.log10(1 + totalCount);
+  score += 16 * Math.log10(1 + pressCount);
+  score += 16 * Math.log10(1 + hypes);
+
+  if (totalCount >= 10 || pressCount >= 2) {
+    score += 35;
+  } else if (totalCount === 0 && pressCount === 0 && hypes < 5) {
+    score -= 30;
+  }
+
+  if (game.cover?.image_id || game.cover?.url) {
+    score += 12;
+  }
+
+  // Léger tie-breaker selon le rang lexical initial d'IGDB (utile pour les alias comme GTA)
+  if (broadRankIndex !== undefined) {
+    score += Math.max(0, 12 - broadRankIndex * 0.4);
+  }
+
+  return score;
+}
+
+/**
+ * Exécute une requête Apicalypse sur l'endpoint IGDB /v4/games
+ */
+async function fetchIgdbGames(
+  apicalypseBody: string,
+  clientId: string,
+  token: string
+): Promise<{ ok: true; data: IgdbSearchCandidate[] } | { ok: false; status: number; statusText: string }> {
+  const igdbRes = await fetch('https://api.igdb.com/v4/games', {
+    method: 'POST',
+    headers: {
+      'Client-ID': clientId,
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/json',
+    },
+    body: apicalypseBody,
+  });
+
+  if (!igdbRes.ok) {
+    const errText = await igdbRes.text();
+    console.error('[IGDB Proxy] Erreur IGDB API:', igdbRes.status, errText);
+    return { ok: false, status: igdbRes.status, statusText: igdbRes.statusText };
+  }
+
+  const data = (await igdbRes.json()) as IgdbSearchCandidate[];
+  return { ok: true, data: Array.isArray(data) ? data : [] };
+}
+
+function getCachedSearch(cacheKey: string): IgdbSearchCandidate[] | null {
+  const cached = searchCache.get(cacheKey);
+  if (!cached) return null;
+  if (cached.expiresAt <= Date.now()) {
+    searchCache.delete(cacheKey);
+    return null;
+  }
+  return cached.games;
+}
+
+function setCachedSearch(cacheKey: string, games: IgdbSearchCandidate[]): void {
+  if (searchCache.size >= SEARCH_CACHE_MAX_ENTRIES) {
+    const oldestKey = searchCache.keys().next().value;
+    if (oldestKey !== undefined) {
+      searchCache.delete(oldestKey);
+    }
+  }
+  searchCache.set(cacheKey, {
+    games,
+    expiresAt: Date.now() + SEARCH_CACHE_TTL_MS,
+  });
+}
 
 /**
  * Récupère ou réutilise un token d'accès Twitch OAuth2 valide
@@ -106,10 +300,102 @@ export default async function handler(
   }
 
   try {
-    let apicalypseBody = '';
     const baseFields =
-      'id, name, cover.image_id, cover.url, first_release_date, total_rating, total_rating_count, aggregated_rating, aggregated_rating_count, hypes, genres.name, platforms.name, franchises.name, summary';
+      'id, name, game_type, version_parent, parent_game, cover.image_id, cover.url, first_release_date, total_rating, total_rating_count, aggregated_rating, aggregated_rating_count, hypes, genres.name, platforms.name, franchises.name, summary';
 
+    // 4. Recherche textuelle priorisée (double requête parallèle + scoring composite + cache court)
+    if (!gameId && type !== 'upcoming' && type !== 'pretenders') {
+      if (!query || query.trim().length === 0) {
+        res.statusCode = 400;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ error: 'Paramètre manquant : q, id, type=upcoming ou type=pretenders est requis.' }));
+        return;
+      }
+
+      const trimmedQuery = query.trim();
+      const normalizedQuery = normalizeTitleForMatch(trimmedQuery);
+      const cacheKey = `${normalizedQuery}:${limit}`;
+      const searchCacheHeader = 'public, s-maxage=900, stale-while-revalidate=3600';
+
+      const cachedGames = getCachedSearch(cacheKey);
+      if (cachedGames) {
+        res.setHeader('Cache-Control', searchCacheHeader);
+        res.setHeader('X-Search-Cache', 'HIT');
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.statusCode = 200;
+        res.end(JSON.stringify(cachedGames));
+        return;
+      }
+
+      const escapedQuery = trimmedQuery.replace(/"/g, '\\"');
+      const poolLimit = Math.min(Math.max(limit * 2, 35), 50);
+
+      // Requête A : jeux canoniques (main_game, expansion, standalone_expansion, remake, remaster) hors éditions dérivées
+      const canonicalBody = `fields ${baseFields}; search "${escapedQuery}"; where game_type = (0, 2, 4, 8, 9) & version_parent = null; limit ${poolLimit};`;
+      // Requête B : pool large permettant de conserver aussi mods, bundles, DLC et éditions spéciales en fin de liste
+      const broadBody = `fields ${baseFields}; search "${escapedQuery}"; limit ${poolLimit};`;
+
+      const [canonicalOutcome, broadOutcome] = await Promise.allSettled([
+        fetchIgdbGames(canonicalBody, clientId, token),
+        fetchIgdbGames(broadBody, clientId, token),
+      ]);
+
+      const canonicalResult = canonicalOutcome.status === 'fulfilled' ? canonicalOutcome.value : null;
+      const broadResult = broadOutcome.status === 'fulfilled' ? broadOutcome.value : null;
+
+      if ((!canonicalResult || !canonicalResult.ok) && (!broadResult || !broadResult.ok)) {
+        const failed = broadResult && !broadResult.ok ? broadResult : canonicalResult;
+        res.statusCode = failed && !failed.ok ? failed.status : 502;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(
+          JSON.stringify({
+            error: `Erreur retournée par IGDB : ${failed && !failed.ok ? failed.statusText : 'Bad Gateway'}`,
+          })
+        );
+        return;
+      }
+
+      const mergedById = new Map<number, { game: IgdbSearchCandidate; broadRank?: number }>();
+
+      if (canonicalResult?.ok) {
+        for (const item of canonicalResult.data) {
+          if (item.id !== undefined) {
+            mergedById.set(item.id, { game: item });
+          }
+        }
+      }
+
+      if (broadResult?.ok) {
+        broadResult.data.forEach((item, index) => {
+          if (item.id === undefined) return;
+          const existing = mergedById.get(item.id);
+          if (existing) {
+            existing.broadRank = index;
+          } else {
+            mergedById.set(item.id, { game: item, broadRank: index });
+          }
+        });
+      }
+
+      const rankedGames = Array.from(mergedById.values())
+        .map((entry) => ({
+          game: entry.game,
+          score: computeSearchRelevanceScore(entry.game, normalizedQuery, entry.broadRank),
+        }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, limit)
+        .map((entry) => entry.game);
+
+      setCachedSearch(cacheKey, rankedGames);
+      res.setHeader('Cache-Control', searchCacheHeader);
+      res.setHeader('X-Search-Cache', 'MISS');
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.statusCode = 200;
+      res.end(JSON.stringify(rankedGames));
+      return;
+    }
+
+    let apicalypseBody = '';
     if (gameId) {
       // 1. Recherche par identifiant unique IGDB
       const numericId = parseInt(gameId, 10);
@@ -147,46 +433,17 @@ export default async function handler(
 
       const fetchPoolLimit = Math.min(Math.max(limit * 2, 60), 100);
       apicalypseBody = `fields ${baseFields}; where first_release_date >= ${startSec} & first_release_date <= ${endSec} & version_parent = null & cover != null & ((aggregated_rating >= 80 & aggregated_rating_count >= 2) | (total_rating >= 80 & total_rating_count >= 5)); sort aggregated_rating desc; limit ${fetchPoolLimit};`;
-    } else if (query && query.trim().length > 0) {
-      // 4. Recherche textuelle avec échappement de chaîne
-      const escapedQuery = query.replace(/"/g, '\\"').trim();
-      apicalypseBody = `fields ${baseFields}; search "${escapedQuery}"; limit ${limit};`;
-    } else {
-      res.statusCode = 400;
+    }
+
+    const singleResult = await fetchIgdbGames(apicalypseBody, clientId, token);
+    if (!singleResult.ok) {
+      res.statusCode = singleResult.status;
       res.setHeader('Content-Type', 'application/json');
-      res.end(JSON.stringify({ error: 'Paramètre manquant : q, id, type=upcoming ou type=pretenders est requis.' }));
+      res.end(JSON.stringify({ error: `Erreur retournée par IGDB : ${singleResult.statusText}` }));
       return;
     }
 
-    const igdbRes = await fetch('https://api.igdb.com/v4/games', {
-      method: 'POST',
-      headers: {
-        'Client-ID': clientId,
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/json',
-      },
-      body: apicalypseBody,
-    });
-
-    if (!igdbRes.ok) {
-      const errText = await igdbRes.text();
-      console.error('[IGDB Proxy] Erreur IGDB API:', igdbRes.status, errText);
-      res.statusCode = igdbRes.status;
-      res.setHeader('Content-Type', 'application/json');
-      res.end(JSON.stringify({ error: `Erreur retournée par IGDB : ${igdbRes.statusText}` }));
-      return;
-    }
-
-    const rawGames = (await igdbRes.json()) as Array<{
-      id?: number;
-      name?: string;
-      first_release_date?: number;
-      hypes?: number;
-      aggregated_rating?: number;
-      aggregated_rating_count?: number;
-      total_rating?: number;
-      total_rating_count?: number;
-    }>;
+    const rawGames = singleResult.data;
 
     let games = rawGames;
     if (type === 'upcoming' && Array.isArray(rawGames)) {

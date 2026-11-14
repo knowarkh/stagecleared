@@ -166,8 +166,10 @@ export function GameListItem({
 
         {/* Bouton de suppression */}
         <button
+          type="button"
           onClick={(e) => onDeleteClick(game, e)}
-          className="text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 p-1.5 rounded-lg transition-colors cursor-pointer"
+          aria-label={isEn ? 'Remove from library' : 'Supprimer de la ludothèque'}
+          className="min-w-[36px] min-h-[36px] flex items-center justify-center text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 p-1.5 rounded-xl transition-colors cursor-pointer shrink-0"
           title={isEn ? 'Remove from library' : 'Supprimer de la ludothèque'}
         >
           <Trash2 className="w-4 h-4" />
