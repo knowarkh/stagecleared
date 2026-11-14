@@ -25,6 +25,7 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
   const [isUpdating, setIsUpdating] = useState(false);
 
   const cleanupSwListenersRef = useRef<(() => void) | null>(null);
+  const registrationRef = useRef<ServiceWorkerRegistration | null>(null);
   const lastCheckAtRef = useRef<number>(0);
   const onOpenReleaseNotesRef = useRef(onOpenReleaseNotes);
   const translationRef = useRef(t.pwaUpdate);
@@ -43,6 +44,7 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
   } = useRegisterSW({
     onRegisteredSW(_swUrl, registration) {
       if (!registration) return;
+      registrationRef.current = registration;
 
       const checkForUpdate = () => {
         if (typeof navigator !== 'undefined' && !navigator.onLine) return;
@@ -112,10 +114,31 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
   const handleRefresh = async () => {
     haptics.selection();
     setIsUpdating(true);
+
+    let reloaded = false;
+    const triggerReload = () => {
+      if (reloaded) return;
+      reloaded = true;
+      window.location.reload();
+    };
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('controllerchange', triggerReload, { once: true });
+    }
+
+    // Filet de sécurité : garantit le rechargement même si `controllerchange` ne se déclenche pas
+    // (ex. premier enregistrement sans contrôleur actif ou SW déjà activé)
+    const fallbackTimer = window.setTimeout(triggerReload, 1200);
+
     try {
       await updateServiceWorker(true);
-    } finally {
-      setIsUpdating(false);
+      const waitingWorker = registrationRef.current?.waiting;
+      if (waitingWorker) {
+        waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+      }
+    } catch {
+      window.clearTimeout(fallbackTimer);
+      triggerReload();
     }
   };
 
