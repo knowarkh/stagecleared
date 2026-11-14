@@ -279,7 +279,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-brand selection:text-white transition-colors duration-200">
       {/* Barre de navigation supérieure */}
-      <header className="sticky top-0 z-30 backdrop-blur-md bg-background/85 border-b border-border px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 transition-colors">
+      <header className="sticky top-0 z-30 backdrop-blur-md bg-background/85 border-b border-border px-3 sm:px-8 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 transition-colors">
         {/* Logo & Titre */}
         <StageClearedLogo
           animated
@@ -694,7 +694,7 @@ export default function App() {
                       <div
                         key={game.id}
                         onClick={() => handleOpenDetail(game)}
-                        className="group relative flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-brand/50 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10 cursor-pointer shadow-sm"
+                        className="group relative flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-brand/50 transition-all duration-200 md:hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10 cursor-pointer shadow-sm"
                       >
                         <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden">
                           <img
@@ -815,11 +815,13 @@ export default function App() {
                             </div>
 
                             <button
+                              type="button"
                               onClick={(e) => handleDeleteGameClick(game, e)}
-                              className="text-muted-foreground hover:text-rose-500 transition-colors p-1"
+                              aria-label={isEn ? 'Remove from library' : 'Supprimer de la ludothèque'}
+                              className="min-w-[36px] min-h-[36px] -my-1.5 -mr-1.5 flex items-center justify-center rounded-xl text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 transition-colors"
                               title={isEn ? 'Remove from library' : 'Supprimer de la ludothèque'}
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
+                              <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
                         </div>

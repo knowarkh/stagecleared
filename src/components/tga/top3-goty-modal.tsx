@@ -326,48 +326,55 @@ export function Top3GotyModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-5 overflow-hidden animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="bg-card border border-border rounded-3xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl space-y-6 animate-in zoom-in-95 duration-200 my-auto text-foreground"
+        className="bg-card border border-border rounded-t-3xl sm:rounded-3xl max-w-4xl w-full max-h-[92dvh] overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 shadow-2xl space-y-6 animate-in zoom-in-95 duration-200 text-foreground"
         onClick={(e) => e.stopPropagation()}
       >
         {/* En-tête de la modale */}
-        <div className="flex items-start justify-between border-b border-border pb-4">
+        <div className="flex items-start justify-between gap-2 border-b border-border pb-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="p-2 rounded-xl bg-amber-500/20 text-amber-500">
+              <span className="p-2 rounded-xl bg-amber-500/20 text-amber-500 shrink-0">
                 <Trophy className="w-5 h-5" />
               </span>
               <div>
-                <h2 className="text-lg sm:text-xl font-bold flex items-center gap-2">
+                <h2 className="text-lg sm:text-xl font-bold flex flex-wrap items-center gap-2">
                   <span>Mon Palmarès GOTY {year}</span>
                   <Badge variant="outline" className="border-amber-500/40 text-amber-500 text-xs">
                     {activePodiumGames.length} sélectionné{activePodiumGames.length > 1 ? 's' : ''} (1 à 3)
                   </Badge>
                 </h2>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Glissez-déposez ou cliquez sur vos jeux favoris pour composer votre carte d'export personnalisée.
+                  <span className="sm:hidden">
+                    Touchez les boutons #1, #2 ou #3 de vos jeux ci-dessous pour composer votre podium.
+                  </span>
+                  <span className="hidden sm:inline">
+                    Glissez-déposez ou cliquez sur vos jeux favoris pour composer votre carte d'export personnalisée.
+                  </span>
                 </p>
               </div>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="text-muted-foreground hover:text-foreground text-sm p-1.5 rounded-lg border border-transparent hover:border-border transition-all"
+            className="min-w-[36px] min-h-[36px] flex items-center justify-center text-muted-foreground hover:text-foreground text-sm p-2 rounded-full border border-border/60 bg-muted/60 hover:bg-muted transition-all shrink-0"
             aria-label="Fermer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Section 1 : Configuration du Podium (1 à 3 Marches avec Drag-and-Drop) */}
+        {/* Section 1 : Configuration du Podium (1 à 3 Marches avec Drag-and-Drop Desktop / Boutons Tactiles Mobile) */}
         <div className="space-y-3">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              Marches du Podium (Glissez-déposez les jeux)
+              <span className="sm:hidden">Marches du Podium</span>
+              <span className="hidden sm:inline">Marches du Podium (Glissez-déposez les jeux)</span>
             </span>
             <span className="text-[11px] text-muted-foreground">
               {activePodiumGames.length === 0
@@ -408,14 +415,15 @@ export function Top3GotyModal({
                 <div className="flex items-center gap-1">
                   {game1 && (
                     <button
+                      type="button"
                       onClick={() => handleRemoveFromSlot(0)}
-                      className="text-muted-foreground hover:text-destructive p-1 rounded hover:bg-muted"
+                      className="min-w-[30px] min-h-[30px] flex items-center justify-center text-muted-foreground hover:text-destructive p-1 rounded-lg hover:bg-muted"
                       title="Retirer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
                   )}
-                  <GripVertical className="w-3.5 h-3.5 text-amber-500/60" />
+                  <GripVertical className="hidden sm:block w-3.5 h-3.5 text-amber-500/60" />
                 </div>
               </div>
 
@@ -439,7 +447,8 @@ export function Top3GotyModal({
               ) : (
                 <div className="h-20 rounded-xl border-2 border-dashed border-amber-500/30 flex flex-col items-center justify-center text-center p-2 text-muted-foreground text-xs">
                   <Plus className="w-4 h-4 text-amber-500 mb-0.5" />
-                  <span>Glissez un jeu ici (#1)</span>
+                  <span className="sm:hidden">Emplacement #1</span>
+                  <span className="hidden sm:inline">Glissez un jeu ici (#1)</span>
                 </div>
               )}
 
@@ -450,7 +459,7 @@ export function Top3GotyModal({
                     size="sm"
                     variant="ghost"
                     onClick={() => handleSwapSlots(0, 1)}
-                    className="h-6 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
+                    className="h-8 sm:h-6 px-2 sm:px-1.5 text-xs sm:text-[10px] text-muted-foreground hover:text-foreground"
                     title="Échanger avec le 2ème"
                   >
                     <ArrowUpDown className="w-3 h-3 mr-1" /> #2
@@ -517,7 +526,8 @@ export function Top3GotyModal({
               ) : (
                 <div className="h-20 rounded-xl border-2 border-dashed border-neutral-700 flex flex-col items-center justify-center text-center p-2 text-muted-foreground text-xs">
                   <Plus className="w-4 h-4 text-neutral-400 mb-0.5" />
-                  <span>Glissez un jeu ici (#2)</span>
+                  <span className="sm:hidden">Emplacement #2</span>
+                  <span className="hidden sm:inline">Glissez un jeu ici (#2)</span>
                 </div>
               )}
 
@@ -528,7 +538,7 @@ export function Top3GotyModal({
                     size="sm"
                     variant="ghost"
                     onClick={() => handleSwapSlots(1, 0)}
-                    className="h-6 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
+                    className="h-8 sm:h-6 px-2 sm:px-1.5 text-xs sm:text-[10px] text-muted-foreground hover:text-foreground"
                     title="Promouvoir en 1er"
                   >
                     <ArrowUpDown className="w-3 h-3 mr-1" /> #1
@@ -537,7 +547,7 @@ export function Top3GotyModal({
                     size="sm"
                     variant="ghost"
                     onClick={() => handleSwapSlots(1, 2)}
-                    className="h-6 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
+                    className="h-8 sm:h-6 px-2 sm:px-1.5 text-xs sm:text-[10px] text-muted-foreground hover:text-foreground"
                     title="Rétrograder en 3ème"
                   >
                     <ArrowUpDown className="w-3 h-3 mr-1" /> #3
@@ -573,14 +583,15 @@ export function Top3GotyModal({
                 <div className="flex items-center gap-1">
                   {game3 && (
                     <button
+                      type="button"
                       onClick={() => handleRemoveFromSlot(2)}
-                      className="text-muted-foreground hover:text-destructive p-1 rounded hover:bg-muted"
+                      className="min-w-[30px] min-h-[30px] flex items-center justify-center text-muted-foreground hover:text-destructive p-1 rounded-lg hover:bg-muted"
                       title="Retirer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
                   )}
-                  <GripVertical className="w-3.5 h-3.5 text-amber-700/70" />
+                  <GripVertical className="hidden sm:block w-3.5 h-3.5 text-amber-700/70" />
                 </div>
               </div>
 
@@ -604,7 +615,8 @@ export function Top3GotyModal({
               ) : (
                 <div className="h-20 rounded-xl border-2 border-dashed border-amber-500/30 flex flex-col items-center justify-center text-center p-2 text-muted-foreground text-xs">
                   <Plus className="w-4 h-4 text-amber-500 mb-0.5" />
-                  <span>Glissez un jeu ici (#3)</span>
+                  <span className="sm:hidden">Emplacement #3</span>
+                  <span className="hidden sm:inline">Glissez un jeu ici (#3)</span>
                 </div>
               )}
 
@@ -615,7 +627,7 @@ export function Top3GotyModal({
                     size="sm"
                     variant="ghost"
                     onClick={() => handleSwapSlots(2, 1)}
-                    className="h-6 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
+                    className="h-8 sm:h-6 px-2 sm:px-1.5 text-xs sm:text-[10px] text-muted-foreground hover:text-foreground"
                     title="Promouvoir en 2ème"
                   >
                     <ArrowUpDown className="w-3 h-3 mr-1" /> #2
@@ -638,13 +650,14 @@ export function Top3GotyModal({
                 {yearGames.length}
               </Badge>
             </div>
-            <p className="text-xs text-muted-foreground hidden sm:block">
-              Glissez directement une jaquette sur une marche ou cliquez sur #1, #2, #3
+            <p className="text-xs text-muted-foreground">
+              <span className="sm:hidden">Touchez #1, #2 ou #3</span>
+              <span className="hidden sm:inline">Glissez directement une jaquette sur une marche ou cliquez sur #1, #2, #3</span>
             </p>
           </div>
 
           {yearGames.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 max-h-56 overflow-y-auto pr-1 no-scrollbar">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 sm:max-h-60 sm:overflow-y-auto sm:pr-1 no-scrollbar">
               {yearGames.map((game) => {
                 const isSelectedInPodium = podiumIds.includes(game.igdbId);
                 const podiumRank = podiumIds.indexOf(game.igdbId); // 0, 1, 2
@@ -701,7 +714,7 @@ export function Top3GotyModal({
                             e.stopPropagation();
                             onToggleGotyCandidate?.(game);
                           }}
-                          className={`absolute top-1 right-1 p-1 rounded-md backdrop-blur-xs transition-all ${
+                          className={`absolute top-1 right-1 min-w-[28px] min-h-[28px] flex items-center justify-center p-1.5 rounded-lg backdrop-blur-xs transition-all ${
                             game.isGotyCandidate
                               ? 'bg-amber-500 text-neutral-950'
                               : 'bg-black/60 text-white/70 hover:text-white'
@@ -733,17 +746,17 @@ export function Top3GotyModal({
                           size="sm"
                           variant="outline"
                           onClick={() => handleRemoveFromSlot(podiumRank as 0 | 1 | 2)}
-                          className="h-6 w-full text-[10px] text-destructive hover:bg-destructive/10"
+                          className="h-8 sm:h-6 w-full text-xs sm:text-[10px] text-destructive hover:bg-destructive/10"
                         >
                           Retirer
                         </Button>
                       ) : (
-                        <div className="grid grid-cols-3 gap-0.5 w-full">
+                        <div className="grid grid-cols-3 gap-1 sm:gap-0.5 w-full">
                           <Button
                             size="sm"
                             variant="outline"
                             onClick={() => handleAssignToSlot(0, game.igdbId)}
-                            className="h-6 p-0 text-[10px] font-bold text-amber-500 hover:bg-amber-500/20"
+                            className="h-8 sm:h-6 p-0 text-xs sm:text-[10px] font-bold text-amber-500 hover:bg-amber-500/20"
                             title="Placer 1er"
                           >
                             #1
@@ -752,7 +765,7 @@ export function Top3GotyModal({
                             size="sm"
                             variant="outline"
                             onClick={() => handleAssignToSlot(1, game.igdbId)}
-                            className="h-6 p-0 text-[10px] font-bold text-amber-500 hover:bg-amber-500/20"
+                            className="h-8 sm:h-6 p-0 text-xs sm:text-[10px] font-bold text-amber-500 hover:bg-amber-500/20"
                             title="Placer 2ème"
                           >
                             #2
@@ -761,7 +774,7 @@ export function Top3GotyModal({
                             size="sm"
                             variant="outline"
                             onClick={() => handleAssignToSlot(2, game.igdbId)}
-                            className="h-6 p-0 text-[10px] font-bold text-amber-500 hover:bg-amber-500/20"
+                            className="h-8 sm:h-6 p-0 text-xs sm:text-[10px] font-bold text-amber-500 hover:bg-amber-500/20"
                             title="Placer 3ème"
                           >
                             #3

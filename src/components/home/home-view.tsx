@@ -188,7 +188,7 @@ export function HomeView({
                   onNavigateToView('library');
                 }
               }}
-              className="text-xs text-brand hover:underline font-medium flex items-center gap-1 select-none"
+              className="text-xs text-brand hover:underline font-medium flex items-center gap-1 py-1.5 px-2 -mr-2 rounded-lg select-none"
             >
               <span>{isEn ? 'View all' : 'Voir tout'}</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -257,7 +257,7 @@ export function HomeView({
                           type="button"
                           onClick={(e) => handleQuickAddHour(e, game)}
                           title="+1"
-                          className="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-brand/10 hover:bg-brand text-brand hover:text-white border border-brand/25 transition-all flex items-center gap-1 select-none active:scale-95 cursor-pointer"
+                          className="min-h-[32px] sm:min-h-0 text-xs sm:text-[11px] font-semibold px-2.5 py-1 sm:py-0.5 rounded-lg bg-brand/10 hover:bg-brand text-brand hover:text-white border border-brand/25 transition-all flex items-center gap-1 select-none active:scale-95 cursor-pointer"
                         >
                           <Plus className="w-3 h-3" />
                           <span>1 {t.common.hoursAbbr}</span>
@@ -271,7 +271,7 @@ export function HomeView({
                             setCompleteModalGame(game);
                           }}
                           title={t.home.completeAction}
-                          className="text-[11px] font-semibold px-2.5 py-0.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-white border border-emerald-500/30 transition-all flex items-center gap-1 select-none active:scale-95 cursor-pointer shadow-2xs"
+                          className="min-h-[32px] sm:min-h-0 text-xs sm:text-[11px] font-semibold px-2.5 py-1 sm:py-0.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-white border border-emerald-500/30 transition-all flex items-center gap-1 select-none active:scale-95 cursor-pointer shadow-2xs"
                         >
                           <Trophy className="w-3 h-3" />
                           <span>{t.home.completeAction}</span>
@@ -354,7 +354,7 @@ export function HomeView({
                 haptics.selection();
                 onNavigateToView('radar');
               }}
-              className="text-xs text-brand hover:underline font-medium flex items-center gap-1 select-none"
+              className="text-xs text-brand hover:underline font-medium flex items-center gap-1 py-1.5 px-2 -mr-2 rounded-lg select-none"
             >
               <span>{isEn ? 'Full Radar' : 'Tout le Radar'}</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -499,7 +499,7 @@ export function HomeView({
                 haptics.selection();
                 onNavigateToView('wrapped');
               }}
-              className="text-xs text-brand hover:underline font-medium flex items-center gap-1 select-none"
+              className="text-xs text-brand hover:underline font-medium flex items-center gap-1 py-1.5 px-2 -mr-2 rounded-lg select-none"
             >
               <span>Game Wrapped</span>
               <ChevronRight className="w-3.5 h-3.5" />
