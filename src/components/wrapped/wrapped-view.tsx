@@ -83,7 +83,10 @@ export function WrappedView() {
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
 
   const { settings, updateSettings } = useAppSettings();
-  const wrappedTheme = settings.wrappedTheme || 'dark';
+  const rawWrappedTheme = settings.wrappedTheme || 'dark';
+  const wrappedTheme =
+    rawWrappedTheme === 'retro16bit' && !settings.unlockedRetroSkin ? 'dark' : rawWrappedTheme;
+  const isRetro = wrappedTheme === 'retro16bit';
   const wrappedShowHours = settings.wrappedShowHours !== false;
   const wrappedShowPlatform = settings.wrappedShowPlatform !== false;
   const wrappedShowDelta = settings.wrappedShowDelta !== false;
@@ -413,6 +416,23 @@ export function WrappedView() {
                     : `Couleur Thème (${settings.primaryColor})`}
                 </span>
               </button>
+              {settings.unlockedRetroSkin && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    updateSettings({ wrappedTheme: 'retro16bit' });
+                  }}
+                  className={`text-xs px-2.5 py-1 rounded-lg font-mono font-medium transition-colors flex items-center gap-1.5 ${
+                    isRetro
+                      ? 'bg-cyan-400 text-slate-950 font-bold shadow-xs'
+                      : 'text-cyan-600 dark:text-cyan-400 hover:text-cyan-500'
+                  }`}
+                >
+                  <span>👾</span>
+                  <span>{t.wrapped.themeRetro16Bit}</span>
+                </button>
+              )}
             </div>
           </div>
 
@@ -499,39 +519,59 @@ export function WrappedView() {
               style={{
                 width: format === 'post' ? `${BASE_POST_SIZE}px` : `${BASE_STORY_WIDTH}px`,
                 height: format === 'post' ? `${BASE_POST_SIZE}px` : `${BASE_STORY_HEIGHT}px`,
-                backgroundColor: '#09090b',
-                backgroundImage:
-                  wrappedTheme === 'brand'
-                    ? `radial-gradient(ellipse at 50% -10%, ${activePalette.colorHex}99 0%, transparent 75%), radial-gradient(circle at 15% 95%, ${activePalette.colorHex}40 0%, transparent 50%), linear-gradient(135deg, #0a0a0f 0%, #111116 100%)`
-                    : 'linear-gradient(135deg, #09090b 0%, #121217 50%, #09090b 100%)',
+                backgroundColor: isRetro ? '#0b1448' : '#09090b',
+                backgroundImage: isRetro
+                  ? 'linear-gradient(160deg, #0b1448 0%, #190e44 52%, #070b24 100%)'
+                  : wrappedTheme === 'brand'
+                  ? `radial-gradient(ellipse at 50% -10%, ${activePalette.colorHex}99 0%, transparent 75%), radial-gradient(circle at 15% 95%, ${activePalette.colorHex}40 0%, transparent 50%), linear-gradient(135deg, #0a0a0f 0%, #111116 100%)`
+                  : 'linear-gradient(135deg, #09090b 0%, #121217 50%, #09090b 100%)',
+                boxShadow: isRetro
+                  ? 'inset 0 0 0 3px #facc15, 0 0 30px rgba(34, 211, 238, 0.28)'
+                  : undefined,
               }}
-              className={`relative rounded-3xl bg-[#09090b] ${
-                wrappedTheme === 'brand'
-                  ? 'border-brand/40 shadow-2xl shadow-brand/15'
-                  : 'border-neutral-800 shadow-2xl'
-              } border ${
+              className={`relative ${
+                isRetro
+                  ? 'rounded-xl border-2 border-cyan-300 font-mono'
+                  : wrappedTheme === 'brand'
+                  ? 'rounded-3xl bg-[#09090b] border border-brand/40 shadow-2xl shadow-brand/15'
+                  : 'rounded-3xl bg-[#09090b] border border-neutral-800 shadow-2xl'
+              } ${
                 format === 'story'
                   ? 'p-6 sm:p-7'
                   : 'p-4 sm:p-5'
               } overflow-hidden transition-all flex flex-col justify-between`}
             >
+            {/* Scanlines CRT subtiles en mode 16-Bit RPG / Arcade */}
+            {isRetro && (
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 pointer-events-none z-20 opacity-45"
+                style={{
+                  backgroundImage:
+                    'repeating-linear-gradient(to bottom, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 4px)',
+                }}
+              />
+            )}
+
             {/* Effet d'arrière-plan Glowing Aura dynamique */}
             <div
               className="absolute top-0 right-0 w-80 h-80 rounded-full blur-3xl pointer-events-none transition-all duration-300"
               style={{
-                backgroundColor:
-                  wrappedTheme === 'brand'
-                    ? `${activePalette.colorHex}30`
-                    : 'rgba(99, 102, 241, 0.08)',
+                backgroundColor: isRetro
+                  ? 'rgba(34, 211, 238, 0.16)'
+                  : wrappedTheme === 'brand'
+                  ? `${activePalette.colorHex}30`
+                  : 'rgba(99, 102, 241, 0.08)',
               }}
             />
             <div
               className="absolute bottom-0 left-0 w-80 h-80 rounded-full blur-3xl pointer-events-none transition-all duration-300"
               style={{
-                backgroundColor:
-                  wrappedTheme === 'brand'
-                    ? `${activePalette.colorHex}20`
-                    : 'rgba(168, 85, 247, 0.06)',
+                backgroundColor: isRetro
+                  ? 'rgba(232, 121, 249, 0.14)'
+                  : wrappedTheme === 'brand'
+                  ? `${activePalette.colorHex}20`
+                  : 'rgba(168, 85, 247, 0.06)',
               }}
             />
 
@@ -550,20 +590,23 @@ export function WrappedView() {
 
             {/* En-tête de la carte Wrapped */}
             <div
-              className={`relative z-10 flex items-center justify-between border-b border-neutral-800/80 ${
-                format === 'post' ? 'pb-2.5' : 'pb-3.5'
-              }`}
+              className={`relative z-10 flex items-center justify-between border-b ${
+                isRetro ? 'border-cyan-400/50' : 'border-neutral-800/80'
+              } ${format === 'post' ? 'pb-2.5' : 'pb-3.5'}`}
             >
               <div className="flex items-center gap-2.5">
                 <div
                   className={`${
                     format === 'post' ? 'w-8 h-8' : 'w-9 h-9'
-                  } rounded-xl flex items-center justify-center shadow-lg text-white shrink-0`}
+                  } ${
+                    isRetro ? 'rounded-md border-2 border-amber-300' : 'rounded-xl'
+                  } flex items-center justify-center shadow-lg text-white shrink-0`}
                   style={{
-                    background:
-                      wrappedTheme === 'brand'
-                        ? 'var(--brand-gradient, linear-gradient(135deg, #6366f1, #a855f7))'
-                        : 'linear-gradient(135deg, #6366f1, #9333ea)',
+                    background: isRetro
+                      ? 'linear-gradient(135deg, #06b6d4, #d946ef)'
+                      : wrappedTheme === 'brand'
+                      ? 'var(--brand-gradient, linear-gradient(135deg, #6366f1, #a855f7))'
+                      : 'linear-gradient(135deg, #6366f1, #9333ea)',
                   }}
                 >
                   <Gamepad2
@@ -572,10 +615,20 @@ export function WrappedView() {
                 </div>
                 <div>
                   <div className="font-bold text-xs sm:text-sm tracking-tight text-white flex items-center gap-1.5">
-                    <span>StageCleared</span>
-                    <span className="text-[9px] sm:text-[10px] text-indigo-400 font-mono">WRAPPED</span>
+                    <span className={isRetro ? 'uppercase tracking-wider text-cyan-200' : ''}>
+                      StageCleared
+                    </span>
+                    <span
+                      className={`text-[9px] sm:text-[10px] font-mono ${
+                        isRetro
+                          ? 'px-1.5 py-0.2 rounded-xs bg-amber-400 text-neutral-950 font-black'
+                          : 'text-indigo-400'
+                      }`}
+                    >
+                      {isRetro ? '16-BIT' : 'WRAPPED'}
+                    </span>
                   </div>
-                  <div className="text-[9px] sm:text-[10px] text-neutral-400">
+                  <div className={`text-[9px] sm:text-[10px] ${isRetro ? 'text-cyan-300/80' : 'text-neutral-400'}`}>
                     {isEn ? 'Player Retrospective' : 'Rétrospective Joueur'}
                   </div>
                 </div>
@@ -587,15 +640,16 @@ export function WrappedView() {
                     format === 'post' ? 'text-2xl' : 'text-3xl'
                   } font-black tracking-tight text-transparent bg-clip-text font-mono`}
                   style={{
-                    backgroundImage:
-                      wrappedTheme === 'brand'
-                        ? 'linear-gradient(to right, rgb(var(--brand-primary)), #e0e7ff, rgb(var(--brand-primary)))'
-                        : 'linear-gradient(to right, #818cf8, #c084fc, #f472b6)',
+                    backgroundImage: isRetro
+                      ? 'linear-gradient(to bottom, #fef08a 0%, #facc15 55%, #f97316 100%)'
+                      : wrappedTheme === 'brand'
+                      ? 'linear-gradient(to right, rgb(var(--brand-primary)), #e0e7ff, rgb(var(--brand-primary)))'
+                      : 'linear-gradient(to right, #818cf8, #c084fc, #f472b6)',
                   }}
                 >
                   {selectedYear}
                 </div>
-                <div className="text-[9px] text-neutral-400 font-mono tracking-wider uppercase mt-0.5">
+                <div className={`text-[9px] font-mono tracking-wider uppercase mt-0.5 ${isRetro ? 'text-amber-300/90' : 'text-neutral-400'}`}>
                   {format === 'story' ? 'Story 9:16' : 'Post 1:1'}
                 </div>
               </div>
@@ -617,13 +671,19 @@ export function WrappedView() {
                   ? 'grid-cols-3 gap-2.5 my-3'
                   : 'grid-cols-2 gap-2.5 my-3';
 
+              const statBoxThemeClass = isRetro
+                ? 'bg-[#0e1a58]/90 border-2 border-cyan-400/60 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]'
+                : 'bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md';
+              const statBoxRadiusClass = isRetro
+                ? 'rounded-lg'
+                : format === 'post' || statsCount === 3
+                ? 'rounded-xl'
+                : 'rounded-2xl';
+              const statBoxPaddingClass = format === 'post' || statsCount === 3 ? 'p-2' : 'p-3';
+
               return (
                 <div className={`relative z-10 grid ${gridColsClass}`}>
-                  <div
-                    className={`${
-                      format === 'post' || statsCount === 3 ? 'p-2 rounded-xl' : 'p-3 rounded-2xl'
-                    } bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md`}
-                  >
+                  <div className={`${statBoxPaddingClass} ${statBoxRadiusClass} ${statBoxThemeClass}`}>
                     <div
                       className={`${
                         format === 'post' || statsCount === 3 ? 'text-[10px]' : 'text-[11px]'
@@ -644,11 +704,7 @@ export function WrappedView() {
                   </div>
 
                   {wrappedShowHours && (
-                    <div
-                      className={`${
-                        format === 'post' || statsCount === 3 ? 'p-2 rounded-xl' : 'p-3 rounded-2xl'
-                      } bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md`}
-                    >
+                    <div className={`${statBoxPaddingClass} ${statBoxRadiusClass} ${statBoxThemeClass}`}>
                       <div
                         className={`${
                           format === 'post' || statsCount === 3 ? 'text-[10px]' : 'text-[11px]'
@@ -676,11 +732,7 @@ export function WrappedView() {
                     </div>
                   )}
 
-                  <div
-                    className={`${
-                      format === 'post' || statsCount === 3 ? 'p-2 rounded-xl' : 'p-3 rounded-2xl'
-                    } bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md`}
-                  >
+                  <div className={`${statBoxPaddingClass} ${statBoxRadiusClass} ${statBoxThemeClass}`}>
                     <div
                       className={`${
                         format === 'post' || statsCount === 3 ? 'text-[10px]' : 'text-[11px]'
@@ -708,11 +760,7 @@ export function WrappedView() {
                   </div>
 
                   {wrappedShowPlatform && (
-                    <div
-                      className={`${
-                        format === 'post' || statsCount === 3 ? 'p-2 rounded-xl' : 'p-3 rounded-2xl'
-                      } bg-neutral-900/60 border border-neutral-800/80 backdrop-blur-md`}
-                    >
+                    <div className={`${statBoxPaddingClass} ${statBoxRadiusClass} ${statBoxThemeClass}`}>
                       <div
                         className={`${
                           format === 'post' || statsCount === 3 ? 'text-[10px]' : 'text-[11px]'
@@ -768,9 +816,19 @@ export function WrappedView() {
                     <div
                       key={game.id}
                       className={`flex items-center justify-between ${
-                        format === 'post' ? 'p-2 rounded-xl' : 'p-2.5 sm:p-3 rounded-2xl'
-                      } border transition-all ${
-                        isFirst
+                        format === 'post' ? 'p-2' : 'p-2.5 sm:p-3'
+                      } ${
+                        isRetro ? 'rounded-lg border-2' : `${format === 'post' ? 'rounded-xl' : 'rounded-2xl'} border`
+                      } transition-all ${
+                        isRetro
+                          ? isFirst
+                            ? 'bg-[#1a165e]/95 border-amber-300 shadow-[0_0_14px_rgba(250,204,21,0.25)]'
+                            : isSecond
+                            ? 'bg-[#121c5c]/95 border-cyan-300/80'
+                            : isThird
+                            ? 'bg-[#1d1552]/95 border-fuchsia-400/80'
+                            : 'bg-[#0d1649]/90 border-cyan-500/40'
+                          : isFirst
                           ? 'bg-gradient-to-r from-amber-500/15 via-neutral-900/80 to-neutral-900/60 border-amber-500/50 shadow-md'
                           : isSecond
                           ? 'bg-gradient-to-r from-slate-400/15 via-neutral-900/80 to-neutral-900/60 border-slate-400/40 shadow-xs'
@@ -808,7 +866,7 @@ export function WrappedView() {
                         <div
                           className={`relative ${
                             format === 'post' ? 'w-8 h-11' : 'w-11 h-15 sm:w-12 sm:h-16'
-                          } rounded-xl overflow-hidden shrink-0 shadow-md border ${
+                          } ${isRetro ? 'rounded-md border-2' : 'rounded-xl border'} overflow-hidden shrink-0 shadow-md ${
                             isFirst
                               ? 'border-amber-500/60'
                               : isSecond
@@ -953,12 +1011,16 @@ export function WrappedView() {
 
             {/* Filigrane officiel StageCleared */}
             <div
-              className={`relative z-10 border-t border-neutral-800/80 flex items-center justify-between text-neutral-500 shrink-0 ${
+              className={`relative z-10 border-t ${
+                isRetro ? 'border-cyan-400/50 text-cyan-200/80' : 'border-neutral-800/80 text-neutral-500'
+              } flex items-center justify-between shrink-0 ${
                 format === 'post' ? 'pt-1.5 text-[9px]' : 'pt-2.5 text-[10px]'
               }`}
             >
               <span>{isEn ? 'Generated on StageCleared.com' : 'Généré sur StageCleared.com'}</span>
-              <span className="font-mono">Local-First Gaming</span>
+              <span className={`font-mono ${isRetro ? 'text-amber-300 font-bold' : ''}`}>
+                {isRetro ? 'STAGE CLEARED! • 16-BIT' : 'Local-First Gaming'}
+              </span>
             </div>
           </div>
         </div>
