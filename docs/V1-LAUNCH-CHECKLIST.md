@@ -28,7 +28,7 @@
   - Cycle : `v1.0.0-beta.1` → `v1.0.0-beta.N` → `v1.0.0` (MEP publique), puis `v1.0.x` (patchs correctifs) et `v1.x.0` (nouvelles fonctionnalités).
   - Automatiser la création des **GitHub Releases** sur push de tag `v*` avec génération automatique des **Release Notes** à partir des Conventional Commits / PRs.
 - [x] **Changelog In-App (Notes de version côté utilisateur) :**
-  - Module [`src/data/changelog.ts`](../src/data/changelog.ts) en place avec injection automatique de `package.json.version`, badge canal SemVer (`alpha` / `beta` / `rc` / `stable`) et historique bilingue dans **Paramètres → À propos** *(à enrichir à chaque release ; toast optionnel lors d’une montée de version PWA si souhaité)*.
+  - Module [`src/data/changelog.ts`](../src/data/changelog.ts) en place avec injection automatique de `package.json.version`, badge canal SemVer (`alpha` / `beta` / `rc` / `stable`) et historique bilingue dans **Paramètres → À propos**, complété par [`PwaUpdatePrompt`](../src/components/layout/pwa-update-prompt.tsx) (bandeau de mise à jour PWA + toast post-livraison).
 - [ ] **Sauvegarde des dépôts GitHub sur NAS :**
   - Mettre en place un script cron sur le NAS (`git clone --mirror` + `git remote update`) pour sauvegarder régulièrement l’ensemble des dépôts privés/publics (`stagecleared`, `solarsystem3d`, `innersleeve`, etc.).
 
