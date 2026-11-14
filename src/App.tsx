@@ -12,6 +12,7 @@ import { toast } from '@/lib/toast';
 import { BottomDock, type ActiveView } from '@/components/layout/bottom-dock';
 import { HelpDialog } from '@/components/layout/help-dialog';
 import { PwaUpdatePrompt } from '@/components/layout/pwa-update-prompt';
+import { KonamiEasterEgg } from '@/components/easter-egg/konami-easter-egg';
 import { StageClearedLogo } from '@/components/brand/logo';
 import { RadarView } from '@/components/radar/radar-view';
 import { TgaView } from '@/components/tga/tga-view';
@@ -80,8 +81,10 @@ export default function App() {
     tab: 'appearance',
     key: 0,
   });
+  const [activeSettingsTab, setActiveSettingsTab] = useState<SettingsTab>('appearance');
   const openSettingsTab = (tab: SettingsTab) => {
     setSettingsTabKey((prev) => ({ tab, key: prev.key + 1 }));
+    setActiveSettingsTab(tab);
     setActiveView('settings');
   };
   const [selectedGame, setSelectedGame] = useState<UserGame | null>(null);
@@ -443,7 +446,8 @@ export default function App() {
         {currentView === 'settings' && (
           <SettingsView
             key={settingsTabKey.key}
-            initialTab={settingsTabKey.tab}
+            initialTab={activeSettingsTab}
+            onTabChange={setActiveSettingsTab}
             onBackToLibrary={() => setActiveView(settings.defaultStartView || 'home')}
           />
         )}
@@ -873,6 +877,12 @@ export default function App() {
 
       {/* Bandeau de mise à jour PWA + toast post-livraison */}
       <PwaUpdatePrompt onOpenReleaseNotes={() => openSettingsTab('about')} />
+
+      {/* Easter Egg Konami Code (Clavier dans À propos + Manette Tactile + Skin 16-Bit) */}
+      <KonamiEasterEgg
+        onOpenWrapped={() => setActiveView('wrapped')}
+        keyboardEnabled={currentView === 'settings' && activeSettingsTab === 'about'}
+      />
 
       {/* Système de Toasts Gaming global */}
       <Toaster />
