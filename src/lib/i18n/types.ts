@@ -241,6 +241,7 @@ export interface TranslationSchema {
     themeTitle: string;
     themeDark: string;
     themeBrand: string;
+    themeRetro16Bit: string;
     topCountTitle: string;
     statsCompleted: string;
     statsHours: string;
@@ -410,6 +411,30 @@ export interface TranslationSchema {
     pwaTitle: string;
     pwaIos: string;
     pwaAndroidDesktop: string;
+  };
+  pwaUpdate: {
+    badge: string;
+    title: string;
+    description: string;
+    refreshNow: string;
+    updating: string;
+    later: string;
+    updatedToastTitle: (version: string) => string;
+    updatedToastDesc: string;
+    viewChangelog: string;
+  };
+  easterEgg: {
+    hudLabel: string;
+    padTitle: string;
+    padSubtitle: string;
+    padReset: string;
+    padClose: string;
+    unlockBannerTitle: string;
+    unlockBannerSubtitle: string;
+    openWrappedCta: string;
+    versionTapHint: (remaining: number) => string;
+    versionTapTitle: string;
+    retroUnlockedBadge: string;
   };
   toasts: {
     gameAdded: string;

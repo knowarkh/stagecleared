@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
@@ -12,6 +12,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
+import { openKonamiPad } from '@/lib/konami';
 import {
   APP_CHANGELOG,
   getReleaseChannel,
@@ -69,14 +70,48 @@ export type SettingsTab = 'appearance' | 'preferences' | 'data' | 'about';
 interface SettingsViewProps {
   onBackToLibrary?: () => void;
   initialTab?: SettingsTab;
+  onTabChange?: (tab: SettingsTab) => void;
 }
 
-export function SettingsView({ onBackToLibrary, initialTab = 'appearance' }: SettingsViewProps) {
+export function SettingsView({
+  onBackToLibrary,
+  initialTab = 'appearance',
+  onTabChange,
+}: SettingsViewProps) {
   const [activeTab, setActiveTab] = useState<SettingsTab>(initialTab);
   const [showAllChangelog, setShowAllChangelog] = useState(false);
+  const [versionTapCount, setVersionTapCount] = useState(0);
+  const versionTapTimerRef = useRef<number | null>(null);
   const { settings, updateSettings, resolvedTheme } = useAppSettings();
   const { t, language, setLanguage, resolvedLanguage, formatDate } = useTranslation();
   const isEn = resolvedLanguage === 'en';
+
+  useEffect(() => {
+    return () => {
+      if (versionTapTimerRef.current) {
+        window.clearTimeout(versionTapTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleVersionTap = () => {
+    haptics.selection();
+    if (versionTapTimerRef.current) {
+      window.clearTimeout(versionTapTimerRef.current);
+    }
+
+    const nextCount = versionTapCount + 1;
+    if (nextCount >= 7) {
+      setVersionTapCount(0);
+      openKonamiPad();
+      return;
+    }
+
+    setVersionTapCount(nextCount);
+    versionTapTimerRef.current = window.setTimeout(() => {
+      setVersionTapCount(0);
+    }, 2000);
+  };
 
   const appVersion = __APP_VERSION__;
   const buildYear = __BUILD_YEAR__;
@@ -283,6 +318,7 @@ export function SettingsView({ onBackToLibrary, initialTab = 'appearance' }: Set
                 onClick={() => {
                   haptics.selection();
                   setActiveTab(tab.id);
+                  onTabChange?.(tab.id);
                 }}
                 className={`min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-2 shrink-0 sm:shrink ${
                   isActive
@@ -933,20 +969,46 @@ export function SettingsView({ onBackToLibrary, initialTab = 'appearance' }: Set
               <div className="flex items-start justify-between gap-2">
                 <div className="space-y-1">
                   <h4 className="text-sm font-bold text-foreground">StageCleared PWA</h4>
-                  <p className="text-xs text-muted-foreground font-mono">
+                  <button
+                    type="button"
+                    onClick={handleVersionTap}
+                    title={t.easterEgg.versionTapTitle}
+                    className="text-left text-xs text-muted-foreground hover:text-foreground font-mono transition-colors select-none cursor-pointer block"
+                  >
                     {t.settings.about.version} {appVersion} • Local-First • © {buildYear} ({t.settings.about.license})
-                  </p>
+                  </button>
+                  {versionTapCount >= 3 && versionTapCount < 7 && (
+                    <p className="text-[11px] font-mono text-brand animate-in fade-in duration-150">
+                      {t.easterEgg.versionTapHint(7 - versionTapCount)}
+                    </p>
+                  )}
                   <p className="text-[11px] text-muted-foreground/80 font-mono">
                     {t.settings.about.buildLabel} {formatDate(buildDate, { year: 'numeric', month: 'short', day: 'numeric' })}
                     {commitSha ? ` • #${commitSha}` : ''}
                   </p>
                 </div>
-                <Badge
-                  variant="outline"
-                  className={`${CHANNEL_BADGE_STYLES[releaseChannel]} text-xs shrink-0`}
-                >
-                  {t.settings.about.channels[releaseChannel]}
-                </Badge>
+                <div className="flex flex-col items-end gap-1.5 shrink-0">
+                  <Badge
+                    variant="outline"
+                    className={`${CHANNEL_BADGE_STYLES[releaseChannel]} text-xs`}
+                  >
+                    {t.settings.about.channels[releaseChannel]}
+                  </Badge>
+                  {settings.unlockedRetroSkin && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        haptics.selection();
+                        openKonamiPad();
+                      }}
+                      title={t.easterEgg.padTitle}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-cyan-400/50 bg-cyan-500/10 text-cyan-500 dark:text-cyan-300 font-mono text-[10px] font-bold hover:bg-cyan-500/20 transition-colors cursor-pointer"
+                    >
+                      <Gamepad2 className="w-3 h-3" />
+                      <span>{t.easterEgg.retroUnlockedBadge}</span>
+                    </button>
+                  )}
+                </div>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 {t.settings.about.appDescription}

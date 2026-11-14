@@ -35,6 +35,7 @@ Dans [`WrappedView`](../../src/components/wrapped/wrapped-view.tsx) :
 - **Années dynamiques sans effet redondant :** les années disponibles sont dérivées par `useMemo` à partir des jeux `completed` / `mastered` de `useUserGames()` (zéro `useEffect` déclenchant un `setState`).
 - **Protection anti-rognage Totem & Désillusion :** lorsque le *Jeu Totem* ($\Delta > 0$) et la *Désillusion* ($\Delta < -5$) coexistent, ils basculent en grille 2 colonnes compacte.
 - **Personnalisation (`AppSettings`) :**
-  - Ambiance **Obsidian Sombre** (`dark`) ou **Couleur Thème** (`brand`) avec halo cinématique flouté issu de la jaquette #1.
+  - Ambiance **Midnight OLED** (`dark`), **Couleur Thème** (`brand`) avec halo cinématique flouté issu de la jaquette #1, ou skin secret **16-Bit Arcade** (`retro16bit`, style RPG/Arcade néon avec double cadre et scanlines CSS compatibles `html-to-image` hors-ligne).
+  - **Déblocage Konami Code ([`KonamiEasterEgg`](../../src/components/easter-egg/konami-easter-egg.tsx)) :** exclusivement dans **Paramètres → À propos**, via la séquence clavier `↑ ↑ ↓ ↓ ← → ← → B A` (avec mini manette HUD temps réel) ou sur smartphone par 7 appuis rapides sur le numéro de version (ouvrant la manette tactile Super NES). Débloque `unlockedRetroSkin` dans `AppSettings`, lance des confettis pixels 8-bit, la bannière `STAGE CLEARED !` et une fanfare chiptune 4 notes 100 % Web Audio API ([`src/lib/chiptune.ts`](../../src/lib/chiptune.ts)).
   - Toggles pour masquer/afficher le temps de jeu (`wrappedShowHours`), la plateforme reine (`wrappedShowPlatform`) et les divergences critiques (`wrappedShowDelta`).
 

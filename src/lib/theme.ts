@@ -3,7 +3,7 @@ import type { LibraryLayoutMode } from '@/types/game';
 
 export type ThemeMode = 'dark' | 'light' | 'system';
 export type PrimaryColor = 'indigo' | 'emerald' | 'blue' | 'rose' | 'amber' | 'fuchsia';
-export type WrappedTheme = 'dark' | 'brand';
+export type WrappedTheme = 'dark' | 'brand' | 'retro16bit';
 export type WrappedTopCount = 3 | 5 | 10;
 export type DefaultStartView = 'home' | 'library';
 export type AppLanguage = 'fr' | 'en' | 'system';
@@ -19,6 +19,7 @@ export interface AppSettings {
   libraryLayout: LibraryLayoutMode;
   radarLayout: LibraryLayoutMode;
   wrappedTheme: WrappedTheme;
+  unlockedRetroSkin: boolean;
   wrappedShowHours: boolean;
   wrappedShowPlatform: boolean;
   wrappedShowDelta: boolean;
@@ -91,6 +92,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   libraryLayout: 'grid',
   radarLayout: 'grid',
   wrappedTheme: 'dark',
+  unlockedRetroSkin: false,
   wrappedShowHours: true,
   wrappedShowPlatform: true,
   wrappedShowDelta: true,
