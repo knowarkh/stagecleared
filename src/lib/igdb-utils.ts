@@ -66,5 +66,44 @@ export function normalizeIgdbGame(raw: IgdbRawGame): NormalizedGame {
     platforms: Array.isArray(raw.platforms) ? raw.platforms.map((p) => p.name) : [],
     hypes: raw.hypes,
     franchise,
+    gameType: raw.game_type,
+  };
+}
+
+export interface GameTypeBadgeMeta {
+  label: string;
+  tone: 'mod' | 'dlc' | 'remake' | 'neutral';
+}
+
+const GAME_TYPE_MAP: Record<number, { fr: string; en: string; tone: GameTypeBadgeMeta['tone'] }> = {
+  1: { fr: 'DLC', en: 'DLC', tone: 'dlc' },
+  2: { fr: 'Extension', en: 'Expansion', tone: 'dlc' },
+  3: { fr: 'Compilation', en: 'Bundle', tone: 'neutral' },
+  4: { fr: 'Stand-alone', en: 'Standalone', tone: 'dlc' },
+  5: { fr: 'Mod', en: 'Mod', tone: 'mod' },
+  6: { fr: 'Épisode', en: 'Episode', tone: 'dlc' },
+  7: { fr: 'Saison', en: 'Season', tone: 'dlc' },
+  8: { fr: 'Remake', en: 'Remake', tone: 'remake' },
+  9: { fr: 'Remaster', en: 'Remaster', tone: 'remake' },
+  10: { fr: 'Éd. étendue', en: 'Expanded', tone: 'remake' },
+  11: { fr: 'Portage', en: 'Port', tone: 'neutral' },
+  12: { fr: 'Fork', en: 'Fork', tone: 'mod' },
+  13: { fr: 'Pack', en: 'Pack', tone: 'neutral' },
+  14: { fr: 'Mise à jour', en: 'Update', tone: 'neutral' },
+};
+
+/**
+ * Retourne un libellé court et un ton visuel pour les entrées non-principales (game_type !== 0)
+ */
+export function getGameTypeBadgeInfo(
+  gameType: number | undefined,
+  isEn: boolean
+): GameTypeBadgeMeta | null {
+  if (gameType === undefined || gameType === 0) return null;
+  const entry = GAME_TYPE_MAP[gameType];
+  if (!entry) return null;
+  return {
+    label: isEn ? entry.en : entry.fr,
+    tone: entry.tone,
   };
 }

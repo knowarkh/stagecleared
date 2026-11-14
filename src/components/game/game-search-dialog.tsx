@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Search, Loader2, Plus, Check, AlertCircle, Sparkles, Flame, X, Clock } from 'lucide-react';
 import { searchIgdbGames } from '@/services/igdb';
+import { getGameTypeBadgeInfo, type GameTypeBadgeMeta } from '@/lib/igdb-utils';
 import { addGame } from '@/db/operations';
 import { useUserGames } from '@/db/hooks';
 import { useAppSettings } from '@/lib/theme';
@@ -67,6 +68,15 @@ function getPlatformBadgeStyle(plat: string) {
   return 'bg-muted text-muted-foreground border-border';
 }
 
+const GAME_TYPE_BADGE_TONES: Record<GameTypeBadgeMeta['tone'], string> = {
+  mod: 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/30',
+  dlc: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30',
+  remake: 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/30',
+  neutral: 'bg-muted text-muted-foreground border-border',
+};
+
+const PRIMARY_GAME_TYPES = new Set([0, 4, 8, 9]);
+
 interface GameSearchDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -82,6 +92,7 @@ export function GameSearchDialog({
 }: GameSearchDialogProps) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<NormalizedGame[]>([]);
+  const [mainOnly, setMainOnly] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -140,6 +151,7 @@ export function GameSearchDialog({
     if (!newOpen) {
       setQuery('');
       setResults([]);
+      setMainOnly(false);
       setError(null);
     }
     onOpenChange(newOpen);
@@ -239,6 +251,15 @@ export function GameSearchDialog({
     }
   };
 
+  const primaryResultsCount = results.filter(
+    (g) => g.gameType === undefined || PRIMARY_GAME_TYPES.has(g.gameType)
+  ).length;
+  const hasSecondaryEntries = results.length > primaryResultsCount;
+  const visibleResults =
+    mainOnly && hasSecondaryEntries
+      ? results.filter((g) => g.gameType === undefined || PRIMARY_GAME_TYPES.has(g.gameType))
+      : results;
+
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
@@ -292,6 +313,42 @@ export function GameSearchDialog({
               )}
             </div>
           </div>
+
+          {/* Filtre rapide jeux principaux vs tous les résultats (mods, DLC, packs) */}
+          {results.length > 0 && hasSecondaryEntries && (
+            <div className="flex items-center justify-between gap-2 mt-3 pt-1">
+              <div className="inline-flex items-center gap-1 p-0.5 rounded-xl bg-muted/80 border border-border/80">
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    setMainOnly(false);
+                  }}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+                    !mainOnly
+                      ? 'bg-card text-foreground shadow-2xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {isEn ? `All (${results.length})` : `Tous (${results.length})`}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptics.selection();
+                    setMainOnly(true);
+                  }}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+                    mainOnly
+                      ? 'bg-card text-foreground shadow-2xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {isEn ? `Main games (${primaryResultsCount})` : `Jeux principaux (${primaryResultsCount})`}
+                </button>
+              </div>
+            </div>
+          )}
         </DialogHeader>
 
         <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 divide-y divide-border">
@@ -420,15 +477,16 @@ export function GameSearchDialog({
           )}
 
           {/* Grille des résultats */}
-          {results.length > 0 && (
+          {visibleResults.length > 0 && (
             <div
               className={`grid grid-cols-1 sm:grid-cols-2 gap-3 transition-opacity duration-200 ${
                 isPending ? 'opacity-60 pointer-events-none' : 'opacity-100'
               }`}
             >
-              {results.map((game) => {
+              {visibleResults.map((game) => {
                 const isAlreadyAdded = existingIgdbIds.has(game.igdbId);
                 const isAdding = addingId === game.igdbId;
+                const typeBadge = getGameTypeBadgeInfo(game.gameType, isEn);
 
                 return (
                   <div
@@ -448,8 +506,15 @@ export function GameSearchDialog({
                         <h4 className="font-semibold text-sm text-card-foreground truncate" title={game.title}>
                           {game.title}
                         </h4>
-                        <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
+                        <div className="flex flex-wrap items-center gap-1.5 mt-1 text-xs text-muted-foreground">
                           <span className="font-medium text-foreground">{game.releaseYear}</span>
+                          {typeBadge && (
+                            <span
+                              className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-md border ${GAME_TYPE_BADGE_TONES[typeBadge.tone]}`}
+                            >
+                              {typeBadge.label}
+                            </span>
+                          )}
                           {game.hypes !== undefined && game.hypes > 0 && (
                             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-amber-500/90 text-neutral-950 border-amber-400 flex items-center gap-1 shadow-xs">
                               <Flame className="w-3 h-3 text-neutral-950" />
