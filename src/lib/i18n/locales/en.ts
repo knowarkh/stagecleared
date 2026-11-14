@@ -405,6 +405,17 @@ export const en: TranslationSchema = {
     pwaIos: 'iOS (Safari): tap Share, then "Add to Home Screen".',
     pwaAndroidDesktop: 'Android / Desktop (Chrome, Edge): ⋮ menu or address-bar icon → "Install app".',
   },
+  pwaUpdate: {
+    badge: 'Update available',
+    title: 'New StageCleared version ready',
+    description: 'Refresh to load the latest features and fixes without losing your local data.',
+    refreshNow: 'Refresh now',
+    updating: 'Updating...',
+    later: 'Later',
+    updatedToastTitle: (version: string) => `StageCleared updated (v${version})`,
+    updatedToastDesc: 'The latest improvements and fixes are now active.',
+    viewChangelog: 'Release notes',
+  },
   toasts: {
     gameAdded: 'Game added to your library!',
     gameUpdated: 'Game details updated successfully.',

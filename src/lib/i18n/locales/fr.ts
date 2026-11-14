@@ -405,6 +405,17 @@ export const fr: TranslationSchema = {
     pwaIos: 'iOS (Safari) : touchez Partager, puis « Sur l’écran d’accueil ».',
     pwaAndroidDesktop: 'Android / Desktop (Chrome, Edge) : menu ⋮ ou icône dans la barre d’adresse → « Installer l’application ».',
   },
+  pwaUpdate: {
+    badge: 'Mise à jour disponible',
+    title: 'Nouvelle version de StageCleared',
+    description: 'Actualisez pour charger les nouveautés et correctifs sans perdre vos données locales.',
+    refreshNow: 'Actualiser',
+    updating: 'Mise à jour...',
+    later: 'Plus tard',
+    updatedToastTitle: (version: string) => `StageCleared mis à jour (v${version})`,
+    updatedToastDesc: 'Les dernières évolutions et correctifs sont actifs.',
+    viewChangelog: 'Voir les nouveautés',
+  },
   toasts: {
     gameAdded: 'Jeu ajouté à votre ludothèque !',
     gameUpdated: 'Fiche mise à jour avec succès.',

@@ -71,7 +71,7 @@ export default defineConfig(({ mode }) => {
       react(),
       apiDevPlugin(env),
       VitePWA({
-        registerType: "autoUpdate",
+        registerType: "prompt",
         includeAssets: [
           "favicon.svg",
           "icons.svg",
@@ -155,6 +155,7 @@ export default defineConfig(({ mode }) => {
           ],
         },
         workbox: {
+          cleanupOutdatedCaches: true,
           globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
           runtimeCaching: [
             {

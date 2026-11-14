@@ -11,6 +11,7 @@ import { Toaster } from '@/components/ui/toast';
 import { toast } from '@/lib/toast';
 import { BottomDock, type ActiveView } from '@/components/layout/bottom-dock';
 import { HelpDialog } from '@/components/layout/help-dialog';
+import { PwaUpdatePrompt } from '@/components/layout/pwa-update-prompt';
 import { StageClearedLogo } from '@/components/brand/logo';
 import { RadarView } from '@/components/radar/radar-view';
 import { TgaView } from '@/components/tga/tga-view';
@@ -79,6 +80,10 @@ export default function App() {
     tab: 'appearance',
     key: 0,
   });
+  const openSettingsTab = (tab: SettingsTab) => {
+    setSettingsTabKey((prev) => ({ tab, key: prev.key + 1 }));
+    setActiveView('settings');
+  };
   const [selectedGame, setSelectedGame] = useState<UserGame | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<GameStatus | 'all'>('all');
@@ -862,11 +867,11 @@ export default function App() {
       <HelpDialog
         open={helpOpen}
         onOpenChange={setHelpOpen}
-        onOpenDataSettings={() => {
-          setSettingsTabKey((prev) => ({ tab: 'data', key: prev.key + 1 }));
-          setActiveView('settings');
-        }}
+        onOpenDataSettings={() => openSettingsTab('data')}
       />
+
+      {/* Bandeau de mise à jour PWA + toast post-livraison */}
+      <PwaUpdatePrompt onOpenReleaseNotes={() => openSettingsTab('about')} />
 
       {/* Système de Toasts Gaming global */}
       <Toaster />

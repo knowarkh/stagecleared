@@ -411,6 +411,17 @@ export interface TranslationSchema {
     pwaIos: string;
     pwaAndroidDesktop: string;
   };
+  pwaUpdate: {
+    badge: string;
+    title: string;
+    description: string;
+    refreshNow: string;
+    updating: string;
+    later: string;
+    updatedToastTitle: (version: string) => string;
+    updatedToastDesc: string;
+    viewChangelog: string;
+  };
   toasts: {
     gameAdded: string;
     gameUpdated: string;
