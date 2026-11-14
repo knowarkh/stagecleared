@@ -167,10 +167,11 @@ export function GameRatingGauge({
             </div>
 
             {/* Saisie manuelle de la note avec indicateur / 100 */}
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center justify-end gap-1.5">
               <div className="flex items-center bg-muted/80 border border-border focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/30 rounded-xl px-2.5 py-1 transition-all shadow-inner">
                 <input
                   type="number"
+                  inputMode="numeric"
                   min={0}
                   max={100}
                   step={1}
@@ -192,32 +193,34 @@ export function GameRatingGauge({
                 </span>
               </div>
 
-              {/* Raccourcis incrémentaux -5 / +5 */}
+              {/* Raccourcis incrémentaux -5 / -1 / +1 / +5 pour réglage précis au pouce */}
               <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const next = Math.max(0, playerRating - 5);
-                    triggerHapticFeedback(10);
-                    onRatingChange?.(next);
-                  }}
-                  className="w-7 h-7 rounded-lg border border-border bg-card hover:bg-muted text-xs font-bold text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors cursor-pointer select-none"
-                  title={isEn ? 'Decrease by 5' : 'Diminuer de 5'}
-                >
-                  -5
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const next = Math.min(100, playerRating + 5);
-                    triggerHapticFeedback(10);
-                    onRatingChange?.(next);
-                  }}
-                  className="w-7 h-7 rounded-lg border border-border bg-card hover:bg-muted text-xs font-bold text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors cursor-pointer select-none"
-                  title={isEn ? 'Increase by 5' : 'Augmenter de 5'}
-                >
-                  +5
-                </button>
+                {([-5, -1, 1, 5] as const).map((step) => {
+                  const label = step > 0 ? `+${step}` : `${step}`;
+                  return (
+                    <button
+                      key={step}
+                      type="button"
+                      onClick={() => {
+                        const next = Math.min(100, Math.max(0, playerRating + step));
+                        triggerHapticFeedback(10);
+                        onRatingChange?.(next);
+                      }}
+                      className="min-w-[34px] min-h-[34px] sm:min-w-[30px] sm:min-h-[30px] px-1.5 rounded-lg border border-border bg-card hover:bg-muted text-xs font-bold text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors active:scale-95 cursor-pointer select-none"
+                      title={
+                        step < 0
+                          ? isEn
+                            ? `Decrease by ${Math.abs(step)}`
+                            : `Diminuer de ${Math.abs(step)}`
+                          : isEn
+                            ? `Increase by ${step}`
+                            : `Augmenter de ${step}`
+                      }
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>

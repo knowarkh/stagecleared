@@ -142,7 +142,7 @@ function GameDetailContent({
 
   return (
     <>
-      <DialogHeader className="p-4 sm:p-6 border-b border-border bg-muted/30">
+      <DialogHeader className="p-4 pr-12 sm:p-6 sm:pr-12 border-b border-border bg-muted/30">
         <div className="flex gap-4 items-start">
           <img
             src={game.coverUrl}
@@ -184,7 +184,7 @@ function GameDetailContent({
         </div>
       </DialogHeader>
 
-      <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+      <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
           {/* COLONNE GAUCHE (Desktop) : Notation & Écart Presse + Micro-Critique */}
           <div className="md:col-span-7 space-y-6">
@@ -215,7 +215,7 @@ function GameDetailContent({
                 value={userReview}
                 onChange={(e) => setUserReview(e.target.value)}
                 placeholder={t.gameDetail.reviewPlaceholder}
-                className="w-full rounded-2xl bg-muted/40 border border-border text-foreground text-xs p-3.5 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand shadow-inner transition-all"
+                className="w-full rounded-2xl bg-muted/40 border border-border text-foreground text-base sm:text-xs p-3.5 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand shadow-inner transition-all"
               />
             </div>
           </div>
@@ -290,11 +290,12 @@ function GameDetailContent({
                 <Input
                   id="hours-played-input"
                   type="number"
+                  inputMode="numeric"
                   min={0}
                   value={hoursPlayed || ''}
                   onChange={(e) => setHoursPlayed(parseInt(e.target.value, 10) || 0)}
                   placeholder="Ex: 45"
-                  className="bg-muted/50 border-border text-foreground h-9 rounded-xl"
+                  className="bg-muted/50 border-border text-foreground h-10 sm:h-9 rounded-xl"
                 />
               </div>
 
@@ -311,7 +312,7 @@ function GameDetailContent({
                   type="date"
                   value={completedAt}
                   onChange={(e) => setCompletedAt(e.target.value)}
-                  className="bg-muted/50 border-border text-foreground h-9 rounded-xl"
+                  className="bg-muted/50 border-border text-foreground h-10 sm:h-9 rounded-xl"
                 />
               </div>
             </div>
@@ -450,7 +451,10 @@ export function GameDetailDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-full sm:max-w-3xl lg:max-w-4xl max-h-[90vh] flex flex-col p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl rounded-3xl">
+      <DialogContent
+        mobileSheet
+        className="w-full sm:max-w-3xl lg:max-w-4xl max-h-[92dvh] sm:max-h-[90dvh] flex flex-col p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl rounded-3xl"
+      >
         <GameDetailContent
           key={game.id}
           game={game}
