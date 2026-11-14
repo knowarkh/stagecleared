@@ -10,7 +10,7 @@
 - [ ] **Ergonomie mobile :** passe complète sur toutes les vues (Cockpit Accueil, Ludothèque, modale fiche jeu, Radar, TGA, Wrapped, Paramètres) sur petits écrans (`360px`–`390px`) et zones `safe-area-inset-*`.
 - [ ] **Pertinence des résultats de recherche IGDB (`api/games.ts` & `src/services/igdb.ts`) :**
   - Prioriser les jeux principaux (`version_parent = null` / catégorie jeu principal) et la correspondance exacte/préfixe sur le titre plutôt que les DLC, éditions secondaires ou mods.
-- [ ] **Easter egg :** concevoir et intégrer un clin d’œil ludique discret (zéro impact performance/accessibilité).
+- [x] **Easter egg :** Konami Code (`↑ ↑ ↓ ↓ ← → ← → B A`) via clavier + mini manette HUD ou 7 appuis sur la version dans **À propos** (manette tactile mobile), animation confettis pixels `STAGE CLEARED !`, jingle chiptune Web Audio API et skin export HD **16-Bit Arcade** (`wrappedTheme: 'retro16bit'`).
 - [ ] **Relais Web3Forms (test bêta) :**
   - Générer la clé publique sur [web3forms.com](https://web3forms.com).
   - Renseigner `VITE_WEB3FORMS_ACCESS_KEY` dans `.env.local` et sur **Vercel (Preview & Production)**.
