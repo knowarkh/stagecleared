@@ -426,8 +426,8 @@ export default function App() {
         </div>
       </header>
 
-      {/* Corps principal : pb-28 pour éviter que le BottomDock ne masque du contenu sur mobile */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-8 pb-28 md:pb-12">
+      {/* Corps principal : marge basse dynamique pour éviter que le BottomDock ne masque du contenu sur mobile */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-8 pb-[calc(7.5rem+env(safe-area-inset-bottom))] md:pb-12">
         {currentView === 'home' && (
           <HomeView
             onOpenSearch={() => setSearchOpen(true)}

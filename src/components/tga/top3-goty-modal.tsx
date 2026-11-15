@@ -902,7 +902,6 @@ export function Top3GotyModal({
                           src={heroGame.coverUrl}
                           alt={heroGame.title}
                           className="w-full h-full object-cover"
-                          crossOrigin="anonymous"
                         />
                         <div className="absolute inset-x-0 bottom-0 p-3 bg-linear-to-t from-black/90 to-transparent">
                           <span className="text-xs font-black uppercase tracking-wider text-amber-400">
@@ -945,7 +944,6 @@ export function Top3GotyModal({
                           src={firstGame.coverUrl}
                           alt={firstGame.title}
                           className="w-full h-full object-cover"
-                          crossOrigin="anonymous"
                         />
                         <div className="absolute inset-x-0 bottom-0 p-2 bg-linear-to-t from-black/80 to-transparent">
                           <span className="text-[10px] font-black uppercase tracking-wider text-amber-400">
@@ -983,7 +981,6 @@ export function Top3GotyModal({
                           src={secondGame.coverUrl}
                           alt={secondGame.title}
                           className="w-full h-full object-cover"
-                          crossOrigin="anonymous"
                         />
                       </div>
 
@@ -1020,7 +1017,6 @@ export function Top3GotyModal({
                           src={game2.coverUrl}
                           alt={game2.title}
                           className="w-full h-full object-cover"
-                          crossOrigin="anonymous"
                         />
                       )}
                     </div>
@@ -1054,7 +1050,6 @@ export function Top3GotyModal({
                           src={game1.coverUrl}
                           alt={game1.title}
                           className="w-full h-full object-cover"
-                          crossOrigin="anonymous"
                         />
                       )}
                       <div className="absolute inset-x-0 bottom-0 p-2 bg-linear-to-t from-black/80 to-transparent">
@@ -1093,7 +1088,6 @@ export function Top3GotyModal({
                           src={game3.coverUrl}
                           alt={game3.title}
                           className="w-full h-full object-cover"
-                          crossOrigin="anonymous"
                         />
                       )}
                     </div>

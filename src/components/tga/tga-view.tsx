@@ -2441,7 +2441,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                       <img
                         src={entry.winner.coverUrl}
                         alt={entry.winner.title}
-                        crossOrigin="anonymous"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
 

@@ -107,25 +107,38 @@ export function WrappedView() {
     if (typeof window === 'undefined') return 1;
     const initialWidth = window.innerWidth - 32;
     const targetWidth = 540;
-    return initialWidth < targetWidth ? Math.min(1, Math.max(0.4, initialWidth / targetWidth)) : 1;
+    return initialWidth < targetWidth ? Math.min(1, Math.max(0.35, initialWidth / targetWidth)) : 1;
   });
 
   useEffect(() => {
+    const container = previewContainerRef.current;
+    if (!container) return;
+
     const updateScale = () => {
       if (!previewContainerRef.current) return;
-      const containerWidth = previewContainerRef.current.clientWidth;
+      const styles = window.getComputedStyle(previewContainerRef.current);
+      const padX =
+        (parseFloat(styles.paddingLeft) || 0) + (parseFloat(styles.paddingRight) || 0);
+      const containerWidth = previewContainerRef.current.clientWidth - padX;
       const targetWidth = format === 'post' ? BASE_POST_SIZE : BASE_STORY_WIDTH;
       if (containerWidth > 0 && containerWidth < targetWidth) {
-        setPreviewScale(Math.min(1, Math.max(0.4, (containerWidth - 8) / targetWidth)));
+        setPreviewScale(Math.min(1, Math.max(0.35, containerWidth / targetWidth)));
       } else {
         setPreviewScale(1);
       }
     };
 
     updateScale();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(updateScale);
+      observer.observe(container);
+      return () => observer.disconnect();
+    }
+
     window.addEventListener('resize', updateScale);
     return () => window.removeEventListener('resize', updateScale);
-  }, [format]);
+  }, [format, completedGames?.length]);
 
   // Calcul des métriques statistiques de l'année
   const stats = useMemo<GameWrappedStats>(() => {
@@ -511,47 +524,57 @@ export function WrappedView() {
         </div>
       ) : (
         /* Conteneur de prévisualisation et d'export avec mise à l'échelle mobile réactive */
-        <div ref={previewContainerRef} className="w-full flex justify-center p-1 sm:p-4 overflow-hidden">
-          <div
-            style={{
-              width: format === 'post' ? `${BASE_POST_SIZE}px` : `${BASE_STORY_WIDTH}px`,
-              height: format === 'post' ? `${BASE_POST_SIZE}px` : `${BASE_STORY_HEIGHT}px`,
-              transform: previewScale < 1 ? `scale(${previewScale})` : undefined,
-              transformOrigin: 'top center',
-              marginBottom:
-                previewScale < 1
-                  ? `${-(1 - previewScale) * (format === 'post' ? BASE_POST_SIZE : BASE_STORY_HEIGHT)}px`
-                  : undefined,
-            }}
-            className="shrink-0 transition-transform duration-200"
-          >
-            <div
-              ref={exportCardRef}
-              style={{
-                width: format === 'post' ? `${BASE_POST_SIZE}px` : `${BASE_STORY_WIDTH}px`,
-                height: format === 'post' ? `${BASE_POST_SIZE}px` : `${BASE_STORY_HEIGHT}px`,
-                backgroundColor: isRetro ? '#0b1448' : '#09090b',
-                backgroundImage: isRetro
-                  ? 'linear-gradient(160deg, #0b1448 0%, #190e44 52%, #070b24 100%)'
-                  : wrappedTheme === 'brand'
-                  ? `radial-gradient(ellipse at 50% -10%, ${activePalette.colorHex}99 0%, transparent 75%), radial-gradient(circle at 15% 95%, ${activePalette.colorHex}40 0%, transparent 50%), linear-gradient(135deg, #0a0a0f 0%, #111116 100%)`
-                  : 'linear-gradient(135deg, #09090b 0%, #121217 50%, #09090b 100%)',
-                boxShadow: isRetro
-                  ? 'inset 0 0 0 3px #facc15, 0 0 30px rgba(34, 211, 238, 0.28)'
-                  : undefined,
-              }}
-              className={`relative ${
-                isRetro
-                  ? 'rounded-xl border-2 border-cyan-300 font-mono'
-                  : wrappedTheme === 'brand'
-                  ? 'rounded-3xl bg-[#09090b] border border-brand/40 shadow-2xl shadow-brand/15'
-                  : 'rounded-3xl bg-[#09090b] border border-neutral-800 shadow-2xl'
-              } ${
-                format === 'story'
-                  ? 'p-6 sm:p-7'
-                  : 'p-4 sm:p-5'
-              } overflow-hidden transition-all flex flex-col justify-between`}
-            >
+        (() => {
+          const baseWidth = format === 'post' ? BASE_POST_SIZE : BASE_STORY_WIDTH;
+          const baseHeight = format === 'post' ? BASE_POST_SIZE : BASE_STORY_HEIGHT;
+          const scaledWidth = previewScale < 1 ? Math.round(baseWidth * previewScale) : baseWidth;
+          const scaledHeight = previewScale < 1 ? Math.round(baseHeight * previewScale) : baseHeight;
+
+          return (
+            <div ref={previewContainerRef} className="w-full flex justify-center py-1 sm:p-4">
+              <div
+                style={{
+                  width: `${scaledWidth}px`,
+                  height: `${scaledHeight}px`,
+                }}
+                className="relative shrink-0"
+              >
+                <div
+                  style={{
+                    width: `${baseWidth}px`,
+                    height: `${baseHeight}px`,
+                    transform: previewScale < 1 ? `scale(${previewScale})` : undefined,
+                    transformOrigin: 'top left',
+                  }}
+                  className="origin-top-left"
+                >
+                  <div
+                    ref={exportCardRef}
+                    style={{
+                      width: `${baseWidth}px`,
+                      height: `${baseHeight}px`,
+                      backgroundColor: isRetro ? '#0b1448' : '#09090b',
+                      backgroundImage: isRetro
+                        ? 'linear-gradient(160deg, #0b1448 0%, #190e44 52%, #070b24 100%)'
+                        : wrappedTheme === 'brand'
+                        ? `radial-gradient(ellipse at 50% -10%, ${activePalette.colorHex}99 0%, transparent 75%), radial-gradient(circle at 15% 95%, ${activePalette.colorHex}40 0%, transparent 50%), linear-gradient(135deg, #0a0a0f 0%, #111116 100%)`
+                        : 'linear-gradient(135deg, #09090b 0%, #121217 50%, #09090b 100%)',
+                      boxShadow: isRetro
+                        ? 'inset 0 0 0 3px #facc15, 0 0 30px rgba(34, 211, 238, 0.28)'
+                        : undefined,
+                    }}
+                    className={`relative ${
+                      isRetro
+                        ? 'rounded-xl border-2 border-cyan-300 font-mono'
+                        : wrappedTheme === 'brand'
+                        ? 'rounded-3xl bg-[#09090b] border border-brand/40 shadow-2xl shadow-brand/15'
+                        : 'rounded-3xl bg-[#09090b] border border-neutral-800 shadow-2xl'
+                    } ${
+                      format === 'story'
+                        ? 'p-5 sm:p-6'
+                        : 'p-4 sm:p-5'
+                    } overflow-hidden transition-colors flex flex-col justify-between`}
+                  >
             {/* Scanlines CRT subtiles en mode 16-Bit RPG / Arcade */}
             {isRetro && (
               <div
@@ -593,7 +616,6 @@ export function WrappedView() {
                   src={stats.topGames[0].coverUrl}
                   alt=""
                   className="w-full h-full object-cover blur-3xl scale-125 saturate-150"
-                  crossOrigin="anonymous"
                 />
                 <div className="absolute inset-0 bg-neutral-950/70" />
               </div>
@@ -677,10 +699,10 @@ export function WrappedView() {
                     ? 'grid-cols-3 gap-2 my-2'
                     : 'grid-cols-2 gap-2 my-2'
                   : statsCount === 4
-                  ? 'grid-cols-2 gap-2.5 my-3'
+                  ? 'grid-cols-2 gap-2 my-2'
                   : statsCount === 3
-                  ? 'grid-cols-3 gap-2.5 my-3'
-                  : 'grid-cols-2 gap-2.5 my-3';
+                  ? 'grid-cols-3 gap-2 my-2'
+                  : 'grid-cols-2 gap-2 my-2';
 
               const statBoxThemeClass = isRetro
                 ? 'bg-[#0e1a58]/90 border-2 border-cyan-400/60 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]'
@@ -690,7 +712,7 @@ export function WrappedView() {
                 : format === 'post' || statsCount === 3
                 ? 'rounded-xl'
                 : 'rounded-2xl';
-              const statBoxPaddingClass = format === 'post' || statsCount === 3 ? 'p-2' : 'p-3';
+              const statBoxPaddingClass = format === 'post' || statsCount === 3 ? 'p-2' : 'p-2.5';
 
               return (
                 <div className={`relative z-10 grid ${gridColsClass}`}>
@@ -797,8 +819,8 @@ export function WrappedView() {
 
             {/* Top Jeux de l'année : Story = Top 5 Centré verticalement • Post = Top 3 Épuré */}
             <div
-              className={`relative z-10 flex-1 flex flex-col justify-center my-auto ${
-                format === 'post' ? 'py-1 space-y-1.5' : 'py-2 space-y-2.5'
+              className={`relative z-10 flex-1 min-h-0 flex flex-col justify-center my-auto ${
+                format === 'post' ? 'py-1 space-y-1.5' : 'py-1.5 space-y-2'
               }`}
             >
               <div className="flex items-center justify-between text-xs font-bold text-neutral-300 tracking-wider uppercase">
@@ -817,7 +839,7 @@ export function WrappedView() {
                 </span>
               </div>
 
-              <div className={format === 'post' ? 'space-y-1.5' : 'space-y-2.5'}>
+              <div className={format === 'post' ? 'space-y-1.5' : 'space-y-2'}>
                 {stats.topGames.map((game, idx) => {
                   const isFirst = idx === 0;
                   const isSecond = idx === 1;
@@ -827,10 +849,10 @@ export function WrappedView() {
                     <div
                       key={game.id}
                       className={`flex items-center justify-between ${
-                        format === 'post' ? 'p-2' : 'p-2.5 sm:p-3'
+                        format === 'post' ? 'p-2' : 'p-2 sm:p-2.5'
                       } ${
                         isRetro ? 'rounded-lg border-2' : `${format === 'post' ? 'rounded-xl' : 'rounded-2xl'} border`
-                      } transition-all ${
+                      } transition-colors ${
                         isRetro
                           ? isFirst
                             ? 'bg-[#1a165e]/95 border-amber-300 shadow-[0_0_14px_rgba(250,204,21,0.25)]'
@@ -876,7 +898,7 @@ export function WrappedView() {
                         {/* Jaquette du jeu */}
                         <div
                           className={`relative ${
-                            format === 'post' ? 'w-8 h-11' : 'w-11 h-15 sm:w-12 sm:h-16'
+                            format === 'post' ? 'w-8 h-11' : 'w-10 h-14 sm:w-11 sm:h-15'
                           } ${isRetro ? 'rounded-md border-2' : 'rounded-xl border'} overflow-hidden shrink-0 shadow-md ${
                             isFirst
                               ? 'border-amber-500/60'
@@ -892,7 +914,6 @@ export function WrappedView() {
                               src={game.coverUrl}
                               alt={game.title}
                               className="w-full h-full object-cover"
-                              crossOrigin="anonymous"
                             />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center text-neutral-500 text-xs">
@@ -1033,9 +1054,12 @@ export function WrappedView() {
                 {isRetro ? 'STAGE CLEARED! • 16-BIT' : 'Local-First Gaming'}
               </span>
             </div>
-          </div>
-        </div>
-      </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })()
       )}
     </div>
   );
