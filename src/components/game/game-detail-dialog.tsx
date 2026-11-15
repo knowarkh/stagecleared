@@ -72,7 +72,6 @@ function GameDetailContent({
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState<boolean>(false);
 
   const handleStatusChange = (newStatus: GameStatus) => {
-    haptics.selection();
     setStatus(newStatus);
     if ((newStatus === 'completed' || newStatus === 'mastered') && !completedAt) {
       setCompletedAt(new Date().toISOString().split('T')[0]);
@@ -120,7 +119,6 @@ function GameDetailContent({
 
   const handleDeleteClick = () => {
     if (!game.id) return;
-    haptics.selection();
     setConfirmDeleteOpen(true);
   };
 
@@ -262,7 +260,6 @@ function GameDetailContent({
                     key={p}
                     type="button"
                     onClick={() => {
-                      haptics.selection();
                       setPlatform(p);
                     }}
                     className={`text-xs px-2.5 py-1.5 rounded-xl border transition-all ${

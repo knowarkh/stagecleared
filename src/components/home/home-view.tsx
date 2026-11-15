@@ -3,7 +3,6 @@ import { useUserGames, useCompletedGamesForYear, useLibraryStats } from '@/db/ho
 import { updateGame } from '@/db/operations';
 import { getReleaseCountdown, formatReadableDate } from '@/lib/date-utils';
 import { getRatingTier } from '@/lib/rating-utils';
-import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
@@ -98,7 +97,6 @@ export function HomeView({
   const handleQuickAddHour = async (e: React.MouseEvent, game: UserGame) => {
     e.stopPropagation();
     if (!game.id) return;
-    haptics.selection();
     const newHours = (game.hoursPlayed || 0) + 1;
     await updateGame(game.id, { hoursPlayed: newHours });
     toast.success(
@@ -118,7 +116,6 @@ export function HomeView({
         <button
           type="button"
           onClick={() => {
-            haptics.selection();
             onOpenSearch();
           }}
           className="relative w-full py-3 sm:py-3.5 px-4 sm:px-5 rounded-2xl bg-card border border-border group-hover:border-brand/60 shadow-xs group-hover:shadow-lg group-hover:shadow-brand/10 transition-all duration-300 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer group-hover:-translate-y-0.5 active:translate-y-0 select-none"
@@ -181,7 +178,6 @@ export function HomeView({
           {playingGames && playingGames.length > 0 && (
             <button
               onClick={() => {
-                haptics.selection();
                 if (onOpenLibraryStatus) {
                   onOpenLibraryStatus('playing');
                 } else {
@@ -204,7 +200,6 @@ export function HomeView({
                 <div
                   key={game.id}
                   onClick={() => {
-                    haptics.selection();
                     onSelectGame(game);
                   }}
                   className={`group relative p-3.5 sm:p-4 rounded-2xl border border-border bg-card hover:border-brand/50 hover:shadow-lg hover:shadow-brand/5 transition-all cursor-pointer flex gap-3.5 sm:gap-4 items-center justify-between min-w-0 ${
@@ -267,7 +262,6 @@ export function HomeView({
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            haptics.selection();
                             setCompleteModalGame(game);
                           }}
                           title={t.home.completeAction}
@@ -302,7 +296,6 @@ export function HomeView({
                 size="sm"
                 variant="outline"
                 onClick={() => {
-                  haptics.selection();
                   if (onOpenLibraryStatus) {
                     onOpenLibraryStatus('backlog');
                   } else {
@@ -317,7 +310,6 @@ export function HomeView({
               <Button
                 size="sm"
                 onClick={() => {
-                  haptics.selection();
                   onOpenSearch();
                 }}
                 className="rounded-full bg-brand text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm"
@@ -351,7 +343,6 @@ export function HomeView({
 
             <button
               onClick={() => {
-                haptics.selection();
                 onNavigateToView('radar');
               }}
               className="text-xs text-brand hover:underline font-medium flex items-center gap-1 py-1.5 px-2 -mr-2 rounded-lg select-none"
@@ -370,7 +361,6 @@ export function HomeView({
                 return (
                   <div
                     onClick={() => {
-                      haptics.selection();
                       onSelectGame(spotlight);
                     }}
                     className="group p-3.5 sm:p-4 rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-indigo-500/10 via-card to-card hover:border-indigo-500/60 transition-all cursor-pointer shadow-xs flex gap-3.5 items-center"
@@ -418,7 +408,6 @@ export function HomeView({
                       <div
                         key={g.id}
                         onClick={() => {
-                          haptics.selection();
                           onSelectGame(g);
                         }}
                         className="p-2.5 rounded-xl border border-border bg-card hover:border-brand/40 transition-all cursor-pointer flex items-center justify-between gap-2.5 text-xs"
@@ -465,7 +454,6 @@ export function HomeView({
                 size="sm"
                 variant="outline"
                 onClick={() => {
-                  haptics.selection();
                   onNavigateToView('radar');
                 }}
                 className="rounded-full text-xs h-8"
@@ -496,7 +484,6 @@ export function HomeView({
 
             <button
               onClick={() => {
-                haptics.selection();
                 onNavigateToView('wrapped');
               }}
               className="text-xs text-brand hover:underline font-medium flex items-center gap-1 py-1.5 px-2 -mr-2 rounded-lg select-none"
@@ -555,7 +542,6 @@ export function HomeView({
             {/* Bannière d'accès direct au Bilan Wrapped */}
             <Button
               onClick={() => {
-                haptics.selection();
                 onNavigateToView('wrapped');
               }}
               className="w-full rounded-xl bg-gradient-to-r from-brand via-brand to-purple-600 hover:opacity-95 text-white font-semibold text-xs h-10 shadow-sm flex items-center justify-center gap-2"

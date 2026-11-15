@@ -1,5 +1,4 @@
 import { Home, Gamepad2, Compass, Trophy, Sparkles } from 'lucide-react';
-import { haptics } from '@/lib/haptics';
 import { useTranslation } from '@/lib/i18n';
 
 export type ActiveView = 'home' | 'library' | 'radar' | 'tga' | 'wrapped' | 'settings';
@@ -16,7 +15,6 @@ export function BottomDock({ activeView, onViewChange, gamesCount, enableTgaModu
 
   const handleTabClick = (view: ActiveView) => {
     if (activeView !== view) {
-      haptics.selection();
       onViewChange(view);
     }
   };

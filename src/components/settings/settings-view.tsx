@@ -95,7 +95,6 @@ export function SettingsView({
   }, []);
 
   const handleVersionTap = () => {
-    haptics.selection();
     if (versionTapTimerRef.current) {
       window.clearTimeout(versionTapTimerRef.current);
     }
@@ -172,7 +171,6 @@ export function SettingsView({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleExport = async () => {
-    haptics.selection();
     try {
       await downloadBackupFile();
       toast.success('Sauvegarde exportée', {
@@ -192,7 +190,6 @@ export function SettingsView({
     const file = e.target.files?.[0];
     if (!file) return;
 
-    haptics.selection();
     setSelectedFile(file);
     setImportResult(null);
 
@@ -316,7 +313,6 @@ export function SettingsView({
                 key={tab.id}
                 type="button"
                 onClick={() => {
-                  haptics.selection();
                   setActiveTab(tab.id);
                   onTabChange?.(tab.id);
                 }}
@@ -366,7 +362,6 @@ export function SettingsView({
                       key={opt.id}
                       type="button"
                       onClick={() => {
-                        haptics.selection();
                         updateSettings({ theme: opt.id });
                       }}
                       className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between ${
@@ -422,7 +417,6 @@ export function SettingsView({
                       key={pal.id}
                       type="button"
                       onClick={() => {
-                        haptics.selection();
                         updateSettings({ primaryColor: pal.id as PrimaryColor });
                       }}
                       className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between ${
@@ -470,7 +464,6 @@ export function SettingsView({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     setLanguage('fr');
                   }}
                   className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
@@ -485,7 +478,6 @@ export function SettingsView({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     setLanguage('en');
                   }}
                   className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
@@ -500,7 +492,6 @@ export function SettingsView({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     setLanguage('system');
                   }}
                   className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
@@ -530,7 +521,6 @@ export function SettingsView({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     updateSettings({ defaultStartView: 'home' });
                   }}
                   className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
@@ -545,7 +535,6 @@ export function SettingsView({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     updateSettings({ defaultStartView: 'library' });
                   }}
                   className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
@@ -600,7 +589,6 @@ export function SettingsView({
                     key={plat}
                     type="button"
                     onClick={() => {
-                      haptics.selection();
                       updateSettings({ defaultPlatform: plat });
                     }}
                     className={`text-xs px-2.5 py-1 rounded-xl border transition-all ${
@@ -630,7 +618,6 @@ export function SettingsView({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     updateSettings({ defaultRadarSort: 'hypes' });
                   }}
                   className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition-colors ${
@@ -644,7 +631,6 @@ export function SettingsView({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     updateSettings({ defaultRadarSort: 'date' });
                   }}
                   className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition-colors ${
@@ -697,7 +683,6 @@ export function SettingsView({
                     <button
                       type="button"
                       onClick={() => {
-                        haptics.selection();
                         updateSettings({ wrappedTheme: 'dark' });
                       }}
                       className={`text-[11px] px-2.5 py-1 rounded-lg font-medium transition-colors ${
@@ -711,7 +696,6 @@ export function SettingsView({
                     <button
                       type="button"
                       onClick={() => {
-                        haptics.selection();
                         updateSettings({ wrappedTheme: 'brand' });
                       }}
                       className={`text-[11px] px-2.5 py-1 rounded-lg font-medium transition-colors flex items-center gap-1.5 ${
@@ -777,7 +761,12 @@ export function SettingsView({
               </div>
               <Switch
                 checked={settings.enableHaptics}
-                onCheckedChange={(checked) => updateSettings({ enableHaptics: checked })}
+                onCheckedChange={(checked) => {
+                  updateSettings({ enableHaptics: checked });
+                  if (checked) {
+                    haptics.toggle();
+                  }
+                }}
                 aria-label={t.settings.preferences.hapticsTitle}
               />
             </div>
@@ -876,7 +865,6 @@ export function SettingsView({
                       <button
                         type="button"
                         onClick={() => {
-                          haptics.selection();
                           setImportMode('merge');
                         }}
                         className={`text-xs px-2.5 py-1.5 rounded-lg font-medium transition-colors ${
@@ -890,7 +878,6 @@ export function SettingsView({
                       <button
                         type="button"
                         onClick={() => {
-                          haptics.selection();
                           setImportMode('replace');
                         }}
                         className={`text-xs px-2.5 py-1.5 rounded-lg font-medium transition-colors ${
@@ -998,7 +985,6 @@ export function SettingsView({
                     <button
                       type="button"
                       onClick={() => {
-                        haptics.selection();
                         openKonamiPad();
                       }}
                       title={t.easterEgg.padTitle}
@@ -1031,7 +1017,6 @@ export function SettingsView({
                   <button
                     type="button"
                     onClick={() => {
-                      haptics.selection();
                       setShowAllChangelog((prev) => !prev);
                     }}
                     className="inline-flex items-center gap-1 text-[11px] font-medium text-brand hover:underline shrink-0"

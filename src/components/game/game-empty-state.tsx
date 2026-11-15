@@ -1,5 +1,4 @@
 import { Button } from '@/components/ui/button';
-import { haptics } from '@/lib/haptics';
 import { useTranslation } from '@/lib/i18n';
 import type { GameStatus } from '@/types/game';
 import {
@@ -107,7 +106,6 @@ export function GameEmptyState({
           <Button
             variant="outline"
             onClick={() => {
-              haptics.selection();
               onResetFilter();
             }}
             className="h-10 px-4 rounded-xl border-border bg-card hover:bg-muted text-foreground text-xs font-semibold flex items-center gap-2 shadow-sm arcade-press"
@@ -120,7 +118,6 @@ export function GameEmptyState({
         <Button
           variant="default"
           onClick={() => {
-            haptics.selection();
             onOpenSearch();
           }}
           style={{ background: 'var(--brand-gradient)' }}

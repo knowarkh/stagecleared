@@ -164,12 +164,10 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
   }, [localGames, currentTimestamp]);
 
   const handleSubTabChange = (tab: 'global' | 'personal') => {
-    haptics.selection();
     setSubTab(tab);
   };
 
   const handleLayoutModeChange = (mode: LibraryLayoutMode) => {
-    haptics.selection();
     updateSettings({ radarLayout: mode });
   };
 
@@ -236,7 +234,6 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                       key={d}
                       type="button"
                       onClick={() => {
-                        haptics.selection();
                         setDays(d);
                       }}
                       className={`text-xs font-semibold px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg transition-all cursor-pointer select-none ${

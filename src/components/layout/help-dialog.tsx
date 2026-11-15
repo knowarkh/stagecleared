@@ -6,7 +6,6 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { haptics } from '@/lib/haptics';
 import { useTranslation } from '@/lib/i18n';
 import {
   HelpCircle,
@@ -71,7 +70,6 @@ export function HelpDialog({ open, onOpenChange, onOpenDataSettings }: HelpDialo
                 size="sm"
                 variant="outline"
                 onClick={() => {
-                  haptics.selection();
                   onOpenChange(false);
                   onOpenDataSettings();
                 }}

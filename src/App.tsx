@@ -211,7 +211,6 @@ export default function App() {
     sortOption !== 'updatedAt-desc';
 
   const handleResetSecondaryFilters = () => {
-    haptics.selection();
     setPlatformFilter('all');
     setYearFilter('all');
     setGotyOnly(false);
@@ -223,7 +222,6 @@ export default function App() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        haptics.selection();
         setSearchOpen((prev) => !prev);
       }
     };
@@ -232,7 +230,6 @@ export default function App() {
   }, []);
 
   const handleOpenDetail = (game: UserGame) => {
-    haptics.selection();
     setSelectedGame(game);
     setDetailOpen(true);
   };
@@ -244,20 +241,17 @@ export default function App() {
       found = await getGameByIgdbId(igdbId);
     }
     if (found) {
-      haptics.selection();
       setSelectedGame(found);
       setDetailOpen(true);
     }
   };
 
   const handleStatusFilterChange = (st: GameStatus | 'all') => {
-    haptics.selection();
     setSelectedStatus(st);
   };
 
   const handleDeleteGameClick = (game: UserGame, e: React.MouseEvent) => {
     e.stopPropagation();
-    haptics.selection();
     setGameToDelete(game);
   };
 
@@ -285,7 +279,6 @@ export default function App() {
           animated
           className="shrink-0"
           onClick={() => {
-            haptics.selection();
             setActiveView(settings.defaultStartView || 'home');
           }}
         />
@@ -294,7 +287,6 @@ export default function App() {
         <div className="hidden md:flex items-center gap-1 bg-muted/60 dark:bg-neutral-900/80 border border-border/80 p-1 rounded-2xl shadow-inner backdrop-blur-md">
           <button
             onClick={() => {
-              haptics.selection();
               setActiveView('home');
             }}
             className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
@@ -308,7 +300,6 @@ export default function App() {
           </button>
           <button
             onClick={() => {
-              haptics.selection();
               setActiveView('library');
             }}
             className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
@@ -322,7 +313,6 @@ export default function App() {
           </button>
           <button
             onClick={() => {
-              haptics.selection();
               setActiveView('radar');
             }}
             className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
@@ -336,7 +326,6 @@ export default function App() {
           </button>
           <button
             onClick={() => {
-              haptics.selection();
               setActiveView('wrapped');
             }}
             className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
@@ -351,7 +340,6 @@ export default function App() {
           {settings.enableTgaModule !== false && (
             <button
               onClick={() => {
-                haptics.selection();
                 setActiveView('tga');
               }}
               className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
@@ -375,7 +363,6 @@ export default function App() {
             aria-label={t.nav.help}
             title={t.nav.help}
             onClick={() => {
-              haptics.selection();
               setHelpOpen(true);
             }}
             className="h-9 w-9 p-0 sm:w-auto sm:px-3 flex items-center justify-center gap-1.5 text-xs rounded-xl shrink-0 border-border bg-card hover:bg-muted text-foreground transition-colors shadow-sm"
@@ -388,7 +375,6 @@ export default function App() {
           <Button
             size="sm"
             onClick={() => {
-              haptics.selection();
               setSettingsTabKey((prev) => ({ tab: 'appearance', key: prev.key + 1 }));
               setActiveView(currentView === 'settings' ? 'library' : 'settings');
             }}
@@ -411,7 +397,6 @@ export default function App() {
             aria-label={t.common.search}
             title={t.common.search}
             onClick={() => {
-              haptics.selection();
               setSearchOpen(true);
             }}
             style={{ background: 'var(--brand-gradient)' }}
@@ -636,11 +621,9 @@ export default function App() {
                   statusFilter={selectedStatus}
                   statusLabel={selectedStatus !== 'all' ? statusLabels[selectedStatus]?.label : undefined}
                   onOpenSearch={() => {
-                    haptics.selection();
                     setSearchOpen(true);
                   }}
                   onResetFilter={() => {
-                    haptics.selection();
                     setSelectedStatus('all');
                   }}
                 />

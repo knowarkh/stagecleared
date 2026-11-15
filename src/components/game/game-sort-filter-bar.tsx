@@ -13,7 +13,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { CustomSelect, type SelectOption } from '@/components/ui/select';
 import { APP_PLATFORMS, type LibrarySortOption, type LibraryLayoutMode } from '@/types/game';
-import { haptics } from '@/lib/haptics';
 import { useTranslation } from '@/lib/i18n';
 
 interface GameSortFilterBarProps {
@@ -94,12 +93,10 @@ export function GameSortFilterBar({
   }, [availableYears, isEn, t]);
 
   const handleToggleGoty = () => {
-    haptics.toggle();
     onGotyOnlyToggle();
   };
 
   const handleReset = () => {
-    haptics.selection();
     onResetFilters();
   };
 
@@ -112,7 +109,6 @@ export function GameSortFilterBar({
           size="sm"
           variant={activeFiltersCount > 0 || mobileFiltersOpen ? 'default' : 'outline'}
           onClick={() => {
-            haptics.selection();
             setMobileFiltersOpen((prev) => !prev);
           }}
           className={`h-9 text-xs rounded-xl px-3 flex items-center gap-1.5 ${
@@ -140,7 +136,6 @@ export function GameSortFilterBar({
             <button
               type="button"
               onClick={() => {
-                haptics.selection();
                 onLayoutModeChange('grid');
               }}
               className={`min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg transition-all cursor-pointer ${
@@ -156,7 +151,6 @@ export function GameSortFilterBar({
             <button
               type="button"
               onClick={() => {
-                haptics.selection();
                 onLayoutModeChange('list');
               }}
               className={`min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg transition-all cursor-pointer ${
@@ -260,7 +254,6 @@ export function GameSortFilterBar({
           <button
             type="button"
             onClick={() => {
-              haptics.selection();
               onLayoutModeChange('grid');
             }}
             className={`p-1.5 rounded-lg transition-all cursor-pointer ${
@@ -276,7 +269,6 @@ export function GameSortFilterBar({
           <button
             type="button"
             onClick={() => {
-              haptics.selection();
               onLayoutModeChange('list');
             }}
             className={`p-1.5 rounded-lg transition-all cursor-pointer ${

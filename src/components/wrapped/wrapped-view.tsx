@@ -315,7 +315,6 @@ export function WrappedView() {
               <button
                 key={y}
                 onClick={() => {
-                  haptics.selection();
                   setUserSelectedYear(y);
                 }}
                 className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors shrink-0 ${
@@ -332,7 +331,6 @@ export function WrappedView() {
           <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
             <button
               onClick={() => {
-                haptics.selection();
                 setFormat('story');
               }}
               className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
@@ -345,7 +343,6 @@ export function WrappedView() {
             </button>
             <button
               onClick={() => {
-                haptics.selection();
                 setFormat('post');
               }}
               className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
@@ -410,7 +407,6 @@ export function WrappedView() {
               <button
                 type="button"
                 onClick={() => {
-                  haptics.selection();
                   updateSettings({ wrappedTheme: 'dark' });
                 }}
                 className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
@@ -424,7 +420,6 @@ export function WrappedView() {
               <button
                 type="button"
                 onClick={() => {
-                  haptics.selection();
                   updateSettings({ wrappedTheme: 'brand' });
                 }}
                 className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors flex items-center gap-1.5 ${
@@ -444,7 +439,6 @@ export function WrappedView() {
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     updateSettings({ wrappedTheme: 'retro16bit' });
                   }}
                   className={`text-xs px-2.5 py-1 rounded-lg font-mono font-medium transition-colors flex items-center gap-1.5 ${

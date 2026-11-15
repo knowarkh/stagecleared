@@ -125,7 +125,6 @@ export function GameSearchDialog({
 
   const removeRecentSearch = (term: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    haptics.selection();
     setRecentSearches((prev) => {
       const updated = prev.filter((s) => s.toLowerCase() !== term.toLowerCase());
       saveStoredRecentSearches(updated);
@@ -134,7 +133,6 @@ export function GameSearchDialog({
   };
 
   const clearRecentSearches = () => {
-    haptics.selection();
     setRecentSearches([]);
     try {
       localStorage.removeItem(RECENT_SEARCHES_KEY);
@@ -301,7 +299,6 @@ export function GameSearchDialog({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     handleQueryChange('');
                   }}
                   aria-label={isEn ? 'Clear search' : 'Effacer la recherche'}
@@ -321,7 +318,6 @@ export function GameSearchDialog({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     setMainOnly(false);
                   }}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
@@ -335,7 +331,6 @@ export function GameSearchDialog({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     setMainOnly(true);
                   }}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
@@ -398,7 +393,6 @@ export function GameSearchDialog({
                       <div
                         key={term}
                         onClick={() => {
-                          haptics.selection();
                           handleQueryChange(term);
                         }}
                         className="group inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 min-h-[36px] rounded-xl bg-card border border-border hover:border-brand/50 hover:bg-muted/80 text-foreground text-xs font-medium cursor-pointer transition-all shadow-2xs"
@@ -433,7 +427,6 @@ export function GameSearchDialog({
                       key={name}
                       type="button"
                       onClick={() => {
-                        haptics.selection();
                         handleQueryChange(name);
                       }}
                       className="px-3 py-1.5 rounded-xl bg-muted/60 hover:bg-brand/10 border border-border hover:border-brand/40 text-xs font-medium text-foreground hover:text-brand transition-all shadow-2xs cursor-pointer active:scale-95"

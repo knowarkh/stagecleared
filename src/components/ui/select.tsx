@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect, useId, type ReactNode } from 'react';
 import { ChevronDown, Check } from 'lucide-react';
 import { cn } from 'cn';
-import { haptics } from '@/lib/haptics';
 
 export interface SelectOption<T extends string = string> {
   value: T;
@@ -75,7 +74,6 @@ export function CustomSelect<T extends string = string>({
   }, [isOpen]);
 
   const handleToggle = () => {
-    haptics.selection();
     setIsOpen((prev) => {
       const next = !prev;
       if (next && containerRef.current && typeof window !== 'undefined') {
@@ -94,7 +92,6 @@ export function CustomSelect<T extends string = string>({
   };
 
   const handleSelect = (val: T) => {
-    haptics.selection();
     onChange(val);
     setIsOpen(false);
   };

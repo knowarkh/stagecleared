@@ -33,7 +33,6 @@ export function GameDeleteConfirmDialog({
   if (!game) return null;
 
   const handleCancel = () => {
-    haptics.selection();
     onOpenChange(false);
   };
 

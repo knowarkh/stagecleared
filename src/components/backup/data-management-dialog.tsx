@@ -48,7 +48,6 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleExport = async () => {
-    haptics.selection();
     try {
       await downloadBackupFile();
       haptics.success();
@@ -63,7 +62,6 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
     const file = e.target.files?.[0];
     if (!file) return;
 
-    haptics.selection();
     setSelectedFile(file);
     setImportResult(null);
 
@@ -241,7 +239,6 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
               <button
                 type="button"
                 onClick={() => {
-                  haptics.selection();
                   setImportMode('merge');
                 }}
                 className={`p-2.5 rounded-xl border text-left text-xs transition-all ${
@@ -257,7 +254,6 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
               <button
                 type="button"
                 onClick={() => {
-                  haptics.selection();
                   setImportMode('replace');
                 }}
                 className={`p-2.5 rounded-xl border text-left text-xs transition-all ${

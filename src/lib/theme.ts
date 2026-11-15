@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { LibraryLayoutMode } from '@/types/game';
+import { setHapticsEnabled } from './haptics';
 
 export type ThemeMode = 'dark' | 'light' | 'system';
 export type PrimaryColor = 'indigo' | 'emerald' | 'blue' | 'rose' | 'amber' | 'fuchsia';
@@ -165,6 +166,7 @@ export function saveSettings(partial: Partial<AppSettings>): AppSettings {
     }
   }
 
+  setHapticsEnabled(updated.enableHaptics);
   applyThemeToDom(updated.theme, updated.primaryColor);
   window.dispatchEvent(new CustomEvent('stagecleared-settings-changed', { detail: updated }));
   return updated;

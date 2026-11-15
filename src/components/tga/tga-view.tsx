@@ -244,7 +244,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
 
   // Bascule de l'édition TGA (année)
   const handleSelectYear = (yr: number) => {
-    haptics.selection();
     setSelectedYear(yr);
     if (isArchiveTgaYear(yr)) {
       setActiveSubView('official');
@@ -942,7 +941,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
             size="sm"
             variant={activeSubView === 'hall-of-fame' ? 'default' : 'outline'}
             onClick={() => {
-              haptics.selection();
               if (activeSubView === 'hall-of-fame') {
                 setActiveSubView(isCurrentTgaYear(selectedYear) ? 'pretenders' : 'official');
               } else {
@@ -980,7 +978,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                     size="sm"
                     variant={activeSubView === 'pretenders' ? 'default' : 'outline'}
                     onClick={() => {
-                      haptics.selection();
                       setActiveSubView('pretenders');
                     }}
                     className={`h-8 text-xs rounded-xl transition-all flex items-center gap-2 shrink-0 ${
@@ -1002,7 +999,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                     size="sm"
                     variant={activeSubView === 'my-goty' ? 'default' : 'outline'}
                     onClick={() => {
-                      haptics.selection();
                       setActiveSubView('my-goty');
                     }}
                     className={`h-8 text-xs rounded-xl transition-all flex items-center gap-2 shrink-0 ${
@@ -1024,7 +1020,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 size="sm"
                 variant={activeSubView === 'official' ? 'default' : 'outline'}
                 onClick={() => {
-                  haptics.selection();
                   setActiveSubView('official');
                 }}
                 className={`h-8 text-xs rounded-xl transition-all flex items-center gap-2 shrink-0 ${
@@ -1126,7 +1121,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                       <button
                         key={tab.id}
                         onClick={() => {
-                          haptics.selection();
                           setPretenderFilter(tab.id);
                         }}
                         className={`px-2.5 py-1 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 shrink-0 border ${
@@ -1168,7 +1162,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                         key={s.id}
                         type="button"
                         onClick={() => {
-                          haptics.selection();
                           setPretenderSort(s.id);
                         }}
                         className={`px-2.5 py-1.5 sm:py-0.5 rounded-lg text-xs sm:text-[11px] font-semibold transition-all ${
@@ -1448,7 +1441,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 <Button
                   size="sm"
                   onClick={() => {
-                    haptics.selection();
                     setIsTop3ModalOpen(true);
                   }}
                   className="h-9 sm:h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-sm shrink-0 self-start sm:self-auto"
@@ -1532,7 +1524,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                   size="sm"
                   variant="outline"
                   onClick={() => {
-                    haptics.selection();
                     setActiveSubView('pretenders');
                   }}
                   className="h-9 sm:h-8 text-xs rounded-xl border-border bg-card hover:bg-muted font-medium flex items-center gap-1.5"
@@ -1543,7 +1534,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 <Button
                   size="sm"
                   onClick={() => {
-                    haptics.selection();
                     setIsTop3ModalOpen(true);
                   }}
                   className="h-9 sm:h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-sm"
@@ -2508,7 +2498,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
 
                         <button
                           onClick={() => {
-                            haptics.selection();
                             setSelectedYear(entry.year);
                             setActiveSubView('official');
                             setCeremonyMode(true);
