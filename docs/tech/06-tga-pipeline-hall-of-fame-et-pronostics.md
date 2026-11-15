@@ -19,7 +19,7 @@ Les constantes temporelles (`FIRST_TGA_YEAR`, `CURRENT_YEAR`, `CURRENT_TGA_YEAR`
 
 ## 3. Podium Top 3 GOTY Personnel (`Top3GotyModal`)
 
-[`Top3GotyModal`](../../src/components/tga/top3-goty-modal.tsx) permet de composer un podium annuel de 1 à 3 jeux (sélection + réorganisation par glisser-déposer HTML5), persisté en IndexedDB dans `db.predictions` sous le slug dédié `PERSONAL_GOTY_PODIUM_SLUG` (`personal-goty-podium`) avec badges olympiques Or / Argent / Bronze et export HD dédié.
+[`Top3GotyModal`](../../src/components/tga/top3-goty-modal.tsx) permet de composer un podium annuel de 1 à 3 jeux (sélection + réorganisation par glisser-déposer HTML5), persisté en IndexedDB dans `db.predictions` sous le slug dédié `PERSONAL_GOTY_PODIUM_SLUG` (`personal-goty-podium`) avec badges olympiques Or / Argent / Bronze et export HD dédié. Pour l’édition en cours (`isCurrentTgaYear`), un sous-onglet dédié **Mes Candidats GOTY** (`my-goty`) intercalé entre *Prétendants* et *Grille Officielle* centralise la présélection issue de la ludothèque et l’accès au podium sans surcharger les deux autres vues.
 
 ## 4. Pipeline d’ingestion automatisé (`scripts/sync-tga.ts`)
 
