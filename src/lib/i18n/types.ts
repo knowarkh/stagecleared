@@ -359,6 +359,7 @@ export interface TranslationSchema {
       sponsorsTitle: string;
       sponsorsDesc: string;
       sponsorsButton: string;
+      sponsorsButtonSoon: string;
       contactTitle: string;
       contactDesc: string;
       publicChannelTitle: string;

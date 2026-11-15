@@ -7,7 +7,7 @@ import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
 import { FEATURE_FLAGS } from '@/lib/feature-flags';
 import {
-  Heart,
+  Coffee,
   ExternalLink,
   MessageSquare,
   Bug,
@@ -25,7 +25,8 @@ const COOLDOWN_STORAGE_KEY = 'stagecleared_contact_cooldown_until';
 const COOLDOWN_DURATION_MS = 60_000;
 const MIN_HUMAN_SUBMIT_MS = 3_500;
 const GITHUB_ISSUES_URL = 'https://github.com/knowarkh/stagecleared/issues/new/choose';
-const GITHUB_SPONSORS_URL = 'https://github.com/sponsors/knowarkh';
+// Renseigner l'URL de la page Ko-fi (ex. 'https://ko-fi.com/knowarkh') dès sa création
+const KOFI_URL = '';
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 function getInitialCooldownSeconds(): number {
@@ -43,7 +44,7 @@ function getInitialCooldownSeconds(): number {
 }
 
 /**
- * Section Contact, Remontée d'Anomalies & Soutien (GitHub Sponsors)
+ * Section Contact, Remontée d'Anomalies & Soutien (Ko-fi)
  * Combine canal public (GitHub Issues) et formulaire Web sans serveur (Web3Forms)
  * avec dispositif anti-spam 100 % côté client (Honeypot + Time Trap + Rate Limiting).
  */
@@ -51,6 +52,8 @@ export function ContactSupportSection() {
   const { t } = useTranslation();
   const web3FormsKey = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim();
   const isRelayConfigured = web3FormsKey.length > 0;
+  const trimmedKofiUrl = KOFI_URL.trim();
+  const hasKofiUrl = trimmedKofiUrl.length > 0;
 
   const [mountedAt] = useState<number>(() => Date.now());
   const [name, setName] = useState('');
@@ -185,31 +188,39 @@ export function ContactSupportSection() {
 
   return (
     <div className="space-y-4">
-      {/* Carte Soutien & GitHub Sponsors (activée à la v1 publique) */}
-      {FEATURE_FLAGS.publicRepoLinks && (
-        <div className="p-5 rounded-3xl border border-brand/25 bg-gradient-to-br from-brand/10 via-card to-card shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <h5 className="text-sm font-semibold text-foreground flex items-center gap-2">
-              <Heart className="w-4 h-4 text-rose-500 shrink-0" />
-              <span>{t.settings.about.sponsorsTitle}</span>
-            </h5>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              {t.settings.about.sponsorsDesc}
-            </p>
-          </div>
+      {/* Carte Soutien Ko-fi (lien non cliquable tant que KOFI_URL n'est pas renseignée) */}
+      <div className="p-5 rounded-3xl border border-brand/25 bg-gradient-to-br from-brand/10 via-card to-card shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <h5 className="text-sm font-semibold text-foreground flex items-center gap-2">
+            <Coffee className="w-4 h-4 text-amber-500 shrink-0" />
+            <span>{t.settings.about.sponsorsTitle}</span>
+          </h5>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            {t.settings.about.sponsorsDesc}
+          </p>
+        </div>
+        {hasKofiUrl ? (
           <a
-            href={GITHUB_SPONSORS_URL}
+            href={trimmedKofiUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => haptics.selection()}
             className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand text-white text-xs font-semibold shadow-md shadow-brand/20 hover:brightness-110 transition-all shrink-0"
           >
-            <Heart className="w-3.5 h-3.5" />
+            <Coffee className="w-3.5 h-3.5" />
             <span>{t.settings.about.sponsorsButton}</span>
             <ExternalLink className="w-3.5 h-3.5 opacity-80" />
           </a>
-        </div>
-      )}
+        ) : (
+          <span
+            aria-disabled="true"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-muted text-muted-foreground border border-border text-xs font-semibold cursor-not-allowed select-none opacity-75 shrink-0"
+          >
+            <Coffee className="w-3.5 h-3.5" />
+            <span>{t.settings.about.sponsorsButtonSoon}</span>
+          </span>
+        )}
+      </div>
 
       {/* Carte Contact & Canaux Public / Privé */}
       <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-5">
