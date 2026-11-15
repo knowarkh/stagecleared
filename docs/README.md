@@ -13,4 +13,4 @@ Ces 8 fiches consolident les choix d’architecture, les compromis techniques (*
 | **05** | [Moteur d’Export Visuel HD Côté Client & Bilan Game Wrapped](./tech/05-export-visuel-canvas-hd-et-wrapped.md) | `html-to-image` Retina 2x, Story 9:16 (Top 5) & Post 1:1 (Top 3), Scale Wrapper |
 | **06** | [The Game Awards : Archives 2014–2026, Pipeline d’Ingestion & Pronostics](./tech/06-tga-pipeline-hall-of-fame-et-pronostics.md) | Archives 2014–2026, Hall of Fame, Podium Top 3, `sync-tga.ts`, modularité rétro |
 | **07** | [PWA Offline-First, Manifest & Déploiement Vercel](./tech/07-pwa-offline-et-deploiement-vercel.md) | `vite-plugin-pwa`, Workbox, icônes v2, `vercel.json` |
-| **08** | [DevSecOps, Gouvernance du Code, Contact & Soutien](./tech/08-devsecops-ci-et-gouvernance.md) | Secrets, Dependabot, « Tous droits réservés », anti-spam client, GitHub Sponsors |
+| **08** | [DevSecOps, Gouvernance du Code, Contact & Soutien](./tech/08-devsecops-ci-et-gouvernance.md) | Secrets, Dependabot, « Tous droits réservés », anti-spam client, soutien Ko-fi |

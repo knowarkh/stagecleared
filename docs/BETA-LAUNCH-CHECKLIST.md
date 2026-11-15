@@ -58,6 +58,6 @@
 ## 5. Rappel : ce qui attendra la `v1.0.0` publique
 
 *(Ne bloque pas la Bêta)* :
-- Passage de `FEATURE_FLAGS.publicRepoLinks` à `true` et finalisation **GitHub Sponsors** (`.github/FUNDING.yml`, Stripe Express, W-8BEN).
+- Passage de `FEATURE_FLAGS.publicRepoLinks` à `true` et activation **Ko-fi** (`KOFI_URL` dans `contact-support-section.tsx`, création de `.github/FUNDING.yml` avec `ko_fi:`).
 - Audits pré-MEP (Lighthouse PWA/Perf, revue i18n/docs, captures Desktop + Mobile dans `README.md`).
 - Sauvegarde cron Git sur NAS, suppression de `docs/BETA-LAUNCH-CHECKLIST.md` et `docs/V1-LAUNCH-CHECKLIST.md`, squash anonyme et passage du dépôt en **Public**.
