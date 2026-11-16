@@ -29,6 +29,7 @@ export function RadarGlobalListItem({
   onOpenGameDetail,
 }: RadarGlobalListItemProps) {
   const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
   const countdown = getReleaseCountdown(game.releaseDateUnix, resolvedLanguage);
 
   const handleClick = () => {
@@ -116,10 +117,13 @@ export function RadarGlobalListItem({
             className="text-[10px] px-2.5 py-1 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1 font-semibold rounded-xl"
           >
             <Check className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">
-              {resolvedLanguage === 'en' ? 'In ' : 'Dans la '}
+            <span>
+              {localGame.status === 'wishlist'
+                ? isEn
+                  ? 'In Radar'
+                  : 'Dans le Radar'
+                : t.radar.alreadyInLibrary}
             </span>
-            Wishlist
           </Badge>
         ) : (
           <Button

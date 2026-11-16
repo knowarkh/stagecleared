@@ -25,6 +25,7 @@ import {
   Gamepad2,
   LayoutGrid,
   List,
+  ArrowRight,
 } from 'lucide-react';
 import type { NormalizedGame } from '@/types/igdb';
 import type { LibraryLayoutMode } from '@/types/game';
@@ -34,7 +35,7 @@ interface RadarViewProps {
 }
 
 export function RadarView({ onOpenGameDetail }: RadarViewProps) {
-  const [subTab, setSubTab] = useState<'global' | 'personal'>('global');
+  const [subTab, setSubTab] = useState<'personal' | 'global'>('personal');
   const [days, setDays] = useState<number>(90);
   const [sortOrder, setSortOrder] = useState<'date' | 'hypes'>('hypes');
   const [platformFilter, setPlatformFilter] = useState<string>('all');
@@ -161,15 +162,17 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
     return [...list].sort((a, b) => (b.hypes || 0) - (a.hypes || 0));
   }, [globalGames, platformFilter, sortOrder]);
 
-  // Heure de référence figée pour le rendu pur
-  const [currentTimestamp] = useState(() => Date.now());
-
-  // Jeux pour "Mon Radar Perso" (jeux en Wishlist ou futurs non parus)
+  // Jeux pour "Mon Radar Perso" (jeux enregistrés en Wishlist/Radar)
   const personalRadarGames = useMemo(() => {
     return (localGames || [])
-      .filter((g) => g.status === 'wishlist' || (g.releaseDateUnix && g.releaseDateUnix > currentTimestamp))
-      .sort((a, b) => (a.releaseDateUnix || 9999999999999) - (b.releaseDateUnix || 9999999999999));
-  }, [localGames, currentTimestamp]);
+      .filter((g) => g.status === 'wishlist')
+      .sort((a, b) => {
+        const timeA = a.releaseDateUnix || Infinity;
+        const timeB = b.releaseDateUnix || Infinity;
+        if (timeA !== timeB) return timeA - timeB;
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+  }, [localGames]);
 
   const handleSubTabChange = (tab: 'global' | 'personal') => {
     setSubTab(tab);
@@ -181,28 +184,11 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
 
   return (
     <div className="space-y-4 sm:space-y-5">
-      {/* 1. Onglets Majeurs du Radar : Les 2 Univers (Autonomes, grands et tactiles sur mobile) */}
+      {/* 1. Onglets Majeurs du Radar : Mon Radar Perso en 1er, Sorties Mondiales en 2nd */}
       <nav
         aria-label="Univers du Radar de sorties"
         className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-2.5"
       >
-        <button
-          type="button"
-          onClick={() => handleSubTabChange('global')}
-          className={`group min-h-[46px] sm:min-h-[40px] h-11 sm:h-10 px-4 rounded-2xl sm:rounded-xl text-xs sm:text-xs font-bold transition-all flex items-center justify-center sm:justify-start gap-2.5 shrink-0 select-none cursor-pointer active:scale-95 ${
-            subTab === 'global'
-              ? 'bg-brand text-white shadow-md shadow-brand/25 ring-1 ring-brand/40'
-              : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15 shadow-xs'
-          }`}
-        >
-          <Compass
-            className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
-              subTab === 'global' ? 'text-white' : 'text-brand'
-            }`}
-          />
-          <span className="truncate">{isEn ? 'Global Releases' : 'Sorties Mondiales'}</span>
-        </button>
-
         <button
           type="button"
           onClick={() => handleSubTabChange('personal')}
@@ -227,6 +213,23 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
           >
             {personalRadarGames.length}
           </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleSubTabChange('global')}
+          className={`group min-h-[46px] sm:min-h-[40px] h-11 sm:h-10 px-4 rounded-2xl sm:rounded-xl text-xs sm:text-xs font-bold transition-all flex items-center justify-center sm:justify-start gap-2.5 shrink-0 select-none cursor-pointer active:scale-95 ${
+            subTab === 'global'
+              ? 'bg-brand text-white shadow-md shadow-brand/25 ring-1 ring-brand/40'
+              : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15 shadow-xs'
+          }`}
+        >
+          <Compass
+            className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
+              subTab === 'global' ? 'text-white' : 'text-brand'
+            }`}
+          />
+          <span className="truncate">{isEn ? 'Global Releases' : 'Sorties Mondiales'}</span>
         </button>
       </nav>
 
@@ -523,7 +526,14 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                               variant="readonly"
                               className="text-[10px] px-2.5 py-1 rounded-xl text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1 font-medium shadow-xs"
                             >
-                              <Check className="w-3.5 h-3.5" /> {t.radar.alreadyInLibrary}
+                              <Check className="w-3.5 h-3.5" />
+                              <span>
+                                {localGame.status === 'wishlist'
+                                  ? isEn
+                                    ? 'In Radar'
+                                    : 'Dans le Radar'
+                                  : t.radar.alreadyInLibrary}
+                              </span>
                             </Badge>
                           ) : (
                             <Button
@@ -556,20 +566,25 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
       {subTab === 'personal' && (
         <div className="relative z-0">
           {personalRadarGames.length === 0 ? (
-            <div className="py-20 text-center flex flex-col items-center justify-center border border-dashed border-border rounded-3xl p-8 bg-card/60 dark:bg-neutral-900/20">
+            <div className="py-16 sm:py-20 text-center flex flex-col items-center justify-center border border-dashed border-border rounded-3xl p-6 sm:p-10 bg-card/60 dark:bg-neutral-900/20 max-w-xl mx-auto shadow-xs">
               <div className="w-16 h-16 rounded-2xl bg-brand/10 border border-brand/25 flex items-center justify-center text-brand mb-4 shadow-sm">
                 <Bookmark className="w-8 h-8" />
               </div>
-              <h3 className="text-lg font-semibold text-foreground">{t.radar.emptyWishlistTitle}</h3>
-              <p className="text-sm text-muted-foreground max-w-md mt-1 mb-6">
-                {t.radar.emptyWishlistDesc}
+              <h3 className="text-base sm:text-lg font-bold text-foreground">
+                {isEn ? 'Your Personal Radar is empty' : 'Votre Radar Personnel est vide'}
+              </h3>
+              <p className="text-xs sm:text-sm text-muted-foreground max-w-md mt-1.5 mb-6 leading-relaxed">
+                {isEn
+                  ? 'No games tracked yet. Browse upcoming releases in the "Global Releases" tab (2nd tab) to add your anticipated titles with one tap.'
+                  : 'Vous n’avez aucun jeu en attente. Découvrez les sorties mondiales à venir dans le second onglet et ajoutez vos jeux les plus attendus en 1 clic.'}
               </p>
               <Button
                 onClick={() => setSubTab('global')}
-                className="bg-brand hover:brightness-110 text-white flex items-center gap-2 shadow-md shadow-brand/25"
+                className="h-11 px-5 rounded-2xl bg-brand hover:bg-brand/90 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-brand/25 transition-all active:scale-95 cursor-pointer"
               >
                 <Compass className="w-4 h-4" />
-                <span>{isEn ? 'Explore Global Radar' : 'Explorer le Radar Global'}</span>
+                <span>{isEn ? 'Browse Global Releases (2nd tab)' : 'Découvrir les Sorties Mondiales (2ème onglet)'}</span>
+                <ArrowRight className="w-3.5 h-3.5 ml-1" />
               </Button>
             </div>
           ) : layoutMode === 'list' ? (
