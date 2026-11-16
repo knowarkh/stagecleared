@@ -320,6 +320,7 @@ export const en: TranslationSchema = {
       startViewDesc: 'Choose the active tab opened when launching StageCleared.',
       viewHome: 'Cockpit Home',
       viewLibrary: 'Library',
+      viewRadar: 'Radar',
       defaultPlatformTitle: 'Default Platform',
       defaultPlatformDesc: 'Pre-fills gaming platform when adding new titles to your library.',
       hapticsTitle: 'Haptic Feedback',

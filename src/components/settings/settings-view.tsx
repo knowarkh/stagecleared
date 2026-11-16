@@ -47,6 +47,7 @@ import {
   Sun,
   Laptop,
   Home,
+  Compass,
   Globe,
   History,
   ChevronDown,
@@ -610,7 +611,7 @@ export function SettingsView({
                   {t.settings.preferences.startViewDesc}
                 </p>
               </div>
-              <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border self-start sm:self-auto shrink-0">
+              <div className="flex flex-wrap items-center gap-1 bg-muted p-1 rounded-xl border border-border self-start sm:self-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => {
@@ -638,6 +639,20 @@ export function SettingsView({
                 >
                   <Gamepad2 className="w-3 h-3 text-brand" />
                   <span>{t.settings.preferences.viewLibrary}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateSettings({ defaultStartView: 'radar' });
+                  }}
+                  className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                    settings.defaultStartView === 'radar'
+                      ? 'bg-card text-foreground font-semibold shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <Compass className="w-3 h-3 text-brand" />
+                  <span>{t.settings.preferences.viewRadar}</span>
                 </button>
               </div>
             </div>

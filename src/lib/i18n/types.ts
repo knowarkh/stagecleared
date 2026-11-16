@@ -326,6 +326,7 @@ export interface TranslationSchema {
       startViewDesc: string;
       viewHome: string;
       viewLibrary: string;
+      viewRadar: string;
       defaultPlatformTitle: string;
       defaultPlatformDesc: string;
       hapticsTitle: string;
