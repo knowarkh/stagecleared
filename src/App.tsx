@@ -304,31 +304,32 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-brand selection:text-white transition-colors duration-200">
-      {/* Barre de navigation supérieure */}
-      <header className="sticky top-0 z-30 backdrop-blur-md bg-background/85 border-b border-border px-3 sm:px-8 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 transition-colors">
+      {/* Barre de navigation supérieure (Harmonisée Gaming Premium & Respirante) */}
+      <header className="sticky top-0 z-30 backdrop-blur-md bg-background/90 border-b border-border/80 px-4 sm:px-8 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 sm:py-3.5 md:py-4 flex items-center justify-between gap-3 sm:gap-4 transition-colors min-h-[64px] sm:min-h-[72px] shadow-xs">
         {/* Logo & Titre */}
         <StageClearedLogo
           animated
+          size="md"
           className="shrink-0"
           onClick={() => {
             setActiveView(settings.defaultStartView || 'home');
           }}
         />
 
-        {/* Navigation Desktop par onglets (avec touche de primary et mise en valeur active) */}
-        <div className="hidden md:flex items-center gap-1 bg-muted/60 dark:bg-neutral-900/80 border border-border/80 p-1 rounded-2xl shadow-inner backdrop-blur-md">
+        {/* Navigation Desktop par onglets (Aérée, hauteur confortable avec cibles tactiles de 40px) */}
+        <div className="hidden md:flex items-center gap-1.5 bg-muted/60 dark:bg-neutral-900/80 border border-border/80 p-1.5 rounded-2xl shadow-inner backdrop-blur-md">
           <button
             onClick={() => {
               setActiveView('home');
             }}
-            className={`group text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer active:scale-95 ${
+            className={`group text-xs sm:text-[13px] px-4 py-2 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer active:scale-95 ${
               currentView === 'home'
                 ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
                 : 'text-muted-foreground hover:text-brand hover:bg-brand/10 dark:hover:bg-brand/15 border border-transparent hover:border-brand/20'
             }`}
           >
             <Home
-              className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110 ${
+              className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
                 currentView === 'home' ? 'text-white' : 'text-muted-foreground group-hover:text-brand'
               }`}
             />
@@ -338,14 +339,14 @@ export default function App() {
             onClick={() => {
               setActiveView('library');
             }}
-            className={`group text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer active:scale-95 ${
+            className={`group text-xs sm:text-[13px] px-4 py-2 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer active:scale-95 ${
               currentView === 'library'
                 ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
                 : 'text-muted-foreground hover:text-brand hover:bg-brand/10 dark:hover:bg-brand/15 border border-transparent hover:border-brand/20'
             }`}
           >
             <Gamepad2
-              className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110 ${
+              className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
                 currentView === 'library' ? 'text-white' : 'text-muted-foreground group-hover:text-brand'
               }`}
             />
@@ -355,14 +356,14 @@ export default function App() {
             onClick={() => {
               setActiveView('radar');
             }}
-            className={`group text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer active:scale-95 ${
+            className={`group text-xs sm:text-[13px] px-4 py-2 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer active:scale-95 ${
               currentView === 'radar'
                 ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
                 : 'text-muted-foreground hover:text-brand hover:bg-brand/10 dark:hover:bg-brand/15 border border-transparent hover:border-brand/20'
             }`}
           >
             <Compass
-              className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110 ${
+              className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
                 currentView === 'radar' ? 'text-white' : 'text-muted-foreground group-hover:text-brand'
               }`}
             />
@@ -372,14 +373,14 @@ export default function App() {
             onClick={() => {
               setActiveView('wrapped');
             }}
-            className={`group text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer active:scale-95 ${
+            className={`group text-xs sm:text-[13px] px-4 py-2 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer active:scale-95 ${
               currentView === 'wrapped'
                 ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
                 : 'text-muted-foreground hover:text-brand hover:bg-brand/10 dark:hover:bg-brand/15 border border-transparent hover:border-brand/20'
             }`}
           >
             <Sparkles
-              className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110 ${
+              className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
                 currentView === 'wrapped' ? 'text-white' : 'text-muted-foreground group-hover:text-brand'
               }`}
             />
@@ -390,14 +391,14 @@ export default function App() {
               onClick={() => {
                 setActiveView('tga');
               }}
-              className={`group text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer active:scale-95 ${
+              className={`group text-xs sm:text-[13px] px-4 py-2 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer active:scale-95 ${
                 currentView === 'tga'
                   ? 'bg-amber-500 text-neutral-950 font-bold shadow-md shadow-amber-500/25 ring-1 ring-amber-400'
                   : 'text-muted-foreground hover:text-amber-500 hover:bg-amber-500/10 dark:hover:bg-amber-500/15 border border-transparent hover:border-amber-500/20'
               }`}
             >
               <Trophy
-                className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110 ${
+                className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
                   currentView === 'tga' ? 'text-neutral-950' : 'text-muted-foreground group-hover:text-amber-500'
                 }`}
               />
@@ -407,17 +408,17 @@ export default function App() {
         </div>
 
         {/* Actions droite : Command Bar Desktop (Recherche/Ajout) + Aide (?) & Paramètres */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           {/* Command Bar / Search Pill Desktop (Style Linear / Raycast) */}
           <button
             type="button"
             onClick={() => openSearchWithStatus()}
-            className="hidden md:flex items-center gap-2.5 h-9 px-3 rounded-xl border border-border/80 bg-muted/40 hover:bg-muted/70 hover:border-brand/40 text-muted-foreground hover:text-foreground text-xs transition-all duration-200 shadow-2xs group cursor-pointer active:scale-[0.985]"
+            className="hidden md:flex items-center gap-2.5 h-10 px-3.5 rounded-xl border border-border/80 bg-muted/40 hover:bg-muted/70 hover:border-brand/40 text-muted-foreground hover:text-foreground text-xs sm:text-[13px] transition-all duration-200 shadow-2xs group cursor-pointer active:scale-[0.985]"
             title={`${t.common.searchOrAddGame} (⌘K)`}
             aria-label={t.common.searchOrAddGame}
           >
-            <Search className="w-3.5 h-3.5 text-muted-foreground group-hover:text-brand transition-colors" />
-            <span className="font-medium text-muted-foreground group-hover:text-foreground transition-colors pr-1.5">
+            <Search className="w-4 h-4 text-muted-foreground group-hover:text-brand transition-colors" />
+            <span className="font-medium text-muted-foreground group-hover:text-foreground transition-colors pr-1">
               {t.common.searchOrAddGame}
             </span>
             <kbd className="inline-flex items-center text-[10px] font-mono font-semibold bg-background border border-border px-1.5 py-0.5 rounded text-muted-foreground group-hover:border-brand/30 group-hover:text-foreground transition-colors shadow-2xs">
@@ -434,9 +435,9 @@ export default function App() {
             onClick={() => {
               setHelpOpen(true);
             }}
-            className="group min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-0 h-10 w-10 sm:h-9 sm:w-auto p-0 sm:px-3 flex items-center justify-center gap-1.5 text-xs rounded-xl shrink-0 border-border bg-card hover:border-brand/40 hover:bg-brand/10 hover:text-brand text-foreground transition-all duration-200 shadow-xs active:scale-95 cursor-pointer"
+            className="group min-h-[42px] min-w-[42px] sm:min-h-[40px] sm:min-w-0 h-10.5 w-10.5 sm:h-10 sm:w-auto p-0 sm:px-3.5 flex items-center justify-center gap-2 text-xs sm:text-[13px] rounded-xl shrink-0 border-border bg-card hover:border-brand/40 hover:bg-brand/10 hover:text-brand text-foreground transition-all duration-200 shadow-xs active:scale-95 cursor-pointer"
           >
-            <HelpCircle className="w-4 h-4 text-brand transition-transform duration-200 group-hover:scale-110" />
+            <HelpCircle className="w-4.5 h-4.5 sm:w-4 sm:h-4 text-brand transition-transform duration-200 group-hover:scale-110" />
             <span className="hidden sm:inline font-medium">{t.nav.help}</span>
           </Button>
 
@@ -448,7 +449,7 @@ export default function App() {
               setActiveView(currentView === 'settings' ? 'library' : 'settings');
             }}
             variant={currentView === 'settings' ? 'default' : 'outline'}
-            className={`group min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-0 h-10 sm:h-9 px-2.5 sm:px-3 flex items-center justify-center gap-1.5 text-xs rounded-xl shrink-0 transition-all duration-200 shadow-xs active:scale-95 cursor-pointer ${
+            className={`group min-h-[42px] min-w-[42px] sm:min-h-[40px] sm:min-w-0 h-10.5 w-10.5 sm:h-10 sm:w-auto p-0 sm:px-3.5 flex items-center justify-center gap-2 text-xs sm:text-[13px] rounded-xl shrink-0 transition-all duration-200 shadow-xs active:scale-95 cursor-pointer ${
               currentView === 'settings'
                 ? 'bg-brand text-white font-semibold border-brand shadow-md shadow-brand/25'
                 : 'border-border bg-card hover:border-brand/40 hover:bg-brand/10 hover:text-brand text-foreground'
@@ -456,7 +457,7 @@ export default function App() {
             title={t.nav.settings}
           >
             <Settings
-              className={`w-4 h-4 transition-transform duration-300 group-hover:rotate-45 ${
+              className={`w-4.5 h-4.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:rotate-45 ${
                 currentView === 'settings' ? 'text-white' : 'text-brand'
               }`}
             />

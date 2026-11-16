@@ -46,13 +46,13 @@ export function StageClearedLogo({
 }: StageClearedLogoProps) {
   const sizeClasses = {
     sm: 'w-8 h-8',
-    md: 'w-9 h-9',
+    md: 'w-10 h-10',
     lg: 'w-12 h-12',
   }[size];
 
   const iconSizes = {
     sm: 'w-4 h-4',
-    md: 'w-5 h-5',
+    md: 'w-5.5 h-5.5',
     lg: 'w-6 h-6',
   }[size];
 
@@ -84,7 +84,7 @@ export function StageClearedLogo({
       </div>
 
       {/* Titre officiel */}
-      <span className="font-extrabold tracking-tight text-base sm:text-lg text-foreground transition-colors duration-200 group-hover:text-brand">
+      <span className="font-black tracking-tight text-lg sm:text-xl text-foreground transition-colors duration-200 group-hover:text-brand">
         StageCleared
       </span>
     </div>
