@@ -17,21 +17,23 @@ L’un des moteurs de partage de **StageCleared** est la génération de cartes 
 
 ## 3. Pipeline de capture (`src/lib/export-image.ts`)
 
-[`src/lib/export-image.ts`](../../src/lib/export-image.ts) expose trois primitives :
+[`src/lib/export-image.ts`](../../src/lib/export-image.ts) expose quatre primitives :
 1. `captureElementToPng(element, options)` :
-   - Attend `await document.fonts.ready` pour éviter les polices de repli lors du rendu SVG/Canvas.
-   - Appelle `toPng(element, { pixelRatio: 2, cacheBust: false, ... })`.
+   - Attend `await document.fonts.ready` et `waitForElementImages(element)`.
+   - Pré-convertit temporairement les `<img>` distantes en `data:` URLs (`fetch(..., { mode: 'cors' })` avec paramètre `?sc_cors=1` sur `images.igdb.com`) avant d'appeler `toPng`, puis restaure les `src` d'origine dans un bloc `finally`.
+   - **Pourquoi éviter `crossOrigin="anonymous"` sur les `<img>` visibles + séparer le cache SW :** `images.igdb.com` expose `Access-Control-Allow-Origin: *` sans en-tête `Vary: Origin`. Si une jaquette est déjà mise en cache en `no-cors` (cache HTTP navigateur ou cache Workbox `igdb-images-cache` en statut opaque `0`), un `<img crossOrigin="anonymous">` ou `fetch` CORS ultérieur échoue sur mobile. Dans [`vite.config.ts`](../../vite.config.ts), les requêtes `?sc_cors=1` disposent donc d'un cache dédié `igdb-images-cors-v1` (`statuses: [200]` uniquement), tandis qu'une capture échouant à `pixelRatio: 2` (plafond mémoire Canvas iOS) bascule automatiquement sur `pixelRatio: 1` (puis `skipFonts: true` et un SVG placeholder en cas d'image hors-ligne).
    - Filtre les contrôles marqués `data-export-ignore="true"` afin d’exclure les boutons d’action du visuel exporté.
-2. `downloadDataUrl(dataUrl, fileName)` : téléchargement PNG direct.
+2. `downloadDataUrl(dataUrl, fileName)` : téléchargement PNG direct via `Blob` `ObjectURL` (avec garde contre les URLs vides).
 3. `copyImageToClipboard(dataUrl)` : copie via `ClipboardItem({ 'image/png': blob })`.
+4. `shareOrCopyImage(dataUrl, fileName, shareTitle)` : feuille de partage native (`navigator.share` avec `File`) sur mobile tactile, puis copie presse-papier ou téléchargement `Blob`.
 
 ## 4. Gabarits & Règles du Game Wrapped (`src/components/wrapped/wrapped-view.tsx`)
 
 Dans [`WrappedView`](../../src/components/wrapped/wrapped-view.tsx) :
-- **Dimensions intrinsèques fixes + Scale Wrapper :**
+- **Dimensions intrinsèques fixes + Scale Wrapper sans rognage :**
   - **Story 9:16 :** base `540 × 960 px` (`BASE_STORY_WIDTH` × `BASE_STORY_HEIGHT`), affichant un **Top 5 centré** (`my-auto`).
   - **Post 1:1 :** base `540 × 540 px` (`BASE_POST_SIZE`), limité au **Top 3** pour éviter tout tassement vertical.
-  - Sur smartphone, un conteneur calcule un facteur `previewScale` dynamique (`transform: scale(...)`) pour afficher la carte complète sans débordement ni rognage du filigrane.
+  - Sur smartphone, un `ResizeObserver` mesure le conteneur parent dès le chargement asynchrone des données Dexie (`completedGames?.length`) et enveloppe la carte mise à l’échelle (`transformOrigin: 'top left'`) dans une boîte aux dimensions exactes (`scaledWidth × scaledHeight`) — évitant tout rognage du bas ou du filigrane lié aux marges négatives dans Flexbox.
 - **Années dynamiques sans effet redondant :** les années disponibles sont dérivées par `useMemo` à partir des jeux `completed` / `mastered` de `useUserGames()` (zéro `useEffect` déclenchant un `setState`).
 - **Protection anti-rognage Totem & Désillusion :** lorsque le *Jeu Totem* ($\Delta > 0$) et la *Désillusion* ($\Delta < -5$) coexistent, ils basculent en grille 2 colonnes compacte.
 - **Personnalisation (`AppSettings`) :**

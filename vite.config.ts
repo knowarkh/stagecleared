@@ -25,7 +25,7 @@ function readPackageVersion(): string {
  */
 function apiDevPlugin(env: Record<string, string>): Plugin {
   const middleware: Connect.NextHandleFunction = async (req, res, next) => {
-    if (req.url && req.url.startsWith("/api/games")) {
+    if (req.url && (req.url.startsWith("/api/games") || req.url.startsWith("/api/igdb"))) {
       // Injection des identifiants Twitch depuis .env.local
       Object.assign(process.env, env)
       try {
@@ -160,8 +160,23 @@ export default defineConfig(({ mode }) => {
           globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
           runtimeCaching: [
             {
-              // Cache des jaquettes IGDB avec politique Stale-While-Revalidate
-              urlPattern: /^https:\/\/images\.igdb\.com\/igdb\/image\/upload\/.*/i,
+              // Cache CORS dédié aux jaquettes pré-chargées pour l'export HD Canvas (réponses 200 uniquement)
+              urlPattern: /^https:\/\/images\.igdb\.com\/igdb\/image\/upload\/.*\?.*sc_cors=1/i,
+              handler: "CacheFirst",
+              options: {
+                cacheName: "igdb-images-cors-v1",
+                expiration: {
+                  maxEntries: 120,
+                  maxAgeSeconds: 30 * 24 * 60 * 60, // 30 jours
+                },
+                cacheableResponse: {
+                  statuses: [200],
+                },
+              },
+            },
+            {
+              // Cache standard des jaquettes IGDB pour l'affichage UI (hors requêtes CORS d'export)
+              urlPattern: /^https:\/\/images\.igdb\.com\/igdb\/image\/upload\/(?!.*sc_cors=1).*/i,
               handler: "StaleWhileRevalidate",
               options: {
                 cacheName: "igdb-images-cache",

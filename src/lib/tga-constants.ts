@@ -394,7 +394,7 @@ export interface RecurringTgaCategoryTemplate {
 }
 
 /**
- * Les 10 grandes catégories phares récurrentes chaque année aux Game Awards.
+ * Les grandes catégories phares récurrentes chaque année aux Game Awards.
  * Leurs slugs sont 100% alignés avec le pipeline sync-tga.ts et les archives 2014-2025,
  * garantissant un rapprochement automatique a posteriori dans IndexedDB (db.predictions).
  */
@@ -430,28 +430,14 @@ export const CORE_RECURRING_TGA_CATEGORIES: RecurringTgaCategoryTemplate[] = [
     description: 'Recognizing the best in-game audio and sound design.',
   },
   {
-    slug: 'best-independent-game',
-    name: 'Best Independent Game',
-    description: 'For outstanding creative and technical achievement in a game made outside the traditional publisher system.',
-    genreHints: ['Indie'],
+    slug: 'players-voice',
+    name: "Players' Voice",
+    description: '100% voted on by fans worldwide across three rounds of community voting.',
   },
   {
-    slug: 'best-action-game',
-    name: 'Best Action Game',
-    description: 'For the best game in the action genre focused primarily on combat.',
-    genreHints: ['Shooter', 'Hack and slash', 'Arcade', 'Fighting'],
-  },
-  {
-    slug: 'best-action-adventure-game',
-    name: 'Best Action / Adventure Game',
-    description: 'For the best action/adventure game, combining combat with traversal and puzzle solving.',
-    genreHints: ['Adventure', 'Platform'],
-  },
-  {
-    slug: 'best-role-playing-game',
-    name: 'Best Role Playing Game',
-    description: 'For the best game designed with rich player character customization and progression.',
-    genreHints: ['Role-playing (RPG)', 'Tactical', 'Strategy'],
+    slug: 'most-anticipated-game',
+    name: 'Most Anticipated Game',
+    description: 'Recognizing an announced game that has demonstrably illustrated potential to push the gaming medium forward.',
   },
 ];
 

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { Button } from '@/components/ui/button';
-import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
 import { RefreshCw, Sparkles, X, Loader2 } from 'lucide-react';
@@ -123,7 +122,6 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
   if (!needRefresh) return null;
 
   const handleRefresh = async () => {
-    haptics.selection();
     setIsUpdating(true);
 
     let reloaded = false;
@@ -154,7 +152,6 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
   };
 
   const handleDismiss = () => {
-    haptics.selection();
     setNeedRefresh(false);
   };
 

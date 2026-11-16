@@ -57,6 +57,15 @@ export interface UserGame {
   /** URL de la jaquette haute définition */
   coverUrl: string;
 
+  /** Synopsis officiel ou résumé */
+  summary?: string;
+
+  /** Studios de développement */
+  developers?: string[];
+
+  /** Éditeurs du jeu */
+  publishers?: string[];
+
   /** Année de sortie officielle */
   releaseYear: number;
 

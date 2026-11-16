@@ -6,8 +6,9 @@ import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
 import { FEATURE_FLAGS } from '@/lib/feature-flags';
+import { GithubIcon } from '@/components/brand/github-icon';
 import {
-  Heart,
+  Coffee,
   ExternalLink,
   MessageSquare,
   Bug,
@@ -25,7 +26,8 @@ const COOLDOWN_STORAGE_KEY = 'stagecleared_contact_cooldown_until';
 const COOLDOWN_DURATION_MS = 60_000;
 const MIN_HUMAN_SUBMIT_MS = 3_500;
 const GITHUB_ISSUES_URL = 'https://github.com/knowarkh/stagecleared/issues/new/choose';
-const GITHUB_SPONSORS_URL = 'https://github.com/sponsors/knowarkh';
+// Renseigner l'URL de la page Ko-fi (ex. 'https://ko-fi.com/knowarkh') dès sa création
+const KOFI_URL = '';
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 function getInitialCooldownSeconds(): number {
@@ -43,14 +45,17 @@ function getInitialCooldownSeconds(): number {
 }
 
 /**
- * Section Contact, Remontée d'Anomalies & Soutien (GitHub Sponsors)
+ * Section Contact, Remontée d'Anomalies & Soutien (Ko-fi)
  * Combine canal public (GitHub Issues) et formulaire Web sans serveur (Web3Forms)
  * avec dispositif anti-spam 100 % côté client (Honeypot + Time Trap + Rate Limiting).
  */
 export function ContactSupportSection() {
-  const { t } = useTranslation();
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
   const web3FormsKey = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim();
   const isRelayConfigured = web3FormsKey.length > 0;
+  const trimmedKofiUrl = KOFI_URL.trim();
+  const hasKofiUrl = trimmedKofiUrl.length > 0;
 
   const [mountedAt] = useState<number>(() => Date.now());
   const [name, setName] = useState('');
@@ -136,7 +141,6 @@ export function ContactSupportSection() {
       return;
     }
 
-    haptics.selection();
     setIsSending(true);
 
     try {
@@ -179,38 +183,8 @@ export function ContactSupportSection() {
     }
   };
 
-  if (!FEATURE_FLAGS.publicRepoLinks && !FEATURE_FLAGS.privateContactForm) {
-    return null;
-  }
-
   return (
     <div className="space-y-4">
-      {/* Carte Soutien & GitHub Sponsors (activée à la v1 publique) */}
-      {FEATURE_FLAGS.publicRepoLinks && (
-        <div className="p-5 rounded-3xl border border-brand/25 bg-gradient-to-br from-brand/10 via-card to-card shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <h5 className="text-sm font-semibold text-foreground flex items-center gap-2">
-              <Heart className="w-4 h-4 text-rose-500 shrink-0" />
-              <span>{t.settings.about.sponsorsTitle}</span>
-            </h5>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              {t.settings.about.sponsorsDesc}
-            </p>
-          </div>
-          <a
-            href={GITHUB_SPONSORS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => haptics.selection()}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand text-white text-xs font-semibold shadow-md shadow-brand/20 hover:brightness-110 transition-all shrink-0"
-          >
-            <Heart className="w-3.5 h-3.5" />
-            <span>{t.settings.about.sponsorsButton}</span>
-            <ExternalLink className="w-3.5 h-3.5 opacity-80" />
-          </a>
-        </div>
-      )}
-
       {/* Carte Contact & Canaux Public / Privé */}
       <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-5">
         <div className="space-y-1">
@@ -223,47 +197,61 @@ export function ContactSupportSection() {
           </p>
         </div>
 
-        {/* Canal 1 : Public via GitHub Issues (activé à la v1 publique) */}
-        {FEATURE_FLAGS.publicRepoLinks && (
-          <div className="p-4 rounded-2xl border border-border/80 bg-muted/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-1">
-              <div className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                <Bug className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                <span>{t.settings.about.publicChannelTitle}</span>
-              </div>
-              <p className="text-[11px] text-muted-foreground leading-snug">
-                {t.settings.about.publicChannelDesc}
-              </p>
+        {/* Canal 1 : Public via GitHub Issues (désactivé pour le moment en phase bêta) */}
+        <div className="p-4 sm:p-5 rounded-2xl border border-border/80 bg-muted/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+              <Bug className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+              <span>{t.settings.about.publicChannelTitle}</span>
             </div>
+            <p className="text-[11px] text-muted-foreground leading-snug">
+              {t.settings.about.publicChannelDesc}
+            </p>
+          </div>
+          {FEATURE_FLAGS.publicRepoLinks ? (
             <a
               href={GITHUB_ISSUES_URL}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => haptics.selection()}
               className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-border bg-card hover:bg-muted text-foreground text-xs font-medium transition-colors shrink-0 shadow-xs"
             >
+              <GithubIcon className="w-3.5 h-3.5" />
               <span>{t.settings.about.publicChannelButton}</span>
               <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />
             </a>
-          </div>
-        )}
+          ) : (
+            <span
+              aria-disabled="true"
+              className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl border border-border/70 bg-card/60 text-muted-foreground text-xs font-medium cursor-not-allowed select-none opacity-80 shrink-0 shadow-xs"
+              title={isEn ? 'GitHub Issues will open with the public release' : 'GitHub Issues sera disponible lors de la sortie publique'}
+            >
+              <GithubIcon className="w-3.5 h-3.5" />
+              <span>{t.settings.about.publicChannelButton}</span>
+              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-muted text-muted-foreground border border-border/80">
+                {isEn ? 'Soon' : 'Bientôt disponible'}
+              </span>
+            </span>
+          )}
+        </div>
 
         {/* Canal 2 : Privé via Formulaire Web3Forms + Anti-Spam Client-Side */}
         {FEATURE_FLAGS.privateContactForm && (
-          <form
-            onSubmit={handleSubmit}
-            className={`space-y-3.5 ${FEATURE_FLAGS.publicRepoLinks ? 'pt-2 border-t border-border/60' : ''}`}
-            noValidate
-          >
-          <div className="space-y-1">
-            <div className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-brand shrink-0" />
-              <span>{t.settings.about.privateChannelTitle}</span>
+          <div className="p-4 sm:p-5 rounded-2xl border border-border/80 bg-muted/35 space-y-4">
+            <div className="space-y-1">
+              <div className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                <Mail className="w-3.5 h-3.5 text-brand shrink-0" />
+                <span>{t.settings.about.privateChannelTitle}</span>
+              </div>
+              <p className="text-[11px] text-muted-foreground leading-snug">
+                {t.settings.about.privateChannelDesc}
+              </p>
             </div>
-            <p className="text-[11px] text-muted-foreground leading-snug">
-              {t.settings.about.privateChannelDesc}
-            </p>
-          </div>
+
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-3.5"
+              noValidate
+            >
 
           {!isRelayConfigured && (
             <div className="p-3 rounded-xl border border-amber-500/30 bg-amber-500/10 text-[11px] text-amber-700 dark:text-amber-300">
@@ -394,6 +382,40 @@ export function ContactSupportSection() {
             </Button>
           </div>
         </form>
+      </div>
+      )}
+      </div>
+
+      {/* Carte Soutien Ko-fi (lien non cliquable tant que KOFI_URL n'est pas renseignée) */}
+      <div className="p-5 rounded-3xl border border-brand/25 bg-gradient-to-br from-brand/10 via-card to-card shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <h5 className="text-sm font-semibold text-foreground flex items-center gap-2">
+            <Coffee className="w-4 h-4 text-amber-500 shrink-0" />
+            <span>{t.settings.about.sponsorsTitle}</span>
+          </h5>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            {t.settings.about.sponsorsDesc}
+          </p>
+        </div>
+        {hasKofiUrl ? (
+          <a
+            href={trimmedKofiUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand text-white text-xs font-semibold shadow-md shadow-brand/20 hover:brightness-110 transition-all shrink-0"
+          >
+            <Coffee className="w-3.5 h-3.5" />
+            <span>{t.settings.about.sponsorsButton}</span>
+            <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+          </a>
+        ) : (
+          <span
+            aria-disabled="true"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-muted text-muted-foreground border border-border text-xs font-semibold cursor-not-allowed select-none opacity-75 shrink-0"
+          >
+            <Coffee className="w-3.5 h-3.5" />
+            <span>{t.settings.about.sponsorsButtonSoon}</span>
+          </span>
         )}
       </div>
     </div>

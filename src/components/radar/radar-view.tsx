@@ -25,6 +25,7 @@ import {
   Gamepad2,
   LayoutGrid,
   List,
+  ArrowRight,
 } from 'lucide-react';
 import type { NormalizedGame } from '@/types/igdb';
 import type { LibraryLayoutMode } from '@/types/game';
@@ -34,7 +35,7 @@ interface RadarViewProps {
 }
 
 export function RadarView({ onOpenGameDetail }: RadarViewProps) {
-  const [subTab, setSubTab] = useState<'global' | 'personal'>('global');
+  const [subTab, setSubTab] = useState<'personal' | 'global'>('personal');
   const [days, setDays] = useState<number>(90);
   const [sortOrder, setSortOrder] = useState<'date' | 'hypes'>('hypes');
   const [platformFilter, setPlatformFilter] = useState<string>('all');
@@ -73,6 +74,11 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
   const localGames = useUserGames();
   const localIgdbMap = new Map(localGames?.map((g) => [g.igdbId, g]) || []);
 
+  // Force le retour en haut de page à chaque changement d'onglet
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [subTab]);
+
   // Chargement du Radar Global lors du changement d'univers ou d'horizon temporel
   useEffect(() => {
     if (subTab !== 'global') return;
@@ -96,6 +102,9 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
         igdbId: game.igdbId,
         title: game.title,
         coverUrl: game.coverUrl,
+        summary: game.summary,
+        developers: game.developers,
+        publishers: game.publishers,
         releaseYear: game.releaseYear,
         releaseDateUnix: game.releaseDateUnix,
         releaseDateText: game.releaseDateText,
@@ -153,15 +162,17 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
     return [...list].sort((a, b) => (b.hypes || 0) - (a.hypes || 0));
   }, [globalGames, platformFilter, sortOrder]);
 
-  // Heure de référence figée pour le rendu pur
-  const [currentTimestamp] = useState(() => Date.now());
-
-  // Jeux pour "Mon Radar Perso" (jeux en Wishlist ou futurs non parus)
+  // Jeux pour "Mon Radar Perso" (jeux enregistrés en Wishlist/Radar)
   const personalRadarGames = useMemo(() => {
     return (localGames || [])
-      .filter((g) => g.status === 'wishlist' || (g.releaseDateUnix && g.releaseDateUnix > currentTimestamp))
-      .sort((a, b) => (a.releaseDateUnix || 9999999999999) - (b.releaseDateUnix || 9999999999999));
-  }, [localGames, currentTimestamp]);
+      .filter((g) => g.status === 'wishlist')
+      .sort((a, b) => {
+        const timeA = a.releaseDateUnix || Infinity;
+        const timeB = b.releaseDateUnix || Infinity;
+        if (timeA !== timeB) return timeA - timeB;
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+  }, [localGames]);
 
   const handleSubTabChange = (tab: 'global' | 'personal') => {
     haptics.selection();
@@ -169,58 +180,54 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
   };
 
   const handleLayoutModeChange = (mode: LibraryLayoutMode) => {
-    haptics.selection();
     updateSettings({ radarLayout: mode });
   };
 
   return (
-    <div className="space-y-6">
-      {/* Panneau de Contrôle Radar : Univers (Ligne 1) & Filtres/Tris/Vue (Ligne 2) */}
-      <section className="relative z-20 rounded-2xl border border-border/80 bg-card/60 dark:bg-neutral-900/40 p-2.5 sm:p-3 space-y-2.5 backdrop-blur-sm shadow-xs">
-        {/* Ligne 1 : Les 2 Univers du Radar */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
-          <Button
-            size="sm"
-            variant={subTab === 'global' ? 'default' : 'outline'}
-            onClick={() => handleSubTabChange('global')}
-            className={`h-8 text-xs rounded-xl transition-all shrink-0 select-none flex items-center gap-2 ${
-              subTab === 'global'
-                ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
-                : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:bg-muted'
-            }`}
-          >
-            <Compass className={`w-3.5 h-3.5 ${subTab === 'global' ? 'text-white' : 'text-brand'}`} />
-            <span>{isEn ? 'Global Releases (Discover)' : 'Sorties Mondiales (Découverte)'}</span>
-          </Button>
-
-          <Button
-            size="sm"
-            variant={subTab === 'personal' ? 'default' : 'outline'}
-            onClick={() => handleSubTabChange('personal')}
-            className={`h-8 text-xs rounded-xl transition-all shrink-0 select-none flex items-center gap-2 ${
+    <div className="space-y-4 sm:space-y-5">
+      {/* 1. Onglets Majeurs du Radar : Mon Radar Perso en 1er, Sorties Mondiales en 2nd (Pleine Largeur) */}
+      <nav
+        aria-label="Univers du Radar de sorties"
+        className="flex items-center gap-2 p-1.5 rounded-3xl bg-muted/70 border border-border/80 shadow-xs"
+      >
+        <button
+          type="button"
+          onClick={() => handleSubTabChange('personal')}
+          className={`flex-1 min-h-[46px] sm:min-h-[42px] py-2 px-3 sm:px-4 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98 ${
+            subTab === 'personal'
+              ? 'bg-brand text-white shadow-md shadow-brand/25 ring-1 ring-brand/40 font-extrabold'
+              : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
+          }`}
+        >
+          <Bookmark className="w-4 h-4" />
+          <span>{t.radar.tabPersonal}</span>
+          <span
+            className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold ${
               subTab === 'personal'
-                ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
-                : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:bg-muted'
+                ? 'bg-white/20 text-white'
+                : 'bg-muted text-muted-foreground'
             }`}
           >
-            <Bookmark className={`w-3.5 h-3.5 ${subTab === 'personal' ? 'text-white' : 'text-brand'}`} />
-            <span>{t.radar.tabPersonal}</span>
-            <span
-              className={`px-1.5 py-0.2 rounded-md text-[11px] font-mono font-bold ${
-                subTab === 'personal'
-                  ? 'bg-white/20 text-white'
-                  : 'bg-muted text-muted-foreground'
-              }`}
-            >
-              {personalRadarGames.length}
-            </span>
-          </Button>
-        </div>
+            {personalRadarGames.length}
+          </span>
+        </button>
 
-        {/* Séparateur discret */}
-        <div className="border-t border-border/60" />
+        <button
+          type="button"
+          onClick={() => handleSubTabChange('global')}
+          className={`flex-1 min-h-[46px] sm:min-h-[42px] py-2 px-3 sm:px-4 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98 ${
+            subTab === 'global'
+              ? 'bg-brand text-white shadow-md shadow-brand/25 ring-1 ring-brand/40 font-extrabold'
+              : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
+          }`}
+        >
+          <Compass className="w-4 h-4" />
+          <span>{isEn ? 'Global Releases' : 'Sorties Mondiales'}</span>
+        </button>
+      </nav>
 
-        {/* Ligne 2 : Outils de Tri, Filtres & Bascule Grille/Liste */}
+      {/* 2. Panneau de Contrôle Radar : Outils de Tri, Filtres & Bascule Grille/Liste (Card dédiée) */}
+      <section className="relative z-10 rounded-2xl border border-border/80 bg-card/60 dark:bg-neutral-900/40 p-2.5 sm:p-3 backdrop-blur-sm shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           {subTab === 'global' ? (
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -236,10 +243,9 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                       key={d}
                       type="button"
                       onClick={() => {
-                        haptics.selection();
                         setDays(d);
                       }}
-                      className={`text-xs font-semibold px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg transition-all cursor-pointer select-none ${
+                      className={`text-xs font-semibold px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg transition-all cursor-pointer select-none active:scale-95 ${
                         isSelected
                           ? 'bg-brand text-white shadow-xs'
                           : 'text-muted-foreground hover:text-foreground hover:bg-muted/70'
@@ -510,10 +516,17 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
 
                           {localGame ? (
                             <Badge
-                              variant="outline"
+                              variant="readonly"
                               className="text-[10px] px-2.5 py-1 rounded-xl text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1 font-medium shadow-xs"
                             >
-                              <Check className="w-3.5 h-3.5" /> {t.radar.alreadyInLibrary}
+                              <Check className="w-3.5 h-3.5" />
+                              <span>
+                                {localGame.status === 'wishlist'
+                                  ? isEn
+                                    ? 'In Radar'
+                                    : 'Dans le Radar'
+                                  : t.radar.alreadyInLibrary}
+                              </span>
                             </Badge>
                           ) : (
                             <Button
@@ -546,20 +559,25 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
       {subTab === 'personal' && (
         <div className="relative z-0">
           {personalRadarGames.length === 0 ? (
-            <div className="py-20 text-center flex flex-col items-center justify-center border border-dashed border-border rounded-3xl p-8 bg-card/60 dark:bg-neutral-900/20">
+            <div className="py-16 sm:py-20 text-center flex flex-col items-center justify-center border border-dashed border-border rounded-3xl p-6 sm:p-10 bg-card/60 dark:bg-neutral-900/20 max-w-xl mx-auto shadow-xs">
               <div className="w-16 h-16 rounded-2xl bg-brand/10 border border-brand/25 flex items-center justify-center text-brand mb-4 shadow-sm">
                 <Bookmark className="w-8 h-8" />
               </div>
-              <h3 className="text-lg font-semibold text-foreground">{t.radar.emptyWishlistTitle}</h3>
-              <p className="text-sm text-muted-foreground max-w-md mt-1 mb-6">
-                {t.radar.emptyWishlistDesc}
+              <h3 className="text-base sm:text-lg font-bold text-foreground">
+                {isEn ? 'Your Personal Radar is empty' : 'Votre Radar Personnel est vide'}
+              </h3>
+              <p className="text-xs sm:text-sm text-muted-foreground max-w-md mt-1.5 mb-6 leading-relaxed">
+                {isEn
+                  ? 'No games tracked yet. Browse upcoming releases in the "Global Releases" tab (2nd tab) to add your anticipated titles with one tap.'
+                  : 'Vous n’avez aucun jeu en attente. Découvrez les sorties mondiales à venir dans le second onglet et ajoutez vos jeux les plus attendus en 1 clic.'}
               </p>
               <Button
                 onClick={() => setSubTab('global')}
-                className="bg-brand hover:brightness-110 text-white flex items-center gap-2 shadow-md shadow-brand/25"
+                className="h-11 px-5 rounded-2xl bg-brand hover:bg-brand/90 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-brand/25 transition-all active:scale-95 cursor-pointer"
               >
                 <Compass className="w-4 h-4" />
-                <span>{isEn ? 'Explore Global Radar' : 'Explorer le Radar Global'}</span>
+                <span>{isEn ? 'Browse Global Releases (2nd tab)' : 'Découvrir les Sorties Mondiales (2ème onglet)'}</span>
+                <ArrowRight className="w-3.5 h-3.5 ml-1" />
               </Button>
             </div>
           ) : layoutMode === 'list' ? (
@@ -615,7 +633,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                       <div className="mt-3 pt-2.5 border-t border-border/80 flex items-center justify-between text-xs text-muted-foreground">
                         <span className="font-medium text-foreground/80">{game.platform}</span>
                         <Badge
-                          variant="secondary"
+                          variant="readonly"
                           className="text-[10px] px-2 py-0.5 rounded-lg bg-muted text-foreground border border-border/80 font-medium"
                         >
                           {t.status[game.status] || game.status}

@@ -197,7 +197,7 @@ npm run sync:tga  # Synchronisation manuelle des nominés/lauréats TGA
   - **Formulaire de contact privé :** Accessible directement dans l’application via **Paramètres → À propos** (relais sans serveur protégé par honeypot, contrôle de vélocité et temporisation locale).
 - **À l’ouverture publique (`v1.0.0`) :**
   - **Signaler un bug ou proposer une idée :** via GitHub Issues (modèles prêts dans `.github/ISSUE_TEMPLATE/`).
-  - **Soutenir le projet :** via GitHub Sponsors (`.github/FUNDING.yml`, 0 % de commission GitHub sur les contributions individuelles).
+  - **Soutenir le projet :** via Ko-fi *(bientôt disponible lors du lancement public `v1.0.0`)*.
 
 ---
 

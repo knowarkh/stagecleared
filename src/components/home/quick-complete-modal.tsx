@@ -8,6 +8,7 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { StatusDot } from '@/components/ui/status-dot';
 import { GameRatingGauge } from '@/components/game/game-rating-gauge';
 import { updateGame } from '@/db/operations';
 import { haptics } from '@/lib/haptics';
@@ -98,7 +99,7 @@ function QuickCompleteContent({
   };
 
   return (
-    <DialogContent className="w-full sm:max-w-lg p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl rounded-3xl">
+    <DialogContent className="w-full sm:max-w-lg p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl rounded-t-3xl sm:rounded-3xl">
       {/* En-tête avec jaquette du jeu et badge de célébration */}
       <DialogHeader className="p-4 sm:p-5 border-b border-border bg-gradient-to-br from-emerald-500/10 via-muted/40 to-card">
         <div className="flex items-center gap-3.5">
@@ -109,17 +110,17 @@ function QuickCompleteContent({
               className="w-full h-full object-cover"
             />
             <div className="absolute top-1 left-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 block shadow-xs" />
+              <StatusDot variant="emerald" size="sm" pulse />
             </div>
           </div>
 
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
-              <Badge className="bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 text-[10px] font-bold px-2 py-0.5 rounded-lg">
-                <Trophy className="w-3 h-3 mr-1 text-emerald-600 dark:text-emerald-400" />
+              <Badge variant="readonly" className="bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 text-[10px] font-bold px-2 py-0.5 rounded-lg flex items-center gap-1">
+                <Trophy className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                 {t.home.completeAction}
               </Badge>
-              <Badge variant="outline" className="text-[10px] text-muted-foreground border-border">
+              <Badge variant="readonly" className="text-[10px] text-muted-foreground border-border">
                 {game.platform}
               </Badge>
             </div>

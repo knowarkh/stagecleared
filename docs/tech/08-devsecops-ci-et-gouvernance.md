@@ -25,14 +25,14 @@ StageCleared adopte un modèle **code source visible mais propriétaire** ([`LIC
 - **Objectif :** permettre l’audit de transparence (preuve de l’absence de traceurs et du stockage 100 % local), le clonage pour étude personnelle et les forks GitHub.
 - **Restrictions :** toute redistribution, réutilisation de composants dans un projet tiers ou exploitation commerciale est interdite sans autorisation écrite.
 
-## 4. Stratégie de Contact Anti-Spam & GitHub Sponsors
+## 4. Stratégie de Contact Anti-Spam & Soutien Ko-fi
 
 Implémentée dans [`ContactSupportSection`](../../src/components/settings/contact-support-section.tsx) (onglet **Paramètres → À propos**), pilotée par [`FEATURE_FLAGS`](../../src/lib/feature-flags.ts) et `.github/` :
 1. **Canal privé sans serveur (Web3Forms — actif dès la Bêta) :** masque l’adresse e-mail personnelle du mainteneur tout en évitant tout captcha visuel grâce à 3 filtres 100 % côté client :
    - **Honeypot :** champ caché hors-écran interrompant l’envoi avant tout appel réseau s’il est rempli.
    - **Time Trap :** rejet silencieux de toute soumission effectuée en moins de 3,5 secondes après montage du formulaire.
    - **Rate Limiting :** temporisation de 60 secondes persistée dans `sessionStorage` après un message envoyé.
-2. **Canal public ([`.github/ISSUE_TEMPLATE/`](../../.github/ISSUE_TEMPLATE/)) & Soutien ([`.github/FUNDING.yml`](../../.github/FUNDING.yml)) :** prêts côté dépôt et activés dans l’interface dès que `FEATURE_FLAGS.publicRepoLinks` passe à `true` lors de la mise en public `v1.0.0` (lien direct vers GitHub Issues et GitHub Sponsors sans script tiers embarqué).
+2. **Canal public ([`.github/ISSUE_TEMPLATE/`](../../.github/ISSUE_TEMPLATE/)) & Soutien Ko-fi :** GitHub Issues s’active dès que `FEATURE_FLAGS.publicRepoLinks` passe à `true` lors de la mise en public `v1.0.0`. La carte **Ko-fi** reste affichée à titre informatif avec un bouton non cliquable tant que `KOFI_URL` n’est pas renseignée dans [`ContactSupportSection`](../../src/components/settings/contact-support-section.tsx) (un fichier `.github/FUNDING.yml` avec `ko_fi: <pseudo>` pourra être ajouté au même moment).
 
 ## 5. Versionnage Dynamique au Build & Changelog In-App
 

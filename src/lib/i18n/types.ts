@@ -9,6 +9,9 @@ export type ResolvedLanguage = 'fr' | 'en';
 export interface TranslationSchema {
   common: {
     search: string;
+    addGame: string;
+    viewInLibrary: string;
+    searchOrAddGame: string;
     save: string;
     cancel: string;
     delete: string;
@@ -17,6 +20,8 @@ export interface TranslationSchema {
     back: string;
     all: string;
     none: string;
+    unspecified: string;
+    notRecorded: string;
     confirm: string;
     actions: string;
     or: string;
@@ -108,6 +113,17 @@ export interface TranslationSchema {
     confirmButton: string;
     successToast: string;
   };
+  addConfirm: {
+    title: string;
+    subtitle: string;
+    statusLabel: string;
+    platformLabel: string;
+    ratingLabel: string;
+    withoutRating: string;
+    confirmButton: string;
+    addingButton: string;
+    detailHint: string;
+  };
   library: {
     title: string;
     searchPlaceholder: string;
@@ -139,6 +155,7 @@ export interface TranslationSchema {
   };
   gameDetail: {
     title: string;
+    viewModeTitle: string;
     statusLabel: string;
     ratingLabel: string;
     hoursPlayed: string;
@@ -150,6 +167,23 @@ export interface TranslationSchema {
     reviewPlaceholder: string;
     deleteButton: string;
     saveButton: string;
+    editButton: string;
+    editTitle: string;
+    cancelButton: string;
+    saveSuccess: string;
+    developersLabel: string;
+    publisherLabel: string;
+    summaryLabel: string;
+    readMore: string;
+    readLess: string;
+    completedDateLabel: string;
+    flexibleYearLabel: string;
+    flexibleMonthLabel: string;
+    noMonth: string;
+    notRatedYet: string;
+    rateGamePrompt: string;
+    quickFillToday: string;
+    clearDate: string;
     igdbLink: string;
     criticComparison: string;
   };
@@ -262,6 +296,7 @@ export interface TranslationSchema {
       preferences: string;
       data: string;
       about: string;
+      contact: string;
     };
     appearance: {
       title: string;
@@ -292,6 +327,7 @@ export interface TranslationSchema {
       startViewDesc: string;
       viewHome: string;
       viewLibrary: string;
+      viewRadar: string;
       defaultPlatformTitle: string;
       defaultPlatformDesc: string;
       hapticsTitle: string;
@@ -359,6 +395,7 @@ export interface TranslationSchema {
       sponsorsTitle: string;
       sponsorsDesc: string;
       sponsorsButton: string;
+      sponsorsButtonSoon: string;
       contactTitle: string;
       contactDesc: string;
       publicChannelTitle: string;
@@ -394,6 +431,8 @@ export interface TranslationSchema {
     subtitle: string;
     localFirstTitle: string;
     localFirstDesc: string;
+    domainNoticeTitle: string;
+    domainNoticeDesc: string;
     localFirstBackupHint: string;
     backupCta: string;
     workflowTitle: string;
@@ -404,13 +443,17 @@ export interface TranslationSchema {
     step3Title: string;
     step3Desc: string;
     ratingsTitle: string;
-    tierEmerald: string;
-    tierAmber: string;
-    tierRose: string;
+    tierEmeraldDesc: string;
+    tierAmberDesc: string;
+    tierRoseDesc: string;
     deltaNote: string;
     pwaTitle: string;
+    pwaAndroidLabel: string;
+    pwaAndroid: string;
+    pwaIosLabel: string;
     pwaIos: string;
-    pwaAndroidDesktop: string;
+    pwaWindowsLabel: string;
+    pwaWindows: string;
   };
   pwaUpdate: {
     badge: string;

@@ -63,14 +63,15 @@
 
 ---
 
-## 5. Bascule Ouverture Publique (`v1.0.0`) & GitHub Sponsors
+## 5. Bascule Ouverture Publique (`v1.0.0`) & Soutien Ko-fi
 
-- [ ] Passer `FEATURE_FLAGS.publicRepoLinks` à `true` dans [`src/lib/feature-flags.ts`](../src/lib/feature-flags.ts) (active GitHub Issues & GitHub Sponsors dans l’UI).
+- [ ] Passer `FEATURE_FLAGS.publicRepoLinks` à `true` dans [`src/lib/feature-flags.ts`](../src/lib/feature-flags.ts) (active les liens publics GitHub Issues dans l’UI).
 - [ ] Passer la version à `1.0.0` dans [`package.json`](../package.json), [`src/data/changelog.ts`](../src/data/changelog.ts) et [`README.md`](../README.md) (`SettingsView` récupère la version et le badge `Stable` automatiquement au build).
 - [ ] Valider `npm run build` et `npm run lint` (0 erreur, 0 warning).
-- [ ] **GitHub Sponsors :**
-  - Finaliser l’onboarding sur [github.com/sponsors/accounts](https://github.com/sponsors/accounts) (`knowarkh`), connecter **Stripe Express**, signer le formulaire fiscal **W-8BEN** et définir les paliers.
-  - Vérifier l’affichage du bouton **Sponsor** sur le dépôt via [`.github/FUNDING.yml`](../.github/FUNDING.yml).
+- [ ] **Ko-fi :**
+  - Créer le compte sur [ko-fi.com](https://ko-fi.com) et configurer le moyen de paiement.
+  - Renseigner `KOFI_URL` dans [`ContactSupportSection`](../src/components/settings/contact-support-section.tsx) pour rendre le bouton cliquable.
+  - Créer `.github/FUNDING.yml` avec `ko_fi: <pseudo>` (et ajouter optionnellement le lien dans [`.github/ISSUE_TEMPLATE/config.yml`](../.github/ISSUE_TEMPLATE/config.yml)), puis mettre à jour [`README.md`](../README.md).
 - [ ] Supprimer ce fichier `docs/V1-LAUNCH-CHECKLIST.md` et **sauvegarder hors dépôt** toute archive locale souhaitée.
 - [ ] **Squash anonyme & Tag `v1.0.0` :**
   ```bash
@@ -87,4 +88,4 @@
   git push --force origin main dev
   git push origin v1.0.0
   ```
-- [ ] Passer le dépôt en **Public** dans **GitHub → Settings → Danger Zone** (avec `LICENSE` « Tous droits réservés », templates d’issues, GitHub Actions CI et `FUNDING.yml` déjà en place), et vérifier **Dependabot alerts / security updates**.
+- [ ] Passer le dépôt en **Public** dans **GitHub → Settings → Danger Zone** (avec `LICENSE` « Tous droits réservés », templates d’issues et GitHub Actions CI déjà en place), et vérifier **Dependabot alerts / security updates**.
