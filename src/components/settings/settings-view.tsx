@@ -4,10 +4,11 @@ import { Badge } from '@/components/ui/badge';
 import { StatusDot } from '@/components/ui/status-dot';
 import { Switch } from '@/components/ui/switch';
 import { useAppSettings, PRIMARY_PALETTES, type PrimaryColor, type ThemeMode } from '@/lib/theme';
-import { DEFAULT_PLATFORM_OPTIONS } from '@/types/game';
+import { DEFAULT_PLATFORM_OPTIONS, type UserGame } from '@/types/game';
 import { downloadBackupFile, importBackupJson, type ImportResult } from '@/db/backup';
 import { useLibraryStats } from '@/db/hooks';
-import { clearAllLocalData } from '@/db/operations';
+import { clearAllLocalData, updateGame } from '@/db/operations';
+import { getIgdbGameById } from '@/services/igdb';
 import { db } from '@/db';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { haptics } from '@/lib/haptics';
@@ -165,6 +166,82 @@ export function SettingsView({
   // Données et statistiques de la base locale
   const stats = useLibraryStats();
   const predictionsCount = useLiveQuery(() => db.predictions.count()) ?? 0;
+  const allGames = useLiveQuery(() => db.games.toArray()) ?? [];
+
+  // Détection des jeux existants ayant des métadonnées manquantes
+  const incompleteGames = allGames.filter(
+    (g) =>
+      (!g.developers?.length || !g.publishers?.length || g.criticRating === undefined) &&
+      Boolean(g.igdbId)
+  );
+
+  // État pour l'enrichissement des métadonnées IGDB
+  const [isEnriching, setIsEnriching] = useState<boolean>(false);
+  const [enrichProgress, setEnrichProgress] = useState<{ current: number; total: number } | null>(null);
+
+  const handleEnrichIncompleteGames = async () => {
+    if (incompleteGames.length === 0 || isEnriching) return;
+    setIsEnriching(true);
+    setEnrichProgress({ current: 0, total: incompleteGames.length });
+    haptics.selection();
+
+    let updatedCount = 0;
+    try {
+      for (let i = 0; i < incompleteGames.length; i++) {
+        const game = incompleteGames[i];
+        setEnrichProgress({ current: i + 1, total: incompleteGames.length });
+
+        try {
+          const fresh = await getIgdbGameById(game.igdbId);
+          if (fresh) {
+            const updates: Partial<UserGame> = {};
+
+            // ⚠️ RÈGLE D'OR : On ne complète QUE ce qui manque, JAMAIS on n'écrase les données utilisateur
+            if ((!game.developers || game.developers.length === 0) && fresh.developers?.length) {
+              updates.developers = fresh.developers;
+            }
+            if ((!game.publishers || game.publishers.length === 0) && fresh.publishers?.length) {
+              updates.publishers = fresh.publishers;
+            }
+            if (game.criticRating === undefined && fresh.criticRating !== undefined) {
+              updates.criticRating = fresh.criticRating;
+            }
+            if ((!game.genres || game.genres.length === 0) && fresh.genres?.length) {
+              updates.genres = fresh.genres;
+            }
+
+            if (Object.keys(updates).length > 0 && game.id) {
+              await updateGame(game.id, updates);
+              updatedCount++;
+            }
+          }
+        } catch (itemErr) {
+          console.warn(`Erreur enrichissement pour ${game.title}:`, itemErr);
+        }
+
+        // Petit délai de 80ms pour lisser les requêtes IGDB
+        await new Promise((r) => setTimeout(r, 80));
+      }
+
+      haptics.success();
+      toast.success(
+        isEn
+          ? `${updatedCount} game(s) successfully enriched with IGDB metadata!`
+          : `${updatedCount} jeu(x) enrichi(s) avec succès depuis IGDB !`,
+        {
+          description: isEn
+            ? 'Personal ratings, notes and statuses remained untouched.'
+            : 'Vos notes, statuts et temps de jeu personnels ont été préservés intacts.',
+        }
+      );
+    } catch (err) {
+      console.error('Erreur globale enrichissement:', err);
+      toast.error(isEn ? 'Failed to enrich metadata' : 'Erreur lors de l\'enrichissement');
+    } finally {
+      setIsEnriching(false);
+      setEnrichProgress(null);
+    }
+  };
 
   // État pour l'import de données
   const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
@@ -822,6 +899,72 @@ export function SettingsView({
                 <div className="text-xs font-semibold mt-1 text-foreground">
                   Dexie / IndexedDB
                 </div>
+              </div>
+            </div>
+
+            {/* Maintenance & Auto-Enrichissement des Métadonnées IGDB */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-brand" />
+                    <h4 className="text-sm font-semibold">
+                      {isEn ? 'IGDB Metadata Auto-Enrichment' : 'Auto-Enrichissement des Métadonnées IGDB'}
+                    </h4>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    {isEn
+                      ? 'Fetch missing studios, publishers and press scores for your existing games. Your personal ratings, reviews, playtime and statuses will never be touched.'
+                      : 'Complétez les studios, éditeurs et notes presse manquants pour tous vos jeux existants. Vos notes, statuts, dates et critiques personnelles sont rigoureusement préservés.'}
+                  </p>
+                </div>
+
+                <Button
+                  size="sm"
+                  onClick={handleEnrichIncompleteGames}
+                  disabled={incompleteGames.length === 0 || isEnriching}
+                  className="bg-brand hover:brightness-110 text-white flex items-center gap-2 text-xs rounded-xl shadow-md shrink-0 disabled:opacity-50 cursor-pointer"
+                >
+                  {isEnriching ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>
+                        {enrichProgress
+                          ? `${enrichProgress.current}/${enrichProgress.total}`
+                          : isEn
+                          ? 'Enriching...'
+                          : 'Enrichissement...'}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>
+                        {incompleteGames.length > 0
+                          ? isEn
+                            ? `Enrich (${incompleteGames.length} games)`
+                            : `Compléter (${incompleteGames.length} jeux)`
+                          : isEn
+                          ? 'All up to date'
+                          : 'Tout est à jour'}
+                      </span>
+                    </>
+                  )}
+                </Button>
+              </div>
+
+              {/* Statut synthétique */}
+              <div className="flex items-center gap-2 pt-1 text-xs">
+                {incompleteGames.length > 0 ? (
+                  <Badge variant="outline" className="border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-medium">
+                    {incompleteGames.length} {isEn ? 'game(s) with missing metadata' : 'jeu(x) avec crédits ou note presse manquants'}
+                  </Badge>
+                ) : (
+                  <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1.5">
+                    <Check className="w-3 h-3" />
+                    <span>{isEn ? 'All library metadata 100% complete' : 'Toutes les métadonnées de votre ludothèque sont complètes'}</span>
+                  </Badge>
+                )}
               </div>
             </div>
 
