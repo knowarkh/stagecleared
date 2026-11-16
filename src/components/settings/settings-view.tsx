@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { StatusDot } from '@/components/ui/status-dot';
 import { Switch } from '@/components/ui/switch';
 import { useAppSettings, PRIMARY_PALETTES, type PrimaryColor, type ThemeMode } from '@/lib/theme';
 import { DEFAULT_PLATFORM_OPTIONS } from '@/types/game';
@@ -316,13 +317,17 @@ export function SettingsView({
                   setActiveTab(tab.id);
                   onTabChange?.(tab.id);
                 }}
-                className={`min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-2 shrink-0 sm:shrink ${
+                className={`group min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-2 shrink-0 sm:shrink cursor-pointer active:scale-[0.985] ${
                   isActive
                     ? 'bg-card text-foreground font-semibold shadow-sm border border-border/80'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-card/40'
+                    : 'text-muted-foreground hover:text-brand hover:bg-brand/10 dark:hover:bg-brand/15 border border-transparent hover:border-brand/20'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-brand' : 'text-muted-foreground'}`} />
+                <Icon
+                  className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
+                    isActive ? 'text-brand' : 'text-muted-foreground group-hover:text-brand'
+                  }`}
+                />
                 <span>{tab.label}</span>
               </button>
             );
@@ -340,12 +345,18 @@ export function SettingsView({
               <div>
                 <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
                   {t.settings.appearance.themeTitle}
-                  <Badge variant="outline" className="text-[10px] py-0 border-border">
-                    {settings.theme === 'system'
-                      ? `${t.settings.appearance.systemLabel} (${resolvedTheme === 'dark' ? t.settings.appearance.darkLabel : t.settings.appearance.lightLabel})`
-                      : settings.theme === 'dark'
-                      ? t.settings.appearance.darkBadge
-                      : t.settings.appearance.lightBadge}
+                  <Badge variant="readonly" className="text-[10px] py-0.5 px-2 border-border flex items-center gap-1.5">
+                    <StatusDot
+                      size="sm"
+                      variant={settings.theme === 'system' ? 'blue' : settings.theme === 'dark' ? 'zinc' : 'amber'}
+                    />
+                    <span>
+                      {settings.theme === 'system'
+                        ? `${t.settings.appearance.systemLabel} (${resolvedTheme === 'dark' ? t.settings.appearance.darkLabel : t.settings.appearance.lightLabel})`
+                        : settings.theme === 'dark'
+                        ? t.settings.appearance.darkBadge
+                        : t.settings.appearance.lightBadge}
+                    </span>
                   </Badge>
                 </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
@@ -976,7 +987,7 @@ export function SettingsView({
                 </div>
                 <div className="flex flex-col items-end gap-1.5 shrink-0">
                   <Badge
-                    variant="outline"
+                    variant="readonly"
                     className={`${CHANNEL_BADGE_STYLES[releaseChannel]} text-xs`}
                   >
                     {t.settings.about.channels[releaseChannel]}
@@ -1051,10 +1062,11 @@ export function SettingsView({
                             </span>
                             {isCurrent && (
                               <Badge
-                                variant="outline"
-                                className="text-[10px] px-1.5 py-0 border-brand/30 bg-brand/10 text-brand"
+                                variant="readonly"
+                                className="text-[10px] px-1.5 py-0 border-brand/30 bg-brand/10 text-brand flex items-center gap-1"
                               >
-                                {t.settings.about.changelogCurrentBadge}
+                                <StatusDot variant="brand" size="sm" pulse />
+                                <span>{t.settings.about.changelogCurrentBadge}</span>
                               </Badge>
                             )}
                           </div>

@@ -25,6 +25,8 @@ import { useAppSettings } from '@/lib/theme';
 import { haptics } from '@/lib/haptics';
 import { useTranslation } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { StatusDot, STATUS_DOT_VARIANTS } from '@/components/ui/status-dot';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   Gamepad2,
@@ -289,52 +291,68 @@ export default function App() {
             onClick={() => {
               setActiveView('home');
             }}
-            className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
+            className={`group text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer active:scale-95 ${
               currentView === 'home'
                 ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
-                : 'text-muted-foreground hover:text-foreground hover:bg-card/70'
+                : 'text-muted-foreground hover:text-brand hover:bg-brand/10 dark:hover:bg-brand/15 border border-transparent hover:border-brand/20'
             }`}
           >
-            <Home className={`w-3.5 h-3.5 ${currentView === 'home' ? 'text-white' : 'text-brand'}`} />
+            <Home
+              className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110 ${
+                currentView === 'home' ? 'text-white' : 'text-muted-foreground group-hover:text-brand'
+              }`}
+            />
             <span>{t.nav.home}</span>
           </button>
           <button
             onClick={() => {
               setActiveView('library');
             }}
-            className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
+            className={`group text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer active:scale-95 ${
               currentView === 'library'
                 ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
-                : 'text-muted-foreground hover:text-foreground hover:bg-card/70'
+                : 'text-muted-foreground hover:text-brand hover:bg-brand/10 dark:hover:bg-brand/15 border border-transparent hover:border-brand/20'
             }`}
           >
-            <Gamepad2 className={`w-3.5 h-3.5 ${currentView === 'library' ? 'text-white' : 'text-brand'}`} />
+            <Gamepad2
+              className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110 ${
+                currentView === 'library' ? 'text-white' : 'text-muted-foreground group-hover:text-brand'
+              }`}
+            />
             <span>{t.nav.library}</span>
           </button>
           <button
             onClick={() => {
               setActiveView('radar');
             }}
-            className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
+            className={`group text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer active:scale-95 ${
               currentView === 'radar'
                 ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
-                : 'text-muted-foreground hover:text-foreground hover:bg-card/70'
+                : 'text-muted-foreground hover:text-brand hover:bg-brand/10 dark:hover:bg-brand/15 border border-transparent hover:border-brand/20'
             }`}
           >
-            <Compass className={`w-3.5 h-3.5 ${currentView === 'radar' ? 'text-white' : 'text-muted-foreground'}`} />
+            <Compass
+              className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110 ${
+                currentView === 'radar' ? 'text-white' : 'text-muted-foreground group-hover:text-brand'
+              }`}
+            />
             <span>{t.nav.radar}</span>
           </button>
           <button
             onClick={() => {
               setActiveView('wrapped');
             }}
-            className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
+            className={`group text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer active:scale-95 ${
               currentView === 'wrapped'
                 ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
-                : 'text-muted-foreground hover:text-brand hover:bg-brand/10'
+                : 'text-muted-foreground hover:text-brand hover:bg-brand/10 dark:hover:bg-brand/15 border border-transparent hover:border-brand/20'
             }`}
           >
-            <Sparkles className={`w-3.5 h-3.5 ${currentView === 'wrapped' ? 'text-white' : 'text-brand'}`} />
+            <Sparkles
+              className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110 ${
+                currentView === 'wrapped' ? 'text-white' : 'text-muted-foreground group-hover:text-brand'
+              }`}
+            />
             <span>{t.nav.wrapped}</span>
           </button>
           {settings.enableTgaModule !== false && (
@@ -342,13 +360,17 @@ export default function App() {
               onClick={() => {
                 setActiveView('tga');
               }}
-              className={`text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer ${
+              className={`group text-xs px-3.5 py-1.5 rounded-xl font-medium transition-all flex items-center gap-2 shrink-0 select-none cursor-pointer active:scale-95 ${
                 currentView === 'tga'
                   ? 'bg-amber-500 text-neutral-950 font-bold shadow-md shadow-amber-500/25 ring-1 ring-amber-400'
-                  : 'text-muted-foreground hover:text-amber-500 hover:bg-amber-500/10'
+                  : 'text-muted-foreground hover:text-amber-500 hover:bg-amber-500/10 dark:hover:bg-amber-500/15 border border-transparent hover:border-amber-500/20'
               }`}
             >
-              <Trophy className={`w-3.5 h-3.5 ${currentView === 'tga' ? 'text-neutral-950' : 'text-amber-500'}`} />
+              <Trophy
+                className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110 ${
+                  currentView === 'tga' ? 'text-neutral-950' : 'text-muted-foreground group-hover:text-amber-500'
+                }`}
+              />
               <span>{t.nav.tga}</span>
             </button>
           )}
@@ -365,10 +387,10 @@ export default function App() {
             onClick={() => {
               setHelpOpen(true);
             }}
-            className="h-9 w-9 p-0 sm:w-auto sm:px-3 flex items-center justify-center gap-1.5 text-xs rounded-xl shrink-0 border-border bg-card hover:bg-muted text-foreground transition-colors shadow-sm"
+            className="group h-9 w-9 p-0 sm:w-auto sm:px-3 flex items-center justify-center gap-1.5 text-xs rounded-xl shrink-0 border-border bg-card hover:border-brand/40 hover:bg-brand/10 hover:text-brand text-foreground transition-all duration-200 shadow-xs active:scale-95 cursor-pointer"
           >
-            <HelpCircle className="w-4 h-4 text-brand" />
-            <span className="hidden sm:inline">{t.nav.help}</span>
+            <HelpCircle className="w-4 h-4 text-brand transition-transform duration-200 group-hover:scale-110" />
+            <span className="hidden sm:inline font-medium">{t.nav.help}</span>
           </Button>
 
           {/* Bouton Paramètres (icône roue crantée + masquage texte sur mobile) */}
@@ -379,15 +401,19 @@ export default function App() {
               setActiveView(currentView === 'settings' ? 'library' : 'settings');
             }}
             variant={currentView === 'settings' ? 'default' : 'outline'}
-            className={`h-9 px-2.5 sm:px-3 flex items-center gap-1.5 text-xs rounded-xl shrink-0 transition-colors shadow-sm ${
+            className={`group h-9 px-2.5 sm:px-3 flex items-center gap-1.5 text-xs rounded-xl shrink-0 transition-all duration-200 shadow-xs active:scale-95 cursor-pointer ${
               currentView === 'settings'
-                ? 'bg-foreground text-background font-semibold border-foreground shadow-sm'
-                : 'border-border bg-card hover:bg-muted text-foreground'
+                ? 'bg-brand text-white font-semibold border-brand shadow-md shadow-brand/25'
+                : 'border-border bg-card hover:border-brand/40 hover:bg-brand/10 hover:text-brand text-foreground'
             }`}
             title={t.nav.settings}
           >
-            <Settings className={`w-4 h-4 ${currentView === 'settings' ? 'text-background' : 'text-brand'}`} />
-            <span className="hidden sm:inline">{t.nav.settings}</span>
+            <Settings
+              className={`w-4 h-4 transition-transform duration-300 group-hover:rotate-45 ${
+                currentView === 'settings' ? 'text-white' : 'text-brand'
+              }`}
+            />
+            <span className="hidden sm:inline font-medium">{t.nav.settings}</span>
           </Button>
 
           {/* Bouton Recherche Principal (Primary CTA) */}
@@ -400,11 +426,11 @@ export default function App() {
               setSearchOpen(true);
             }}
             style={{ background: 'var(--brand-gradient)' }}
-            className="h-9 px-2.5 sm:px-3 bg-primary hover:opacity-95 text-primary-foreground font-semibold flex items-center gap-1.5 text-xs rounded-xl shadow-md shadow-brand/25 shrink-0 transition-all border border-white/10"
+            className="group h-9 px-2.5 sm:px-3 text-white font-semibold flex items-center gap-1.5 text-xs rounded-xl shadow-md shadow-brand/25 hover:shadow-brand/40 shrink-0 transition-all duration-200 border border-white/10 active:scale-95 hover:scale-[1.02] cursor-pointer"
           >
-            <Search className="w-3.5 h-3.5 text-white" />
-            <span className="hidden sm:inline text-white">{t.common.search}</span>
-            <kbd className="hidden lg:inline-flex items-center text-[10px] bg-black/25 border border-white/20 px-1 rounded font-mono text-white/90">
+            <Search className="w-3.5 h-3.5 text-white transition-transform duration-200 group-hover:scale-110" />
+            <span className="hidden sm:inline text-white font-medium">{t.common.search}</span>
+            <kbd className="hidden lg:inline-flex items-center text-[10px] bg-black/25 border border-white/20 px-1 rounded font-mono text-white/90 group-hover:border-white/40 transition-colors">
               ⌘K
             </kbd>
           </Button>
@@ -516,10 +542,10 @@ export default function App() {
                   size="sm"
                   variant={selectedStatus === 'all' ? 'default' : 'outline'}
                   onClick={() => handleStatusFilterChange('all')}
-                  className={`h-8 text-xs rounded-xl transition-all shrink-0 select-none ${
+                  className={`h-8 text-xs rounded-xl transition-all shrink-0 select-none cursor-pointer active:scale-95 ${
                     selectedStatus === 'all'
                       ? 'bg-foreground text-background font-semibold shadow-sm'
-                      : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:bg-muted'
+                      : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:border-brand/40 hover:bg-brand/5 dark:hover:bg-brand/10'
                   }`}
                 >
                   {t.common.all} ({stats?.totalGames || 0})
@@ -534,13 +560,19 @@ export default function App() {
                       size="sm"
                       variant={isSelected ? 'default' : 'outline'}
                       onClick={() => handleStatusFilterChange(st)}
-                      className={`h-8 text-xs rounded-xl transition-all shrink-0 select-none ${
+                      className={`group h-8 text-xs rounded-xl transition-all shrink-0 select-none flex items-center gap-1.5 cursor-pointer active:scale-95 ${
                         isSelected
                           ? 'bg-foreground text-background font-semibold shadow-sm'
-                          : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:bg-muted'
+                          : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:border-brand/40 hover:bg-brand/5 dark:hover:bg-brand/10'
                       }`}
                     >
-                      {statusLabels[st].label} ({count})
+                      <StatusDot
+                        variant={STATUS_DOT_VARIANTS[st]}
+                        size="sm"
+                        pulse={st === 'playing' && isSelected}
+                        className="transition-transform duration-200 group-hover:scale-125"
+                      />
+                      <span>{statusLabels[st].label} ({count})</span>
                     </Button>
                   );
                 })}
@@ -689,11 +721,12 @@ export default function App() {
                           {/* Badge Statut */}
                           <div className="absolute top-2 left-2">
                             <span
-                              className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border backdrop-blur-md shadow-sm ${
+                              className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border backdrop-blur-md shadow-sm flex items-center gap-1.5 ${
                                 statusLabels[game.status].color
                               }`}
                             >
-                              {statusLabels[game.status].label}
+                              <StatusDot variant={STATUS_DOT_VARIANTS[game.status]} size="sm" pulse={game.status === 'playing'} />
+                              <span>{statusLabels[game.status].label}</span>
                             </span>
                           </div>
 
@@ -759,11 +792,12 @@ export default function App() {
                               {game.title}
                             </h4>
                             <div className="flex items-center gap-1.5 mt-1">
-                              <span
-                                className={`text-[10px] px-1.5 py-0.2 rounded border font-medium ${platformBadgeClass}`}
+                              <Badge
+                                variant="readonly"
+                                className={`text-[10px] px-1.5 py-0.2 rounded font-medium border ${platformBadgeClass}`}
                               >
                                 {game.platform}
-                              </span>
+                              </Badge>
                               <span className="text-[11px] text-muted-foreground font-mono">
                                 {game.releaseYear}
                               </span>

@@ -138,30 +138,30 @@ export function GameSortFilterBar({
               onClick={() => {
                 onLayoutModeChange('grid');
               }}
-              className={`min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg transition-all cursor-pointer ${
+              className={`group min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg transition-all cursor-pointer active:scale-95 ${
                 layoutMode === 'grid'
                   ? 'bg-card text-foreground font-semibold shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
+                  : 'text-muted-foreground hover:text-brand hover:bg-brand/10 dark:hover:bg-brand/15'
               }`}
               title={isEn ? 'Grid display' : 'Affichage en Grille de jaquettes'}
               aria-label={isEn ? 'Grid display' : 'Affichage en Grille de jaquettes'}
             >
-              <LayoutGrid className="w-3.5 h-3.5" />
+              <LayoutGrid className="w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110" />
             </button>
             <button
               type="button"
               onClick={() => {
                 onLayoutModeChange('list');
               }}
-              className={`min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg transition-all cursor-pointer ${
+              className={`group min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg transition-all cursor-pointer active:scale-95 ${
                 layoutMode === 'list'
                   ? 'bg-card text-foreground font-semibold shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
+                  : 'text-muted-foreground hover:text-brand hover:bg-brand/10 dark:hover:bg-brand/15'
               }`}
               title={isEn ? 'Detailed list display' : 'Affichage en Liste détaillée'}
               aria-label={isEn ? 'Detailed list display' : 'Affichage en Liste détaillée'}
             >
-              <List className="w-3.5 h-3.5" />
+              <List className="w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110" />
             </button>
           </div>
 
@@ -256,30 +256,30 @@ export function GameSortFilterBar({
             onClick={() => {
               onLayoutModeChange('grid');
             }}
-            className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+            className={`group p-1.5 rounded-lg transition-all cursor-pointer active:scale-95 ${
               layoutMode === 'grid'
                 ? 'bg-card text-foreground font-semibold shadow-xs'
-                : 'text-muted-foreground hover:text-foreground'
+                : 'text-muted-foreground hover:text-brand hover:bg-brand/10 dark:hover:bg-brand/15'
             }`}
             title={isEn ? 'Grid display' : 'Affichage en Grille de jaquettes'}
             aria-label={isEn ? 'Grid display' : 'Affichage en Grille de jaquettes'}
           >
-            <LayoutGrid className="w-3.5 h-3.5" />
+            <LayoutGrid className="w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110" />
           </button>
           <button
             type="button"
             onClick={() => {
               onLayoutModeChange('list');
             }}
-            className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+            className={`group p-1.5 rounded-lg transition-all cursor-pointer active:scale-95 ${
               layoutMode === 'list'
                 ? 'bg-card text-foreground font-semibold shadow-xs'
-                : 'text-muted-foreground hover:text-foreground'
+                : 'text-muted-foreground hover:text-brand hover:bg-brand/10 dark:hover:bg-brand/15'
             }`}
             title={isEn ? 'Detailed list display' : 'Affichage en Liste détaillée'}
             aria-label={isEn ? 'Detailed list display' : 'Affichage en Liste détaillée'}
           >
-            <List className="w-3.5 h-3.5" />
+            <List className="w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110" />
           </button>
         </div>
 

@@ -147,7 +147,7 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
                 <DialogTitle className="text-base sm:text-lg font-bold tracking-tight">
                   {t.settings.data.title}
                 </DialogTitle>
-                <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-emerald-800/60 bg-emerald-950/40 text-emerald-300 flex items-center gap-1">
+                <Badge variant="readonly" className="text-[10px] px-1.5 py-0 border-emerald-800/60 bg-emerald-950/40 text-emerald-300 flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3 text-emerald-400" />
                   Local-First
                 </Badge>
@@ -241,10 +241,10 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
                 onClick={() => {
                   setImportMode('merge');
                 }}
-                className={`p-2.5 rounded-xl border text-left text-xs transition-all ${
+                className={`p-2.5 rounded-xl border text-left text-xs transition-all cursor-pointer active:scale-[0.985] ${
                   importMode === 'merge'
                     ? 'border-indigo-500/80 bg-indigo-950/30 text-indigo-200 font-semibold shadow-sm'
-                    : 'border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-neutral-200'
+                    : 'border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-neutral-200 hover:border-indigo-500/40 hover:bg-neutral-900/80'
                 }`}
               >
                 <div className="font-semibold text-neutral-200">{t.settings.data.modeMerge}</div>
@@ -256,10 +256,10 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
                 onClick={() => {
                   setImportMode('replace');
                 }}
-                className={`p-2.5 rounded-xl border text-left text-xs transition-all ${
+                className={`p-2.5 rounded-xl border text-left text-xs transition-all cursor-pointer active:scale-[0.985] ${
                   importMode === 'replace'
                     ? 'border-rose-500/80 bg-rose-950/30 text-rose-200 font-semibold shadow-sm'
-                    : 'border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-neutral-200'
+                    : 'border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-neutral-200 hover:border-rose-500/40 hover:bg-neutral-900/80'
                 }`}
               >
                 <div className="font-semibold text-neutral-200">{t.settings.data.modeReplace}</div>

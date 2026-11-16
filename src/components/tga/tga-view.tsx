@@ -920,12 +920,12 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                   <button
                     key={yr}
                     onClick={() => handleSelectYear(yr)}
-                    className={`px-2.5 sm:px-3 py-1 rounded-xl text-xs transition-all shrink-0 flex items-center gap-1 ${
+                    className={`px-2.5 sm:px-3 py-1 rounded-xl text-xs transition-all shrink-0 flex items-center gap-1 cursor-pointer active:scale-95 ${
                       isSelected
                         ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/20 font-extrabold'
                         : isCurrent
                         ? 'border border-amber-500/50 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold hover:bg-amber-500/20'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-card font-medium'
+                        : 'text-muted-foreground hover:text-amber-500 hover:bg-amber-500/10 font-medium'
                     }`}
                   >
                     <span>{yr}</span>
@@ -947,13 +947,13 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 setActiveSubView('hall-of-fame');
               }
             }}
-            className={`h-9 text-xs rounded-xl flex items-center gap-2 transition-all shrink-0 ${
+            className={`group h-9 text-xs rounded-xl flex items-center gap-2 transition-all shrink-0 cursor-pointer active:scale-95 ${
               activeSubView === 'hall-of-fame'
                 ? 'bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold shadow-md shadow-amber-500/20'
                 : 'border-amber-500/40 bg-card text-foreground hover:bg-amber-500/10 font-semibold'
             }`}
           >
-            <Crown className="w-4 h-4 text-amber-500 fill-amber-500" />
+            <Crown className="w-4 h-4 text-amber-500 fill-amber-500 transition-transform duration-200 group-hover:scale-110" />
             <span>Hall of Fame GOTY</span>
             <span
               className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono font-bold ${
@@ -980,13 +980,13 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                     onClick={() => {
                       setActiveSubView('pretenders');
                     }}
-                    className={`h-8 text-xs rounded-xl transition-all flex items-center gap-2 shrink-0 ${
+                    className={`group h-8 text-xs rounded-xl transition-all flex items-center gap-2 shrink-0 cursor-pointer active:scale-95 ${
                       activeSubView === 'pretenders'
                         ? 'bg-amber-500 text-neutral-950 font-bold shadow-md shadow-amber-500/20'
-                        : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted'
+                        : 'border-border bg-card text-muted-foreground hover:text-amber-500 hover:border-amber-500/40 hover:bg-amber-500/10 dark:hover:bg-amber-500/15'
                     }`}
                   >
-                    <Sparkles className="w-3.5 h-3.5" />
+                    <Sparkles className="w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110" />
                     <span>{t.tga.tabPretenders}</span>
                     {pretenders.length > 0 && (
                       <span className="px-1.5 py-0.2 rounded-md text-[10px] bg-neutral-950/20 font-mono font-bold">
@@ -1001,13 +1001,13 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                     onClick={() => {
                       setActiveSubView('my-goty');
                     }}
-                    className={`h-8 text-xs rounded-xl transition-all flex items-center gap-2 shrink-0 ${
+                    className={`group h-8 text-xs rounded-xl transition-all flex items-center gap-2 shrink-0 cursor-pointer active:scale-95 ${
                       activeSubView === 'my-goty'
                         ? 'bg-amber-500 text-neutral-950 font-bold shadow-md shadow-amber-500/20'
-                        : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted'
+                        : 'border-border bg-card text-muted-foreground hover:text-amber-500 hover:border-amber-500/40 hover:bg-amber-500/10 dark:hover:bg-amber-500/15'
                     }`}
                   >
-                    <BookmarkCheck className="w-3.5 h-3.5" />
+                    <BookmarkCheck className="w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110" />
                     <span>{isEn ? 'My GOTY Picks' : 'Mes Candidats GOTY'}</span>
                     <span className="px-1.5 py-0.2 rounded-md text-[10px] bg-neutral-950/20 font-mono font-bold">
                       {myGotyGamesForYear.length}
@@ -1022,13 +1022,13 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 onClick={() => {
                   setActiveSubView('official');
                 }}
-                className={`h-8 text-xs rounded-xl transition-all flex items-center gap-2 shrink-0 ${
+                className={`group h-8 text-xs rounded-xl transition-all flex items-center gap-2 shrink-0 cursor-pointer active:scale-95 ${
                   activeSubView === 'official'
                     ? 'bg-amber-500 text-neutral-950 font-bold shadow-md shadow-amber-500/20'
-                    : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted'
+                    : 'border-border bg-card text-muted-foreground hover:text-amber-500 hover:border-amber-500/40 hover:bg-amber-500/10 dark:hover:bg-amber-500/15'
                 }`}
               >
-                <Trophy className="w-3.5 h-3.5" />
+                <Trophy className="w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110" />
                 <span>
                   {isCurrentTgaYear(selectedYear)
                     ? t.tga.tabOfficialGrid
@@ -1429,7 +1429,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                       <h3 className="text-base sm:text-lg font-bold text-foreground">
                         {t.tga.myGotyShortlistTitle} ({selectedYear})
                       </h3>
-                      <Badge variant="outline" className="text-[10px] border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold">
+                      <Badge variant="readonly" className="text-[10px] border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold">
                         {myGotyGamesForYear.length}
                       </Badge>
                     </div>
@@ -1627,7 +1627,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                   <h3 className="text-sm font-bold text-foreground">
                     {t.tga.snubbedTitle} ({selectedYear})
                   </h3>
-                  <Badge variant="outline" className="text-[10px] border-purple-500/30 text-purple-600 dark:text-purple-400">
+                  <Badge variant="readonly" className="text-[10px] border-purple-500/30 text-purple-600 dark:text-purple-400">
                     {snubbedGames.length}
                   </Badge>
                 </div>
