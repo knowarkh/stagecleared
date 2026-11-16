@@ -244,7 +244,7 @@ export function SettingsView({
       );
     } catch (err) {
       console.error('Erreur globale enrichissement:', err);
-      toast.error(isEn ? 'Failed to enrich metadata' : 'Erreur lors de l\'enrichissement');
+      toast.error(isEn ? 'Failed to enrich metadata' : 'Erreur lors de l’enrichissement');
     } finally {
       setIsEnriching(false);
       setEnrichProgress(null);
