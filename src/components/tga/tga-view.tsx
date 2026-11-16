@@ -243,7 +243,14 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   const [ceremonyMode, setCeremonyMode] = useState<boolean>(isArchiveTgaYear(CURRENT_TGA_YEAR));
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
-  const [isTop3ModalOpen, setIsTop3ModalOpen] = useState<boolean>(false);
+  const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
+  const [shareModalInitialTab, setShareModalInitialTab] = useState<'goty' | 'predictions'>('goty');
+
+  const handleOpenShareModal = (tab: 'goty' | 'predictions' = 'goty') => {
+    haptics.selection();
+    setShareModalInitialTab(tab);
+    setIsShareModalOpen(true);
+  };
 
   // Filtre et tri interactifs sur la grille des Prétendants GOTY
   const [pretenderFilter, setPretenderFilter] = useState<'all' | 'in-library' | 'discover' | 'goty'>('all');
@@ -776,8 +783,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
       await handleExportTarget(hallOfFameExportRef.current, 'stagecleared-tga-hall-of-fame-goty');
       return;
     }
-    // Pour toutes les autres vues, ouvrir la modale d'exportation du Top 3 GOTY personnel
-    setIsTop3ModalOpen(true);
+    handleOpenShareModal(activeSubView === 'official' ? 'predictions' : 'goty');
   };
 
   // Copie selon l'onglet actif
@@ -787,8 +793,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
       await handleCopyClipboardTarget(hallOfFameExportRef.current, 'stagecleared-tga-hall-of-fame-goty');
       return;
     }
-    // Pour toutes les autres vues, ouvrir la modale d'exportation du Top 3 GOTY personnel
-    setIsTop3ModalOpen(true);
+    handleOpenShareModal(activeSubView === 'official' ? 'predictions' : 'goty');
   };
 
   // Compteurs par filtre sur la liste unifiée des Prétendants GOTY et jeux de l'année
@@ -912,6 +917,17 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
             </p>
           </div>
 
+          {activeSubView !== 'hall-of-fame' && (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => handleOpenShareModal(activeSubView === 'official' ? 'predictions' : 'goty')}
+              className="h-9 text-xs rounded-xl border-amber-500/40 bg-card hover:bg-amber-500/10 font-bold flex items-center gap-1.5 shrink-0 self-start md:self-auto cursor-pointer"
+            >
+              <Share2 className="w-3.5 h-3.5 text-amber-500" />
+              <span>{isEn ? 'Share & Export' : 'Partager & Exporter'}</span>
+            </Button>
+          )}
         </div>
 
         {/* ========================================================================= */}
@@ -1472,9 +1488,9 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 <Button
                   size="sm"
                   onClick={() => {
-                    setIsTop3ModalOpen(true);
+                    handleOpenShareModal('goty');
                   }}
-                  className="h-9 sm:h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-sm shrink-0 self-start sm:self-auto"
+                  className="h-9 sm:h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-sm shrink-0 self-start sm:self-auto cursor-pointer"
                 >
                   <Trophy className="w-3.5 h-3.5" />
                   <span>{isEn ? 'Export My GOTY Top 3' : 'Exporter mon Top 3'}</span>
@@ -1565,9 +1581,9 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 <Button
                   size="sm"
                   onClick={() => {
-                    setIsTop3ModalOpen(true);
+                    handleOpenShareModal('goty');
                   }}
-                  className="h-9 sm:h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-sm"
+                  className="h-9 sm:h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-sm cursor-pointer"
                 >
                   <Trophy className="w-3.5 h-3.5" />
                   <span>{isEn ? `Assemble Top 3 (${selectedYear})` : `Composer mon Podium (${selectedYear})`}</span>
@@ -1616,6 +1632,15 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                     : 'Vos pronostics anticipés ont été rapprochés automatiquement avec la sélection officielle de l’académie.'}
                 </p>
               </div>
+
+              <Button
+                size="sm"
+                onClick={() => handleOpenShareModal('predictions')}
+                className="h-9 sm:h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-sm shrink-0 self-start md:self-auto cursor-pointer"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                <span>{isEn ? 'Export Predictions' : 'Exporter mes Pronostics'}</span>
+              </Button>
             </div>
           )}
 
@@ -2558,12 +2583,14 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
         </div>
       )}
 
-      {/* Modale interactive de Sélection, Classement et Export HD du Top 3 GOTY */}
+      {/* Hub de Partage TGA : Mon Top 3 GOTY et Mes Pronostics TGA */}
       <Top3GotyModal
-        isOpen={isTop3ModalOpen}
-        onClose={() => setIsTop3ModalOpen(false)}
+        isOpen={isShareModalOpen}
+        onClose={() => setIsShareModalOpen(false)}
         year={selectedYear}
         userGames={userGames || []}
+        candidatePool={candidatePoolForYear}
+        initialTab={shareModalInitialTab}
         onToggleGotyCandidate={handleToggleLibraryGotyCandidate}
         onOpenGameDetail={onOpenGameDetail}
       />
