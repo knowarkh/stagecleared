@@ -395,6 +395,8 @@ export interface TranslationSchema {
     subtitle: string;
     localFirstTitle: string;
     localFirstDesc: string;
+    domainNoticeTitle: string;
+    domainNoticeDesc: string;
     localFirstBackupHint: string;
     backupCta: string;
     workflowTitle: string;
@@ -405,13 +407,17 @@ export interface TranslationSchema {
     step3Title: string;
     step3Desc: string;
     ratingsTitle: string;
-    tierEmerald: string;
-    tierAmber: string;
-    tierRose: string;
+    tierEmeraldDesc: string;
+    tierAmberDesc: string;
+    tierRoseDesc: string;
     deltaNote: string;
     pwaTitle: string;
+    pwaAndroidLabel: string;
+    pwaAndroid: string;
+    pwaIosLabel: string;
     pwaIos: string;
-    pwaAndroidDesktop: string;
+    pwaWindowsLabel: string;
+    pwaWindows: string;
   };
   pwaUpdate: {
     badge: string;
