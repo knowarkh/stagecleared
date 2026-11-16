@@ -834,26 +834,48 @@ export default function App() {
         enableTgaModule={settings.enableTgaModule !== false}
       />
 
-      {/* Mobile : Extended FAB rétractable uniquement sur Ludothèque et Radar (avec pré-remplissage intelligent) */}
+      {/* Mobile : Extended FAB rétractable uniquement sur Ludothèque et Radar (Néon arcade en sombre, badge laqué en clair) */}
       {(currentView === 'library' || currentView === 'radar') && (
-        <button
-          type="button"
-          onClick={() => openSearchWithStatus(currentView === 'radar' ? 'wishlist' : 'backlog')}
-          aria-label={currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
-          title={currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
-          className={`md:hidden fixed z-40 right-4 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] h-12 rounded-full flex items-center justify-center cursor-pointer select-none active:scale-95 transition-all duration-300 ease-out overflow-hidden shadow-xl shadow-black/30 ring-1 ring-border/80 dark:ring-white/30 bg-card dark:bg-white text-card-foreground dark:text-neutral-950 animate-in fade-in zoom-in-95 duration-200 ${
-            isFabCollapsed ? 'w-12 p-0' : 'w-auto px-4'
-          }`}
-        >
-          <div className="w-5 h-5 flex items-center justify-center shrink-0">
-            <Plus className="w-5 h-5 text-brand" />
-          </div>
-          {!isFabCollapsed && (
-            <span className="text-xs font-bold tracking-tight whitespace-nowrap pl-2 animate-in fade-in duration-200">
-              {currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
-            </span>
-          )}
-        </button>
+        <div className="md:hidden fixed z-40 right-4 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] flex items-center justify-end select-none group active:scale-95 transition-transform duration-150">
+          {/* Halo d'ambiance : projection teintée douce en clair, plein néon vibrant en sombre */}
+          <div
+            className="absolute rounded-full pointer-events-none transition-all duration-300 -inset-0.5 opacity-25 blur-md dark:-inset-1 dark:opacity-75 dark:blur-md"
+            style={{ background: 'var(--brand-gradient)' }}
+          />
+
+          <button
+            type="button"
+            onClick={() => {
+              if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+                try {
+                  navigator.vibrate(10);
+                } catch {
+                  // ignore
+                }
+              }
+              openSearchWithStatus(currentView === 'radar' ? 'wishlist' : 'backlog');
+            }}
+            aria-label={currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
+            title={currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
+            style={{ background: 'var(--brand-gradient)' }}
+            className={`relative h-12 rounded-full flex items-center justify-center cursor-pointer select-none transition-all duration-300 ease-out overflow-hidden text-white border-2 border-white shadow-lg shadow-brand/25 ring-1 ring-brand/30 dark:border-white/40 dark:ring-2 dark:ring-brand/60 dark:shadow-2xl dark:shadow-black/60 animate-in fade-in zoom-in-95 duration-200 ${
+              isFabCollapsed ? 'w-12 p-0' : 'w-auto px-4'
+            }`}
+          >
+            {/* Reflet spéculaire supérieur (finition émail laqué en clair, verre trempé arcade en sombre) */}
+            <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/30 to-transparent dark:from-white/25 pointer-events-none rounded-t-full" />
+
+            {/* Icône Plus gaming avec contraste net */}
+            <div className="relative w-5 h-5 flex items-center justify-center shrink-0">
+              <Plus className="w-5 h-5 text-white stroke-[2.5] drop-shadow-sm transition-transform duration-200 group-active:rotate-90" />
+            </div>
+            {!isFabCollapsed && (
+              <span className="relative text-xs font-black tracking-wide whitespace-nowrap pl-2 pr-0.5 text-white drop-shadow-sm animate-in fade-in duration-200">
+                {currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
+              </span>
+            )}
+          </button>
+        </div>
       )}
 
       {/* Dialogue modal de recherche IGDB */}

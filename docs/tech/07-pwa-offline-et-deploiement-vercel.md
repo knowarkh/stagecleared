@@ -20,7 +20,8 @@ Le Service Worker généré (`sw.js`, avec `cleanupOutdatedCaches: true`) combin
 
 Le fichier [`vercel.json`](../../vercel.json) sécurise le déploiement SPA + Serverless :
 - **Rewrites :**
-  - `/api/games` → `/api/games.ts` (Serverless Function).
+  - `/api/games` (Serverless Function Vercel native servie depuis `api/games.ts`).
+  - `/api/igdb` → `/api/games` (alias de rétro-compatibilité).
   - `/((?!api/).*)` → `/index.html` (fallback SPA sans intercepter l’API).
 - **Politiques de cache critiques :**
   - `/sw.js`, `/registerSW.js`, `/index.html` et `/manifest.webmanifest` : `public, max-age=0, must-revalidate` (évite tout blocage sur un ancien Service Worker ou shell HTML).

@@ -16,7 +16,7 @@ export async function searchIgdbGames(query: string, limit = 25): Promise<Search
   }
 
   try {
-    const res = await fetch(`/api/igdb?q=${encodeURIComponent(trimmed)}&limit=${limit}`);
+    const res = await fetch(`/api/games?q=${encodeURIComponent(trimmed)}&limit=${limit}`);
 
     if (!res.ok) {
       const errorData = (await res.json().catch(() => ({}))) as { error?: string };

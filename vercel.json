@@ -5,11 +5,7 @@
   "rewrites": [
     {
       "source": "/api/igdb",
-      "destination": "/api/games.ts"
-    },
-    {
-      "source": "/api/games",
-      "destination": "/api/games.ts"
+      "destination": "/api/games"
     },
     {
       "source": "/((?!api/).*)",
