@@ -262,9 +262,9 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
   const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
-  const [shareModalInitialTab, setShareModalInitialTab] = useState<'goty' | 'predictions'>('goty');
+  const [shareModalInitialTab, setShareModalInitialTab] = useState<'goty' | 'predictions'>('predictions');
 
-  const handleOpenShareModal = (tab: 'goty' | 'predictions' = 'goty') => {
+  const handleOpenShareModal = (tab: 'goty' | 'predictions' = 'predictions') => {
     haptics.selection();
     setShareModalInitialTab(tab);
     setIsShareModalOpen(true);
@@ -979,17 +979,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                   : 'Votez sur les 8 grandes catégories récurrentes (choix Cœur et Pari).'}
               </p>
             </div>
-
-            {/* Bouton Partager & Exporter STRICTEMENT réservé à l'édition courante */}
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => handleOpenShareModal(currentSubView === 'official' ? 'predictions' : 'goty')}
-              className="h-9 text-xs rounded-xl border-amber-500/40 bg-card hover:bg-amber-500/10 font-bold flex items-center gap-1.5 shrink-0 self-start md:self-auto cursor-pointer"
-            >
-              <Share2 className="w-3.5 h-3.5 text-amber-500" />
-              <span>{isEn ? 'Share & Export' : 'Partager & Exporter'}</span>
-            </Button>
           </div>
 
           {/* Navigation des 2 sous-onglets de l'année courante : Prétendants vs Pronostics */}
