@@ -32,11 +32,8 @@ import {
   Plus,
   Settings,
   HelpCircle,
-  Clock,
   Sparkles,
   Trophy,
-  Flame,
-  CheckCircle2,
   Compass,
   Home,
 } from 'lucide-react';
@@ -101,6 +98,12 @@ export default function App() {
     dropped: { label: t.status.dropped, color: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30' },
   }), [t]);
 
+  // Statuts appartenant exclusivement à la Ludothèque (la Wishlist est réservée au Radar)
+  const LIBRARY_STATUSES: GameStatus[] = useMemo(
+    () => ['playing', 'completed', 'mastered', 'backlog', 'dropped'],
+    []
+  );
+
   const layoutMode = settings.libraryLayout || 'grid';
 
   const games = useUserGames(selectedStatus === 'all' ? undefined : selectedStatus);
@@ -113,11 +116,12 @@ export default function App() {
   const [yearFilter, setYearFilter] = useState<string>('all');
   const [gotyOnly, setGotyOnly] = useState<boolean>(false);
 
-  // Années distinctes présentes dans la collection du joueur
+  // Années distinctes présentes dans la collection du joueur (hors Wishlist/Radar)
   const availableYears = useMemo(() => {
     if (!allGames) return [];
     const set = new Set<number>();
     for (const g of allGames) {
+      if (g.status === 'wishlist') continue;
       if (g.releaseYear) set.add(g.releaseYear);
       if (g.completedAt) {
         const y = parseInt(g.completedAt.slice(0, 4), 10);
@@ -131,7 +135,8 @@ export default function App() {
   const displayedGames = useMemo(() => {
     if (!games) return [];
 
-    let list = games;
+    // La ludothèque exclut strictement les jeux de la Wishlist (réservés au Radar)
+    let list = games.filter((g) => g.status !== 'wishlist');
 
     // 1. Filtre par plateforme
     if (platformFilter !== 'all') {
@@ -498,65 +503,6 @@ export default function App() {
 
         {currentView === 'library' && (
           <>
-            {/* Résumé des statistiques */}
-            <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="p-4 rounded-2xl border border-border bg-card shadow-sm flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center shrink-0">
-                  <Trophy className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-                </div>
-                <div>
-                  {stats === undefined ? (
-                    <Skeleton className="h-7 w-12 rounded-lg mb-1" />
-                  ) : (
-                    <div className="text-xl font-bold tracking-tight text-card-foreground">{stats.totalGames}</div>
-                  )}
-                  <div className="text-xs text-muted-foreground">{t.home.totalGames}</div>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl border border-border bg-card shadow-sm flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
-                  <Flame className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-                </div>
-                <div>
-                  {stats === undefined ? (
-                    <Skeleton className="h-7 w-10 rounded-lg mb-1" />
-                  ) : (
-                    <div className="text-xl font-bold tracking-tight text-card-foreground">{stats.counts.playing}</div>
-                  )}
-                  <div className="text-xs text-muted-foreground">{t.status.playing}</div>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl border border-border bg-card shadow-sm flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                </div>
-                <div>
-                  {stats === undefined ? (
-                    <Skeleton className="h-7 w-10 rounded-lg mb-1" />
-                  ) : (
-                    <div className="text-xl font-bold tracking-tight text-card-foreground">{stats.counts.completed}</div>
-                  )}
-                  <div className="text-xs text-muted-foreground">{t.status.completed}</div>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl border border-border bg-card shadow-sm flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0">
-                  <Clock className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-                </div>
-                <div>
-                  {stats === undefined ? (
-                    <Skeleton className="h-7 w-14 rounded-lg mb-1" />
-                  ) : (
-                    <div className="text-xl font-bold tracking-tight text-card-foreground">{stats.totalHours} {t.common.hoursAbbr}</div>
-                  )}
-                  <div className="text-xs text-muted-foreground">{t.home.hoursEstimated}</div>
-                </div>
-              </div>
-            </section>
-
             {/* 1. Navigation par Statut de la Ludothèque (Onglets majeurs autonomes, agrandis pour mobile) */}
             <nav
               aria-label="Filtres de statut de la ludothèque"
@@ -583,7 +529,7 @@ export default function App() {
                 </span>
               </button>
 
-              {(Object.keys(statusLabels) as GameStatus[]).map((st) => {
+              {LIBRARY_STATUSES.map((st) => {
                 const count = stats?.counts[st] || 0;
                 const isSelected = selectedStatus === st;
                 return (

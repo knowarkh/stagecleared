@@ -107,7 +107,7 @@ function GameAddConfirmContent({
 
   // Options de statuts présentées à l'utilisateur
   const statusOptions: Array<{ id: GameStatus; label: string }> = [
-    { id: 'wishlist', label: t.status.wishlist },
+    { id: 'wishlist', label: isEn ? 'Wishlist (Radar)' : 'Wishlist (Radar)' },
     { id: 'backlog', label: t.status.backlog },
     { id: 'playing', label: t.status.playing },
     { id: 'completed', label: t.status.completed },
@@ -328,7 +328,11 @@ function GameAddConfirmContent({
           <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-brand/10 border border-brand/25 text-xs text-foreground">
             <Sparkles className="w-4 h-4 text-brand shrink-0" />
             <p className="leading-snug font-medium">
-              {t.addConfirm.detailHint}
+              {status === 'wishlist'
+                ? isEn
+                  ? 'Tracked in your Release Radar. You can fine-tune details anytime.'
+                  : 'Ce jeu sera suivi dans votre Radar de sorties. Vous pourrez saisir le détail une fois ajouté.'
+                : t.addConfirm.detailHint}
             </p>
           </div>
         </div>
@@ -354,7 +358,13 @@ function GameAddConfirmContent({
             ) : (
               <Plus className="w-4 h-4" />
             )}
-            <span>{isSubmitting ? t.addConfirm.addingButton : t.addConfirm.confirmButton}</span>
+            <span>
+              {isSubmitting
+                ? t.addConfirm.addingButton
+                : status === 'wishlist'
+                ? (isEn ? 'Add to Radar' : 'Ajouter au Radar')
+                : t.addConfirm.confirmButton}
+            </span>
           </Button>
         </div>
       </form>

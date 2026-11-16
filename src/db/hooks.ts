@@ -67,17 +67,23 @@ export function useLibraryStats() {
       if (counts[game.status] !== undefined) {
         counts[game.status]++;
       }
-      totalHours += game.hoursPlayed || 0;
-      if (game.rating > 0) {
-        ratedGamesCount++;
-        sumRatings += game.rating;
+      // Seuls les jeux de la ludothèque (hors wishlist / radar) comptent pour le temps de jeu et la note
+      if (game.status !== 'wishlist') {
+        totalHours += game.hoursPlayed || 0;
+        if (game.rating > 0) {
+          ratedGamesCount++;
+          sumRatings += game.rating;
+        }
       }
     }
 
+    // Le total de la ludothèque exclut strictement les jeux du Radar (Wishlist)
+    const libraryGamesCount = games.length - counts.wishlist;
     const averageRating = ratedGamesCount > 0 ? Math.round(sumRatings / ratedGamesCount) : 0;
 
     return {
-      totalGames: games.length,
+      totalGames: libraryGamesCount,
+      totalAllGames: games.length,
       counts,
       totalHours,
       averageRating,
