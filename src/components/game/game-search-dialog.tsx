@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useTransition } from 'react';
+import { useState, useEffect, useRef, useTransition, useMemo } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Search, Loader2, Plus, Check, AlertCircle, Sparkles, Flame, X, Clock } from 'lucide-react';
+import { Search, Loader2, Plus, Check, AlertCircle, Sparkles, Flame, X, Clock, ArrowRight, Gamepad2 } from 'lucide-react';
 import { searchIgdbGames } from '@/services/igdb';
 import { getGameTypeBadgeInfo, type GameTypeBadgeMeta } from '@/lib/igdb-utils';
 import { addGame } from '@/db/operations';
@@ -80,6 +80,7 @@ const PRIMARY_GAME_TYPES = new Set([0, 4, 8, 9]);
 interface GameSearchDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  defaultStatus?: GameStatus;
   onGameAdded?: (igdbId: number) => void;
   onOpenGameDetail?: (igdbId: number) => void;
 }
@@ -87,6 +88,7 @@ interface GameSearchDialogProps {
 export function GameSearchDialog({
   open,
   onOpenChange,
+  defaultStatus = 'backlog',
   onGameAdded,
   onOpenGameDetail,
 }: GameSearchDialogProps) {
@@ -141,9 +143,12 @@ export function GameSearchDialog({
     }
   };
 
-  // Liste des jeux déjà présents en base pour afficher l'indicateur "Déjà ajouté"
+  // Map des jeux déjà présents en base pour affichage interactif & accès direct
   const existingGames = useUserGames();
-  const existingIgdbIds = new Set(existingGames?.map((g) => g.igdbId) || []);
+  const existingGamesMap = useMemo(
+    () => new Map(existingGames?.map((g) => [g.igdbId, g]) || []),
+    [existingGames]
+  );
 
   const handleOpenChange = (newOpen: boolean) => {
     if (!newOpen) {
@@ -187,7 +192,7 @@ export function GameSearchDialog({
     return () => clearTimeout(timer);
   }, [query]);
 
-  const handleQuickAdd = async (game: NormalizedGame, defaultStatus: GameStatus = 'backlog') => {
+  const handleQuickAdd = async (game: NormalizedGame, statusTarget: GameStatus = defaultStatus) => {
     setAddingId(game.igdbId);
     try {
       const resolvedPlatform =
@@ -202,7 +207,7 @@ export function GameSearchDialog({
         releaseYear: game.releaseYear,
         releaseDateUnix: game.releaseDateUnix,
         releaseDateText: game.releaseDateText,
-        status: defaultStatus,
+        status: statusTarget,
         rating: 0,
         criticRating: game.criticRating,
         platform: resolvedPlatform,
@@ -211,9 +216,18 @@ export function GameSearchDialog({
         isGotyCandidate: false,
       });
 
+      const description =
+        statusTarget === 'wishlist'
+          ? isEn
+            ? 'Added to your Radar (Wishlist).'
+            : 'Ajouté à votre Radar (Wishlist).'
+          : isEn
+          ? 'Added to your Backlog successfully.'
+          : 'Ajouté à votre Backlog avec succès.';
+
       // 1. Déclenchement du Toast Gaming immédiat (haute visibilité au premier plan)
       toast.success(game.title, {
-        description: isEn ? 'Added to your Backlog successfully.' : 'Ajouté à votre Backlog avec succès.',
+        description,
         imageUrl: game.coverUrl,
         action: onOpenGameDetail
           ? {
@@ -262,19 +276,29 @@ export function GameSearchDialog({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         mobileSheet
-        className="w-full sm:max-w-3xl lg:max-w-4xl max-h-[92dvh] sm:max-h-[85dvh] flex flex-col p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl rounded-3xl"
+        className="w-full sm:max-w-3xl lg:max-w-4xl max-h-[92dvh] sm:max-h-[85dvh] flex flex-col p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl rounded-t-3xl sm:rounded-3xl"
       >
         <DialogHeader className="p-4 pr-12 sm:p-6 sm:pr-12 border-b border-border bg-muted/40">
           <div className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-brand" />
             <DialogTitle className="text-lg font-semibold tracking-tight text-foreground">
-              {isEn ? 'Search video games' : 'Rechercher un jeu vidéo'}
+              {defaultStatus === 'wishlist'
+                ? isEn
+                  ? 'Add a game to Radar'
+                  : 'Ajouter un jeu au radar'
+                : isEn
+                ? 'Add a video game'
+                : 'Ajouter un jeu vidéo'}
             </DialogTitle>
           </div>
           <DialogDescription className="text-sm text-muted-foreground">
-            {isEn
-              ? 'Twitch / IGDB v4 official catalog with HD covers and critic scores.'
-              : 'Catalogue officiel Twitch / IGDB v4 avec jaquettes haute définition et notes presse.'}
+            {defaultStatus === 'wishlist'
+              ? isEn
+                ? 'Search the IGDB catalog to track upcoming releases on your Radar.'
+                : 'Recherchez dans le catalogue IGDB pour suivre vos sorties attendues sur votre Radar.'
+              : isEn
+              ? 'Search the official IGDB catalog to add games to your collection or jump to your library.'
+              : 'Recherchez dans le catalogue IGDB pour ajouter à votre collection ou y accéder directement.'}
           </DialogDescription>
 
           <div className="relative mt-3">
@@ -477,14 +501,26 @@ export function GameSearchDialog({
               }`}
             >
               {visibleResults.map((game) => {
-                const isAlreadyAdded = existingIgdbIds.has(game.igdbId);
+                const existingGame = existingGamesMap.get(game.igdbId);
+                const isAlreadyAdded = !!existingGame;
                 const isAdding = addingId === game.igdbId;
                 const typeBadge = getGameTypeBadgeInfo(game.gameType, isEn);
 
                 return (
                   <div
                     key={game.igdbId}
-                    className="group flex gap-3.5 p-3 rounded-2xl border border-border bg-card hover:bg-muted/30 transition-all shadow-xs hover:border-brand/40"
+                    onClick={() => {
+                      if (isAlreadyAdded) {
+                        haptics.selection();
+                        onOpenChange(false);
+                        onOpenGameDetail?.(game.igdbId);
+                      }
+                    }}
+                    className={`group flex gap-3.5 p-3 rounded-2xl border border-border bg-card transition-all shadow-xs ${
+                      isAlreadyAdded
+                        ? 'hover:border-emerald-500/50 hover:bg-emerald-500/5 cursor-pointer'
+                        : 'hover:bg-muted/30 hover:border-brand/40'
+                    }`}
                   >
                     <div className="relative w-24 sm:w-28 md:w-32 aspect-[3/4] rounded-xl overflow-hidden bg-muted shrink-0 shadow-md shadow-black/20 border border-border/80">
                       <img
@@ -567,12 +603,26 @@ export function GameSearchDialog({
 
                       <div className="mt-2.5 flex items-center justify-end">
                         {isAlreadyAdded ? (
-                          <Badge
-                            variant="readonly"
-                            className="text-[11px] px-2.5 py-1 rounded-xl text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1.5 font-medium shadow-xs"
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              haptics.selection();
+                              onOpenChange(false);
+                              onOpenGameDetail?.(game.igdbId);
+                            }}
+                            className="group/fast min-h-[34px] px-3 py-1 rounded-xl border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5 text-xs font-semibold transition-all shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer"
+                            title={isEn ? 'View in my library' : 'Voir dans ma ludothèque'}
                           >
-                            <Check className="w-3.5 h-3.5" /> {t.radar.alreadyInLibrary}
-                          </Badge>
+                            <Gamepad2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                            <span>{t.common.viewInLibrary}</span>
+                            {existingGame?.rating ? (
+                              <span className="font-mono text-[10px] font-bold bg-emerald-500/20 px-1.5 py-0.2 rounded">
+                                {existingGame.rating}/100
+                              </span>
+                            ) : null}
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/fast:translate-x-0.5" />
+                          </button>
                         ) : addedGameId === game.igdbId ? (
                           <Button
                             size="sm"
@@ -586,7 +636,10 @@ export function GameSearchDialog({
                           <Button
                             size="sm"
                             disabled={isAdding}
-                            onClick={() => handleQuickAdd(game, 'backlog')}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleQuickAdd(game, defaultStatus);
+                            }}
                             className="h-7 text-xs rounded-xl bg-brand hover:brightness-110 text-white font-medium flex items-center gap-1.5 px-3 shadow-sm shadow-brand/25 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
                           >
                             {isAdding ? (
@@ -594,7 +647,13 @@ export function GameSearchDialog({
                             ) : (
                               <Plus className="w-3.5 h-3.5" />
                             )}
-                            {isEn ? 'Add' : 'Ajouter'}
+                            {defaultStatus === 'wishlist'
+                              ? isEn
+                                ? 'Add to Radar'
+                                : 'Au Radar'
+                              : isEn
+                              ? 'Add'
+                              : 'Ajouter'}
                           </Button>
                         )}
                       </div>

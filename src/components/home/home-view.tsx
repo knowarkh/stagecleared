@@ -12,7 +12,6 @@ import {
   Gamepad2,
   Compass,
   Sparkles,
-  Search,
   Clock,
   Plus,
   Flame,
@@ -132,18 +131,18 @@ export function HomeView({
               {/* Shimmer sweep lumineux qui traverse au survol */}
               <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full duration-700 bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform ease-out pointer-events-none" />
 
-              {/* Loupe gaming avec orientation -12° et zoom */}
-              <Search className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-brand transition-all duration-300 group-hover:scale-115 group-hover:-rotate-12" />
+              {/* Icône Plus gaming avec animation de rotation douce au survol */}
+              <Plus className="w-5 h-5 text-brand transition-all duration-300 group-hover:scale-125 group-hover:rotate-90" />
             </div>
 
             <div className="min-w-0">
               <div className="text-xs sm:text-sm font-bold text-foreground group-hover:text-brand transition-colors truncate">
-                {t.home.searchButton}
+                {t.common.addGame}
               </div>
               <p className="text-[11px] text-muted-foreground mt-0.5 hidden sm:block truncate">
                 {isEn
-                  ? 'Official IGDB catalog • New releases, upcoming hits & classics'
-                  : 'Catalogue officiel IGDB • Sorties récentes, futurs hits & classiques'}
+                  ? 'Official IGDB catalog • Add to your collection or find your games'
+                  : 'Catalogue officiel IGDB • Ajoutez à votre collection ou retrouvez vos jeux'}
               </p>
             </div>
           </div>
@@ -152,7 +151,7 @@ export function HomeView({
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold bg-muted/80 text-muted-foreground border border-border group-hover:border-brand/30 group-hover:text-foreground transition-all">
               <kbd className="font-mono text-[10px] bg-background px-1.5 py-0.5 rounded border border-border shadow-2xs">⌘K</kbd>
-              <span className="text-[11px]">{t.common.search}</span>
+              <span className="text-[11px]">{t.common.addGame}</span>
             </span>
             <div className="w-8 h-8 rounded-xl bg-muted/70 group-hover:bg-brand group-hover:text-white flex items-center justify-center text-muted-foreground transition-all duration-300 group-hover:translate-x-0.5 shadow-2xs">
               <ArrowRight className="w-3.5 h-3.5" />
@@ -315,8 +314,8 @@ export function HomeView({
                 }}
                 className="rounded-full bg-brand text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm"
               >
-                <Search className="w-3.5 h-3.5" />
-                <span>{t.home.searchButton}</span>
+                <Plus className="w-3.5 h-3.5" />
+                <span>{t.common.addGame}</span>
               </Button>
             </div>
           </div>

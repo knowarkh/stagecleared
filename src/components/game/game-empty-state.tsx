@@ -7,7 +7,7 @@ import {
   Mouse,
   Keyboard,
   Headphones,
-  Search,
+  Plus,
   RotateCcw,
 } from 'lucide-react';
 
@@ -123,11 +123,11 @@ export function GameEmptyState({
           style={{ background: 'var(--brand-gradient)' }}
           className="h-10 px-5 rounded-xl bg-primary hover:opacity-95 text-primary-foreground font-bold text-xs flex items-center gap-2 shadow-lg shadow-brand/25 text-white border border-white/10 arcade-press transition-all"
         >
-          <Search className="w-4 h-4 text-white" />
+          <Plus className="w-4 h-4 text-white" />
           <span className="text-white">
             {isFiltered
-              ? (isEn ? 'Search a game to add' : 'Rechercher un jeu à ajouter')
-              : (isEn ? 'Search my first game' : 'Rechercher mon premier jeu')}
+              ? (isEn ? 'Add a game' : 'Ajouter un jeu')
+              : (isEn ? 'Add my first game' : 'Ajouter mon premier jeu')}
           </span>
         </Button>
       </div>
