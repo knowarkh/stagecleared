@@ -36,7 +36,7 @@ export function useCompletedGamesForYear(year: number) {
     return allGames.filter((g) => {
       const isDone = g.status === 'completed' || g.status === 'mastered';
       if (!isDone) return false;
-      if (g.completedAt && g.completedAt.startsWith(yearPrefix)) return true;
+      if (g.completedAt && (g.completedAt === `${year}` || g.completedAt.startsWith(yearPrefix))) return true;
       // Fallback si pas de date précise de complétion mais jeu de l'année
       return !g.completedAt && g.releaseYear === year;
     });
