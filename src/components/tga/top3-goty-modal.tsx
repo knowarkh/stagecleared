@@ -53,7 +53,7 @@ export function TgaShareModal({
   year,
   userGames,
   candidatePool,
-  initialTab = 'goty',
+  initialTab = 'predictions',
   onToggleGotyCandidate,
   onOpenGameDetail,
 }: TgaShareModalProps) {
@@ -448,21 +448,21 @@ export function TgaShareModal({
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <span className="p-2.5 rounded-2xl bg-amber-500/20 text-amber-500 shrink-0">
-                <Trophy className="w-5 h-5" />
+                <Sparkles className="w-5 h-5" />
               </span>
               <div>
                 <h2 className="text-lg sm:text-xl font-bold flex flex-wrap items-center gap-2">
-                  <span>{isEn ? `TGA ${year} Share Hub` : `Hub de Partage TGA ${year}`}</span>
+                  <span>{isEn ? `Export TGA Predictions (${year})` : `Exporter mes Pronostics TGA (${year})`}</span>
                   <Badge variant="outline" className="border-amber-500/40 text-amber-500 text-xs">
-                    {activeTab === 'goty'
-                      ? `${activePodiumGames.length} ${isEn ? 'selected' : 'sélectionné'}${activePodiumGames.length > 1 ? 's' : ''}`
-                      : `${votedCategoriesCount}/8 ${isEn ? 'voted' : 'catégories votées'}`}
+                    {activeTab === 'predictions'
+                      ? `${votedCategoriesCount}/8 ${isEn ? 'voted' : 'catégories votées'}`
+                      : `${activePodiumGames.length} ${isEn ? 'selected' : 'sélectionné'}${activePodiumGames.length > 1 ? 's' : ''}`}
                   </Badge>
                 </h2>
                 <p className="text-xs text-muted-foreground mt-0.5">
                   {isEn
-                    ? 'Export your personal Game of the Year podium or your official predictions grid in high resolution.'
-                    : 'Exportez votre podium personnel du Jeu de l’Année ou votre grille officielle de pronostics en haute résolution.'}
+                    ? 'Export your official predictions grid or your personal GOTY Top 3 in high resolution.'
+                    : 'Exportez votre grille officielle de pronostics ou votre Top 3 GOTY personnel en haute résolution.'}
                 </p>
               </div>
             </div>
@@ -477,33 +477,8 @@ export function TgaShareModal({
             </button>
           </div>
 
-          {/* Sélecteur d'onglets du Hub (Top 3 GOTY vs Mes Pronostics TGA) */}
+          {/* Sélecteur d'onglets (Mes Pronostics TGA en 1er, Mon Top 3 GOTY en 2ème) */}
           <div className="flex items-center gap-2 p-1 rounded-2xl bg-muted/70 border border-border">
-            <button
-              type="button"
-              onClick={() => {
-                haptics.selection();
-                setActiveTab('goty');
-              }}
-              className={`flex-1 min-h-[40px] py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98 ${
-                activeTab === 'goty'
-                  ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/25 ring-1 ring-amber-400'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/80'
-              }`}
-            >
-              <Trophy className="w-4 h-4" />
-              <span>{isEn ? 'My GOTY Top 3' : 'Mon Top 3 GOTY'}</span>
-              <span
-                className={`text-[10px] px-1.5 py-0.5 rounded-md font-mono font-extrabold ${
-                  activeTab === 'goty'
-                    ? 'bg-neutral-950/20 text-neutral-950'
-                    : 'bg-muted text-muted-foreground'
-                }`}
-              >
-                {activePodiumGames.length}
-              </span>
-            </button>
-
             <button
               type="button"
               onClick={() => {
@@ -512,7 +487,7 @@ export function TgaShareModal({
               }}
               className={`flex-1 min-h-[40px] py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98 ${
                 activeTab === 'predictions'
-                  ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/25 ring-1 ring-amber-400'
+                  ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/25 ring-1 ring-amber-400 font-extrabold'
                   : 'text-muted-foreground hover:text-foreground hover:bg-muted/80'
               }`}
             >
@@ -526,6 +501,31 @@ export function TgaShareModal({
                 }`}
               >
                 {votedCategoriesCount}/8
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                haptics.selection();
+                setActiveTab('goty');
+              }}
+              className={`flex-1 min-h-[40px] py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98 ${
+                activeTab === 'goty'
+                  ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/25 ring-1 ring-amber-400 font-extrabold'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/80'
+              }`}
+            >
+              <Trophy className="w-4 h-4" />
+              <span>{isEn ? 'My GOTY Top 3' : 'Mon Top 3 GOTY'}</span>
+              <span
+                className={`text-[10px] px-1.5 py-0.5 rounded-md font-mono font-extrabold ${
+                  activeTab === 'goty'
+                    ? 'bg-neutral-950/20 text-neutral-950'
+                    : 'bg-muted text-muted-foreground'
+                }`}
+              >
+                {activePodiumGames.length}
               </span>
             </button>
           </div>
