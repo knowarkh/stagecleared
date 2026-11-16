@@ -6,6 +6,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { StatusDot } from '@/components/ui/status-dot';
 import { useTranslation } from '@/lib/i18n';
 import {
   HelpCircle,
@@ -15,6 +16,9 @@ import {
   Gamepad2,
   Sparkles,
   Smartphone,
+  Apple,
+  Monitor,
+  AlertTriangle,
   ArrowRight,
 } from 'lucide-react';
 
@@ -53,7 +57,7 @@ export function HelpDialog({ open, onOpenChange, onOpenDataSettings }: HelpDialo
 
         <div className="space-y-4 pt-1">
           {/* 1. Modèle Local-First & Souveraineté des données */}
-          <div className="p-4 rounded-2xl border border-emerald-500/25 bg-emerald-500/5 space-y-2.5">
+          <div className="p-4 rounded-2xl border border-emerald-500/25 bg-emerald-500/5 space-y-3">
             <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-foreground">
               <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
               <span>{t.help.localFirstTitle}</span>
@@ -61,10 +65,22 @@ export function HelpDialog({ open, onOpenChange, onOpenDataSettings }: HelpDialo
             <p className="text-xs text-muted-foreground leading-relaxed">
               {t.help.localFirstDesc}
             </p>
+
+            {/* Avertissement explicite : stockage lié au domaine */}
+            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 space-y-1">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-700 dark:text-amber-300">
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                <span>{t.help.domainNoticeTitle}</span>
+              </div>
+              <p className="text-[11px] text-muted-foreground leading-relaxed">
+                {t.help.domainNoticeDesc}
+              </p>
+            </div>
+
             <p className="text-[11px] text-emerald-700 dark:text-emerald-300 font-medium leading-snug">
               {t.help.localFirstBackupHint}
             </p>
-            <div className="pt-0.5">
+            <div className="pt-0.5 flex justify-center">
               <Button
                 type="button"
                 size="sm"
@@ -115,36 +131,78 @@ export function HelpDialog({ open, onOpenChange, onOpenDataSettings }: HelpDialo
           </div>
 
           {/* 3. Code couleur des notes & Indice Delta */}
-          <div className="p-4 rounded-2xl border border-border bg-muted/30 space-y-2.5">
+          <div className="p-4 rounded-2xl border border-border bg-muted/30 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               {t.help.ratingsTitle}
             </h4>
-            <div className="flex flex-wrap gap-2">
-              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-lg border bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30">
-                {t.help.tierEmerald}
-              </span>
-              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-lg border bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30">
-                {t.help.tierAmber}
-              </span>
-              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-lg border bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30">
-                {t.help.tierRose}
-              </span>
+            <div className="space-y-2 text-xs">
+              <div className="flex items-center gap-2.5">
+                <StatusDot variant="emerald" size="md" />
+                <span className="font-bold text-emerald-600 dark:text-emerald-400 shrink-0 tabular-nums">75–100</span>
+                <span className="text-muted-foreground">• {t.help.tierEmeraldDesc}</span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <StatusDot variant="amber" size="md" />
+                <span className="font-bold text-amber-600 dark:text-amber-400 shrink-0 tabular-nums">50–74</span>
+                <span className="text-muted-foreground">• {t.help.tierAmberDesc}</span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <StatusDot variant="rose" size="md" />
+                <span className="font-bold text-rose-600 dark:text-rose-400 shrink-0 tabular-nums">0–49</span>
+                <span className="text-muted-foreground">• {t.help.tierRoseDesc}</span>
+              </div>
             </div>
-            <p className="text-[11px] text-muted-foreground leading-relaxed">
+            <p className="text-[11px] text-muted-foreground leading-relaxed border-t border-border/50 pt-2.5">
               {t.help.deltaNote}
             </p>
           </div>
 
           {/* 4. Installer la PWA */}
-          <div className="p-4 rounded-2xl border border-border bg-muted/30 space-y-2">
+          <div className="p-4 rounded-2xl border border-border bg-muted/30 space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
               <Smartphone className="w-3.5 h-3.5 text-brand shrink-0" />
               <span>{t.help.pwaTitle}</span>
             </div>
-            <ul className="text-[11px] text-muted-foreground space-y-1 leading-relaxed">
-              <li>• {t.help.pwaIos}</li>
-              <li>• {t.help.pwaAndroidDesktop}</li>
-            </ul>
+            <div className="space-y-2">
+              {/* Android en premier - Thème Vert Android */}
+              <div className="p-3 rounded-2xl border border-emerald-500/25 bg-card/70 space-y-1">
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+                    <Smartphone className="w-3.5 h-3.5" />
+                  </div>
+                  <span className="text-xs font-semibold text-foreground">{t.help.pwaAndroidLabel}</span>
+                </div>
+                <p className="text-[11px] text-muted-foreground pl-8 leading-relaxed">
+                  {t.help.pwaAndroid}
+                </p>
+              </div>
+
+              {/* iOS - Thème Titane / Argent Apple */}
+              <div className="p-3 rounded-2xl border border-zinc-500/25 bg-card/70 space-y-1">
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-lg bg-zinc-500/15 border border-zinc-500/30 flex items-center justify-center text-zinc-800 dark:text-zinc-200 shrink-0">
+                    <Apple className="w-3.5 h-3.5" />
+                  </div>
+                  <span className="text-xs font-semibold text-foreground">{t.help.pwaIosLabel}</span>
+                </div>
+                <p className="text-[11px] text-muted-foreground pl-8 leading-relaxed">
+                  {t.help.pwaIos}
+                </p>
+              </div>
+
+              {/* Windows & PC - Thème Bleu Windows */}
+              <div className="p-3 rounded-2xl border border-sky-500/25 bg-card/70 space-y-1">
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
+                    <Monitor className="w-3.5 h-3.5" />
+                  </div>
+                  <span className="text-xs font-semibold text-foreground">{t.help.pwaWindowsLabel}</span>
+                </div>
+                <p className="text-[11px] text-muted-foreground pl-8 leading-relaxed">
+                  {t.help.pwaWindows}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </DialogContent>
