@@ -232,6 +232,11 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
     isCurrentTgaYear(CURRENT_TGA_YEAR) ? 'pretenders' : 'official'
   );
 
+  // Force le retour en haut de page à chaque changement d'onglet TGA ou d'édition
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [activeSubView, selectedYear]);
+
   const [ceremonyMode, setCeremonyMode] = useState<boolean>(isArchiveTgaYear(CURRENT_TGA_YEAR));
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);

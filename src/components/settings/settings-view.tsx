@@ -87,6 +87,11 @@ export function SettingsView({
   const { t, language, setLanguage, resolvedLanguage, formatDate } = useTranslation();
   const isEn = resolvedLanguage === 'en';
 
+  // Force le retour en haut de page à chaque changement d'onglet
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [activeTab]);
+
   useEffect(() => {
     return () => {
       if (versionTapTimerRef.current) {

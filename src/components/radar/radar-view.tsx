@@ -73,6 +73,11 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
   const localGames = useUserGames();
   const localIgdbMap = new Map(localGames?.map((g) => [g.igdbId, g]) || []);
 
+  // Force le retour en haut de page à chaque changement d'onglet
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [subTab]);
+
   // Chargement du Radar Global lors du changement d'univers ou d'horizon temporel
   useEffect(() => {
     if (subTab !== 'global') return;
