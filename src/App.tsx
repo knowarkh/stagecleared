@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { GameSearchDialog } from '@/components/game/game-search-dialog';
 import { GameDetailDialog } from '@/components/game/game-detail-dialog';
 import { GameEmptyState } from '@/components/game/game-empty-state';
@@ -31,6 +31,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import {
   Gamepad2,
   Search,
+  Plus,
   Settings,
   HelpCircle,
   Trash2,
@@ -78,6 +79,7 @@ export default function App() {
   const currentView: ActiveView =
     activeView === 'tga' && settings.enableTgaModule === false ? 'library' : activeView;
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchDefaultStatus, setSearchDefaultStatus] = useState<GameStatus>('backlog');
   const [helpOpen, setHelpOpen] = useState(false);
   const [settingsTabKey, setSettingsTabKey] = useState<{ tab: SettingsTab; key: number }>({
     tab: 'appearance',
@@ -219,17 +221,60 @@ export default function App() {
     setSortOption('updatedAt-desc');
   };
 
+  // État de défilement pour condenser l'Extended FAB mobile au scroll vers le bas
+  const [isFabCollapsed, setIsFabCollapsed] = useState(false);
+
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
+    let ticking = false;
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const currentScrollY = window.scrollY;
+
+          // Si on scroll vers le bas au-delà de 60px -> condensé
+          // Si on remonte ou qu'on est en haut (< 30px) -> étendu
+          if (currentScrollY > 60 && currentScrollY > lastScrollY) {
+            setIsFabCollapsed(true);
+          } else if (currentScrollY < 30 || currentScrollY < lastScrollY - 10) {
+            setIsFabCollapsed(false);
+          }
+          lastScrollY = currentScrollY;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Force le retour en haut de page à chaque changement de vue ou de filtre de statut
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [currentView, selectedStatus]);
+
+  // Ouvre la recherche avec pré-remplissage intelligent du statut (Backlog pour Ludothèque, Wishlist pour Radar)
+  const openSearchWithStatus = useCallback((status?: GameStatus) => {
+    haptics.selection();
+    const targetStatus = status || (currentView === 'radar' ? 'wishlist' : 'backlog');
+    setSearchDefaultStatus(targetStatus);
+    setSearchOpen(true);
+  }, [currentView]);
+
   // Raccourci clavier global ⌘K / Ctrl+K pour ouvrir la recherche
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setSearchOpen((prev) => !prev);
+        openSearchWithStatus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [openSearchWithStatus]);
 
   const handleOpenDetail = (game: UserGame) => {
     setSelectedGame(game);
@@ -243,6 +288,9 @@ export default function App() {
       found = await getGameByIgdbId(igdbId);
     }
     if (found) {
+      // Accès direct à l'emplacement du jeu dans la ludothèque
+      setSelectedStatus(found.status);
+      setActiveView('library');
       setSelectedGame(found);
       setDetailOpen(true);
     }
@@ -376,8 +424,25 @@ export default function App() {
           )}
         </div>
 
-        {/* Actions droite : Aide (?), Paramètres & Recherche */}
+        {/* Actions droite : Command Bar Desktop (Recherche/Ajout) + Aide (?) & Paramètres */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Command Bar / Search Pill Desktop (Style Linear / Raycast) */}
+          <button
+            type="button"
+            onClick={() => openSearchWithStatus()}
+            className="hidden md:flex items-center gap-2.5 h-9 px-3 rounded-xl border border-border/80 bg-muted/40 hover:bg-muted/70 hover:border-brand/40 text-muted-foreground hover:text-foreground text-xs transition-all duration-200 shadow-2xs group cursor-pointer active:scale-[0.985]"
+            title={`${t.common.searchOrAddGame} (⌘K)`}
+            aria-label={t.common.searchOrAddGame}
+          >
+            <Search className="w-3.5 h-3.5 text-muted-foreground group-hover:text-brand transition-colors" />
+            <span className="font-medium text-muted-foreground group-hover:text-foreground transition-colors pr-1.5">
+              {t.common.searchOrAddGame}
+            </span>
+            <kbd className="inline-flex items-center text-[10px] font-mono font-semibold bg-background border border-border px-1.5 py-0.5 rounded text-muted-foreground group-hover:border-brand/30 group-hover:text-foreground transition-colors shadow-2xs">
+              ⌘K
+            </kbd>
+          </button>
+
           {/* Bouton Aide rapide (? uniquement sur mobile, ? + libellé dès sm) */}
           <Button
             size="sm"
@@ -387,7 +452,7 @@ export default function App() {
             onClick={() => {
               setHelpOpen(true);
             }}
-            className="group h-9 w-9 p-0 sm:w-auto sm:px-3 flex items-center justify-center gap-1.5 text-xs rounded-xl shrink-0 border-border bg-card hover:border-brand/40 hover:bg-brand/10 hover:text-brand text-foreground transition-all duration-200 shadow-xs active:scale-95 cursor-pointer"
+            className="group min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-0 h-10 w-10 sm:h-9 sm:w-auto p-0 sm:px-3 flex items-center justify-center gap-1.5 text-xs rounded-xl shrink-0 border-border bg-card hover:border-brand/40 hover:bg-brand/10 hover:text-brand text-foreground transition-all duration-200 shadow-xs active:scale-95 cursor-pointer"
           >
             <HelpCircle className="w-4 h-4 text-brand transition-transform duration-200 group-hover:scale-110" />
             <span className="hidden sm:inline font-medium">{t.nav.help}</span>
@@ -401,7 +466,7 @@ export default function App() {
               setActiveView(currentView === 'settings' ? 'library' : 'settings');
             }}
             variant={currentView === 'settings' ? 'default' : 'outline'}
-            className={`group h-9 px-2.5 sm:px-3 flex items-center gap-1.5 text-xs rounded-xl shrink-0 transition-all duration-200 shadow-xs active:scale-95 cursor-pointer ${
+            className={`group min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-0 h-10 sm:h-9 px-2.5 sm:px-3 flex items-center justify-center gap-1.5 text-xs rounded-xl shrink-0 transition-all duration-200 shadow-xs active:scale-95 cursor-pointer ${
               currentView === 'settings'
                 ? 'bg-brand text-white font-semibold border-brand shadow-md shadow-brand/25'
                 : 'border-border bg-card hover:border-brand/40 hover:bg-brand/10 hover:text-brand text-foreground'
@@ -415,33 +480,14 @@ export default function App() {
             />
             <span className="hidden sm:inline font-medium">{t.nav.settings}</span>
           </Button>
-
-          {/* Bouton Recherche Principal (Primary CTA) */}
-          <Button
-            size="sm"
-            variant="default"
-            aria-label={t.common.search}
-            title={t.common.search}
-            onClick={() => {
-              setSearchOpen(true);
-            }}
-            style={{ background: 'var(--brand-gradient)' }}
-            className="group h-9 px-2.5 sm:px-3 text-white font-semibold flex items-center gap-1.5 text-xs rounded-xl shadow-md shadow-brand/25 hover:shadow-brand/40 shrink-0 transition-all duration-200 border border-white/10 active:scale-95 hover:scale-[1.02] cursor-pointer"
-          >
-            <Search className="w-3.5 h-3.5 text-white transition-transform duration-200 group-hover:scale-110" />
-            <span className="hidden sm:inline text-white font-medium">{t.common.search}</span>
-            <kbd className="hidden lg:inline-flex items-center text-[10px] bg-black/25 border border-white/20 px-1 rounded font-mono text-white/90 group-hover:border-white/40 transition-colors">
-              ⌘K
-            </kbd>
-          </Button>
         </div>
       </header>
 
-      {/* Corps principal : marge basse dynamique pour éviter que le BottomDock ne masque du contenu sur mobile */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-8 pb-[calc(7.5rem+env(safe-area-inset-bottom))] md:pb-12">
+      {/* Corps principal : marge basse dynamique pour éviter que le BottomDock et le FAB ne masquent du contenu sur mobile */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-8 pb-[calc(8.5rem+env(safe-area-inset-bottom))] md:pb-12">
         {currentView === 'home' && (
           <HomeView
-            onOpenSearch={() => setSearchOpen(true)}
+            onOpenSearch={() => openSearchWithStatus('backlog')}
             onSelectGame={(game) => {
               setSelectedGame(game);
               setDetailOpen(true);
@@ -542,7 +588,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleStatusFilterChange('all')}
-                className={`min-h-[42px] sm:min-h-[36px] h-10 sm:h-9 px-4 sm:px-3.5 text-xs font-semibold rounded-2xl sm:rounded-xl transition-all shrink-0 select-none cursor-pointer flex items-center gap-2 active:scale-95 ${
+                className={`min-h-[44px] sm:min-h-[38px] h-11 sm:h-9.5 px-4.5 sm:px-3.5 text-xs font-semibold rounded-2xl sm:rounded-xl transition-all shrink-0 select-none cursor-pointer flex items-center gap-2 active:scale-95 ${
                   selectedStatus === 'all'
                     ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
                     : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15 shadow-xs'
@@ -568,7 +614,7 @@ export default function App() {
                     key={st}
                     type="button"
                     onClick={() => handleStatusFilterChange(st)}
-                    className={`group min-h-[42px] sm:min-h-[36px] h-10 sm:h-9 px-4 sm:px-3.5 text-xs font-semibold rounded-2xl sm:rounded-xl transition-all shrink-0 select-none flex items-center gap-2 cursor-pointer active:scale-95 ${
+                    className={`group min-h-[44px] sm:min-h-[38px] h-11 sm:h-9.5 px-4.5 sm:px-3.5 text-xs font-semibold rounded-2xl sm:rounded-xl transition-all shrink-0 select-none flex items-center gap-2 cursor-pointer active:scale-95 ${
                       isSelected
                         ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
                         : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15 shadow-xs'
@@ -875,10 +921,33 @@ export default function App() {
         enableTgaModule={settings.enableTgaModule !== false}
       />
 
+      {/* Mobile : Extended FAB rétractable uniquement sur Ludothèque et Radar (avec pré-remplissage intelligent) */}
+      {(currentView === 'library' || currentView === 'radar') && (
+        <button
+          type="button"
+          onClick={() => openSearchWithStatus(currentView === 'radar' ? 'wishlist' : 'backlog')}
+          aria-label={currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
+          title={currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
+          className={`md:hidden fixed z-40 right-4 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] h-12 rounded-full flex items-center justify-center cursor-pointer select-none active:scale-95 transition-all duration-300 ease-out overflow-hidden shadow-xl shadow-black/30 ring-1 ring-border/80 dark:ring-white/30 bg-card dark:bg-white text-card-foreground dark:text-neutral-950 animate-in fade-in zoom-in-95 duration-200 ${
+            isFabCollapsed ? 'w-12 p-0' : 'w-auto px-4'
+          }`}
+        >
+          <div className="w-5 h-5 flex items-center justify-center shrink-0">
+            <Plus className="w-5 h-5 text-brand" />
+          </div>
+          {!isFabCollapsed && (
+            <span className="text-xs font-bold tracking-tight whitespace-nowrap pl-2 animate-in fade-in duration-200">
+              {currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
+            </span>
+          )}
+        </button>
+      )}
+
       {/* Dialogue modal de recherche IGDB */}
       <GameSearchDialog
         open={searchOpen}
         onOpenChange={setSearchOpen}
+        defaultStatus={searchDefaultStatus}
         onOpenGameDetail={handleOpenDetailByIgdbId}
       />
 
