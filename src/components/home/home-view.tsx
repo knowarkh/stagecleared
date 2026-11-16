@@ -109,38 +109,38 @@ export function HomeView({
 
   return (
     <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-300">
-      {/* 1. Grand Bouton Rechercher Épuré avec micro-animation originale */}
+      {/* 1. Grand Bouton Rechercher / Ajouter Épuré avec micro-animation originale */}
       <div className="relative group">
         {/* Halo d'ambiance avec lueur diffuse aux couleurs du thème au survol */}
-        <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-brand/35 via-brand/15 to-brand/35 opacity-0 group-hover:opacity-100 blur-lg transition-all duration-500 pointer-events-none" />
+        <div className="absolute -inset-0.5 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-brand/35 via-brand/15 to-brand/35 opacity-0 group-hover:opacity-100 blur-lg transition-all duration-500 pointer-events-none" />
 
         <button
           type="button"
           onClick={() => {
             onOpenSearch();
           }}
-          className="relative w-full py-3 sm:py-3.5 px-4 sm:px-5 rounded-2xl bg-card border border-border group-hover:border-brand/60 shadow-xs group-hover:shadow-lg group-hover:shadow-brand/10 transition-all duration-300 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer group-hover:-translate-y-0.5 active:translate-y-0 select-none"
+          className="relative w-full py-3.5 sm:py-4.5 px-4.5 sm:px-6 rounded-2xl sm:rounded-3xl bg-card border border-border group-hover:border-brand/60 shadow-xs group-hover:shadow-lg group-hover:shadow-brand/10 transition-all duration-300 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer group-hover:-translate-y-0.5 active:translate-y-0 select-none min-h-[64px] sm:min-h-[72px]"
         >
           {/* Côté gauche : Icône Sonar Gaming + Textes stimulants */}
-          <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
             {/* Icône Sonar Radar interactive */}
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden flex items-center justify-center shrink-0 border border-brand/25 bg-brand/10 transition-all duration-300 group-hover:border-brand/70 group-hover:shadow-md group-hover:shadow-brand/20">
+            <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl overflow-hidden flex items-center justify-center shrink-0 border border-brand/25 bg-brand/10 transition-all duration-300 group-hover:border-brand/70 group-hover:shadow-md group-hover:shadow-brand/20">
               {/* Sonar pulse ring */}
-              <span className="absolute inset-0 rounded-xl bg-brand/10 group-hover:bg-brand/25 transition-colors" />
-              <span className="absolute -inset-1 rounded-xl border border-brand/40 opacity-0 group-hover:opacity-100 group-hover:scale-125 transition-all duration-700 pointer-events-none" />
+              <span className="absolute inset-0 rounded-2xl bg-brand/10 group-hover:bg-brand/25 transition-colors" />
+              <span className="absolute -inset-1 rounded-2xl border border-brand/40 opacity-0 group-hover:opacity-100 group-hover:scale-125 transition-all duration-700 pointer-events-none" />
 
               {/* Shimmer sweep lumineux qui traverse au survol */}
               <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full duration-700 bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform ease-out pointer-events-none" />
 
               {/* Icône Plus gaming avec animation de rotation douce au survol */}
-              <Plus className="w-5 h-5 text-brand transition-all duration-300 group-hover:scale-125 group-hover:rotate-90" />
+              <Plus className="w-6 h-6 text-brand transition-all duration-300 group-hover:scale-125 group-hover:rotate-90" />
             </div>
 
             <div className="min-w-0">
-              <div className="text-xs sm:text-sm font-bold text-foreground group-hover:text-brand transition-colors truncate">
+              <div className="text-sm sm:text-base font-extrabold text-foreground group-hover:text-brand transition-colors truncate">
                 {t.common.addGame}
               </div>
-              <p className="text-[11px] text-muted-foreground mt-0.5 hidden sm:block truncate">
+              <p className="text-xs text-muted-foreground mt-0.5 hidden sm:block truncate">
                 {isEn
                   ? 'Official IGDB catalog • Add to your collection or find your games'
                   : 'Catalogue officiel IGDB • Ajoutez à votre collection ou retrouvez vos jeux'}
@@ -149,13 +149,13 @@ export function HomeView({
           </div>
 
           {/* Côté droit : Badge de raccourci ⌘K & Flèche dynamique */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold bg-muted/80 text-muted-foreground border border-border group-hover:border-brand/30 group-hover:text-foreground transition-all">
-              <kbd className="font-mono text-[10px] bg-background px-1.5 py-0.5 rounded border border-border shadow-2xs">⌘K</kbd>
-              <span className="text-[11px]">{t.common.addGame}</span>
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <span className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-muted/80 text-muted-foreground border border-border group-hover:border-brand/30 group-hover:text-foreground transition-all">
+              <kbd className="font-mono text-[11px] bg-background px-1.5 py-0.5 rounded border border-border shadow-2xs">⌘K</kbd>
+              <span className="text-xs">{t.common.addGame}</span>
             </span>
-            <div className="w-8 h-8 rounded-xl bg-muted/70 group-hover:bg-brand group-hover:text-white flex items-center justify-center text-muted-foreground transition-all duration-300 group-hover:translate-x-0.5 shadow-2xs">
-              <ArrowRight className="w-3.5 h-3.5" />
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-muted/70 group-hover:bg-brand group-hover:text-white flex items-center justify-center text-muted-foreground transition-all duration-300 group-hover:translate-x-0.5 shadow-2xs">
+              <ArrowRight className="w-4 h-4" />
             </div>
           </div>
         </button>
