@@ -7,27 +7,33 @@
 
 ## 1. Chantiers Produit & UX Bêta (sur branche `dev`)
 
-- [x] **Ergonomie mobile :** passe complète sur toutes les vues (Cockpit Accueil, Ludothèque, modales en *bottom-sheets*, prévention du zoom iOS, cibles tactiles élargies, paliers de note `-5/-1/+1/+5`, filtres repliables, Radar, TGA, Hall of Fame GOTY + export/partage Web Share mobile, Paramètres) sur petits écrans (`360px`–`390px`) et zones `safe-area-inset-*`.
+- [x] **Ergonomie mobile :** passe complète sur toutes les vues (Cockpit Accueil, Ludothèque, modales en *bottom-sheets*, prévention du zoom iOS, cibles tactiles élargies, paliers de note `-5/-1/+1/+5`, filtres repliables, Radar, TGA, Hall of Fame GOTY + export/partage Web Share mobile, Paramètres, padding du bouton d'accueil et FAB rétractable néon/laqué) sur petits écrans (`360px`–`390px`) et zones `safe-area-inset-*`.
 - [x] **Pertinence des résultats de recherche IGDB ([`api/games.ts`](../api/games.ts), [`src/lib/igdb-utils.ts`](../src/lib/igdb-utils.ts) & [`GameSearchDialog`](../src/components/game/game-search-dialog.tsx)) :**
   - Double requête parallèle (canonique `game_type = (0, 2, 4, 8, 9) & version_parent = null` + pool large) et scoring composite validé en live (`Half-Life`, `GTA`).
-  - Cache mémoire TTL (`10 min`) + `Cache-Control: public, s-maxage=900, stale-while-revalidate=3600` sur `q=`, badges `gameType` (`Mod`, `DLC`, `Stand-alone`, `Remake`, `Remaster`) et filtre rapide *Tous / Jeux principaux*.
+  - Cache mémoire TTL (`10 min`) + `Cache-Control: public, s-maxage=900, stale-while-revalidate=3600` sur `q=`, badges `gameType` (`Mod`, `DLC`, `Stand-alone`, `Remake`, `Remaster`), filtre rapide *Tous / Jeux principaux* et correction de routage proxy 404 sur PWA mobile.
 - [x] **Easter egg :** Konami Code (`↑ ↑ ↓ ↓ ← → ← → B A`) via clavier + mini manette HUD ou 7 appuis sur la version dans **À propos** (manette tactile mobile), animation confettis pixels `STAGE CLEARED !`, jingle chiptune Web Audio API et skin export HD **16-Bit Arcade** (`wrappedTheme: 'retro16bit'`).
-- [ ] **Relais Web3Forms (test bêta) :** *(implémentation prête dans [`ContactSupportSection`](../src/components/settings/contact-support-section.tsx) avec `FEATURE_FLAGS.privateContactForm = true`)*
-  - Générer la clé publique sur [web3forms.com](https://web3forms.com).
+- [x] **Préparation de la Bêta 2 ([`package.json`](../package.json) & [`src/data/changelog.ts`](../src/data/changelog.ts)) :**
+  - Version incrémentée à `1.0.0-beta.2` avec journal détaillé bilingue (PWA update prompt, toast nouveautés, ergonomie mobile, Web3Forms, filtres IGDB).
+- [ ] **Relais Web3Forms (test bêta en conditions réelles) :** *(implémentation prête dans [`ContactSupportSection`](../src/components/settings/contact-support-section.tsx) avec `FEATURE_FLAGS.privateContactForm = true`)*
+  - Générer la clé publique gratuite sur [web3forms.com](https://web3forms.com).
   - Renseigner `VITE_WEB3FORMS_ACCESS_KEY` dans `.env.local` et sur **Vercel (Preview & Production)**.
-  - Valider l’envoi réel depuis **Paramètres → À propos** (réception mail + Honeypot + Time Trap `< 3,5 s` + cooldown `60 s`).
-- [ ] **Livraison Bêta sur `main` :** pousser `dev`, vérifier le déploiement Preview, puis merger `dev` → `main` (et incrémenter si souhaité `1.0.0-beta.2` dans `package.json` + [`src/data/changelog.ts`](../src/data/changelog.ts) pour que la modale PWA + toast post-MAJ reflètent toutes les nouveautés).
+  - Valider l’envoi réel depuis **Paramètres → Contact** (réception mail + Honeypot + Time Trap `< 3,5 s` + cooldown `60 s`).
+- [ ] **Figer l’URL de Bêta avant d’inviter les testeurs :**
+  - StageCleared étant **100 % Local-First** (`IndexedDB` + `localStorage`), toutes les données des testeurs sont rattachées à l’origine exacte du site (*Same-Origin Policy*). Tout changement ultérieur d'URL nécessitera un export/import JSON manuel.
+- [ ] **Déploiement `dev` → `main` & Smoke Test Smartphone :**
+  - Pousser `dev` sur `origin/dev`, valider le build Preview Vercel, merger `dev` vers `main`.
+  - Parcours test sur smartphone (`360px`–`390px`) : recherche IGDB avec filtres, ajout d'un jeu, notation centésimale, export HD & partage Web Share natif, export/import JSON et envoi de message contact.
 
 ---
 
 ## 2. CI/CD, Gestion des Versions & Notes de Version
 
-- [ ] **Workflow CI GitHub Actions (`.github/workflows/ci.yml`) :**
-  - Déclenchement automatique sur `push` (`main`, `dev`) et `pull_request` : `npm ci`, `npm run build` (`tsc -b && vite build`) et `npm run lint` (`eslint .`).
+- [x] **Workflow CI GitHub Actions ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) :**
+  - Déclenchement automatique sur `push` (`main`, `dev`) et `pull_request` : `npm ci`, `npm run lint` (`eslint .`) et `npm run build` (`tsc -b && vite build`) avec annulation des runs concurrents.
 - [ ] **Convention de branches & commits (à formaliser dans `AGENTS.md` / `GEMINI.md`) :**
   - Règle stricte : développements sur `dev` (ou branches `feat/...`, `fix/...`), `main` réservée aux builds livrables en production, commits **Conventional Commits** obligatoires.
 - [ ] **Stratégie de versionnage (SemVer) & Livraison automatisée :**
-  - Cycle : `v1.0.0-beta.1` → `v1.0.0-beta.N` → `v1.0.0` (MEP publique), puis `v1.0.x` (patchs correctifs) et `v1.x.0` (nouvelles fonctionnalités).
+  - Cycle : `v1.0.0-beta.1` → `v1.0.0-beta.2` → `v1.0.0-beta.N` → `v1.0.0` (MEP publique), puis `v1.0.x` (patchs correctifs) et `v1.x.0` (nouvelles fonctionnalités).
   - Automatiser la création des **GitHub Releases** sur push de tag `v*` avec génération automatique des **Release Notes** à partir des Conventional Commits / PRs.
 - [x] **Changelog In-App (Notes de version côté utilisateur) :**
   - Module [`src/data/changelog.ts`](../src/data/changelog.ts) en place avec injection automatique de `package.json.version`, badge canal SemVer (`alpha` / `beta` / `rc` / `stable`) et historique bilingue dans **Paramètres → À propos**, complété par [`PwaUpdatePrompt`](../src/components/layout/pwa-update-prompt.tsx) (bandeau de mise à jour PWA + toast post-livraison).
@@ -55,9 +61,9 @@
 ## 4. Audits Pré-MEP Obligatoires (Avant `v1.0.0`)
 
 - [ ] **Recommandations Vercel & Performance PWA :** audit Lighthouse (Performance, Accessibilité, Bonnes Pratiques, SEO, PWA installable), optimisation taille du bundle (`codeSplitting` si pertinent).
-- [ ] **Revue de code complète :** lisibilité, factorisation, typage strict (`0 any`), zéro code mort.
+- [x] **Revue de code complète :** lisibilité, factorisation, typage strict (`0 any`), zéro code mort, build et lint sans erreurs ni avertissements.
 - [ ] **Audit robustesse & sécurité :** étanchéité des secrets (aucun secret sous `VITE_`), gestion des erreurs réseau/IGDB/IndexedDB, validation stricte des imports JSON, en-têtes HTTP (`vercel.json`).
-- [ ] **Audit UI / UX & Cohérence éditoriale :** homogénéité des libellés FR/EN (`src/lib/i18n/`), descriptions, menus, états vides et messages d’erreur.
+- [x] **Audit UI / UX & Cohérence éditoriale :** homogénéité des libellés FR/EN (`src/lib/i18n/`), typographie française soignée (guillemets, espaces insécables), descriptions, menus, états vides et messages d’erreur.
 - [ ] **Cohérence Documentation ↔ Code :** repasser sur `README.md` et `docs/tech/*` après les derniers ajouts bêta.
 - [ ] **Captures d’écran dans `README.md` :** réaliser et intégrer des captures propres Desktop + Mobile (Cockpit, Ludothèque/Double Jauge, Radar, Game Wrapped, TGA) avant le passage en public.
 
