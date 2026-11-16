@@ -17,9 +17,22 @@ Les données officielles sont stockées par édition dans `src/data/tga/{year}.j
 
 Les constantes temporelles (`FIRST_TGA_YEAR`, `CURRENT_YEAR`, `CURRENT_TGA_YEAR`, `LAST_COMPLETED_TGA_YEAR`, `isArchiveTgaYear`, `isCurrentTgaYear`) sont centralisées dans [`src/lib/tga-constants.ts`](../../src/lib/tga-constants.ts).
 
-## 3. Podium Top 3 GOTY Personnel (`Top3GotyModal`)
+## 3. Hub de Partage TGA Unifié (`TgaShareModal`) & Export Social HD
 
-[`Top3GotyModal`](../../src/components/tga/top3-goty-modal.tsx) permet de composer un podium annuel de 1 à 3 jeux (sélection + réorganisation par glisser-déposer HTML5), persisté en IndexedDB dans `db.predictions` sous le slug dédié `PERSONAL_GOTY_PODIUM_SLUG` (`personal-goty-podium`) avec badges olympiques Or / Argent / Bronze et export HD dédié. Pour l’édition en cours (`isCurrentTgaYear`), un sous-onglet dédié **Mes Candidats GOTY** (`my-goty`) intercalé entre *Prétendants* et *Grille Officielle* centralise la présélection issue de la ludothèque et l’accès au podium sans surcharger les deux autres vues.
+[`TgaShareModal`](../../src/components/tga/top3-goty-modal.tsx) (anciennement `Top3GotyModal`) centralise l'ensemble des exports visuels sociaux de la saison TGA sous une modale unifiée à deux onglets :
+
+1. **Onglet 1 : Mon Top 3 GOTY Personnel :**
+   - Composition d'un podium annuel de 1 à 3 jeux (sélection rapide tactile ou réorganisation par glisser-déposer HTML5).
+   - Persistance locale dans IndexedDB sous le slug dédié `PERSONAL_GOTY_PODIUM_SLUG` (`personal-goty-podium`) avec badges Or / Argent / Bronze, double notation (note personnelle /100 vs note presse IGDB) et calcul du $\Delta$ critique.
+   - Carte sociale Retina haute résolution (`1080px`, hauteur dynamique adaptative selon le mode Solo, Duo ou Trio).
+
+2. **Onglet 2 : Mes Pronostics TGA (Grille Officielle des 8 Catégories Phares) :**
+   - Synthèse élégante des votes enregistrés sur les **8 catégories récurrentes maîtresses** (`CORE_RECURRING_TGA_CATEGORIES`).
+   - Pour chaque catégorie, affichage du double vote : **Pari Vainqueur 🏆** et **Coup de Cœur ❤️** avec jaquettes miniatures Retina et titres.
+   - Badge de progression en temps réel : `{votedCount} / 8 catégories votées` (avec badge de validation « Grille 100% Complète »).
+   - Export carré Retina 1:1 (`1080x1080`), taillé pour les publications Twitter/X, Instagram et Discord, généré à 100% côté client via Canvas HTML5 (`html-to-image`).
+
+L'accès à ce hub est accessible de manière contextuelle depuis le bouton principal « Partager & Exporter » du header TGA, depuis l'onglet « Mes Candidats GOTY » (`tab='goty'`), ainsi que directement depuis la bannière de « Grille & Pronostics » (`tab='predictions'`).
 
 ## 4. Pipeline d’ingestion automatisé (`scripts/sync-tga.ts`)
 
