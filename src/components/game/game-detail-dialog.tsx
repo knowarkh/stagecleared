@@ -95,7 +95,7 @@ function GameDetailContent({
     { id: 'completed', label: t.status.completed },
     { id: 'mastered', label: t.status.mastered },
     { id: 'backlog', label: t.status.backlog },
-    { id: 'wishlist', label: t.status.wishlist },
+    { id: 'wishlist', label: isEn ? 'Wishlist (Radar)' : 'Wishlist (Radar)' },
     { id: 'dropped', label: t.status.dropped },
   ];
 
