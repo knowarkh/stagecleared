@@ -834,12 +834,12 @@ export default function App() {
         enableTgaModule={settings.enableTgaModule !== false}
       />
 
-      {/* Mobile : Extended FAB rétractable uniquement sur Ludothèque et Radar (effet néon maîtrisé & lueur subtile) */}
+      {/* Mobile : Extended FAB rétractable uniquement sur Ludothèque et Radar (Néon arcade en sombre, badge laqué en clair) */}
       {(currentView === 'library' || currentView === 'radar') && (
         <div className="md:hidden fixed z-40 right-4 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] flex items-center justify-end select-none group active:scale-95 transition-transform duration-150">
-          {/* Halo d'ambiance néon adouci (lueur subtile et contenue) */}
+          {/* Halo d'ambiance : projection teintée douce en clair, plein néon vibrant en sombre */}
           <div
-            className="absolute -inset-0.5 rounded-full blur-sm opacity-35 pointer-events-none transition-all duration-300"
+            className="absolute rounded-full pointer-events-none transition-all duration-300 -inset-0.5 opacity-25 blur-md dark:-inset-1 dark:opacity-75 dark:blur-md"
             style={{ background: 'var(--brand-gradient)' }}
           />
 
@@ -858,12 +858,12 @@ export default function App() {
             aria-label={currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
             title={currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
             style={{ background: 'var(--brand-gradient)' }}
-            className={`relative h-12 rounded-full flex items-center justify-center cursor-pointer select-none transition-all duration-300 ease-out overflow-hidden text-white border-2 border-white/45 dark:border-white/35 ring-2 ring-brand/40 shadow-xl shadow-black/35 animate-in fade-in zoom-in-95 duration-200 ${
+            className={`relative h-12 rounded-full flex items-center justify-center cursor-pointer select-none transition-all duration-300 ease-out overflow-hidden text-white border-2 border-white shadow-lg shadow-brand/25 ring-1 ring-brand/30 dark:border-white/40 dark:ring-2 dark:ring-brand/60 dark:shadow-2xl dark:shadow-black/60 animate-in fade-in zoom-in-95 duration-200 ${
               isFabCollapsed ? 'w-12 p-0' : 'w-auto px-4'
             }`}
           >
-            {/* Reflet spéculaire supérieur (finition verre trempé arcade) */}
-            <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent pointer-events-none rounded-t-full" />
+            {/* Reflet spéculaire supérieur (finition émail laqué en clair, verre trempé arcade en sombre) */}
+            <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/30 to-transparent dark:from-white/25 pointer-events-none rounded-t-full" />
 
             {/* Icône Plus gaming avec contraste net */}
             <div className="relative w-5 h-5 flex items-center justify-center shrink-0">
