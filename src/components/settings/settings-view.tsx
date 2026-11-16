@@ -304,7 +304,7 @@ export function SettingsView({
       </div>
 
       {/* 3. Navigation par onglets responsive (Mobile swipe rail / Desktop grille équilibrée) */}
-      <div className="p-1.5 bg-muted/70 border border-border rounded-2xl">
+      <div className="p-1.5 bg-muted/70 border border-border rounded-2xl shadow-xs">
         <div className="flex sm:grid sm:grid-cols-4 gap-1.5 overflow-x-auto no-scrollbar scroll-smooth">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -317,9 +317,9 @@ export function SettingsView({
                   setActiveTab(tab.id);
                   onTabChange?.(tab.id);
                 }}
-                className={`group min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-2 shrink-0 sm:shrink cursor-pointer active:scale-[0.985] ${
+                className={`group min-h-[46px] sm:min-h-[40px] px-4 py-2.5 sm:px-3 sm:py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2 shrink-0 sm:shrink cursor-pointer active:scale-[0.985] ${
                   isActive
-                    ? 'bg-card text-foreground font-semibold shadow-sm border border-border/80'
+                    ? 'bg-card text-foreground font-bold shadow-sm border border-border/80'
                     : 'text-muted-foreground hover:text-brand hover:bg-brand/10 dark:hover:bg-brand/15 border border-transparent hover:border-brand/20'
                 }`}
               >

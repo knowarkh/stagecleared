@@ -126,6 +126,12 @@ Pour garantir une expérience tactile réactive sur mobile tout en offrant une a
 ### C. Cohérence Sombre (OLED) & Clair (Studio Clean)
 Toutes les règles d'accentuation utilisent des opacités relatives (`bg-brand/10`, `border-brand/20`, etc.), garantissant une lisibilité optimale sur fond blanc pur (mode clair) comme sur noir absolu (mode OLED).
 
+### D. Découplage Strict : Navigation par Onglets vs Panneaux de Filtres
+- **Séparation spatiale & hiérarchique :** Ne jamais enfermer la navigation majeure par onglets d'une page (ex. statuts de la ludothèque, univers du Radar, sous-vues TGA) à l'intérieur du panneau de filtres ou de la card de titre avec un simple séparateur `border-t`. La navigation par onglets doit constituer un rail autonome, clairement détaché.
+- **Touch Target & Ergonomie Smartphone ($\ge 40\text{px}$ à $46\text{px}$) :**
+  - Sur mobile, les onglets bénéficient d'une hauteur généreuse (`min-h-[42px]` à `min-h-[46px]`, `h-10` à `h-11`), d'angles arrondis prononcés (`rounded-2xl`), et d'icônes à échelle confortable (`w-4 h-4`).
+  - L'onglet actif se détache avec autorité (`bg-brand text-white shadow-md shadow-brand/25 ring-1 ring-brand/40` ou `bg-amber-500` pour TGA), tandis que la card inférieure regroupe exclusivement les outils de tri et de filtrage contextuels.
+
 ---
 
 ## 🛡️ 6. Invariants DevSecOps & Accessibilité

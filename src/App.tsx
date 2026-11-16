@@ -534,54 +534,69 @@ export default function App() {
               </div>
             </section>
 
-            {/* Panneau de Contrôle Ludothèque : Statuts (Ligne 1) & Tris/Filtres (Ligne 2) */}
-            <section className="relative z-20 rounded-2xl border border-border/80 bg-card/60 dark:bg-neutral-900/40 p-2.5 sm:p-3 space-y-2.5 backdrop-blur-sm shadow-xs">
-              {/* Ligne 1 : Puces de statut majeures */}
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
-                <Button
-                  size="sm"
-                  variant={selectedStatus === 'all' ? 'default' : 'outline'}
-                  onClick={() => handleStatusFilterChange('all')}
-                  className={`h-8 text-xs rounded-xl transition-all shrink-0 select-none cursor-pointer active:scale-95 ${
+            {/* 1. Navigation par Statut de la Ludothèque (Onglets majeurs autonomes, agrandis pour mobile) */}
+            <nav
+              aria-label="Filtres de statut de la ludothèque"
+              className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 no-scrollbar scroll-smooth"
+            >
+              <button
+                type="button"
+                onClick={() => handleStatusFilterChange('all')}
+                className={`min-h-[42px] sm:min-h-[36px] h-10 sm:h-9 px-4 sm:px-3.5 text-xs font-semibold rounded-2xl sm:rounded-xl transition-all shrink-0 select-none cursor-pointer flex items-center gap-2 active:scale-95 ${
+                  selectedStatus === 'all'
+                    ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
+                    : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15 shadow-xs'
+                }`}
+              >
+                <span>{t.common.all}</span>
+                <span
+                  className={`px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold ${
                     selectedStatus === 'all'
-                      ? 'bg-foreground text-background font-semibold shadow-sm'
-                      : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:border-brand/40 hover:bg-brand/5 dark:hover:bg-brand/10'
+                      ? 'bg-white/20 text-white'
+                      : 'bg-muted text-muted-foreground'
                   }`}
                 >
-                  {t.common.all} ({stats?.totalGames || 0})
-                </Button>
+                  {stats?.totalGames || 0}
+                </span>
+              </button>
 
-                {(Object.keys(statusLabels) as GameStatus[]).map((st) => {
-                  const count = stats?.counts[st] || 0;
-                  const isSelected = selectedStatus === st;
-                  return (
-                    <Button
-                      key={st}
-                      size="sm"
-                      variant={isSelected ? 'default' : 'outline'}
-                      onClick={() => handleStatusFilterChange(st)}
-                      className={`group h-8 text-xs rounded-xl transition-all shrink-0 select-none flex items-center gap-1.5 cursor-pointer active:scale-95 ${
+              {(Object.keys(statusLabels) as GameStatus[]).map((st) => {
+                const count = stats?.counts[st] || 0;
+                const isSelected = selectedStatus === st;
+                return (
+                  <button
+                    key={st}
+                    type="button"
+                    onClick={() => handleStatusFilterChange(st)}
+                    className={`group min-h-[42px] sm:min-h-[36px] h-10 sm:h-9 px-4 sm:px-3.5 text-xs font-semibold rounded-2xl sm:rounded-xl transition-all shrink-0 select-none flex items-center gap-2 cursor-pointer active:scale-95 ${
+                      isSelected
+                        ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
+                        : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15 shadow-xs'
+                    }`}
+                  >
+                    <StatusDot
+                      variant={STATUS_DOT_VARIANTS[st]}
+                      size="md"
+                      pulse={st === 'playing' && isSelected}
+                      className="transition-transform duration-200 group-hover:scale-125"
+                    />
+                    <span>{statusLabels[st].label}</span>
+                    <span
+                      className={`px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold ${
                         isSelected
-                          ? 'bg-foreground text-background font-semibold shadow-sm'
-                          : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:border-brand/40 hover:bg-brand/5 dark:hover:bg-brand/10'
+                          ? 'bg-white/20 text-white'
+                          : 'bg-muted text-muted-foreground'
                       }`}
                     >
-                      <StatusDot
-                        variant={STATUS_DOT_VARIANTS[st]}
-                        size="sm"
-                        pulse={st === 'playing' && isSelected}
-                        className="transition-transform duration-200 group-hover:scale-125"
-                      />
-                      <span>{statusLabels[st].label} ({count})</span>
-                    </Button>
-                  );
-                })}
-              </div>
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
 
-              {/* Séparateur discret entre les deux lignes */}
-              <div className="border-t border-border/60" />
-
-              {/* Ligne 2 : Outils de Tri et Filtres secondaires */}
+            {/* 2. Panneau d'outils secondaire : Tri, Filtres & Bascule Grille/Liste (Card dédiée) */}
+            <section className="relative z-20 rounded-2xl border border-border/80 bg-card/60 dark:bg-neutral-900/40 p-2.5 sm:p-3 backdrop-blur-sm shadow-xs">
               <GameSortFilterBar
                 sortOption={sortOption}
                 onSortChange={setSortOption}
