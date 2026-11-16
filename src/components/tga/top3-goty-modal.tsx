@@ -646,7 +646,7 @@ export function Top3GotyModal({
               <h3 className="text-sm font-bold text-foreground">
                 Vos Jeux {year} dans votre Ludothèque
               </h3>
-              <Badge variant="outline" className="text-xs border-border">
+              <Badge variant="readonly" className="text-xs border-border">
                 {yearGames.length}
               </Badge>
             </div>
