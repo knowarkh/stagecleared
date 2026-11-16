@@ -6,7 +6,7 @@ export type ThemeMode = 'dark' | 'light' | 'system';
 export type PrimaryColor = 'indigo' | 'emerald' | 'blue' | 'rose' | 'amber' | 'fuchsia';
 export type WrappedTheme = 'dark' | 'brand' | 'retro16bit';
 export type WrappedTopCount = 3 | 5 | 10;
-export type DefaultStartView = 'home' | 'library';
+export type DefaultStartView = 'home' | 'library' | 'radar';
 export type AppLanguage = 'fr' | 'en' | 'system';
 
 export interface AppSettings {

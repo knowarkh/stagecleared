@@ -320,6 +320,7 @@ export const fr: TranslationSchema = {
       startViewDesc: 'Choisissez l’onglet ouvert lors du lancement de l’application.',
       viewHome: 'Cockpit Accueil',
       viewLibrary: 'Ludothèque',
+      viewRadar: 'Radar',
       defaultPlatformTitle: 'Plateforme par défaut',
       defaultPlatformDesc: 'Pré-remplit le support lors de l’ajout d’un nouveau jeu.',
       hapticsTitle: 'Retours haptiques',
