@@ -172,61 +172,58 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Panneau de Contrôle Radar : Univers (Ligne 1) & Filtres/Tris/Vue (Ligne 2) */}
-      <section className="relative z-20 rounded-2xl border border-border/80 bg-card/60 dark:bg-neutral-900/40 p-2.5 sm:p-3 space-y-2.5 backdrop-blur-sm shadow-xs">
-        {/* Ligne 1 : Les 2 Univers du Radar */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
-          <Button
-            size="sm"
-            variant={subTab === 'global' ? 'default' : 'outline'}
-            onClick={() => handleSubTabChange('global')}
-            className={`group h-8 text-xs rounded-xl transition-all shrink-0 select-none flex items-center gap-2 cursor-pointer active:scale-95 ${
-              subTab === 'global'
-                ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
-                : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15'
+    <div className="space-y-4 sm:space-y-5">
+      {/* 1. Onglets Majeurs du Radar : Les 2 Univers (Autonomes, grands et tactiles sur mobile) */}
+      <nav
+        aria-label="Univers du Radar de sorties"
+        className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-2.5"
+      >
+        <button
+          type="button"
+          onClick={() => handleSubTabChange('global')}
+          className={`group min-h-[46px] sm:min-h-[40px] h-11 sm:h-10 px-4 rounded-2xl sm:rounded-xl text-xs sm:text-xs font-bold transition-all flex items-center justify-center sm:justify-start gap-2.5 shrink-0 select-none cursor-pointer active:scale-95 ${
+            subTab === 'global'
+              ? 'bg-brand text-white shadow-md shadow-brand/25 ring-1 ring-brand/40'
+              : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15 shadow-xs'
+          }`}
+        >
+          <Compass
+            className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
+              subTab === 'global' ? 'text-white' : 'text-brand'
             }`}
-          >
-            <Compass
-              className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110 ${
-                subTab === 'global' ? 'text-white' : 'text-brand'
-              }`}
-            />
-            <span>{isEn ? 'Global Releases (Discover)' : 'Sorties Mondiales (Découverte)'}</span>
-          </Button>
+          />
+          <span className="truncate">{isEn ? 'Global Releases' : 'Sorties Mondiales'}</span>
+        </button>
 
-          <Button
-            size="sm"
-            variant={subTab === 'personal' ? 'default' : 'outline'}
-            onClick={() => handleSubTabChange('personal')}
-            className={`group h-8 text-xs rounded-xl transition-all shrink-0 select-none flex items-center gap-2 cursor-pointer active:scale-95 ${
+        <button
+          type="button"
+          onClick={() => handleSubTabChange('personal')}
+          className={`group min-h-[46px] sm:min-h-[40px] h-11 sm:h-10 px-4 rounded-2xl sm:rounded-xl text-xs sm:text-xs font-bold transition-all flex items-center justify-center sm:justify-start gap-2.5 shrink-0 select-none cursor-pointer active:scale-95 ${
+            subTab === 'personal'
+              ? 'bg-brand text-white shadow-md shadow-brand/25 ring-1 ring-brand/40'
+              : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15 shadow-xs'
+          }`}
+        >
+          <Bookmark
+            className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
+              subTab === 'personal' ? 'text-white' : 'text-brand'
+            }`}
+          />
+          <span>{t.radar.tabPersonal}</span>
+          <span
+            className={`px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold ${
               subTab === 'personal'
-                ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
-                : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15'
+                ? 'bg-white/20 text-white'
+                : 'bg-muted text-muted-foreground group-hover:bg-brand/20 group-hover:text-brand'
             }`}
           >
-            <Bookmark
-              className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110 ${
-                subTab === 'personal' ? 'text-white' : 'text-brand'
-              }`}
-            />
-            <span>{t.radar.tabPersonal}</span>
-            <span
-              className={`px-1.5 py-0.2 rounded-md text-[11px] font-mono font-bold ${
-                subTab === 'personal'
-                  ? 'bg-white/20 text-white'
-                  : 'bg-muted text-muted-foreground group-hover:bg-brand/20 group-hover:text-brand'
-              }`}
-            >
-              {personalRadarGames.length}
-            </span>
-          </Button>
-        </div>
+            {personalRadarGames.length}
+          </span>
+        </button>
+      </nav>
 
-        {/* Séparateur discret */}
-        <div className="border-t border-border/60" />
-
-        {/* Ligne 2 : Outils de Tri, Filtres & Bascule Grille/Liste */}
+      {/* 2. Panneau de Contrôle Radar : Outils de Tri, Filtres & Bascule Grille/Liste (Card dédiée) */}
+      <section className="relative z-10 rounded-2xl border border-border/80 bg-card/60 dark:bg-neutral-900/40 p-2.5 sm:p-3 backdrop-blur-sm shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           {subTab === 'global' ? (
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
