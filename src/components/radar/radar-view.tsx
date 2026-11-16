@@ -175,6 +175,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
   }, [localGames]);
 
   const handleSubTabChange = (tab: 'global' | 'personal') => {
+    haptics.selection();
     setSubTab(tab);
   };
 
@@ -184,31 +185,27 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
 
   return (
     <div className="space-y-4 sm:space-y-5">
-      {/* 1. Onglets Majeurs du Radar : Mon Radar Perso en 1er, Sorties Mondiales en 2nd */}
+      {/* 1. Onglets Majeurs du Radar : Mon Radar Perso en 1er, Sorties Mondiales en 2nd (Pleine Largeur) */}
       <nav
         aria-label="Univers du Radar de sorties"
-        className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-2.5"
+        className="flex items-center gap-2 p-1.5 rounded-3xl bg-muted/70 border border-border/80 shadow-xs"
       >
         <button
           type="button"
           onClick={() => handleSubTabChange('personal')}
-          className={`group min-h-[46px] sm:min-h-[40px] h-11 sm:h-10 px-4 rounded-2xl sm:rounded-xl text-xs sm:text-xs font-bold transition-all flex items-center justify-center sm:justify-start gap-2.5 shrink-0 select-none cursor-pointer active:scale-95 ${
+          className={`flex-1 min-h-[46px] sm:min-h-[42px] py-2 px-3 sm:px-4 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98 ${
             subTab === 'personal'
-              ? 'bg-brand text-white shadow-md shadow-brand/25 ring-1 ring-brand/40'
-              : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15 shadow-xs'
+              ? 'bg-brand text-white shadow-md shadow-brand/25 ring-1 ring-brand/40 font-extrabold'
+              : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
           }`}
         >
-          <Bookmark
-            className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
-              subTab === 'personal' ? 'text-white' : 'text-brand'
-            }`}
-          />
+          <Bookmark className="w-4 h-4" />
           <span>{t.radar.tabPersonal}</span>
           <span
-            className={`px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold ${
+            className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold ${
               subTab === 'personal'
                 ? 'bg-white/20 text-white'
-                : 'bg-muted text-muted-foreground group-hover:bg-brand/20 group-hover:text-brand'
+                : 'bg-muted text-muted-foreground'
             }`}
           >
             {personalRadarGames.length}
@@ -218,18 +215,14 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
         <button
           type="button"
           onClick={() => handleSubTabChange('global')}
-          className={`group min-h-[46px] sm:min-h-[40px] h-11 sm:h-10 px-4 rounded-2xl sm:rounded-xl text-xs sm:text-xs font-bold transition-all flex items-center justify-center sm:justify-start gap-2.5 shrink-0 select-none cursor-pointer active:scale-95 ${
+          className={`flex-1 min-h-[46px] sm:min-h-[42px] py-2 px-3 sm:px-4 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98 ${
             subTab === 'global'
-              ? 'bg-brand text-white shadow-md shadow-brand/25 ring-1 ring-brand/40'
-              : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15 shadow-xs'
+              ? 'bg-brand text-white shadow-md shadow-brand/25 ring-1 ring-brand/40 font-extrabold'
+              : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
           }`}
         >
-          <Compass
-            className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
-              subTab === 'global' ? 'text-white' : 'text-brand'
-            }`}
-          />
-          <span className="truncate">{isEn ? 'Global Releases' : 'Sorties Mondiales'}</span>
+          <Compass className="w-4 h-4" />
+          <span>{isEn ? 'Global Releases' : 'Sorties Mondiales'}</span>
         </button>
       </nav>
 
