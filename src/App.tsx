@@ -506,7 +506,7 @@ export default function App() {
             {/* 1. Navigation par Statut de la Ludothèque (Onglets majeurs autonomes, agrandis pour mobile) */}
             <nav
               aria-label="Filtres de statut de la ludothèque"
-              className="flex items-center gap-2.5 overflow-x-auto pb-1 sm:pb-0 px-1 no-scrollbar scroll-smooth"
+              className="flex items-center gap-2.5 overflow-x-auto pb-1.5 pt-1 px-3 sm:px-1 no-scrollbar scroll-smooth -mx-1 sm:mx-0"
             >
               <button
                 type="button"
