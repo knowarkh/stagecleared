@@ -20,6 +20,8 @@ export interface TranslationSchema {
     back: string;
     all: string;
     none: string;
+    unspecified: string;
+    notRecorded: string;
     confirm: string;
     actions: string;
     or: string;
@@ -111,6 +113,17 @@ export interface TranslationSchema {
     confirmButton: string;
     successToast: string;
   };
+  addConfirm: {
+    title: string;
+    subtitle: string;
+    statusLabel: string;
+    platformLabel: string;
+    ratingLabel: string;
+    withoutRating: string;
+    confirmButton: string;
+    addingButton: string;
+    detailHint: string;
+  };
   library: {
     title: string;
     searchPlaceholder: string;
@@ -142,6 +155,7 @@ export interface TranslationSchema {
   };
   gameDetail: {
     title: string;
+    viewModeTitle: string;
     statusLabel: string;
     ratingLabel: string;
     hoursPlayed: string;
@@ -153,6 +167,23 @@ export interface TranslationSchema {
     reviewPlaceholder: string;
     deleteButton: string;
     saveButton: string;
+    editButton: string;
+    editTitle: string;
+    cancelButton: string;
+    saveSuccess: string;
+    developersLabel: string;
+    publisherLabel: string;
+    summaryLabel: string;
+    readMore: string;
+    readLess: string;
+    completedDateLabel: string;
+    flexibleYearLabel: string;
+    flexibleMonthLabel: string;
+    noMonth: string;
+    notRatedYet: string;
+    rateGamePrompt: string;
+    quickFillToday: string;
+    clearDate: string;
     igdbLink: string;
     criticComparison: string;
   };
