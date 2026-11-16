@@ -1072,8 +1072,34 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
             </p>
           </div>
 
-          {/* Ligne de contrôle des Archives : Frise des années passées + Bouton Hall of Fame GOTY */}
-          <div className="pt-2.5 border-t border-border/70 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+          {/* Ligne de contrôle des Archives : Hall of Fame GOTY au-dessus, puis bandeau des années passées */}
+          <div className="pt-2.5 border-t border-border/70 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <Button
+                size="sm"
+                variant={archiveSubView === 'hall-of-fame' ? 'default' : 'outline'}
+                onClick={handleSelectHallOfFame}
+                className={`group h-9 text-xs rounded-xl flex items-center gap-2 transition-all shrink-0 cursor-pointer active:scale-95 ${
+                  archiveSubView === 'hall-of-fame'
+                    ? 'bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold shadow-md shadow-amber-500/20 ring-1 ring-amber-400'
+                    : 'border-amber-500/40 bg-card text-foreground hover:bg-amber-500/10 font-semibold'
+                }`}
+              >
+                <Crown className="w-4 h-4 text-amber-500 fill-amber-500 transition-transform duration-200 group-hover:scale-110" />
+                <span>Hall of Fame GOTY</span>
+                <span
+                  className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono font-bold ${
+                    archiveSubView === 'hall-of-fame'
+                      ? 'bg-neutral-950/20 text-neutral-950'
+                      : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                  }`}
+                >
+                  {hallOfFameWinners.length}
+                </span>
+              </Button>
+            </div>
+
+            {/* Bandeau scrollable des éditions annuelles passées */}
             <div className="flex items-center gap-1.5 bg-muted/50 p-1.5 rounded-2xl border border-border/70 overflow-x-auto no-scrollbar max-w-full">
               <div className="flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold text-muted-foreground shrink-0 border-r border-border/80 pr-3">
                 <History className="w-3.5 h-3.5 text-amber-500" />
@@ -1098,29 +1124,6 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 })}
               </div>
             </div>
-
-            <Button
-              size="sm"
-              variant={archiveSubView === 'hall-of-fame' ? 'default' : 'outline'}
-              onClick={handleSelectHallOfFame}
-              className={`group h-9 text-xs rounded-xl flex items-center gap-2 transition-all shrink-0 cursor-pointer active:scale-95 ${
-                archiveSubView === 'hall-of-fame'
-                  ? 'bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold shadow-md shadow-amber-500/20'
-                  : 'border-amber-500/40 bg-card text-foreground hover:bg-amber-500/10 font-semibold'
-              }`}
-            >
-              <Crown className="w-4 h-4 text-amber-500 fill-amber-500 transition-transform duration-200 group-hover:scale-110" />
-              <span>Hall of Fame GOTY</span>
-              <span
-                className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono font-bold ${
-                  archiveSubView === 'hall-of-fame'
-                    ? 'bg-neutral-950/20 text-neutral-950'
-                    : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
-                }`}
-              >
-                {hallOfFameWinners.length}
-              </span>
-            </Button>
           </div>
         </div>
       )}
