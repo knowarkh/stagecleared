@@ -63,6 +63,9 @@ export interface UnifiedPretenderGame {
   igdbId: number;
   title: string;
   coverUrl: string;
+  summary?: string;
+  developers?: string[];
+  publishers?: string[];
   releaseYear: number;
   releaseDateUnix?: number;
   releaseDateText?: string;
@@ -572,6 +575,9 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
         igdbId: game.igdbId,
         title: game.title,
         coverUrl: game.coverUrl,
+        summary: game.summary,
+        developers: game.developers,
+        publishers: game.publishers,
         releaseYear: game.releaseYear,
         releaseDateUnix: game.releaseDateUnix,
         releaseDateText: game.releaseDateText,
@@ -630,6 +636,9 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
         igdbId: game.igdbId,
         title: game.title,
         coverUrl: game.coverUrl,
+        summary: game.summary,
+        developers: game.developers,
+        publishers: game.publishers,
         releaseYear: game.releaseYear,
         releaseDateUnix: game.releaseDateUnix,
         releaseDateText: game.releaseDateText,

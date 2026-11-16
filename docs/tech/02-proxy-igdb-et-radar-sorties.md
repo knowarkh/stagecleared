@@ -41,3 +41,10 @@ Le module [`RadarView`](../../src/components/radar/radar-view.tsx) croise deux f
 - **Compte à rebours (`getReleaseCountdown` dans [`src/lib/date-utils.ts`](../../src/lib/date-utils.ts)) :** calcul dynamique du nombre de jours restants avec badges d’urgence (*Aujourd’hui*, *Demain*, *J-X*, *Disponible*).
 - **Tri hybride instantané :** le basculement *Hypes* ↔ *Date* s’effectue en mémoire sur le dataset déjà chargé (avec `sort=date` également supporté côté proxy) pour une réactivité sans attente réseau.
 
+## 5. Parcours d’Ajout Explicite & Modale de Confirmation (`GameSearchDialog` & `GameAddConfirmModal`)
+
+- **Recherche explicite sans debounce :** la saisie dans le champ texte ne déclenche plus d'appel réseau automatique à la frappe. L'utilisateur déclenche explicitement la requête vers `/api/igdb` via un bouton dédié *« Rechercher »* ou la touche Entrée, éliminant les requêtes superflues et le spam d'API.
+- **Modale de confirmation / ajout rapide mobile-first ([`GameAddConfirmModal`](../../src/components/game/game-add-confirm-modal.tsx)) :** le clic sur un jeu non encore présent en base ouvre une bottom-sheet mobile (centrée sur desktop) permettant de configurer immédiatement le statut (`Wishlist`, `Backlog`, `En cours`, `Terminé`, `Abandonné`), la plateforme jouée (chips déduits du jeu ou de la préférence utilisateur) et une note personnelle optionnelle (0–100) avec calcul en direct de l'indice de divergence critique ($\Delta$).
+- **Message d'accompagnement :** mention claire affichée en bas de modale : *« Vous pourrez saisir le détail une fois le jeu ajouté »* (FR) / *« You can enter more details once the game is added »* (EN).
+- **Double action pour les jeux déjà possédés :** si le jeu est déjà présent dans la base locale Dexie.js, la carte affiche un bouton interactif *« Voir dans ma ludothèque »* qui bascule automatiquement vers l'onglet Ludothèque et ouvre la fiche complète.
+

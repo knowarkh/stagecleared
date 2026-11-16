@@ -25,7 +25,7 @@ function readPackageVersion(): string {
  */
 function apiDevPlugin(env: Record<string, string>): Plugin {
   const middleware: Connect.NextHandleFunction = async (req, res, next) => {
-    if (req.url && req.url.startsWith("/api/games")) {
+    if (req.url && (req.url.startsWith("/api/games") || req.url.startsWith("/api/igdb"))) {
       // Injection des identifiants Twitch depuis .env.local
       Object.assign(process.env, env)
       try {
