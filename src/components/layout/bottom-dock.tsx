@@ -68,16 +68,16 @@ export function BottomDock({ activeView, onViewChange, gamesCount, enableTgaModu
               key={item.id}
               type="button"
               onClick={() => handleTabClick(item.id)}
-              className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition-all duration-200 select-none ${
+              className={`group relative flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition-all duration-200 select-none cursor-pointer active:scale-95 ${
                 isActive
                   ? 'bg-brand/10 border border-brand/25 text-brand shadow-inner'
-                  : 'text-muted-foreground hover:text-foreground border border-transparent'
+                  : 'text-muted-foreground hover:text-brand hover:bg-brand/5 dark:hover:bg-brand/10 border border-transparent'
               }`}
             >
               <div className="relative">
                 <Icon
                   className={`w-5 h-5 transition-transform duration-200 ${
-                    isActive ? 'text-brand scale-110' : 'text-muted-foreground'
+                    isActive ? 'text-brand scale-110' : 'text-muted-foreground group-hover:text-brand group-hover:scale-110'
                   }`}
                 />
                 {item.badge !== undefined && (
@@ -89,7 +89,7 @@ export function BottomDock({ activeView, onViewChange, gamesCount, enableTgaModu
 
               <span
                 className={`text-[10px] font-medium mt-1 truncate tracking-tight transition-colors ${
-                  isActive ? 'text-foreground font-semibold' : 'text-muted-foreground'
+                  isActive ? 'text-foreground font-semibold' : 'text-muted-foreground group-hover:text-foreground'
                 }`}
               >
                 {item.label}

@@ -7,6 +7,7 @@ import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { StatusDot } from '@/components/ui/status-dot';
 import {
   Gamepad2,
   Compass,
@@ -217,7 +218,7 @@ export function HomeView({
                       loading="lazy"
                     />
                     <div className="absolute top-1 left-1">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 block shadow-xs" title={t.status.playing} />
+                      <StatusDot variant="emerald" size="sm" pulse />
                     </div>
                   </div>
 
@@ -228,7 +229,7 @@ export function HomeView({
                         {game.title}
                       </h4>
                       <div className="flex items-center gap-2 mt-1">
-                        <Badge variant="outline" className="text-[10px] py-0 px-1.5 rounded-md border-border text-muted-foreground">
+                        <Badge variant="readonly" className="text-[10px] py-0 px-1.5 rounded-md border-border text-muted-foreground">
                           {game.platform}
                         </Badge>
                         {tier && (
@@ -427,7 +428,7 @@ export function HomeView({
                           </div>
                         </div>
 
-                        <Badge variant="outline" className="text-[10px] shrink-0 font-medium border-border">
+                        <Badge variant="readonly" className="text-[10px] shrink-0 font-medium border-border">
                           {cd.text}
                         </Badge>
                       </div>

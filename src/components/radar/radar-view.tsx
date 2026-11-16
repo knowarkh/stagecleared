@@ -181,13 +181,17 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
             size="sm"
             variant={subTab === 'global' ? 'default' : 'outline'}
             onClick={() => handleSubTabChange('global')}
-            className={`h-8 text-xs rounded-xl transition-all shrink-0 select-none flex items-center gap-2 ${
+            className={`group h-8 text-xs rounded-xl transition-all shrink-0 select-none flex items-center gap-2 cursor-pointer active:scale-95 ${
               subTab === 'global'
                 ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
-                : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:bg-muted'
+                : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15'
             }`}
           >
-            <Compass className={`w-3.5 h-3.5 ${subTab === 'global' ? 'text-white' : 'text-brand'}`} />
+            <Compass
+              className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110 ${
+                subTab === 'global' ? 'text-white' : 'text-brand'
+              }`}
+            />
             <span>{isEn ? 'Global Releases (Discover)' : 'Sorties Mondiales (Découverte)'}</span>
           </Button>
 
@@ -195,19 +199,23 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
             size="sm"
             variant={subTab === 'personal' ? 'default' : 'outline'}
             onClick={() => handleSubTabChange('personal')}
-            className={`h-8 text-xs rounded-xl transition-all shrink-0 select-none flex items-center gap-2 ${
+            className={`group h-8 text-xs rounded-xl transition-all shrink-0 select-none flex items-center gap-2 cursor-pointer active:scale-95 ${
               subTab === 'personal'
                 ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
-                : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:bg-muted'
+                : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15'
             }`}
           >
-            <Bookmark className={`w-3.5 h-3.5 ${subTab === 'personal' ? 'text-white' : 'text-brand'}`} />
+            <Bookmark
+              className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110 ${
+                subTab === 'personal' ? 'text-white' : 'text-brand'
+              }`}
+            />
             <span>{t.radar.tabPersonal}</span>
             <span
               className={`px-1.5 py-0.2 rounded-md text-[11px] font-mono font-bold ${
                 subTab === 'personal'
                   ? 'bg-white/20 text-white'
-                  : 'bg-muted text-muted-foreground'
+                  : 'bg-muted text-muted-foreground group-hover:bg-brand/20 group-hover:text-brand'
               }`}
             >
               {personalRadarGames.length}
@@ -236,7 +244,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                       onClick={() => {
                         setDays(d);
                       }}
-                      className={`text-xs font-semibold px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg transition-all cursor-pointer select-none ${
+                      className={`text-xs font-semibold px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg transition-all cursor-pointer select-none active:scale-95 ${
                         isSelected
                           ? 'bg-brand text-white shadow-xs'
                           : 'text-muted-foreground hover:text-foreground hover:bg-muted/70'
@@ -507,7 +515,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
 
                           {localGame ? (
                             <Badge
-                              variant="outline"
+                              variant="readonly"
                               className="text-[10px] px-2.5 py-1 rounded-xl text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1 font-medium shadow-xs"
                             >
                               <Check className="w-3.5 h-3.5" /> {t.radar.alreadyInLibrary}
@@ -612,7 +620,7 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                       <div className="mt-3 pt-2.5 border-t border-border/80 flex items-center justify-between text-xs text-muted-foreground">
                         <span className="font-medium text-foreground/80">{game.platform}</span>
                         <Badge
-                          variant="secondary"
+                          variant="readonly"
                           className="text-[10px] px-2 py-0.5 rounded-lg bg-muted text-foreground border border-border/80 font-medium"
                         >
                           {t.status[game.status] || game.status}
