@@ -7,6 +7,7 @@ import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
 import { StatusDot } from '@/components/ui/status-dot';
 import {
   Gamepad2,
@@ -160,7 +161,132 @@ export function HomeView({
         </button>
       </div>
 
-      {/* 2. MODULE 1 : En ce moment (Jeux en cours) */}
+      {/* 2. Cockpit : Résumé Global de la Ludothèque (KPIs interactifs) */}
+      <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {/* Total Collection */}
+        <button
+          type="button"
+          onClick={() => {
+            if (onOpenLibraryStatus) {
+              onOpenLibraryStatus('all');
+            } else {
+              onNavigateToView('library');
+            }
+          }}
+          className="p-3.5 sm:p-4 rounded-2xl border border-border bg-card hover:border-brand/50 hover:shadow-md hover:shadow-brand/5 transition-all text-left flex items-center gap-3 select-none cursor-pointer group active:scale-98"
+        >
+          <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <Trophy className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+          </div>
+          <div className="min-w-0 flex-1">
+            {libraryStats === undefined ? (
+              <Skeleton className="h-6 w-12 rounded-lg mb-1" />
+            ) : (
+              <div className="text-lg sm:text-xl font-black tracking-tight text-card-foreground group-hover:text-brand transition-colors">
+                {libraryStats.totalGames}
+              </div>
+            )}
+            <div className="text-[11px] sm:text-xs text-muted-foreground truncate">{t.home.totalGames}</div>
+            {libraryStats && libraryStats.counts.backlog > 0 && (
+              <div className="text-[10px] text-muted-foreground/80 truncate mt-0.5 hidden sm:block">
+                Backlog : {libraryStats.counts.backlog}
+              </div>
+            )}
+          </div>
+        </button>
+
+        {/* En cours */}
+        <button
+          type="button"
+          onClick={() => {
+            if (onOpenLibraryStatus) {
+              onOpenLibraryStatus('playing');
+            } else {
+              onNavigateToView('library');
+            }
+          }}
+          className="p-3.5 sm:p-4 rounded-2xl border border-border bg-card hover:border-emerald-500/50 hover:shadow-md hover:shadow-emerald-500/5 transition-all text-left flex items-center gap-3 select-none cursor-pointer group active:scale-98"
+        >
+          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <Flame className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+          </div>
+          <div className="min-w-0 flex-1">
+            {libraryStats === undefined ? (
+              <Skeleton className="h-6 w-10 rounded-lg mb-1" />
+            ) : (
+              <div className="text-lg sm:text-xl font-black tracking-tight text-card-foreground group-hover:text-emerald-500 transition-colors">
+                {libraryStats.counts.playing}
+              </div>
+            )}
+            <div className="text-[11px] sm:text-xs text-muted-foreground truncate">{t.status.playing}</div>
+            <div className="text-[10px] text-emerald-500/90 font-medium truncate mt-0.5 hidden sm:block">
+              {isEn ? 'Active sessions' : 'Sessions actives'}
+            </div>
+          </div>
+        </button>
+
+        {/* Terminés */}
+        <button
+          type="button"
+          onClick={() => {
+            if (onOpenLibraryStatus) {
+              onOpenLibraryStatus('completed');
+            } else {
+              onNavigateToView('library');
+            }
+          }}
+          className="p-3.5 sm:p-4 rounded-2xl border border-border bg-card hover:border-blue-500/50 hover:shadow-md hover:shadow-blue-500/5 transition-all text-left flex items-center gap-3 select-none cursor-pointer group active:scale-98"
+        >
+          <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <CheckCircle2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+          </div>
+          <div className="min-w-0 flex-1">
+            {libraryStats === undefined ? (
+              <Skeleton className="h-6 w-10 rounded-lg mb-1" />
+            ) : (
+              <div className="text-lg sm:text-xl font-black tracking-tight text-card-foreground group-hover:text-blue-500 transition-colors">
+                {(libraryStats.counts.completed || 0) + (libraryStats.counts.mastered || 0)}
+              </div>
+            )}
+            <div className="text-[11px] sm:text-xs text-muted-foreground truncate">{t.home.completedGames}</div>
+            {libraryStats && libraryStats.counts.mastered > 0 && (
+              <div className="text-[10px] text-purple-400 font-medium truncate mt-0.5 hidden sm:block">
+                {isEn ? `${libraryStats.counts.mastered} Platinum / 100%` : `dont ${libraryStats.counts.mastered} Platine`}
+              </div>
+            )}
+          </div>
+        </button>
+
+        {/* Temps de jeu */}
+        <button
+          type="button"
+          onClick={() => {
+            onNavigateToView('wrapped');
+          }}
+          className="p-3.5 sm:p-4 rounded-2xl border border-border bg-card hover:border-purple-500/50 hover:shadow-md hover:shadow-purple-500/5 transition-all text-left flex items-center gap-3 select-none cursor-pointer group active:scale-98"
+        >
+          <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <Clock className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+          </div>
+          <div className="min-w-0 flex-1">
+            {libraryStats === undefined ? (
+              <Skeleton className="h-6 w-14 rounded-lg mb-1" />
+            ) : (
+              <div className="text-lg sm:text-xl font-black tracking-tight text-card-foreground group-hover:text-purple-500 transition-colors">
+                {libraryStats.totalHours} <span className="text-xs font-normal text-muted-foreground">{t.common.hoursAbbr}</span>
+              </div>
+            )}
+            <div className="text-[11px] sm:text-xs text-muted-foreground truncate">{t.home.hoursEstimated}</div>
+            {libraryStats && libraryStats.averageRating > 0 && (
+              <div className="text-[10px] text-muted-foreground/80 truncate mt-0.5 hidden sm:block">
+                {isEn ? `Average: ${libraryStats.averageRating}/100` : `Moyenne : ${libraryStats.averageRating}/100`}
+              </div>
+            )}
+          </div>
+        </button>
+      </section>
+
+      {/* 3. MODULE 1 : En ce moment (Jeux en cours) */}
       <section className="space-y-3.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -525,17 +651,6 @@ export function HomeView({
                   {yearStats.avgRating}{' '}
                   <span className="text-[10px] font-normal text-muted-foreground">/100</span>
                 </div>
-              </div>
-            </div>
-
-            {/* Vue d'ensemble de la collection totale */}
-            <div className="p-3.5 rounded-xl bg-muted/30 border border-border/60 flex items-center justify-between text-xs">
-              <div className="text-muted-foreground">
-                {isEn ? 'Total collection' : 'Collection totale'} : <strong className="text-foreground">{libraryStats?.totalGames || 0}</strong> {isEn ? 'games' : 'jeux'}
-              </div>
-              <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
-                <span>Backlog : <strong className="text-foreground">{libraryStats?.counts.backlog || 0}</strong></span>
-                <span>Wishlist : <strong className="text-foreground">{libraryStats?.counts.wishlist || 0}</strong></span>
               </div>
             </div>
 
