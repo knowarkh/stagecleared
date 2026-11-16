@@ -1,15 +1,20 @@
 # 06 — The Game Awards : Archives 2014–2026, Pipeline d’Ingestion & Pronostics
 
-## 1. Cycle de vie annuel du module TGA
+## 1. Cycle de vie et Architecture UX à Deux Piliers
 
-Le module [`TgaView`](../../src/components/tga/tga-view.tsx) couvre trois phases annuelles ainsi que les archives historiques :
-1. **Janvier → Mi-Novembre (Mode Prétendants & Pronostics anticipés) :**
-   - Flux temps réel IGDB `type=pretenders` fusionné avec les jeux de l’année issus de la ludothèque locale (`candidatePoolForYear`).
-   - **Double Slot anticipé** sur les catégories permanentes récurrentes (`CORE_RECURRING_TGA_CATEGORIES` dans [`src/lib/tga-constants.ts`](../../src/lib/tga-constants.ts)) : *❤️ Coup de Cœur Personnel* et *🏆 Pari du Jury*, rapprochés automatiquement lors de l’annonce officielle de novembre.
-2. **Mi-Novembre → Cérémonie (Grille Officielle) :**
-   - Double vote sur les catégories officielles (`predictedGameId` et `favoriteGameId` persistés dans `db.predictions`).
-3. **Soir de Cérémonie & Archives (`2014`–`2026`) :**
-   - Affichage des lauréats (`winner: true`), calcul du taux de réussite sur les éditions pronostiquées, et **Hall of Fame GOTY** retraçant tous les gagnants depuis 2014 (avec export social 16:9 / grille complète).
+Le module [`TgaView`](../../src/components/tga/tga-view.tsx) est scindé au niveau supérieur en deux vues majeures distinctes évitant toute confusion temporelle :
+
+1. **🏆 Course GOTY {CURRENT_TGA_YEAR} (En cours) :**
+   - QG interactif de la saison en direct, articulé autour de deux sous-onglets :
+     - **🔥 Prétendants GOTY :** radar temps réel IGDB (`type=pretenders`) fusionné avec la ludothèque locale (`candidatePoolForYear`), filtrable par statut et favoris.
+     - **🗳️ Grille & Pronostics :** double vote (*❤️ Coup de Cœur* et *🏆 Pari officiel*) sur les **8 grandes catégories maîtresses permanentes** (`CORE_RECURRING_TGA_CATEGORIES`), rapprochées automatiquement dès publication des nominations officielles.
+   - Bouton exclusif **« Partager & Exporter »** ouvrant le Hub de Partage (Top 3 GOTY + Grille des 8 pronostics Retina).
+
+2. **🏛️ Archives & Panthéon (2014 → Année passée) :**
+   - Espace dédié à la mémoire historique du jeu vidéo :
+     - **👑 Hall of Fame GOTY :** rétrospective des 12 lauréats suprêmes depuis 2014 avec export social Retina dédié.
+     - **Frise chronologique des éditions passées :** consultation intégrale des nominations et vainqueurs officiels de chaque année archivée.
+   - Exclusion stricte des actions de pronostic et d'export contemporain hors de propos.
 
 ## 2. Registre multi-éditions (`src/data/tga/`)
 
