@@ -119,7 +119,7 @@ export function HomeView({
           onClick={() => {
             onOpenSearch();
           }}
-          className="relative w-full py-3.5 sm:py-4.5 px-4.5 sm:px-6 rounded-2xl sm:rounded-3xl bg-card border border-border group-hover:border-brand/60 shadow-xs group-hover:shadow-lg group-hover:shadow-brand/10 transition-all duration-300 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer group-hover:-translate-y-0.5 active:translate-y-0 select-none min-h-[64px] sm:min-h-[72px]"
+          className="relative w-full py-4 sm:py-5 px-4 sm:px-6 rounded-2xl sm:rounded-3xl bg-card border border-border group-hover:border-brand/60 shadow-xs group-hover:shadow-lg group-hover:shadow-brand/10 transition-all duration-300 flex items-center justify-between gap-3.5 sm:gap-4 text-left cursor-pointer group-hover:-translate-y-0.5 active:translate-y-0 select-none min-h-[72px] sm:min-h-[80px]"
         >
           {/* Côté gauche : Icône Sonar Gaming + Textes stimulants */}
           <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
