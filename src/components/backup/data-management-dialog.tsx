@@ -136,7 +136,7 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg max-h-[90vh] flex flex-col p-0 gap-0 overflow-hidden bg-neutral-950 text-neutral-100 border-neutral-800">
+      <DialogContent className="w-full sm:max-w-lg max-h-[92dvh] sm:max-h-[90dvh] flex flex-col p-0 gap-0 overflow-hidden bg-neutral-950 text-neutral-100 border-neutral-800 rounded-t-3xl sm:rounded-3xl">
         <DialogHeader className="p-4 sm:p-6 border-b border-neutral-800/80 bg-neutral-900/40">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-600/20 border border-indigo-500/30 flex items-center justify-center shrink-0">

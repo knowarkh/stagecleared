@@ -99,7 +99,7 @@ function QuickCompleteContent({
   };
 
   return (
-    <DialogContent className="w-full sm:max-w-lg p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl rounded-3xl">
+    <DialogContent className="w-full sm:max-w-lg p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl rounded-t-3xl sm:rounded-3xl">
       {/* En-tête avec jaquette du jeu et badge de célébration */}
       <DialogHeader className="p-4 sm:p-5 border-b border-border bg-gradient-to-br from-emerald-500/10 via-muted/40 to-card">
         <div className="flex items-center gap-3.5">
