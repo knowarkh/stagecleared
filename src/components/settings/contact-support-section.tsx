@@ -6,6 +6,7 @@ import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
 import { FEATURE_FLAGS } from '@/lib/feature-flags';
+import { GithubIcon } from '@/components/brand/github-icon';
 import {
   Coffee,
   ExternalLink,
@@ -197,7 +198,7 @@ export function ContactSupportSection() {
         </div>
 
         {/* Canal 1 : Public via GitHub Issues (désactivé pour le moment en phase bêta) */}
-        <div className="p-4 rounded-2xl border border-border/80 bg-muted/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-4 sm:p-5 rounded-2xl border border-border/80 bg-muted/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
             <div className="text-xs font-semibold text-foreground flex items-center gap-1.5">
               <Bug className="w-3.5 h-3.5 text-amber-500 shrink-0" />
@@ -214,17 +215,19 @@ export function ContactSupportSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-border bg-card hover:bg-muted text-foreground text-xs font-medium transition-colors shrink-0 shadow-xs"
             >
+              <GithubIcon className="w-3.5 h-3.5" />
               <span>{t.settings.about.publicChannelButton}</span>
               <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />
             </a>
           ) : (
             <span
               aria-disabled="true"
-              className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl border border-border/70 bg-muted/70 text-muted-foreground text-xs font-medium cursor-not-allowed select-none opacity-80 shrink-0 shadow-xs"
+              className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl border border-border/70 bg-card/60 text-muted-foreground text-xs font-medium cursor-not-allowed select-none opacity-80 shrink-0 shadow-xs"
               title={isEn ? 'GitHub Issues will open with the public release' : 'GitHub Issues sera disponible lors de la sortie publique'}
             >
+              <GithubIcon className="w-3.5 h-3.5" />
               <span>{t.settings.about.publicChannelButton}</span>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-background/80 text-muted-foreground border border-border/80">
+              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-muted text-muted-foreground border border-border/80">
                 {isEn ? 'Soon' : 'Bientôt disponible'}
               </span>
             </span>
@@ -233,20 +236,22 @@ export function ContactSupportSection() {
 
         {/* Canal 2 : Privé via Formulaire Web3Forms + Anti-Spam Client-Side */}
         {FEATURE_FLAGS.privateContactForm && (
-          <form
-            onSubmit={handleSubmit}
-            className="space-y-3.5 pt-3 border-t border-border/60"
-            noValidate
-          >
-          <div className="space-y-1">
-            <div className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-brand shrink-0" />
-              <span>{t.settings.about.privateChannelTitle}</span>
+          <div className="p-4 sm:p-5 rounded-2xl border border-border/80 bg-muted/35 space-y-4">
+            <div className="space-y-1">
+              <div className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                <Mail className="w-3.5 h-3.5 text-brand shrink-0" />
+                <span>{t.settings.about.privateChannelTitle}</span>
+              </div>
+              <p className="text-[11px] text-muted-foreground leading-snug">
+                {t.settings.about.privateChannelDesc}
+              </p>
             </div>
-            <p className="text-[11px] text-muted-foreground leading-snug">
-              {t.settings.about.privateChannelDesc}
-            </p>
-          </div>
+
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-3.5"
+              noValidate
+            >
 
           {!isRelayConfigured && (
             <div className="p-3 rounded-xl border border-amber-500/30 bg-amber-500/10 text-[11px] text-amber-700 dark:text-amber-300">
@@ -377,7 +382,8 @@ export function ContactSupportSection() {
             </Button>
           </div>
         </form>
-        )}
+      </div>
+      )}
       </div>
 
       {/* Carte Soutien Ko-fi (lien non cliquable tant que KOFI_URL n'est pas renseignée) */}

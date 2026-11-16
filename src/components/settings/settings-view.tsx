@@ -21,6 +21,8 @@ import {
   type ChangelogChangeType,
   type ReleaseChannel,
 } from '@/data/changelog';
+import { FEATURE_FLAGS } from '@/lib/feature-flags';
+import { GithubIcon } from '@/components/brand/github-icon';
 import { ContactSupportSection } from './contact-support-section';
 import {
   Palette,
@@ -53,7 +55,10 @@ import {
   MessageSquare,
   ChevronDown,
   ChevronUp,
+  ExternalLink,
 } from 'lucide-react';
+
+const GITHUB_REPO_URL = 'https://github.com/knowarkh/stagecleared';
 
 const CHANNEL_BADGE_STYLES: Record<ReleaseChannel, string> = {
   alpha: 'border-rose-500/40 text-rose-600 dark:text-rose-400 bg-rose-500/10',
@@ -1179,7 +1184,7 @@ export function SettingsView({
 
             {/* Notes de version dynamiques */}
             <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-3">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div>
                   <h5 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                     <History className="w-3.5 h-3.5 text-brand" />
@@ -1189,24 +1194,53 @@ export function SettingsView({
                     {t.settings.about.changelogSubtitle}
                   </p>
                 </div>
-                {APP_CHANGELOG.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShowAllChangelog((prev) => !prev);
-                    }}
-                    className="inline-flex items-center gap-1 text-[11px] font-medium text-brand hover:underline shrink-0"
-                  >
-                    <span>
-                      {showAllChangelog ? t.settings.about.showLatestOnly : t.settings.about.showAllReleases}
+
+                <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
+                  {/* Lien Dépôt GitHub (désactivé pour le moment tant que le dépôt est en phase bêta privée) */}
+                  {FEATURE_FLAGS.publicRepoLinks ? (
+                    <a
+                      href={GITHUB_REPO_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-border bg-card hover:bg-muted text-foreground text-xs font-medium transition-colors shadow-2xs"
+                    >
+                      <GithubIcon className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                      <ExternalLink className="w-3 h-3 text-muted-foreground" />
+                    </a>
+                  ) : (
+                    <span
+                      aria-disabled="true"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-border/70 bg-muted/60 text-muted-foreground text-xs font-medium cursor-not-allowed select-none opacity-80 shadow-2xs"
+                      title={isEn ? 'Public repository will open with the v1.0 release' : 'Dépôt public disponible à la sortie v1.0'}
+                    >
+                      <GithubIcon className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                      <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-background text-muted-foreground border border-border/80">
+                        {isEn ? 'Soon' : 'Bientôt'}
+                      </span>
                     </span>
-                    {showAllChangelog ? (
-                      <ChevronUp className="w-3.5 h-3.5" />
-                    ) : (
-                      <ChevronDown className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-                )}
+                  )}
+
+                  {APP_CHANGELOG.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowAllChangelog((prev) => !prev);
+                      }}
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-brand hover:underline shrink-0 ml-1"
+                    >
+                      <span>
+                        {showAllChangelog ? t.settings.about.showLatestOnly : t.settings.about.showAllReleases}
+                      </span>
+                      {showAllChangelog ? (
+                        <ChevronUp className="w-3.5 h-3.5" />
+                      ) : (
+                        <ChevronDown className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+                  )}
+                </div>
               </div>
 
               {visibleReleases.length === 0 ? (
