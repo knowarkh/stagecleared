@@ -664,26 +664,6 @@ export function SettingsView({
               </div>
             </div>
 
-            {/* Module The Game Awards & Événements */}
-            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between gap-3">
-              <div>
-                <h4 className="text-sm font-semibold flex items-center gap-2">
-                  <Trophy className="w-4 h-4 text-amber-500" />
-                  {isEn ? 'The Game Awards Module' : 'Module The Game Awards'}
-                </h4>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  {isEn
-                    ? 'Show or hide The Game Awards tab and predictions (ideal if you only use the app as a personal video game tracker).'
-                    : 'Affiche ou masque l’onglet The Game Awards et ses pronostics (idéal si vous utilisez l\'application uniquement comme un tracker de jeux personnel).'}
-                </p>
-              </div>
-              <Switch
-                checked={settings.enableTgaModule !== false}
-                onCheckedChange={(checked) => updateSettings({ enableTgaModule: checked })}
-                aria-label={isEn ? 'Toggle The Game Awards module' : 'Bascule du module The Game Awards'}
-              />
-            </div>
-
             {/* Plateforme préférée par défaut */}
             <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-2">
               <div>
@@ -777,90 +757,24 @@ export function SettingsView({
               />
             </div>
 
-            {/* Options Bilan Annuel Game Wrapped */}
-            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-4">
+            {/* Module The Game Awards & Événements */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between gap-3">
               <div>
                 <h4 className="text-sm font-semibold flex items-center gap-2">
-                  <Palette className="w-4 h-4 text-brand" />
-                  Bilan Annuel Game Wrapped (Export HD)
+                  <Trophy className="w-4 h-4 text-amber-500" />
+                  {isEn ? 'The Game Awards Module' : 'Module The Game Awards'}
                 </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Personnalisez l'ambiance par défaut et le contenu affiché sur votre carte de rétrospective.
+                  {isEn
+                    ? 'Show or hide The Game Awards tab and predictions (ideal if you only use the app as a personal video game tracker).'
+                    : 'Affiche ou masque l’onglet The Game Awards et ses pronostics (idéal si vous utilisez l\'application uniquement comme un tracker de jeux personnel).'}
                 </p>
               </div>
-
-              <div className="space-y-3 pt-1 border-t border-border/60">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                  <div className="text-xs text-foreground font-medium">
-                    Ambiance de fond par défaut
-                  </div>
-                  <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border self-start sm:self-auto shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        updateSettings({ wrappedTheme: 'dark' });
-                      }}
-                      className={`text-[11px] px-2.5 py-1 rounded-lg font-medium transition-colors ${
-                        settings.wrappedTheme === 'dark'
-                          ? 'bg-card text-foreground font-semibold shadow-xs'
-                          : 'text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      Obsidian Sombre
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        updateSettings({ wrappedTheme: 'brand' });
-                      }}
-                      className={`text-[11px] px-2.5 py-1 rounded-lg font-medium transition-colors flex items-center gap-1.5 ${
-                        settings.wrappedTheme === 'brand'
-                          ? 'bg-brand text-white font-semibold shadow-xs'
-                          : 'text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      <span className="w-2 h-2 rounded-full bg-current shadow-xs" />
-                      <span>Couleur Thème</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between gap-3 pt-1">
-                  <div>
-                    <div className="text-xs text-foreground font-medium">Afficher le temps de jeu</div>
-                    <div className="text-[11px] text-muted-foreground">Inclure le total d'heures estimées dans le bilan</div>
-                  </div>
-                  <Switch
-                    checked={settings.wrappedShowHours !== false}
-                    onCheckedChange={(checked) => updateSettings({ wrappedShowHours: checked })}
-                    aria-label="Afficher le temps de jeu sur le Wrapped"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between gap-3 pt-1">
-                  <div>
-                    <div className="text-xs text-foreground font-medium">Afficher la plateforme reine</div>
-                    <div className="text-[11px] text-muted-foreground">Mettre en avant la console ou machine dominante</div>
-                  </div>
-                  <Switch
-                    checked={settings.wrappedShowPlatform !== false}
-                    onCheckedChange={(checked) => updateSettings({ wrappedShowPlatform: checked })}
-                    aria-label="Afficher la plateforme reine sur le Wrapped"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between gap-3 pt-1">
-                  <div>
-                    <div className="text-xs text-foreground font-medium">Afficher les divergences critiques</div>
-                    <div className="text-[11px] text-muted-foreground">Mettre en avant le Jeu Totem et la Désillusion</div>
-                  </div>
-                  <Switch
-                    checked={settings.wrappedShowDelta !== false}
-                    onCheckedChange={(checked) => updateSettings({ wrappedShowDelta: checked })}
-                    aria-label="Afficher les divergences critiques sur le Wrapped"
-                  />
-                </div>
-              </div>
+              <Switch
+                checked={settings.enableTgaModule !== false}
+                onCheckedChange={(checked) => updateSettings({ enableTgaModule: checked })}
+                aria-label={isEn ? 'Toggle The Game Awards module' : 'Bascule du module The Game Awards'}
+              />
             </div>
 
             {/* Retours Haptiques (Vibrations mobiles) */}
