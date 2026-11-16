@@ -44,7 +44,6 @@ import {
   AlertCircle,
   ExternalLink,
   History,
-  BookmarkCheck,
   Mic,
   Tv,
   Award,
@@ -188,8 +187,32 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   const { t, resolvedLanguage } = useTranslation();
   const isEn = resolvedLanguage === 'en';
 
-  // Année sélectionnée (défaut : édition active courante CURRENT_TGA_YEAR)
-  const [selectedYear, setSelectedYear] = useState<number>(CURRENT_TGA_YEAR);
+  // 1. Vue majeure TGA : 'current' (Course GOTY en cours) vs 'archives' (Archives & Panthéon)
+  const [majorView, setMajorView] = useState<'current' | 'archives'>('current');
+
+  // 2. Sous-vue pour l'édition courante : 'pretenders' (Radar) ou 'official' (Grille & Pronostics)
+  const [currentSubView, setCurrentSubView] = useState<'pretenders' | 'official'>('pretenders');
+
+  // 3. Année sélectionnée pour les archives (2025..2014)
+  const [archiveYear, setArchiveYear] = useState<number>(LAST_COMPLETED_TGA_YEAR);
+
+  // 4. Sous-vue pour les archives : 'hall-of-fame' (Panthéon) ou 'edition' (Palmarès d'une année passée)
+  const [archiveSubView, setArchiveSubView] = useState<'hall-of-fame' | 'edition'>('hall-of-fame');
+
+  // Années passées disponibles dans les archives (hors année courante)
+  const PAST_TGA_YEARS = useMemo(() => {
+    return AVAILABLE_TGA_YEARS.filter((yr) => isArchiveTgaYear(yr));
+  }, []);
+
+  // Dérivations réactives cohérentes pour compatibilité complète
+  const selectedYear = majorView === 'current' ? CURRENT_TGA_YEAR : archiveYear;
+  const activeSubView: 'pretenders' | 'official' | 'hall-of-fame' =
+    majorView === 'current'
+      ? currentSubView
+      : archiveSubView === 'hall-of-fame'
+      ? 'hall-of-fame'
+      : 'official';
+
   const currentEdition = useMemo(() => getTgaEdition(selectedYear), [selectedYear]);
   const categories = currentEdition.categories;
 
@@ -230,17 +253,12 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
       });
   }, [userGames, selectedYear, podiumIdsForYear]);
 
-  // Mode de sous-onglet : 'pretenders' (course en cours), 'my-goty' (mes candidats ludothèque), 'official' (palmarès officiel), 'hall-of-fame' (histoire des GOTY)
-  const [activeSubView, setActiveSubView] = useState<'pretenders' | 'my-goty' | 'official' | 'hall-of-fame'>(
-    isCurrentTgaYear(CURRENT_TGA_YEAR) ? 'pretenders' : 'official'
-  );
-
-  // Force le retour en haut de page à chaque changement d'onglet TGA ou d'édition
+  // Force le retour en haut de page à chaque changement de vue TGA ou d'édition
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [activeSubView, selectedYear]);
+  }, [majorView, currentSubView, archiveSubView, archiveYear]);
 
-  const [ceremonyMode, setCeremonyMode] = useState<boolean>(isArchiveTgaYear(CURRENT_TGA_YEAR));
+  const [ceremonyMode, setCeremonyMode] = useState<boolean>(true);
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
   const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
@@ -257,16 +275,17 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   const [pretenderSort, setPretenderSort] = useState<'critic' | 'reviews' | 'my-rating'>('critic');
   const [togglingGotyId, setTogglingGotyId] = useState<number | null>(null);
 
-  // Bascule de l'édition TGA (année)
-  const handleSelectYear = (yr: number) => {
-    setSelectedYear(yr);
-    if (isArchiveTgaYear(yr)) {
-      setActiveSubView('official');
-      setCeremonyMode(true);
-    } else {
-      setCeremonyMode(false);
-      setActiveSubView((prev) => (prev === 'hall-of-fame' ? 'pretenders' : prev));
-    }
+  // Bascule d'édition pour les archives
+  const handleSelectArchiveYear = (yr: number) => {
+    haptics.selection();
+    setArchiveYear(yr);
+    setArchiveSubView('edition');
+    setCeremonyMode(true);
+  };
+
+  const handleSelectHallOfFame = () => {
+    haptics.selection();
+    setArchiveSubView('hall-of-fame');
   };
 
   // État du flux dynamique des Prétendants GOTY
@@ -878,218 +897,243 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
-      {/* Panneau de Contrôle Supérieur TGA */}
-      <div className="p-4 sm:p-6 rounded-3xl bg-card border border-border shadow-sm space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <Trophy className="w-6 h-6 text-amber-500" />
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-                {activeSubView === 'hall-of-fame'
-                  ? `${t.tga.title} • Hall of Fame GOTY`
-                  : `${t.tga.title} ${selectedYear}`}
-              </h2>
-              <Badge
-                variant="outline"
-                className="text-xs border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold"
-              >
-                {activeSubView === 'hall-of-fame'
-                  ? isEn
-                    ? '2014 - Present'
-                    : '2014 - Aujourd’hui'
-                  : isCurrentTgaYear(selectedYear)
-                  ? isEn
-                    ? 'Race to GOTY'
-                    : 'Course au GOTY'
-                  : isEn
-                  ? 'Official Archive'
-                  : 'Palmarès Officiel'}
-              </Badge>
-            </div>
-            <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl">
-              {activeSubView === 'hall-of-fame'
-                ? t.tga.hallOfFameSubtitle
-                : activeSubView === 'pretenders'
-                ? t.tga.pretendersSubtitle
-                : activeSubView === 'my-goty'
-                ? t.tga.myGotyShortlistDesc
-                : t.tga.subtitle}
-            </p>
-          </div>
+      {/* ======================================================== */}
+      {/* 1. SÉLECTEUR MAJEUR NIVEAU 1 : COURSE 2026 vs ARCHIVES   */}
+      {/* ======================================================== */}
+      <div className="flex items-center gap-2 p-1.5 rounded-3xl bg-muted/70 border border-border/80 shadow-xs">
+        <button
+          type="button"
+          onClick={() => {
+            haptics.selection();
+            setMajorView('current');
+          }}
+          className={`flex-1 min-h-[46px] sm:min-h-[42px] py-2 px-3 sm:px-4 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98 ${
+            majorView === 'current'
+              ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/25 ring-1 ring-amber-400 font-extrabold'
+              : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
+          }`}
+        >
+          <Trophy className="w-4 h-4" />
+          <span>{isEn ? `The Game Awards ${CURRENT_TGA_YEAR}` : `Course GOTY ${CURRENT_TGA_YEAR}`}</span>
+          <span
+            className={`hidden sm:inline-block px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold ${
+              majorView === 'current'
+                ? 'bg-neutral-950/20 text-neutral-950 dark:text-neutral-900'
+                : 'bg-muted text-muted-foreground'
+            }`}
+          >
+            {isEn ? 'Live' : 'En cours'}
+          </span>
+        </button>
 
-          {activeSubView !== 'hall-of-fame' && (
+        <button
+          type="button"
+          onClick={() => {
+            haptics.selection();
+            setMajorView('archives');
+          }}
+          className={`flex-1 min-h-[46px] sm:min-h-[42px] py-2 px-3 sm:px-4 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98 ${
+            majorView === 'archives'
+              ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/25 ring-1 ring-amber-400 font-extrabold'
+              : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
+          }`}
+        >
+          <History className="w-4 h-4" />
+          <span>{isEn ? 'Archives & Hall of Fame' : 'Archives & Panthéon'}</span>
+          <span
+            className={`hidden sm:inline-block px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold ${
+              majorView === 'archives'
+                ? 'bg-neutral-950/20 text-neutral-950 dark:text-neutral-900'
+                : 'bg-muted text-muted-foreground'
+            }`}
+          >
+            2014 - {LAST_COMPLETED_TGA_YEAR}
+          </span>
+        </button>
+      </div>
+
+      {/* ======================================================== */}
+      {/* 2. MODE ÉDITION COURANTE (2026) : QG INTERACTIF & LIVE    */}
+      {/* ======================================================== */}
+      {majorView === 'current' && (
+        <div className="space-y-4">
+          <div className="p-4 sm:p-6 rounded-3xl bg-card border border-border shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <Trophy className="w-6 h-6 text-amber-500" />
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+                  The Game Awards {CURRENT_TGA_YEAR}
+                </h2>
+                <Badge
+                  variant="outline"
+                  className="text-xs border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold"
+                >
+                  {isEn ? 'Race to GOTY' : 'Course au GOTY'}
+                </Badge>
+              </div>
+              <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl">
+                {currentSubView === 'pretenders'
+                  ? t.tga.pretendersSubtitle
+                  : isEn
+                  ? 'Vote on the 8 recurring flagship categories (Heart and Bet picks).'
+                  : 'Votez sur les 8 grandes catégories récurrentes (choix Cœur et Pari).'}
+              </p>
+            </div>
+
+            {/* Bouton Partager & Exporter STRICTEMENT réservé à l'édition courante */}
             <Button
               size="sm"
               variant="outline"
-              onClick={() => handleOpenShareModal(activeSubView === 'official' ? 'predictions' : 'goty')}
+              onClick={() => handleOpenShareModal(currentSubView === 'official' ? 'predictions' : 'goty')}
               className="h-9 text-xs rounded-xl border-amber-500/40 bg-card hover:bg-amber-500/10 font-bold flex items-center gap-1.5 shrink-0 self-start md:self-auto cursor-pointer"
             >
               <Share2 className="w-3.5 h-3.5 text-amber-500" />
               <span>{isEn ? 'Share & Export' : 'Partager & Exporter'}</span>
             </Button>
-          )}
-        </div>
-
-        {/* ========================================================================= */}
-        {/* NAVIGATION STRUCTURÉE SUR 2 LIGNES DISTINCTES (ERGONOMIE MOBILE & DESKTOP) */}
-        {/* ========================================================================= */}
-
-        {/* LIGNE 1 : SÉLECTEUR D'ÉDITIONS (ANNÉES) & BOUTON HALL OF FAME GOTY */}
-        <div className="pt-2.5 border-t border-border/70 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-          {/* Barre de défilement horizontal des années avec mise en avant de l'année courante */}
-          <div className="flex items-center gap-1.5 bg-muted/50 p-1.5 rounded-2xl border border-border/70 overflow-x-auto no-scrollbar max-w-full">
-            <div className="flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold text-muted-foreground shrink-0 border-r border-border/80 pr-3">
-              <History className="w-3.5 h-3.5 text-amber-500" />
-              <span className="hidden sm:inline">{t.tga.editionSelector}</span>
-            </div>
-            <div className="flex items-center gap-1">
-              {AVAILABLE_TGA_YEARS.map((yr) => {
-                const isCurrent = isCurrentTgaYear(yr);
-                const isSelected = selectedYear === yr && activeSubView !== 'hall-of-fame';
-                return (
-                  <button
-                    key={yr}
-                    onClick={() => handleSelectYear(yr)}
-                    className={`px-2.5 sm:px-3 py-1 rounded-xl text-xs transition-all shrink-0 flex items-center gap-1 cursor-pointer active:scale-95 ${
-                      isSelected
-                        ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/20 font-extrabold'
-                        : isCurrent
-                        ? 'border border-amber-500/50 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold hover:bg-amber-500/20'
-                        : 'text-muted-foreground hover:text-amber-500 hover:bg-amber-500/10 font-medium'
-                    }`}
-                  >
-                    <span>{yr}</span>
-                    {isCurrent && <span className="text-[10px] text-amber-500">✨</span>}
-                  </button>
-                );
-              })}
-            </div>
           </div>
 
-          {/* Bouton Hall of Fame GOTY placé sur la Ligne 1 à côté de la barre d'années */}
-          <Button
-            size="sm"
-            variant={activeSubView === 'hall-of-fame' ? 'default' : 'outline'}
-            onClick={() => {
-              if (activeSubView === 'hall-of-fame') {
-                setActiveSubView(isCurrentTgaYear(selectedYear) ? 'pretenders' : 'official');
-              } else {
-                setActiveSubView('hall-of-fame');
-              }
-            }}
-            className={`group h-9 text-xs rounded-xl flex items-center gap-2 transition-all shrink-0 cursor-pointer active:scale-95 ${
-              activeSubView === 'hall-of-fame'
-                ? 'bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold shadow-md shadow-amber-500/20'
-                : 'border-amber-500/40 bg-card text-foreground hover:bg-amber-500/10 font-semibold'
-            }`}
+          {/* Navigation des 2 sous-onglets de l'année courante : Prétendants vs Pronostics */}
+          <nav
+            aria-label="Navigation The Game Awards 2026"
+            className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-1"
           >
-            <Crown className="w-4 h-4 text-amber-500 fill-amber-500 transition-transform duration-200 group-hover:scale-110" />
-            <span>Hall of Fame GOTY</span>
-            <span
-              className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono font-bold ${
-                activeSubView === 'hall-of-fame'
-                  ? 'bg-neutral-950/20 text-neutral-950'
-                  : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+            <button
+              type="button"
+              onClick={() => {
+                haptics.selection();
+                setCurrentSubView('pretenders');
+              }}
+              className={`group min-h-[44px] sm:min-h-[38px] h-11 sm:h-9.5 px-4 rounded-2xl sm:rounded-xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer active:scale-95 ${
+                currentSubView === 'pretenders'
+                  ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/25 ring-1 ring-amber-400 font-extrabold'
+                  : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-amber-500 hover:border-amber-500/40 hover:bg-amber-500/10 dark:hover:bg-amber-500/15 shadow-xs'
               }`}
             >
-              {hallOfFameWinners.length}
-            </span>
-          </Button>
-        </div>
-      </div>
-
-      {/* ========================================================================= */}
-      {/* 2. BARRE D'ONGLETS MAJEURS TGA (DÉTACHÉE DE LA CARD DU HAUT & AGRANDIE MOBILE) */}
-      {/* ========================================================================= */}
-      {activeSubView !== 'hall-of-fame' && (
-        <nav
-          aria-label="Navigation des vues The Game Awards"
-          className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-1"
-        >
-          {isCurrentTgaYear(selectedYear) && (
-            <>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveSubView('pretenders');
-                }}
-                className={`group min-h-[44px] sm:min-h-[38px] h-11 sm:h-9.5 px-4 rounded-2xl sm:rounded-xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer active:scale-95 ${
-                  activeSubView === 'pretenders'
-                    ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/25 ring-1 ring-amber-400'
-                    : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-amber-500 hover:border-amber-500/40 hover:bg-amber-500/10 dark:hover:bg-amber-500/15 shadow-xs'
-                }`}
-              >
-                <Sparkles className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
-                <span>{t.tga.tabPretenders}</span>
-                {pretenders.length > 0 && (
-                  <span
-                    className={`px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold ${
-                      activeSubView === 'pretenders'
-                        ? 'bg-neutral-950/20 text-neutral-950'
-                        : 'bg-muted text-muted-foreground'
-                    }`}
-                  >
-                    {pretenders.length}
-                  </span>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveSubView('my-goty');
-                }}
-                className={`group min-h-[44px] sm:min-h-[38px] h-11 sm:h-9.5 px-4 rounded-2xl sm:rounded-xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer active:scale-95 ${
-                  activeSubView === 'my-goty'
-                    ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/25 ring-1 ring-amber-400'
-                    : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-amber-500 hover:border-amber-500/40 hover:bg-amber-500/10 dark:hover:bg-amber-500/15 shadow-xs'
-                }`}
-              >
-                <BookmarkCheck className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
-                <span>{isEn ? 'My GOTY Picks' : 'Mes Candidats GOTY'}</span>
+              <Sparkles className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
+              <span>{t.tga.tabPretenders}</span>
+              {pretenders.length > 0 && (
                 <span
                   className={`px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold ${
-                    activeSubView === 'my-goty'
+                    currentSubView === 'pretenders'
                       ? 'bg-neutral-950/20 text-neutral-950'
                       : 'bg-muted text-muted-foreground'
                   }`}
                 >
-                  {myGotyGamesForYear.length}
+                  {pretenders.length}
                 </span>
-              </button>
-            </>
-          )}
+              )}
+            </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setActiveSubView('official');
-            }}
-            className={`group min-h-[44px] sm:min-h-[38px] h-11 sm:h-9.5 px-4 rounded-2xl sm:rounded-xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer active:scale-95 ${
-              activeSubView === 'official'
-                ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/25 ring-1 ring-amber-400'
-                : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-amber-500 hover:border-amber-500/40 hover:bg-amber-500/10 dark:hover:bg-amber-500/15 shadow-xs'
-            }`}
-          >
-            <Trophy className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
-            <span>
-              {isCurrentTgaYear(selectedYear)
-                ? t.tga.tabOfficialGrid
-                : `Palmarès ${selectedYear}`}
-            </span>
-            {effectiveCategories.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                haptics.selection();
+                setCurrentSubView('official');
+              }}
+              className={`group min-h-[44px] sm:min-h-[38px] h-11 sm:h-9.5 px-4 rounded-2xl sm:rounded-xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer active:scale-95 ${
+                currentSubView === 'official'
+                  ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/25 ring-1 ring-amber-400 font-extrabold'
+                  : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-amber-500 hover:border-amber-500/40 hover:bg-amber-500/10 dark:hover:bg-amber-500/15 shadow-xs'
+              }`}
+            >
+              <Trophy className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
+              <span>{t.tga.tabOfficialGrid}</span>
               <span
                 className={`px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold ${
-                  activeSubView === 'official'
+                  currentSubView === 'official'
                     ? 'bg-neutral-950/20 text-neutral-950'
                     : 'bg-muted text-muted-foreground'
                 }`}
               >
-                {effectiveCategories.length}
+                {votedCategoriesCount}/8
               </span>
-            )}
-          </button>
-        </nav>
+            </button>
+          </nav>
+        </div>
+      )}
+
+      {/* ======================================================== */}
+      {/* 3. MODE ARCHIVES & PANTHÉON (2014 - 2025)                */}
+      {/* ======================================================== */}
+      {majorView === 'archives' && (
+        <div className="p-4 sm:p-6 rounded-3xl bg-card border border-border shadow-sm space-y-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <History className="w-6 h-6 text-amber-500" />
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+                {archiveSubView === 'hall-of-fame'
+                  ? `${t.tga.title} • Hall of Fame GOTY`
+                  : `${t.tga.title} ${archiveYear}`}
+              </h2>
+              <Badge
+                variant="outline"
+                className="text-xs border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold"
+              >
+                {archiveSubView === 'hall-of-fame'
+                  ? `2014 - ${LAST_COMPLETED_TGA_YEAR}`
+                  : (isEn ? 'Official Archive' : 'Palmarès Officiel')}
+              </Badge>
+            </div>
+            <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl">
+              {archiveSubView === 'hall-of-fame'
+                ? t.tga.hallOfFameSubtitle
+                : isEn
+                ? `Official ceremony results and Academy winners for the ${archiveYear} edition.`
+                : `Palmarès officiel de la cérémonie et lauréats de l'académie pour l'édition ${archiveYear}.`}
+            </p>
+          </div>
+
+          {/* Ligne de contrôle des Archives : Frise des années passées + Bouton Hall of Fame GOTY */}
+          <div className="pt-2.5 border-t border-border/70 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+            <div className="flex items-center gap-1.5 bg-muted/50 p-1.5 rounded-2xl border border-border/70 overflow-x-auto no-scrollbar max-w-full">
+              <div className="flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold text-muted-foreground shrink-0 border-r border-border/80 pr-3">
+                <History className="w-3.5 h-3.5 text-amber-500" />
+                <span className="hidden sm:inline">{t.tga.editionSelector}</span>
+              </div>
+              <div className="flex items-center gap-1">
+                {PAST_TGA_YEARS.map((yr) => {
+                  const isSelected = archiveYear === yr && archiveSubView === 'edition';
+                  return (
+                    <button
+                      key={yr}
+                      onClick={() => handleSelectArchiveYear(yr)}
+                      className={`px-2.5 sm:px-3 py-1 rounded-xl text-xs transition-all shrink-0 flex items-center gap-1 cursor-pointer active:scale-95 ${
+                        isSelected
+                          ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/20 font-extrabold'
+                          : 'text-muted-foreground hover:text-amber-500 hover:bg-amber-500/10 font-medium'
+                      }`}
+                    >
+                      <span>{yr}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <Button
+              size="sm"
+              variant={archiveSubView === 'hall-of-fame' ? 'default' : 'outline'}
+              onClick={handleSelectHallOfFame}
+              className={`group h-9 text-xs rounded-xl flex items-center gap-2 transition-all shrink-0 cursor-pointer active:scale-95 ${
+                archiveSubView === 'hall-of-fame'
+                  ? 'bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold shadow-md shadow-amber-500/20'
+                  : 'border-amber-500/40 bg-card text-foreground hover:bg-amber-500/10 font-semibold'
+              }`}
+            >
+              <Crown className="w-4 h-4 text-amber-500 fill-amber-500 transition-transform duration-200 group-hover:scale-110" />
+              <span>Hall of Fame GOTY</span>
+              <span
+                className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono font-bold ${
+                  archiveSubView === 'hall-of-fame'
+                    ? 'bg-neutral-950/20 text-neutral-950'
+                    : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                }`}
+              >
+                {hallOfFameWinners.length}
+              </span>
+            </Button>
+          </div>
+        </div>
       )}
 
       {copyFeedback && (
@@ -1461,141 +1505,8 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* VUE 2 (ANNÉE COURANTE) : MES CANDIDATS GOTY (MA LUDOTHÈQUE)               */}
-      {/* ========================================================================= */}
-      {activeSubView === 'my-goty' && isCurrentTgaYear(selectedYear) && (
-        <div className="space-y-6">
-          {myGotyGamesForYear.length > 0 ? (
-            <div className="p-4 sm:p-6 rounded-3xl bg-card border border-amber-500/30 shadow-sm space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-3">
-                <div className="flex items-center gap-2.5">
-                  <BookmarkCheck className="w-5 h-5 text-amber-500 shrink-0" />
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="text-base sm:text-lg font-bold text-foreground">
-                        {t.tga.myGotyShortlistTitle} ({selectedYear})
-                      </h3>
-                      <Badge variant="readonly" className="text-[10px] border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold">
-                        {myGotyGamesForYear.length}
-                      </Badge>
-                    </div>
-                    <p className="text-xs text-muted-foreground">
-                      {t.tga.myGotyShortlistDesc}
-                    </p>
-                  </div>
-                </div>
-                <Button
-                  size="sm"
-                  onClick={() => {
-                    handleOpenShareModal('goty');
-                  }}
-                  className="h-9 sm:h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-sm shrink-0 self-start sm:self-auto cursor-pointer"
-                >
-                  <Trophy className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'Export My GOTY Top 3' : 'Exporter mon Top 3'}</span>
-                </Button>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
-                {myGotyGamesForYear.map((g) => {
-                  const podiumRank = podiumIdsForYear.indexOf(g.igdbId);
-                  return (
-                    <div
-                      key={g.igdbId}
-                      className={`relative flex flex-col rounded-xl border bg-card p-2 space-y-1.5 transition-all ${
-                        podiumRank === 0
-                          ? 'border-amber-500/80 ring-1 ring-amber-500/40 bg-amber-500/5'
-                          : 'border-amber-500/30 hover:border-amber-500/60'
-                      }`}
-                    >
-                      <div className="relative aspect-[3/4] w-full rounded-lg overflow-hidden bg-muted">
-                        <img src={g.coverUrl} alt={g.title} className="w-full h-full object-cover" />
-                        <div className="absolute top-1 right-1">
-                          {podiumRank !== -1 ? (
-                            <span className="px-1.5 py-0.5 rounded-md bg-amber-500 text-neutral-950 font-extrabold text-[9px] shadow-xs flex items-center gap-0.5">
-                              {podiumRank === 0 ? '🥇 #1' : podiumRank === 1 ? '🥈 #2' : '🥉 #3'}
-                            </span>
-                          ) : (
-                            <span className="p-1 rounded-md bg-amber-500 text-neutral-950 font-bold text-[9px] shadow-xs flex items-center gap-0.5">
-                              <Trophy className="w-2.5 h-2.5" /> GOTY
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                      <div>
-                        <h4
-                          className="text-xs font-bold line-clamp-1 cursor-pointer hover:text-amber-500"
-                          title={g.title}
-                          onClick={() => onOpenGameDetail?.(g.igdbId)}
-                        >
-                          {g.title}
-                        </h4>
-                        <div className="flex items-center justify-between text-[10px] text-muted-foreground mt-0.5">
-                          <span className="font-mono">★ {g.rating > 0 ? `${g.rating}/100` : (isEn ? 'Unrated' : 'Non noté')}</span>
-                          <button
-                            type="button"
-                            onClick={() => handleToggleLibraryGotyCandidate(g)}
-                            aria-label={t.tga.removeFromGotyTop}
-                            className="min-w-[28px] min-h-[28px] -mr-1 flex items-center justify-center rounded-lg text-muted-foreground hover:text-rose-500 hover:bg-muted ml-1"
-                            title={t.tga.removeFromGotyTop}
-                          >
-                            ✕
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ) : (
-            <div className="p-6 sm:p-8 rounded-3xl bg-linear-to-r from-amber-500/10 via-card to-card border border-amber-500/20 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-start sm:items-center gap-3.5">
-                <div className="p-3 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-500 shrink-0">
-                  <BookmarkCheck className="w-5 h-5" />
-                </div>
-                <div className="space-y-1">
-                  <h3 className="text-sm sm:text-base font-bold text-foreground">
-                    {t.tga.myGotyShortlistTitle} ({selectedYear})
-                  </h3>
-                  <p className="text-xs text-muted-foreground">
-                    {isEn
-                      ? 'Tag games from your library as GOTY candidates or assemble your personal Top 3 podium.'
-                      : 'Taguez des jeux de votre ludothèque en candidats GOTY ou composez votre Top 3 personnel.'}
-                  </p>
-                </div>
-              </div>
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => {
-                    setActiveSubView('pretenders');
-                  }}
-                  className="h-9 sm:h-8 text-xs rounded-xl border-border bg-card hover:bg-muted font-medium flex items-center gap-1.5"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                  <span>{isEn ? 'Browse Pretenders' : 'Voir les Prétendants'}</span>
-                </Button>
-                <Button
-                  size="sm"
-                  onClick={() => {
-                    handleOpenShareModal('goty');
-                  }}
-                  className="h-9 sm:h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-sm cursor-pointer"
-                >
-                  <Trophy className="w-3.5 h-3.5" />
-                  <span>{isEn ? `Assemble Top 3 (${selectedYear})` : `Composer mon Podium (${selectedYear})`}</span>
-                </Button>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
       {/* ======================================================== */}
-      {/* VUE 3 : GRILLE OFFICIELLE & ARCHIVES (2026, 2025, 2024...) */}
+      {/* VUE : GRILLE OFFICIELLE & ARCHIVES (2026, 2025, 2024...)  */}
       {/* ======================================================== */}
       {activeSubView === 'official' && (
         <div className="space-y-6">
@@ -2554,9 +2465,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
 
                         <button
                           onClick={() => {
-                            setSelectedYear(entry.year);
-                            setActiveSubView('official');
-                            setCeremonyMode(true);
+                            handleSelectArchiveYear(entry.year);
                           }}
                           className="w-full py-1 text-[10px] text-muted-foreground hover:text-amber-500 font-semibold flex items-center justify-center gap-1 transition-colors"
                         >
