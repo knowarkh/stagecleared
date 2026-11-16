@@ -296,6 +296,7 @@ export interface TranslationSchema {
       preferences: string;
       data: string;
       about: string;
+      contact: string;
     };
     appearance: {
       title: string;

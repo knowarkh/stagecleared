@@ -49,7 +49,8 @@ function getInitialCooldownSeconds(): number {
  * avec dispositif anti-spam 100 % côté client (Honeypot + Time Trap + Rate Limiting).
  */
 export function ContactSupportSection() {
-  const { t } = useTranslation();
+  const { t, resolvedLanguage } = useTranslation();
+  const isEn = resolvedLanguage === 'en';
   const web3FormsKey = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim();
   const isRelayConfigured = web3FormsKey.length > 0;
   const trimmedKofiUrl = KOFI_URL.trim();
@@ -181,10 +182,6 @@ export function ContactSupportSection() {
     }
   };
 
-  if (!FEATURE_FLAGS.publicRepoLinks && !FEATURE_FLAGS.privateContactForm) {
-    return null;
-  }
-
   return (
     <div className="space-y-4">
       {/* Carte Contact & Canaux Public / Privé */}
@@ -199,18 +196,18 @@ export function ContactSupportSection() {
           </p>
         </div>
 
-        {/* Canal 1 : Public via GitHub Issues (activé à la v1 publique) */}
-        {FEATURE_FLAGS.publicRepoLinks && (
-          <div className="p-4 rounded-2xl border border-border/80 bg-muted/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-1">
-              <div className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                <Bug className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                <span>{t.settings.about.publicChannelTitle}</span>
-              </div>
-              <p className="text-[11px] text-muted-foreground leading-snug">
-                {t.settings.about.publicChannelDesc}
-              </p>
+        {/* Canal 1 : Public via GitHub Issues (désactivé pour le moment en phase bêta) */}
+        <div className="p-4 rounded-2xl border border-border/80 bg-muted/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+              <Bug className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+              <span>{t.settings.about.publicChannelTitle}</span>
             </div>
+            <p className="text-[11px] text-muted-foreground leading-snug">
+              {t.settings.about.publicChannelDesc}
+            </p>
+          </div>
+          {FEATURE_FLAGS.publicRepoLinks ? (
             <a
               href={GITHUB_ISSUES_URL}
               target="_blank"
@@ -220,14 +217,25 @@ export function ContactSupportSection() {
               <span>{t.settings.about.publicChannelButton}</span>
               <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />
             </a>
-          </div>
-        )}
+          ) : (
+            <span
+              aria-disabled="true"
+              className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl border border-border/70 bg-muted/70 text-muted-foreground text-xs font-medium cursor-not-allowed select-none opacity-80 shrink-0 shadow-xs"
+              title={isEn ? 'GitHub Issues will open with the public release' : 'GitHub Issues sera disponible lors de la sortie publique'}
+            >
+              <span>{t.settings.about.publicChannelButton}</span>
+              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-background/80 text-muted-foreground border border-border/80">
+                {isEn ? 'Soon' : 'Bientôt disponible'}
+              </span>
+            </span>
+          )}
+        </div>
 
         {/* Canal 2 : Privé via Formulaire Web3Forms + Anti-Spam Client-Side */}
         {FEATURE_FLAGS.privateContactForm && (
           <form
             onSubmit={handleSubmit}
-            className={`space-y-3.5 ${FEATURE_FLAGS.publicRepoLinks ? 'pt-2 border-t border-border/60' : ''}`}
+            className="space-y-3.5 pt-3 border-t border-border/60"
             noValidate
           >
           <div className="space-y-1">

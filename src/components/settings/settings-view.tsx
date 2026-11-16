@@ -50,6 +50,7 @@ import {
   Compass,
   Globe,
   History,
+  MessageSquare,
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
@@ -68,7 +69,7 @@ const CHANGE_TYPE_STYLES: Record<ChangelogChangeType, string> = {
   docs: 'bg-muted text-muted-foreground border-border',
 };
 
-export type SettingsTab = 'appearance' | 'preferences' | 'data' | 'about';
+export type SettingsTab = 'appearance' | 'preferences' | 'data' | 'about' | 'contact';
 
 interface SettingsViewProps {
   onBackToLibrary?: () => void;
@@ -132,6 +133,7 @@ export function SettingsView({
     { id: 'preferences', label: t.settings.tabs.preferences, icon: Sliders },
     { id: 'data', label: t.settings.tabs.data, icon: HardDrive },
     { id: 'about', label: t.settings.tabs.about, icon: Info },
+    { id: 'contact', label: t.settings.tabs.contact, icon: MessageSquare },
   ];
 
   const themeOptions: Array<{
@@ -388,7 +390,7 @@ export function SettingsView({
 
       {/* 3. Navigation par onglets responsive (Mobile swipe rail / Desktop grille équilibrée) */}
       <div className="p-1.5 bg-muted/70 border border-border rounded-2xl shadow-xs">
-        <div className="flex sm:grid sm:grid-cols-4 gap-1.5 overflow-x-auto no-scrollbar scroll-smooth">
+        <div className="flex sm:grid sm:grid-cols-5 gap-1.5 overflow-x-auto no-scrollbar scroll-smooth">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             const Icon = tab.icon;
@@ -1280,7 +1282,12 @@ export function SettingsView({
                 </li>
               </ul>
             </div>
+          </div>
+        )}
 
+        {/* ONGLET 5 : CONTACT, RETOURS & SOUTIEN */}
+        {activeTab === 'contact' && (
+          <div className="space-y-6 animate-in fade-in duration-200">
             <ContactSupportSection />
           </div>
         )}

@@ -290,6 +290,7 @@ export const fr: TranslationSchema = {
       preferences: 'Préférences',
       data: 'Données',
       about: 'À Propos',
+      contact: 'Contact',
     },
     appearance: {
       title: 'Apparence & Ergonomie Visuelle',
