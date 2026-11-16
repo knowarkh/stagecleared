@@ -11,8 +11,9 @@ export interface StatusDotProps {
    * - sky : Windows / Desktop, synchronisation.
    * - zinc : Apple / Titane, métadonnée neutre.
    * - brand : Accent principal de l'application.
+   * - purple : Trophée Platine, 100% / Mastered.
    */
-  variant?: "emerald" | "amber" | "rose" | "blue" | "sky" | "zinc" | "brand";
+  variant?: "emerald" | "amber" | "rose" | "blue" | "sky" | "zinc" | "brand" | "purple";
   /**
    * Taille du témoin lumineux.
    * - sm : 6px (pour tags compacts de 10-11px).
@@ -35,6 +36,7 @@ const colorStyles: Record<NonNullable<StatusDotProps["variant"]>, { dot: string;
   sky: { dot: "bg-sky-500", ring: "ring-sky-500/25" },
   zinc: { dot: "bg-zinc-400 dark:bg-zinc-500", ring: "ring-zinc-400/25" },
   brand: { dot: "bg-brand", ring: "ring-brand/25" },
+  purple: { dot: "bg-purple-500", ring: "ring-purple-500/25" },
 };
 
 const sizeStyles: Record<NonNullable<StatusDotProps["size"]>, string> = {
@@ -85,7 +87,7 @@ export function StatusDot({
 export const STATUS_DOT_VARIANTS: Record<GameStatus, NonNullable<StatusDotProps["variant"]>> = {
   playing: "emerald",
   completed: "blue",
-  mastered: "brand",
+  mastered: "purple",
   backlog: "zinc",
   wishlist: "amber",
   dropped: "rose",

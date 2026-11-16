@@ -1,8 +1,6 @@
-import React from 'react';
 import {
   Clock,
   Trophy,
-  Trash2,
   CheckCircle2,
 } from 'lucide-react';
 import type { UserGame, GameStatus } from '@/types/game';
@@ -15,7 +13,6 @@ import { StatusDot, STATUS_DOT_VARIANTS } from '@/components/ui/status-dot';
 interface GameListItemProps {
   game: UserGame;
   onOpenDetail: (game: UserGame) => void;
-  onDeleteClick: (game: UserGame, e: React.MouseEvent) => void;
   statusLabels: Record<GameStatus, { label: string; color: string }>;
   platformBadgeClass: string;
 }
@@ -23,7 +20,6 @@ interface GameListItemProps {
 export function GameListItem({
   game,
   onOpenDetail,
-  onDeleteClick,
   statusLabels,
   platformBadgeClass,
 }: GameListItemProps) {
@@ -169,17 +165,6 @@ export function GameListItem({
             </div>
           )}
         </div>
-
-        {/* Bouton de suppression */}
-        <button
-          type="button"
-          onClick={(e) => onDeleteClick(game, e)}
-          aria-label={isEn ? 'Remove from library' : 'Supprimer de la ludothèque'}
-          className="min-w-[36px] min-h-[36px] flex items-center justify-center text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 p-1.5 rounded-xl transition-colors cursor-pointer shrink-0"
-          title={isEn ? 'Remove from library' : 'Supprimer de la ludothèque'}
-        >
-          <Trash2 className="w-4 h-4" />
-        </button>
       </div>
     </div>
   );

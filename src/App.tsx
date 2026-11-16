@@ -4,11 +4,9 @@ import { GameDetailDialog } from '@/components/game/game-detail-dialog';
 import { GameEmptyState } from '@/components/game/game-empty-state';
 import { GameSortFilterBar } from '@/components/game/game-sort-filter-bar';
 import { GameListItem } from '@/components/game/game-list-item';
-import { GameDeleteConfirmDialog } from '@/components/game/game-delete-confirm-dialog';
 import { SettingsView, type SettingsTab } from '@/components/settings/settings-view';
 import { HomeView } from '@/components/home/home-view';
 import { Toaster } from '@/components/ui/toast';
-import { toast } from '@/lib/toast';
 import { BottomDock, type ActiveView } from '@/components/layout/bottom-dock';
 import { HelpDialog } from '@/components/layout/help-dialog';
 import { PwaUpdatePrompt } from '@/components/layout/pwa-update-prompt';
@@ -18,7 +16,7 @@ import { RadarView } from '@/components/radar/radar-view';
 import { TgaView } from '@/components/tga/tga-view';
 import { WrappedView } from '@/components/wrapped/wrapped-view';
 import { useUserGames, useLibraryStats } from '@/db/hooks';
-import { deleteGame, getGameByIgdbId } from '@/db/operations';
+import { getGameByIgdbId } from '@/db/operations';
 import { calculateCriticDelta, getRatingTier } from '@/lib/rating-utils';
 import { formatCompletedDate, getReleaseCountdown } from '@/lib/date-utils';
 import { useAppSettings } from '@/lib/theme';
@@ -34,7 +32,6 @@ import {
   Plus,
   Settings,
   HelpCircle,
-  Trash2,
   Clock,
   Sparkles,
   Trophy,
@@ -94,7 +91,6 @@ export default function App() {
   const [selectedGame, setSelectedGame] = useState<UserGame | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<GameStatus | 'all'>('all');
-  const [gameToDelete, setGameToDelete] = useState<UserGame | null>(null);
 
   const statusLabels: Record<GameStatus, { label: string; color: string }> = useMemo(() => ({
     playing: { label: t.status.playing, color: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30' },
@@ -161,7 +157,8 @@ export default function App() {
       if (!isNaN(y)) {
         list = list.filter((g) => {
           const matchesRelease = g.releaseYear === y;
-          const matchesCompletion = g.completedAt && g.completedAt.startsWith(`${y}-`);
+          const matchesCompletion =
+            g.completedAt && (g.completedAt === `${y}` || g.completedAt.startsWith(`${y}-`));
           return matchesRelease || matchesCompletion;
         });
       }
@@ -298,26 +295,6 @@ export default function App() {
 
   const handleStatusFilterChange = (st: GameStatus | 'all') => {
     setSelectedStatus(st);
-  };
-
-  const handleDeleteGameClick = (game: UserGame, e: React.MouseEvent) => {
-    e.stopPropagation();
-    setGameToDelete(game);
-  };
-
-  const handleConfirmDelete = async () => {
-    if (!gameToDelete?.id) return;
-    try {
-      await deleteGame(gameToDelete.id);
-      haptics.success();
-      toast.info(t.library.deleteSuccessToast, {
-        description: gameToDelete.title,
-      });
-      setGameToDelete(null);
-    } catch (err) {
-      console.error('Erreur lors de la suppression :', err);
-      toast.error(t.common.error);
-    }
   };
 
   return (
@@ -583,12 +560,12 @@ export default function App() {
             {/* 1. Navigation par Statut de la Ludothèque (Onglets majeurs autonomes, agrandis pour mobile) */}
             <nav
               aria-label="Filtres de statut de la ludothèque"
-              className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 no-scrollbar scroll-smooth"
+              className="flex items-center gap-2.5 overflow-x-auto pb-1 sm:pb-0 px-1 no-scrollbar scroll-smooth"
             >
               <button
                 type="button"
                 onClick={() => handleStatusFilterChange('all')}
-                className={`min-h-[44px] sm:min-h-[38px] h-11 sm:h-9.5 px-4.5 sm:px-3.5 text-xs font-semibold rounded-2xl sm:rounded-xl transition-all shrink-0 select-none cursor-pointer flex items-center gap-2 active:scale-95 ${
+                className={`min-h-[44px] sm:min-h-[38px] h-11 sm:h-9.5 px-5 sm:px-4 text-xs font-semibold rounded-2xl sm:rounded-xl transition-all shrink-0 select-none cursor-pointer flex items-center gap-2.5 active:scale-95 ${
                   selectedStatus === 'all'
                     ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
                     : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15 shadow-xs'
@@ -614,7 +591,7 @@ export default function App() {
                     key={st}
                     type="button"
                     onClick={() => handleStatusFilterChange(st)}
-                    className={`group min-h-[44px] sm:min-h-[38px] h-11 sm:h-9.5 px-4.5 sm:px-3.5 text-xs font-semibold rounded-2xl sm:rounded-xl transition-all shrink-0 select-none flex items-center gap-2 cursor-pointer active:scale-95 ${
+                    className={`group min-h-[44px] sm:min-h-[38px] h-11 sm:h-9.5 px-5 sm:px-4 text-xs font-semibold rounded-2xl sm:rounded-xl transition-all shrink-0 select-none flex items-center gap-2.5 cursor-pointer active:scale-95 ${
                       isSelected
                         ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
                         : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15 shadow-xs'
@@ -748,7 +725,6 @@ export default function App() {
                       key={game.id}
                       game={game}
                       onOpenDetail={handleOpenDetail}
-                      onDeleteClick={handleDeleteGameClick}
                       statusLabels={statusLabels}
                       platformBadgeClass={getCardPlatformBadge(game.platform)}
                     />
@@ -891,16 +867,6 @@ export default function App() {
                                 </span>
                               )}
                             </div>
-
-                            <button
-                              type="button"
-                              onClick={(e) => handleDeleteGameClick(game, e)}
-                              aria-label={isEn ? 'Remove from library' : 'Supprimer de la ludothèque'}
-                              className="min-w-[36px] min-h-[36px] -my-1.5 -mr-1.5 flex items-center justify-center rounded-xl text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 transition-colors"
-                              title={isEn ? 'Remove from library' : 'Supprimer de la ludothèque'}
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
                           </div>
                         </div>
                       </div>
@@ -959,16 +925,6 @@ export default function App() {
         onUpdated={() => {
           // LiveQuery met automatiquement à jour la liste
         }}
-      />
-
-      {/* Modal de confirmation de suppression */}
-      <GameDeleteConfirmDialog
-        open={!!gameToDelete}
-        onOpenChange={(open) => {
-          if (!open) setGameToDelete(null);
-        }}
-        game={gameToDelete}
-        onConfirm={handleConfirmDelete}
       />
 
       {/* Modale d'aide rapide (?) */}
