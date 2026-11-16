@@ -3,6 +3,9 @@ import type { TranslationSchema } from '../types';
 export const fr: TranslationSchema = {
   common: {
     search: 'Rechercher',
+    addGame: 'Ajouter un jeu',
+    viewInLibrary: 'Voir dans ma ludothèque',
+    searchOrAddGame: 'Rechercher ou ajouter un jeu...',
     save: 'Enregistrer',
     cancel: 'Annuler',
     delete: 'Supprimer',
@@ -69,7 +72,7 @@ export const fr: TranslationSchema = {
     greeting: 'Cockpit Gaming',
     subtitle: 'Suivez vos parties, anticipez les sorties majeures et préparez votre palmarès.',
     searchPlaceholder: 'Rechercher un jeu (ex: Zelda, Elden Ring, GTA VI)...',
-    searchButton: 'Rechercher un jeu',
+    searchButton: 'Ajouter un jeu',
     quickSuggestions: 'Suggestions : Metascore 90+',
     inProgressTitle: 'En ce moment',
     inProgressSubtitle: 'Vos sessions actives à portée de clic',
