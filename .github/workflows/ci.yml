@@ -1,0 +1,40 @@
+name: CI (Build, Types & Lint) 🛡️
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+
+# Annule les runs précédents si un nouveau push intervient sur la même branche/PR
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Intégration Continue (Vérification Statique & Build)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Récupération du code source
+        uses: actions/checkout@v4
+
+      - name: ⚙️ Configuration de l'environnement Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: 📦 Installation stricte des dépendances
+        run: npm ci
+
+      - name: 🔍 Analyse statique du code (ESLint)
+        run: npm run lint
+
+      - name: 🏗️ Compilation TypeScript & Build de Production (Vite)
+        run: npm run build
