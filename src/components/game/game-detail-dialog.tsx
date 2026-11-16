@@ -8,6 +8,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
+import { StatusDot, STATUS_DOT_VARIANTS } from '@/components/ui/status-dot';
 import { GameRatingGauge } from './game-rating-gauge';
 import { GameDeleteConfirmDialog } from './game-delete-confirm-dialog';
 import { updateGame, deleteGame } from '@/db/operations';
@@ -153,8 +154,8 @@ function GameDetailContent({
                 {game.title}
               </DialogTitle>
               <Badge
-                variant="outline"
-                className="text-xs font-mono font-bold border-border bg-muted text-muted-foreground rounded-lg"
+                variant="readonly"
+                className="text-xs font-mono font-bold border-border bg-muted/60 text-muted-foreground rounded-lg"
               >
                 {game.releaseYear}
               </Badge>
@@ -163,12 +164,13 @@ function GameDetailContent({
             {game.genres && game.genres.length > 0 && (
               <div className="flex flex-wrap gap-1.5 mt-2">
                 {game.genres.map((genre) => (
-                  <span
+                  <Badge
                     key={genre}
-                    className="text-[11px] font-medium px-2 py-0.5 rounded-lg bg-muted border border-border text-muted-foreground"
+                    variant="readonly"
+                    className="text-[11px] font-medium px-2 py-0.5 rounded-lg bg-muted/60 border border-border text-muted-foreground"
                   >
                     {genre}
-                  </span>
+                  </Badge>
                 ))}
               </div>
             )}
@@ -235,13 +237,14 @@ function GameDetailContent({
                       size="sm"
                       variant={isSelected ? 'default' : 'outline'}
                       onClick={() => handleStatusChange(st.id)}
-                      className={`h-9 text-xs justify-start px-3 rounded-xl transition-all ${
+                      className={`h-9 text-xs justify-start px-3 rounded-xl transition-all flex items-center gap-2 ${
                         isSelected
                           ? 'bg-brand hover:brightness-110 text-white font-semibold shadow-md shadow-brand/20'
                           : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted'
                       }`}
                     >
-                      {st.label}
+                      <StatusDot variant={STATUS_DOT_VARIANTS[st.id]} size="sm" pulse={st.id === 'playing' && isSelected} />
+                      <span>{st.label}</span>
                     </Button>
                   );
                 })}

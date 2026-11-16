@@ -535,7 +535,7 @@ export function GameSearchDialog({
                             {game.platforms.slice(0, 3).map((plat) => (
                               <Badge
                                 key={plat}
-                                variant="outline"
+                                variant="readonly"
                                 className={`text-[10px] px-2 py-0.5 rounded-lg border shadow-xs ${getPlatformBadgeStyle(plat)}`}
                               >
                                 {plat}
@@ -555,7 +555,7 @@ export function GameSearchDialog({
                             {game.genres.slice(0, 2).map((genre) => (
                               <Badge
                                 key={genre}
-                                variant="secondary"
+                                variant="readonly"
                                 className="text-[10px] px-2 py-0.5 rounded-lg bg-muted/80 text-muted-foreground border border-border/80 font-medium"
                               >
                                 {genre}
@@ -568,7 +568,7 @@ export function GameSearchDialog({
                       <div className="mt-2.5 flex items-center justify-end">
                         {isAlreadyAdded ? (
                           <Badge
-                            variant="outline"
+                            variant="readonly"
                             className="text-[11px] px-2.5 py-1 rounded-xl text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1.5 font-medium shadow-xs"
                           >
                             <Check className="w-3.5 h-3.5" /> {t.radar.alreadyInLibrary}

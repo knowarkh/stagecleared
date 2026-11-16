@@ -9,6 +9,8 @@ import type { UserGame, GameStatus } from '@/types/game';
 import { calculateCriticDelta, getRatingTier } from '@/lib/rating-utils';
 import { formatCompletedDate, getReleaseCountdown } from '@/lib/date-utils';
 import { useTranslation } from '@/lib/i18n';
+import { Badge } from '@/components/ui/badge';
+import { StatusDot, STATUS_DOT_VARIANTS } from '@/components/ui/status-dot';
 
 interface GameListItemProps {
   game: UserGame;
@@ -70,19 +72,23 @@ export function GameListItem({
 
             {/* Badge Statut */}
             <span
-              className={`text-[10px] font-medium px-2 py-0.5 rounded-lg border ${
+              className={`text-[10px] font-medium px-2 py-0.5 rounded-lg border flex items-center gap-1.5 ${
                 statusLabels[game.status]?.color || ''
               }`}
             >
-              {statusLabels[game.status]?.label || game.status}
+              <StatusDot variant={STATUS_DOT_VARIANTS[game.status]} size="sm" pulse={game.status === 'playing'} />
+              <span>{statusLabels[game.status]?.label || game.status}</span>
             </span>
           </div>
 
           {/* Plateforme, Année & Genres */}
           <div className="flex items-center gap-2 text-xs text-muted-foreground flex-wrap">
-            <span className={`text-[10px] px-2 py-0.5 rounded-md border font-medium ${platformBadgeClass}`}>
+            <Badge
+              variant="readonly"
+              className={`text-[10px] px-2 py-0.5 rounded-md border font-medium ${platformBadgeClass}`}
+            >
               {game.platform}
-            </span>
+            </Badge>
 
             <span className="text-[11px] font-mono">
               {game.releaseYear}

@@ -91,9 +91,44 @@ import { Badge } from '@/components/ui/badge';
 </Badge>
 ```
 
+### C. Statuts Ludiques & Correspondance `STATUS_DOT_VARIANTS`
+```tsx
+import { StatusDot, STATUS_DOT_VARIANTS } from '@/components/ui/status-dot';
+
+// Mapping officiel statuts -> StatusDot :
+// playing: emerald (pulsation active optionnelle), completed: blue, mastered: brand, backlog: zinc, wishlist: amber, dropped: rose
+<span className="flex items-center gap-1.5 text-[10px] font-semibold">
+  <StatusDot variant={STATUS_DOT_VARIANTS[game.status]} size="sm" pulse={game.status === 'playing'} />
+  <span>{statusLabels[game.status].label}</span>
+</span>
+```
+
 ---
 
-## 🛡️ 5. Invariants DevSecOps & Accessibilité
+## ⚡ 5. Standard d’Affordance des Boutons & Onglets (Hover, Touch & Micro-interactions)
+
+Pour garantir une expérience tactile réactive sur mobile tout en offrant une affordance immédiate sur desktop (souris/trackpad), les éléments interactifs respectent les conventions suivantes :
+
+### A. États Inactifs & Révélation Visuelle au Survol (`:hover`)
+- **Le piège du faux neutre :** Utiliser `hover:bg-card/70` ou `hover:bg-muted` sur un conteneur déjà grisé (`bg-muted/60 dark:bg-neutral-900`) produit un contraste $\Delta L \approx 0$. L'utilisateur a l'impression que le bouton est inerte.
+- **La solution de marque :** Tout onglet ou bouton inactif réagit au survol par une teinte d'accentuation translucide et une bordure délicate :
+  - **Onglets Généraux :** `text-muted-foreground hover:text-brand hover:bg-brand/10 dark:hover:bg-brand/15 border border-transparent hover:border-brand/20`
+  - **Onglets & Badges TGA :** `text-muted-foreground hover:text-amber-500 hover:bg-amber-500/10 dark:hover:bg-amber-500/15 border border-transparent hover:border-amber-500/20`
+  - **Boutons Utilitaires (Aide, Réglages) :** `border-border bg-card hover:border-brand/40 hover:bg-brand/10 hover:text-brand text-foreground`
+
+### B. Micro-interactions & Retours Haptiques / Tactiles
+- **Dépression tactile instantanée :** Ajout systématique de `active:scale-95` (ou `active:scale-[0.985]`) pour donner un retour physique au clic et au toucher smartphone.
+- **Micro-animation d'icône (`group`) :** Encapsulation du bouton dans `group` avec transition sur l'icône :
+  - Zoom subtil : `transition-transform duration-200 group-hover:scale-110`
+  - Roue crantée Paramètres : `transition-transform duration-300 group-hover:rotate-45`
+  - Loupe de recherche : `transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-12`
+
+### C. Cohérence Sombre (OLED) & Clair (Studio Clean)
+Toutes les règles d'accentuation utilisent des opacités relatives (`bg-brand/10`, `border-brand/20`, etc.), garantissant une lisibilité optimale sur fond blanc pur (mode clair) comme sur noir absolu (mode OLED).
+
+---
+
+## 🛡️ 6. Invariants DevSecOps & Accessibilité
 - **Accessibilité visuelle (`aria-hidden`) :** Les témoins `StatusDot` et puces purement décoratives doivent systématiquement porter `aria-hidden="true"`.
 - **Typage strict & Composants réutilisables :** Toute création de badge ou témoin d'état doit s'appuyer sur les composants unitaires `src/components/ui/` typés sous TypeScript strict sans contournement ad hoc.
 

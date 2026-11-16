@@ -1,4 +1,5 @@
 import { cn } from "cn";
+import type { GameStatus } from "@/types/game";
 
 export interface StatusDotProps {
   /**
@@ -76,4 +77,17 @@ export function StatusDot({
     </span>
   );
 }
+
+/**
+ * Correspondance sémantique officielle entre les statuts de jeu et les variantes de StatusDot.
+ */
+// eslint-disable-next-line react-refresh/only-export-components
+export const STATUS_DOT_VARIANTS: Record<GameStatus, NonNullable<StatusDotProps["variant"]>> = {
+  playing: "emerald",
+  completed: "blue",
+  mastered: "brand",
+  backlog: "zinc",
+  wishlist: "amber",
+  dropped: "rose",
+};
 
