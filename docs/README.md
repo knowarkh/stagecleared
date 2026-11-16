@@ -2,7 +2,7 @@
 
 Bienvenue dans la documentation d’architecture de **StageCleared**, le tracker ludique **Local-First** (Ludothèque, Radar de sorties IGDB, Bilan Annuel *Game Wrapped* & Pronostics The Game Awards).
 
-Ces 8 fiches consolident les choix d’architecture, les compromis techniques (*trade-offs*) et les invariants DevSecOps alignés sur l’état actuel du code.
+Ces 9 fiches consolident les choix d’architecture, les compromis techniques (*trade-offs*) et les invariants DevSecOps alignés sur l’état actuel du code.
 
 | N° | Fiche d’Architecture | Domaine couvert |
 | :---: | :--- | :--- |
@@ -14,3 +14,4 @@ Ces 8 fiches consolident les choix d’architecture, les compromis techniques (*
 | **06** | [The Game Awards : Archives 2014–2026, Pipeline d’Ingestion & Pronostics](./tech/06-tga-pipeline-hall-of-fame-et-pronostics.md) | Archives 2014–2026, Hall of Fame, Podium Top 3, `sync-tga.ts`, modularité rétro |
 | **07** | [PWA Offline-First, Manifest & Déploiement Vercel](./tech/07-pwa-offline-et-deploiement-vercel.md) | `vite-plugin-pwa`, Workbox, icônes v2, `vercel.json` |
 | **08** | [DevSecOps, Gouvernance du Code, Contact & Soutien](./tech/08-devsecops-ci-et-gouvernance.md) | Secrets, Dependabot, « Tous droits réservés », anti-spam client, soutien Ko-fi |
+| **09** | [Design System, Affordance Visuelle & Composants](./tech/09-design-system-affordance-et-composants.md) | Affordance, taxonomie des 4 familles, `StatusDot`, `Badge readonly`, élimination des fausses affordances |
