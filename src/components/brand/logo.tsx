@@ -52,8 +52,8 @@ export function StageClearedLogo({
 
   const iconSizes = {
     sm: 'w-4 h-4',
-    md: 'w-5.5 h-5.5',
-    lg: 'w-6 h-6',
+    md: 'w-6 h-6',
+    lg: 'w-7 h-7',
   }[size];
 
   return (
@@ -75,7 +75,7 @@ export function StageClearedLogo({
 
         {/* Icône Gamepad Cleared blanche avec contre-rotation gyroscopique au survol */}
         <div
-          className={`transition-all duration-300 ${
+          className={`flex items-center justify-center transition-all duration-300 ${
             animated ? 'group-hover:scale-105 group-hover:rotate-[6deg]' : ''
           }`}
         >
