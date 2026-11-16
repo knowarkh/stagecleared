@@ -9,6 +9,9 @@ export type ResolvedLanguage = 'fr' | 'en';
 export interface TranslationSchema {
   common: {
     search: string;
+    addGame: string;
+    viewInLibrary: string;
+    searchOrAddGame: string;
     save: string;
     cancel: string;
     delete: string;
