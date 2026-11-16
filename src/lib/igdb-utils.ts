@@ -48,10 +48,24 @@ export function normalizeIgdbGame(raw: IgdbRawGame): NormalizedGame {
       ? raw.franchises[0].name
       : undefined;
 
+  const developers = Array.isArray(raw.involved_companies)
+    ? raw.involved_companies
+        .filter((c) => c.developer && c.company?.name)
+        .map((c) => c.company!.name!)
+    : [];
+
+  const publishers = Array.isArray(raw.involved_companies)
+    ? raw.involved_companies
+        .filter((c) => c.publisher && c.company?.name)
+        .map((c) => c.company!.name!)
+    : [];
+
   return {
     igdbId: raw.id,
     title: raw.name,
     summary: raw.summary,
+    developers,
+    publishers,
     coverUrl: formatIgdbCoverUrl(raw.cover, 'cover_big'),
     releaseYear,
     releaseDateUnix: raw.first_release_date ? raw.first_release_date * 1000 : undefined,

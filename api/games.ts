@@ -13,6 +13,7 @@ interface SearchCacheEntry {
 interface IgdbSearchCandidate {
   id?: number;
   name?: string;
+  summary?: string;
   game_type?: number;
   version_parent?: number;
   parent_game?: number;
@@ -23,6 +24,15 @@ interface IgdbSearchCandidate {
   aggregated_rating_count?: number;
   total_rating?: number;
   total_rating_count?: number;
+  genres?: Array<{ id?: number; name?: string }>;
+  platforms?: Array<{ id?: number; name?: string }>;
+  franchises?: Array<{ id?: number; name?: string }>;
+  involved_companies?: Array<{
+    id?: number;
+    developer?: boolean;
+    publisher?: boolean;
+    company?: { id?: number; name?: string };
+  }>;
 }
 
 const SEARCH_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes en mémoire serverless/dev
@@ -301,7 +311,7 @@ export default async function handler(
 
   try {
     const baseFields =
-      'id, name, game_type, version_parent, parent_game, cover.image_id, cover.url, first_release_date, total_rating, total_rating_count, aggregated_rating, aggregated_rating_count, hypes, genres.name, platforms.name, franchises.name, summary';
+      'id, name, game_type, version_parent, parent_game, cover.image_id, cover.url, first_release_date, total_rating, total_rating_count, aggregated_rating, aggregated_rating_count, hypes, genres.name, platforms.name, franchises.name, summary, involved_companies.developer, involved_companies.publisher, involved_companies.company.name';
 
     // 4. Recherche textuelle priorisée (double requête parallèle + scoring composite + cache court)
     if (!gameId && type !== 'upcoming' && type !== 'pretenders') {
@@ -314,7 +324,7 @@ export default async function handler(
 
       const trimmedQuery = query.trim();
       const normalizedQuery = normalizeTitleForMatch(trimmedQuery);
-      const cacheKey = `${normalizedQuery}:${limit}`;
+      const cacheKey = `v2:${normalizedQuery}:${limit}`;
       const searchCacheHeader = 'public, s-maxage=900, stale-while-revalidate=3600';
 
       const cachedGames = getCachedSearch(cacheKey);
