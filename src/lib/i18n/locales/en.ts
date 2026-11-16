@@ -290,6 +290,7 @@ export const en: TranslationSchema = {
       preferences: 'Preferences',
       data: 'Data',
       about: 'About',
+      contact: 'Contact',
     },
     appearance: {
       title: 'Appearance & Visual Comfort',
