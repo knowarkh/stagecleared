@@ -834,68 +834,48 @@ export default function App() {
         enableTgaModule={settings.enableTgaModule !== false}
       />
 
-      {/* Mobile : Extended FAB rétractable uniquement sur Ludothèque et Radar (avec texture métallique brossée & chanfrein usiné) */}
+      {/* Mobile : Extended FAB rétractable uniquement sur Ludothèque et Radar (effet néon maîtrisé & lueur subtile) */}
       {(currentView === 'library' || currentView === 'radar') && (
-        <button
-          type="button"
-          onClick={() => {
-            if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-              try {
-                navigator.vibrate(10);
-              } catch {
-                // ignore
-              }
-            }
-            openSearchWithStatus(currentView === 'radar' ? 'wishlist' : 'backlog');
-          }}
-          aria-label={currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
-          title={currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
-          style={{
-            background: 'var(--brand-gradient)',
-            boxShadow:
-              'inset 0 1px 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.45), 0 4px 14px 0 rgba(0, 0, 0, 0.35)',
-          }}
-          className={`md:hidden fixed z-40 right-4 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] h-12 rounded-full flex items-center justify-center cursor-pointer select-none active:scale-95 transition-all duration-300 ease-out overflow-hidden text-white border border-white/30 dark:border-white/20 animate-in fade-in zoom-in-95 duration-200 ${
-            isFabCollapsed ? 'w-12 p-0' : 'w-auto px-4'
-          }`}
-        >
-          {/* Texture métallique : reflets anisotropes & micro-stries de brossage mécanique */}
+        <div className="md:hidden fixed z-40 right-4 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] flex items-center justify-end select-none group active:scale-95 transition-transform duration-150">
+          {/* Halo d'ambiance néon adouci (lueur subtile et contenue) */}
           <div
-            className="absolute inset-0 pointer-events-none rounded-full"
-            style={{
-              backgroundImage: `
-                linear-gradient(
-                  115deg,
-                  rgba(255, 255, 255, 0.28) 0%,
-                  rgba(255, 255, 255, 0.05) 24%,
-                  rgba(0, 0, 0, 0.22) 30%,
-                  rgba(255, 255, 255, 0.25) 48%,
-                  rgba(255, 255, 255, 0.05) 56%,
-                  rgba(0, 0, 0, 0.24) 76%,
-                  rgba(255, 255, 255, 0.2) 100%
-                ),
-                repeating-linear-gradient(
-                  0deg,
-                  rgba(255, 255, 255, 0.05) 0px,
-                  rgba(255, 255, 255, 0.05) 1px,
-                  transparent 1px,
-                  transparent 2px
-                )
-              `,
-            }}
+            className="absolute -inset-0.5 rounded-full blur-sm opacity-35 pointer-events-none transition-all duration-300"
+            style={{ background: 'var(--brand-gradient)' }}
           />
 
-          <div className="relative z-10 flex items-center justify-center">
-            <div className="w-5 h-5 flex items-center justify-center shrink-0">
-              <Plus className="w-5 h-5 text-white stroke-[2.5] drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]" />
+          <button
+            type="button"
+            onClick={() => {
+              if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+                try {
+                  navigator.vibrate(10);
+                } catch {
+                  // ignore
+                }
+              }
+              openSearchWithStatus(currentView === 'radar' ? 'wishlist' : 'backlog');
+            }}
+            aria-label={currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
+            title={currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
+            style={{ background: 'var(--brand-gradient)' }}
+            className={`relative h-12 rounded-full flex items-center justify-center cursor-pointer select-none transition-all duration-300 ease-out overflow-hidden text-white border-2 border-white/45 dark:border-white/35 ring-2 ring-brand/40 shadow-xl shadow-black/35 animate-in fade-in zoom-in-95 duration-200 ${
+              isFabCollapsed ? 'w-12 p-0' : 'w-auto px-4'
+            }`}
+          >
+            {/* Reflet spéculaire supérieur (finition verre trempé arcade) */}
+            <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent pointer-events-none rounded-t-full" />
+
+            {/* Icône Plus gaming avec contraste net */}
+            <div className="relative w-5 h-5 flex items-center justify-center shrink-0">
+              <Plus className="w-5 h-5 text-white stroke-[2.5] drop-shadow-sm transition-transform duration-200 group-active:rotate-90" />
             </div>
             {!isFabCollapsed && (
-              <span className="text-xs font-bold tracking-tight whitespace-nowrap pl-2 pr-0.5 text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)] animate-in fade-in duration-200">
+              <span className="relative text-xs font-black tracking-wide whitespace-nowrap pl-2 pr-0.5 text-white drop-shadow-sm animate-in fade-in duration-200">
                 {currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
               </span>
             )}
-          </div>
-        </button>
+          </button>
+        </div>
       )}
 
       {/* Dialogue modal de recherche IGDB */}
