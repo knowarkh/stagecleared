@@ -834,7 +834,7 @@ export default function App() {
         enableTgaModule={settings.enableTgaModule !== false}
       />
 
-      {/* Mobile : Extended FAB rétractable uniquement sur Ludothèque et Radar (avec pré-remplissage intelligent) */}
+      {/* Mobile : Extended FAB rétractable uniquement sur Ludothèque et Radar (avec texture métallique brossée & chanfrein usiné) */}
       {(currentView === 'library' || currentView === 'radar') && (
         <button
           type="button"
@@ -850,19 +850,51 @@ export default function App() {
           }}
           aria-label={currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
           title={currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
-          style={{ background: 'var(--brand-gradient)' }}
-          className={`md:hidden fixed z-40 right-4 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] h-12 rounded-full flex items-center justify-center cursor-pointer select-none active:scale-95 transition-all duration-300 ease-out overflow-hidden text-white border-2 border-white/35 dark:border-white/25 shadow-lg shadow-black/35 animate-in fade-in zoom-in-95 duration-200 ${
+          style={{
+            background: 'var(--brand-gradient)',
+            boxShadow:
+              'inset 0 1px 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.45), 0 4px 14px 0 rgba(0, 0, 0, 0.35)',
+          }}
+          className={`md:hidden fixed z-40 right-4 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] h-12 rounded-full flex items-center justify-center cursor-pointer select-none active:scale-95 transition-all duration-300 ease-out overflow-hidden text-white border border-white/30 dark:border-white/20 animate-in fade-in zoom-in-95 duration-200 ${
             isFabCollapsed ? 'w-12 p-0' : 'w-auto px-4'
           }`}
         >
-          <div className="w-5 h-5 flex items-center justify-center shrink-0">
-            <Plus className="w-5 h-5 text-white stroke-[2.5]" />
+          {/* Texture métallique : reflets anisotropes & micro-stries de brossage mécanique */}
+          <div
+            className="absolute inset-0 pointer-events-none rounded-full"
+            style={{
+              backgroundImage: `
+                linear-gradient(
+                  115deg,
+                  rgba(255, 255, 255, 0.28) 0%,
+                  rgba(255, 255, 255, 0.05) 24%,
+                  rgba(0, 0, 0, 0.22) 30%,
+                  rgba(255, 255, 255, 0.25) 48%,
+                  rgba(255, 255, 255, 0.05) 56%,
+                  rgba(0, 0, 0, 0.24) 76%,
+                  rgba(255, 255, 255, 0.2) 100%
+                ),
+                repeating-linear-gradient(
+                  0deg,
+                  rgba(255, 255, 255, 0.05) 0px,
+                  rgba(255, 255, 255, 0.05) 1px,
+                  transparent 1px,
+                  transparent 2px
+                )
+              `,
+            }}
+          />
+
+          <div className="relative z-10 flex items-center justify-center">
+            <div className="w-5 h-5 flex items-center justify-center shrink-0">
+              <Plus className="w-5 h-5 text-white stroke-[2.5] drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]" />
+            </div>
+            {!isFabCollapsed && (
+              <span className="text-xs font-bold tracking-tight whitespace-nowrap pl-2 pr-0.5 text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)] animate-in fade-in duration-200">
+                {currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
+              </span>
+            )}
           </div>
-          {!isFabCollapsed && (
-            <span className="text-xs font-bold tracking-tight whitespace-nowrap pl-2 pr-0.5 text-white animate-in fade-in duration-200">
-              {currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
-            </span>
-          )}
         </button>
       )}
 
