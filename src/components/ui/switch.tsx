@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { cn } from 'cn';
-import { haptics } from '@/lib/haptics';
 
 export interface SwitchProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onChange'> {
   checked?: boolean;
@@ -24,7 +23,6 @@ export function Switch({
 
   const handleToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (disabled) return;
-    haptics.selection();
     const next = !isChecked;
     if (!isControlled) {
       setInternalChecked(next);
@@ -37,7 +35,6 @@ export function Switch({
     if (disabled) return;
     if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
-      haptics.selection();
       const next = !isChecked;
       if (!isControlled) {
         setInternalChecked(next);

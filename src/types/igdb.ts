@@ -33,6 +33,15 @@ export interface IgdbRawGame {
     id: number;
     name: string;
   }>;
+  involved_companies?: Array<{
+    id?: number;
+    developer?: boolean;
+    publisher?: boolean;
+    company?: {
+      id?: number;
+      name?: string;
+    };
+  }>;
 }
 
 /** Format normalisé pour l'application StageCleared */
@@ -40,6 +49,8 @@ export interface NormalizedGame {
   igdbId: number;
   title: string;
   summary?: string;
+  developers: string[];
+  publishers: string[];
   coverUrl: string;
   releaseYear: number;
   releaseDateUnix?: number;

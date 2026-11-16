@@ -59,13 +59,11 @@ export function toast(title: string, options: ToastOptions = {}): string {
     createdAt: Date.now(),
   };
 
-  // Feedback haptique approprié
+  // Feedback haptique réservé aux confirmations et alertes importantes (succès / erreur / warning)
   if (item.type === 'success') {
     haptics.success();
   } else if (item.type === 'error' || item.type === 'warning') {
     haptics.warning();
-  } else {
-    haptics.selection();
   }
 
   toasts = [item, ...toasts.slice(0, 4)]; // Max 5 toasts simultanés

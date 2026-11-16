@@ -33,7 +33,6 @@ export function GameDeleteConfirmDialog({
   if (!game) return null;
 
   const handleCancel = () => {
-    haptics.selection();
     onOpenChange(false);
   };
 
@@ -52,7 +51,7 @@ export function GameDeleteConfirmDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md rounded-3xl border-border bg-card dark:bg-neutral-900/95 backdrop-blur-xl p-6 shadow-2xl space-y-5">
+      <DialogContent className="sm:max-w-md rounded-t-3xl sm:rounded-3xl border-border bg-card dark:bg-neutral-900/95 backdrop-blur-xl p-6 shadow-2xl space-y-5">
         <DialogHeader className="space-y-3">
           {/* Badge d'alerte rouge */}
           <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-500 flex items-center justify-center shrink-0 shadow-inner">

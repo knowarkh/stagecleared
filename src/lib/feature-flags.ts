@@ -5,7 +5,7 @@
  */
 export const FEATURE_FLAGS = {
   /**
-   * Active les liens vers le dépôt public (GitHub Issues & GitHub Sponsors).
+   * Active les liens vers le dépôt public (GitHub Issues).
    * À passer à `true` uniquement lors du passage du dépôt en public (v1.0.0).
    */
   publicRepoLinks: false,

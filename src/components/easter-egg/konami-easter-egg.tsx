@@ -564,7 +564,6 @@ export function KonamiEasterEgg({
                 size="sm"
                 variant="ghost"
                 onClick={() => {
-                  haptics.selection();
                   progressRef.current = 0;
                   setProgress(0);
                 }}
@@ -644,7 +643,6 @@ export function KonamiEasterEgg({
                 <Button
                   size="sm"
                   onClick={() => {
-                    haptics.selection();
                     setShowCelebration(false);
                     onOpenWrapped();
                   }}

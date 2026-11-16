@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useTransition } from 'react';
+import { useState, useEffect, useRef, useTransition, useMemo } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -6,19 +6,18 @@ import {
   DialogTitle,
   DialogDescription,
 } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Search, Loader2, Plus, Check, AlertCircle, Sparkles, Flame, X, Clock } from 'lucide-react';
+import { Search, Loader2, Plus, AlertCircle, Sparkles, Flame, X, Clock, ArrowRight, Gamepad2 } from 'lucide-react';
 import { searchIgdbGames } from '@/services/igdb';
 import { getGameTypeBadgeInfo, type GameTypeBadgeMeta } from '@/lib/igdb-utils';
 import { addGame } from '@/db/operations';
 import { useUserGames } from '@/db/hooks';
-import { useAppSettings } from '@/lib/theme';
 import { useTranslation } from '@/lib/i18n';
 import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
+import { GameAddConfirmModal, type AddGameParams } from './game-add-confirm-modal';
 import type { NormalizedGame } from '@/types/igdb';
 import type { GameStatus } from '@/types/game';
 
@@ -80,6 +79,7 @@ const PRIMARY_GAME_TYPES = new Set([0, 4, 8, 9]);
 interface GameSearchDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  defaultStatus?: GameStatus;
   onGameAdded?: (igdbId: number) => void;
   onOpenGameDetail?: (igdbId: number) => void;
 }
@@ -87,13 +87,16 @@ interface GameSearchDialogProps {
 export function GameSearchDialog({
   open,
   onOpenChange,
+  defaultStatus = 'backlog',
   onGameAdded,
   onOpenGameDetail,
 }: GameSearchDialogProps) {
   const [query, setQuery] = useState('');
+  const [searchedQuery, setSearchedQuery] = useState<string | null>(null);
   const [results, setResults] = useState<NormalizedGame[]>([]);
   const [mainOnly, setMainOnly] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [selectedGameForAdd, setSelectedGameForAdd] = useState<NormalizedGame | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Focalise automatiquement le champ uniquement sur desktop (évite d'ouvrir le clavier d'office sur mobile)
@@ -105,10 +108,7 @@ export function GameSearchDialog({
     }
   }, [open]);
   const [isPending, startTransition] = useTransition();
-  const [addingId, setAddingId] = useState<number | null>(null);
-  const [addedGameId, setAddedGameId] = useState<number | null>(null);
   const [recentSearches, setRecentSearches] = useState<string[]>(() => getStoredRecentSearches());
-  const { settings } = useAppSettings();
   const { t, resolvedLanguage } = useTranslation();
   const isEn = resolvedLanguage === 'en';
 
@@ -125,7 +125,6 @@ export function GameSearchDialog({
 
   const removeRecentSearch = (term: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    haptics.selection();
     setRecentSearches((prev) => {
       const updated = prev.filter((s) => s.toLowerCase() !== term.toLowerCase());
       saveStoredRecentSearches(updated);
@@ -134,7 +133,6 @@ export function GameSearchDialog({
   };
 
   const clearRecentSearches = () => {
-    haptics.selection();
     setRecentSearches([]);
     try {
       localStorage.removeItem(RECENT_SEARCHES_KEY);
@@ -143,79 +141,86 @@ export function GameSearchDialog({
     }
   };
 
-  // Liste des jeux déjà présents en base pour afficher l'indicateur "Déjà ajouté"
+  // Map des jeux déjà présents en base pour affichage interactif & accès direct
   const existingGames = useUserGames();
-  const existingIgdbIds = new Set(existingGames?.map((g) => g.igdbId) || []);
+  const existingGamesMap = useMemo(
+    () => new Map(existingGames?.map((g) => [g.igdbId, g]) || []),
+    [existingGames]
+  );
 
   const handleOpenChange = (newOpen: boolean) => {
     if (!newOpen) {
       setQuery('');
+      setSearchedQuery(null);
       setResults([]);
       setMainOnly(false);
       setError(null);
+      setSelectedGameForAdd(null);
     }
     onOpenChange(newOpen);
   };
 
-  const handleQueryChange = (val: string) => {
-    setQuery(val);
-    if (!val.trim()) {
-      setResults([]);
-      setError(null);
+  // Exécution explicite de la recherche (sans debounce à la frappe)
+  const executeSearch = (targetQuery?: string) => {
+    const term = (targetQuery !== undefined ? targetQuery : query).trim();
+    if (!term) return;
+
+    if (targetQuery !== undefined) {
+      setQuery(targetQuery);
     }
+
+    setSearchedQuery(term);
+    addRecentSearch(term);
+    startTransition(async () => {
+      const res = await searchIgdbGames(term, 25);
+      if (res.error) {
+        setError(res.error);
+        setResults([]);
+      } else {
+        setError(null);
+        setResults(res.games);
+      }
+    });
   };
 
-  // Débounce de la recherche à 350ms
-  useEffect(() => {
-    const trimmed = query.trim();
-    if (!trimmed) return;
-
-    const timer = setTimeout(() => {
-      startTransition(async () => {
-        const res = await searchIgdbGames(trimmed, 25);
-        if (res.error) {
-          setError(res.error);
-          setResults([]);
-        } else {
-          setError(null);
-          setResults(res.games);
-          if (res.games.length > 0) {
-            addRecentSearch(trimmed);
-          }
-        }
-      });
-    }, 350);
-
-    return () => clearTimeout(timer);
-  }, [query]);
-
-  const handleQuickAdd = async (game: NormalizedGame, defaultStatus: GameStatus = 'backlog') => {
-    setAddingId(game.igdbId);
+  // Enregistrement effectif dans Dexie suite à la validation dans la modale de confirmation
+  const handleConfirmAdd = async ({ game, status, platform, rating }: AddGameParams) => {
     try {
-      const resolvedPlatform =
-        settings.defaultPlatform && settings.defaultPlatform !== 'Aucune'
-          ? settings.defaultPlatform
-          : game.platforms[0] || 'PC';
-
       await addGame({
         igdbId: game.igdbId,
         title: game.title,
         coverUrl: game.coverUrl,
+        summary: game.summary,
+        developers: game.developers,
+        publishers: game.publishers,
         releaseYear: game.releaseYear,
         releaseDateUnix: game.releaseDateUnix,
         releaseDateText: game.releaseDateText,
-        status: defaultStatus,
-        rating: 0,
+        status,
+        rating,
         criticRating: game.criticRating,
-        platform: resolvedPlatform,
+        platform,
         hoursPlayed: 0,
+        completedAt:
+          status === 'completed' || status === 'mastered'
+            ? new Date().toISOString().split('T')[0]
+            : undefined,
         genres: game.genres,
         isGotyCandidate: false,
       });
 
-      // 1. Déclenchement du Toast Gaming immédiat (haute visibilité au premier plan)
+      const description =
+        status === 'wishlist'
+          ? isEn
+            ? 'Added to your Radar (Wishlist).'
+            : 'Ajouté à votre Radar (Wishlist).'
+          : isEn
+          ? `Added to your collection (${status}).`
+          : `Ajouté à votre collection (${status}).`;
+
+      // 1. Déclenchement du Toast Gaming immédiat (haute visibilité)
       toast.success(game.title, {
-        description: isEn ? 'Added to your Backlog successfully.' : 'Ajouté à votre Backlog avec succès.',
+        description,
         imageUrl: game.coverUrl,
         action: onOpenGameDetail
           ? {
@@ -228,26 +233,24 @@ export function GameSearchDialog({
           : undefined,
       });
 
-      // 2. Feedback visuel immédiat dans la carte
-      setAddedGameId(game.igdbId);
+      // 2. Feedback haptique & enregistrement recherche
       haptics.success();
       addRecentSearch(game.title);
       onGameAdded?.(game.igdbId);
 
-      // 3. Fermeture fluide de la modal
-      setTimeout(() => {
-        onOpenChange(false);
-        setAddedGameId(null);
-        setQuery('');
-        setResults([]);
-      }, 400);
+      // 3. Fermeture des modales et réinitialisation
+      setSelectedGameForAdd(null);
+      onOpenChange(false);
+      setQuery('');
+      setSearchedQuery(null);
+      setResults([]);
     } catch (err) {
       console.error('Erreur ajout jeu:', err);
       toast.error(isEn ? 'Error adding game' : 'Erreur lors de l\'ajout', {
-        description: isEn ? 'Unable to add this game to the local database.' : 'Impossible d\'ajouter ce jeu à la base locale.',
+        description: isEn
+          ? 'Unable to add this game to the local database.'
+          : 'Impossible d\'ajouter ce jeu à la base locale.',
       });
-    } finally {
-      setAddingId(null);
     }
   };
 
@@ -261,58 +264,116 @@ export function GameSearchDialog({
       : results;
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
+    <>
+      <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         mobileSheet
-        className="w-full sm:max-w-3xl lg:max-w-4xl max-h-[92dvh] sm:max-h-[85dvh] flex flex-col p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl rounded-3xl"
+        className="w-full sm:max-w-3xl lg:max-w-4xl max-h-[92dvh] sm:max-h-[85dvh] flex flex-col p-0 gap-0 overflow-hidden bg-card text-card-foreground border-border shadow-2xl rounded-t-3xl sm:rounded-3xl"
       >
-        <DialogHeader className="p-4 pr-12 sm:p-6 sm:pr-12 border-b border-border bg-muted/40">
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-brand" />
-            <DialogTitle className="text-lg font-semibold tracking-tight text-foreground">
-              {isEn ? 'Search video games' : 'Rechercher un jeu vidéo'}
-            </DialogTitle>
+        <DialogHeader className="p-3.5 sm:p-6 border-b border-border bg-muted/40">
+          <div className="pr-10 sm:pr-12 space-y-1">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-brand" />
+              <DialogTitle className="text-lg font-semibold tracking-tight text-foreground">
+                {defaultStatus === 'wishlist'
+                  ? isEn
+                    ? 'Add a game to Radar'
+                    : 'Ajouter un jeu au radar'
+                  : isEn
+                  ? 'Add a video game'
+                  : 'Ajouter un jeu vidéo'}
+              </DialogTitle>
+            </div>
+            <DialogDescription className="text-sm text-muted-foreground">
+              {defaultStatus === 'wishlist'
+                ? isEn
+                  ? 'Search the IGDB catalog to track upcoming releases on your Radar.'
+                  : 'Recherchez dans le catalogue IGDB pour suivre vos sorties attendues sur votre Radar.'
+                : isEn
+                ? 'Search the official IGDB catalog to add games to your collection or jump to your library.'
+                : 'Recherchez dans le catalogue IGDB pour ajouter à votre collection ou y accéder directement.'}
+            </DialogDescription>
           </div>
-          <DialogDescription className="text-sm text-muted-foreground">
-            {isEn
-              ? 'Twitch / IGDB v4 official catalog with HD covers and critic scores.'
-              : 'Catalogue officiel Twitch / IGDB v4 avec jaquettes haute définition et notes presse.'}
-          </DialogDescription>
 
-          <div className="relative mt-3">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input
+          {/* Barre de recherche Omnibox unifiée pleine largeur */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              executeSearch();
+            }}
+            className="w-full relative flex items-center gap-2 mt-3 p-1.5 pl-3 rounded-2xl bg-card border border-border/90 hover:border-border focus-within:border-brand/70 focus-within:ring-2 focus-within:ring-brand/20 shadow-xs transition-all duration-200 group"
+          >
+            {/* Loupe interactive unique qui s'allume au focus */}
+            <Search className="w-4 h-4 text-muted-foreground group-focus-within:text-brand transition-colors shrink-0" />
+
+            {/* Champ de saisie fluide pleine largeur */}
+            <input
               ref={inputRef}
+              type="text"
               value={query}
-              onChange={(e) => handleQueryChange(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && query.trim()) {
-                  addRecentSearch(query.trim());
+              onChange={(e) => {
+                const val = e.target.value;
+                setQuery(val);
+                // Si l'utilisateur efface tout ou modifie le texte après une recherche, on réinitialise l'état "recherché"
+                if (!val.trim()) {
+                  setSearchedQuery(null);
+                  setResults([]);
+                  setError(null);
+                } else if (searchedQuery !== null && val.trim() !== searchedQuery) {
+                  setSearchedQuery(null);
+                  setResults([]);
+                  setError(null);
                 }
               }}
               placeholder={t.home.searchPlaceholder}
-              className="pl-10 pr-12 bg-muted/60 border-border text-foreground placeholder:text-muted-foreground focus-visible:ring-brand text-base sm:text-sm"
+              className="flex-1 bg-transparent border-0 outline-none text-foreground placeholder:text-muted-foreground text-sm font-medium h-9 px-1 min-w-0"
             />
-            <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
-              {isPending && (
-                <Loader2 className="w-4 h-4 text-muted-foreground animate-spin mr-1" />
-              )}
-              {query.length > 0 && !isPending && (
+
+            {/* Actions intégrées à droite (Nettoyage + Validation rapide) */}
+            <div className="flex items-center gap-1.5 shrink-0">
+              {query.length > 0 && (
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
-                    handleQueryChange('');
+                    setQuery('');
+                    setSearchedQuery(null);
+                    setResults([]);
+                    setError(null);
+                    inputRef.current?.focus();
                   }}
                   aria-label={isEn ? 'Clear search' : 'Effacer la recherche'}
-                  className="min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                  className="min-w-[28px] min-h-[28px] flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
                   title={isEn ? 'Clear search' : 'Effacer la recherche'}
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-3.5 h-3.5" />
                 </button>
               )}
+
+              {/* Bouton d'action intégré (Style Linear / Raycast avec badge ↵) */}
+              <button
+                type="submit"
+                disabled={isPending || !query.trim()}
+                className={`h-9 px-3.5 rounded-xl font-semibold text-xs flex items-center gap-1.5 transition-all select-none cursor-pointer active:scale-95 shadow-xs ${
+                  query.trim()
+                    ? 'bg-brand hover:brightness-110 text-white shadow-brand/25 ring-1 ring-brand/40'
+                    : 'bg-muted/70 text-muted-foreground/60 border border-border/60 pointer-events-none'
+                }`}
+              >
+                {isPending ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <>
+                    <span className="hidden sm:inline">{t.common.search}</span>
+                    <span className="sm:hidden">{isEn ? 'Go' : 'OK'}</span>
+                    <kbd className="hidden sm:inline-flex items-center text-[10px] font-mono opacity-80 bg-black/20 dark:bg-black/40 px-1 py-0.2 rounded border border-white/20">
+                      ↵
+                    </kbd>
+                    <ArrowRight className="w-3.5 h-3.5 sm:hidden" />
+                  </>
+                )}
+              </button>
             </div>
-          </div>
+          </form>
 
           {/* Filtre rapide jeux principaux vs tous les résultats (mods, DLC, packs) */}
           {results.length > 0 && hasSecondaryEntries && (
@@ -321,7 +382,6 @@ export function GameSearchDialog({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     setMainOnly(false);
                   }}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
@@ -335,7 +395,6 @@ export function GameSearchDialog({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     setMainOnly(true);
                   }}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
@@ -369,13 +428,15 @@ export function GameSearchDialog({
             </div>
           )}
 
-          {!error && query.trim() && !isPending && results.length === 0 && (
-            <div className="text-center py-12 text-muted-foreground text-sm">
-              {isEn ? `No results found for "${query}".` : `Aucun résultat trouvé pour « ${query} ».`}
+          {!error && searchedQuery && !isPending && results.length === 0 && (
+            <div className="text-center py-12 text-muted-foreground text-sm animate-in fade-in duration-200">
+              {isEn
+                ? `No results found for "${searchedQuery}".`
+                : `Aucun résultat trouvé pour « ${searchedQuery} ».`}
             </div>
           )}
 
-          {!error && !query.trim() && (
+          {!error && !searchedQuery && !isPending && results.length === 0 && (
             <div className="py-6 px-1 space-y-6">
               {recentSearches.length > 0 && (
                 <div className="space-y-3">
@@ -398,8 +459,7 @@ export function GameSearchDialog({
                       <div
                         key={term}
                         onClick={() => {
-                          haptics.selection();
-                          handleQueryChange(term);
+                          executeSearch(term);
                         }}
                         className="group inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 min-h-[36px] rounded-xl bg-card border border-border hover:border-brand/50 hover:bg-muted/80 text-foreground text-xs font-medium cursor-pointer transition-all shadow-2xs"
                       >
@@ -433,8 +493,7 @@ export function GameSearchDialog({
                       key={name}
                       type="button"
                       onClick={() => {
-                        haptics.selection();
-                        handleQueryChange(name);
+                        executeSearch(name);
                       }}
                       className="px-3 py-1.5 rounded-xl bg-muted/60 hover:bg-brand/10 border border-border hover:border-brand/40 text-xs font-medium text-foreground hover:text-brand transition-all shadow-2xs cursor-pointer active:scale-95"
                     >
@@ -484,14 +543,28 @@ export function GameSearchDialog({
               }`}
             >
               {visibleResults.map((game) => {
-                const isAlreadyAdded = existingIgdbIds.has(game.igdbId);
-                const isAdding = addingId === game.igdbId;
+                const existingGame = existingGamesMap.get(game.igdbId);
+                const isAlreadyAdded = !!existingGame;
                 const typeBadge = getGameTypeBadgeInfo(game.gameType, isEn);
 
                 return (
                   <div
                     key={game.igdbId}
-                    className="group flex gap-3.5 p-3 rounded-2xl border border-border bg-card hover:bg-muted/30 transition-all shadow-xs hover:border-brand/40"
+                    onClick={() => {
+                      if (isAlreadyAdded) {
+                        haptics.selection();
+                        onOpenChange(false);
+                        onOpenGameDetail?.(game.igdbId);
+                      } else {
+                        haptics.selection();
+                        setSelectedGameForAdd(game);
+                      }
+                    }}
+                    className={`group flex gap-3.5 p-3 rounded-2xl border border-border bg-card transition-all shadow-xs cursor-pointer ${
+                      isAlreadyAdded
+                        ? 'hover:border-emerald-500/50 hover:bg-emerald-500/5'
+                        : 'hover:bg-muted/40 hover:border-brand/40 hover:shadow-md'
+                    }`}
                   >
                     <div className="relative w-24 sm:w-28 md:w-32 aspect-[3/4] rounded-xl overflow-hidden bg-muted shrink-0 shadow-md shadow-black/20 border border-border/80">
                       <img
@@ -506,6 +579,11 @@ export function GameSearchDialog({
                         <h4 className="font-semibold text-sm text-card-foreground truncate" title={game.title}>
                           {game.title}
                         </h4>
+                        {game.developers && game.developers.length > 0 && (
+                          <p className="text-[11px] font-medium text-brand truncate mt-0.5">
+                            {game.developers.join(', ')}
+                          </p>
+                        )}
                         <div className="flex flex-wrap items-center gap-1.5 mt-1 text-xs text-muted-foreground">
                           <span className="font-medium text-foreground">{game.releaseYear}</span>
                           {typeBadge && (
@@ -542,7 +620,7 @@ export function GameSearchDialog({
                             {game.platforms.slice(0, 3).map((plat) => (
                               <Badge
                                 key={plat}
-                                variant="outline"
+                                variant="readonly"
                                 className={`text-[10px] px-2 py-0.5 rounded-lg border shadow-xs ${getPlatformBadgeStyle(plat)}`}
                               >
                                 {plat}
@@ -562,7 +640,7 @@ export function GameSearchDialog({
                             {game.genres.slice(0, 2).map((genre) => (
                               <Badge
                                 key={genre}
-                                variant="secondary"
+                                variant="readonly"
                                 className="text-[10px] px-2 py-0.5 rounded-lg bg-muted/80 text-muted-foreground border border-border/80 font-medium"
                               >
                                 {genre}
@@ -574,34 +652,46 @@ export function GameSearchDialog({
 
                       <div className="mt-2.5 flex items-center justify-end">
                         {isAlreadyAdded ? (
-                          <Badge
-                            variant="outline"
-                            className="text-[11px] px-2.5 py-1 rounded-xl text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/15 flex items-center gap-1.5 font-medium shadow-xs"
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              haptics.selection();
+                              onOpenChange(false);
+                              onOpenGameDetail?.(game.igdbId);
+                            }}
+                            className="group/fast min-h-[34px] px-3 py-1 rounded-xl border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5 text-xs font-semibold transition-all shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer"
+                            title={isEn ? 'View in my library' : 'Voir dans ma ludothèque'}
                           >
-                            <Check className="w-3.5 h-3.5" /> {t.radar.alreadyInLibrary}
-                          </Badge>
-                        ) : addedGameId === game.igdbId ? (
-                          <Button
-                            size="sm"
-                            disabled
-                            className="h-7 text-xs rounded-xl bg-emerald-600 text-white font-medium flex items-center gap-1.5 px-3 shadow-xs transition-all animate-in zoom-in-95"
-                          >
-                            <Check className="w-3.5 h-3.5" />
-                            {isEn ? 'Added!' : 'Ajouté !'}
-                          </Button>
+                            <Gamepad2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                            <span>{t.common.viewInLibrary}</span>
+                            {existingGame?.rating ? (
+                              <span className="font-mono text-[10px] font-bold bg-emerald-500/20 px-1.5 py-0.2 rounded">
+                                {existingGame.rating}/100
+                              </span>
+                            ) : null}
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/fast:translate-x-0.5" />
+                          </button>
                         ) : (
                           <Button
                             size="sm"
-                            disabled={isAdding}
-                            onClick={() => handleQuickAdd(game, 'backlog')}
-                            className="h-7 text-xs rounded-xl bg-brand hover:brightness-110 text-white font-medium flex items-center gap-1.5 px-3 shadow-sm shadow-brand/25 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              haptics.selection();
+                              setSelectedGameForAdd(game);
+                            }}
+                            className="h-8 text-xs rounded-xl bg-brand hover:brightness-110 text-white font-semibold flex items-center gap-1.5 px-3.5 shadow-sm shadow-brand/25 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
                           >
-                            {isAdding ? (
-                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                            ) : (
-                              <Plus className="w-3.5 h-3.5" />
-                            )}
-                            {isEn ? 'Add' : 'Ajouter'}
+                            <Plus className="w-3.5 h-3.5" />
+                            <span>
+                              {defaultStatus === 'wishlist'
+                                ? isEn
+                                  ? 'Add to Radar'
+                                  : 'Au Radar'
+                                : isEn
+                                ? 'Add'
+                                : 'Ajouter'}
+                            </span>
                           </Button>
                         )}
                       </div>
@@ -609,10 +699,22 @@ export function GameSearchDialog({
                   </div>
                 );
               })}
-          </div>
+            </div>
           )}
         </div>
       </DialogContent>
     </Dialog>
-  );
+
+    {/* Modale de confirmation / ajout rapide d'un jeu */}
+    <GameAddConfirmModal
+      game={selectedGameForAdd}
+      open={!!selectedGameForAdd}
+      onOpenChange={(isOpen) => {
+        if (!isOpen) setSelectedGameForAdd(null);
+      }}
+      defaultStatus={defaultStatus}
+      onConfirmAdd={handleConfirmAdd}
+    />
+  </>
+);
 }

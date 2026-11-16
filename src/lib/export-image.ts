@@ -35,23 +35,138 @@ async function waitForElementImages(element: HTMLElement): Promise<void> {
   if (images.length === 0) return;
 
   await Promise.all(
-    images.map((img) => {
+    images.map(async (img) => {
       if (img.loading === 'lazy') {
         img.loading = 'eager';
       }
-      if (img.complete) return Promise.resolve();
-
-      return new Promise<void>((resolve) => {
-        const timer = window.setTimeout(resolve, 4000);
-        const done = () => {
-          window.clearTimeout(timer);
-          resolve();
-        };
-        img.addEventListener('load', done, { once: true });
-        img.addEventListener('error', done, { once: true });
-      });
+      if (!img.complete) {
+        await new Promise<void>((resolve) => {
+          const timer = window.setTimeout(resolve, 4000);
+          const done = () => {
+            window.clearTimeout(timer);
+            resolve();
+          };
+          img.addEventListener('load', done, { once: true });
+          img.addEventListener('error', done, { once: true });
+        });
+      }
+      if (typeof img.decode === 'function') {
+        await img.decode().catch(() => undefined);
+      }
     })
   );
+}
+
+const COVER_PLACEHOLDER_DATA_URL =
+  'data:image/svg+xml;charset=utf-8,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 120"><rect width="90" height="120" rx="8" fill="#171717"/><text x="45" y="64" text-anchor="middle" font-size="24" fill="#525252">🎮</text></svg>'
+  );
+
+function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      if (typeof reader.result === 'string' && reader.result.startsWith('data:')) {
+        resolve(reader.result);
+      } else {
+        reject(new Error('Invalid data URL'));
+      }
+    };
+    reader.onerror = () => reject(reader.error || new Error('FileReader failed'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+function withCorsBypassQuery(url: string): string {
+  try {
+    const parsed = new URL(url, window.location.href);
+    if (parsed.hostname === 'images.igdb.com') {
+      parsed.searchParams.set('sc_cors', '1');
+      return parsed.toString();
+    }
+  } catch {
+    // URL relative ou non standard : on conserve telle quelle
+  }
+  return url;
+}
+
+async function fetchExternalImageAsDataUrl(url: string): Promise<string> {
+  const candidates = [withCorsBypassQuery(url)];
+  if (candidates[0] !== url) {
+    candidates.push(url);
+  }
+
+  for (const candidateUrl of candidates) {
+    try {
+      const res = await fetch(candidateUrl, {
+        mode: 'cors',
+        credentials: 'omit',
+      });
+      if (!res.ok) continue;
+      const blob = await res.blob();
+      if (blob.size === 0) continue;
+      return await blobToDataUrl(blob);
+    } catch {
+      // Essai du candidat suivant
+    }
+  }
+
+  return COVER_PLACEHOLDER_DATA_URL;
+}
+
+/**
+ * Pré-convertit les images distantes en data URLs avant la capture html-to-image.
+ * Évite le bug de cache opaque Workbox / HTTP sans Vary: Origin sur mobile et empêche
+ * html-to-image de mettre en cache une chaîne vide en cas d'échec CORS.
+ */
+async function inlineElementImagesTemporarily(
+  element: HTMLElement
+): Promise<() => void> {
+  const images = Array.from(element.querySelectorAll('img'));
+  const backups: Array<{
+    img: HTMLImageElement;
+    src: string;
+    srcset: string;
+    crossOrigin: string | null;
+  }> = [];
+
+  await Promise.all(
+    images.map(async (img) => {
+      const currentSrc = img.currentSrc || img.getAttribute('src') || '';
+      if (!currentSrc || currentSrc.startsWith('data:') || currentSrc.startsWith('blob:')) {
+        return;
+      }
+
+      backups.push({
+        img,
+        src: img.getAttribute('src') ?? '',
+        srcset: img.getAttribute('srcset') ?? '',
+        crossOrigin: img.getAttribute('crossorigin'),
+      });
+
+      const inlinedDataUrl = await fetchExternalImageAsDataUrl(currentSrc);
+      img.removeAttribute('crossorigin');
+      if (img.srcset) {
+        img.srcset = '';
+      }
+      img.src = inlinedDataUrl;
+    })
+  );
+
+  return () => {
+    for (const item of backups) {
+      if (item.crossOrigin !== null) {
+        item.img.setAttribute('crossorigin', item.crossOrigin);
+      } else {
+        item.img.removeAttribute('crossorigin');
+      }
+      if (item.srcset) {
+        item.img.setAttribute('srcset', item.srcset);
+      }
+      item.img.setAttribute('src', item.src);
+    }
+  };
 }
 
 /**
@@ -70,34 +185,65 @@ export async function captureElementToPng(
   }
   await waitForElementImages(element);
 
-  const baseOptions = {
-    pixelRatio,
-    ...(width ? { width, canvasWidth: width } : {}),
-    ...(height ? { height, canvasHeight: height } : {}),
-    ...(backgroundColor ? { backgroundColor } : {}),
-    filter: (node: HTMLElement) => {
-      // Exclure les éléments marqués avec data-export-ignore (ex: boutons de partage)
-      if (node instanceof HTMLElement && node.dataset.exportIgnore === 'true') {
-        return false;
-      }
-      return true;
-    },
-  };
-
+  const restoreImages = await inlineElementImagesTemporarily(element);
   try {
-    return await toPng(element, {
-      ...baseOptions,
+    await waitForElementImages(element);
+
+    const buildRenderOptions = (ratio: number, skipFonts = false) => ({
+      pixelRatio: ratio,
       cacheBust: false,
+      imagePlaceholder: COVER_PLACEHOLDER_DATA_URL,
+      ...(skipFonts ? { skipFonts: true } : {}),
+      ...(width ? { width, canvasWidth: width } : {}),
+      ...(height ? { height, canvasHeight: height } : {}),
+      ...(backgroundColor ? { backgroundColor } : {}),
+      filter: (node: HTMLElement) => {
+        // Exclure les éléments marqués avec data-export-ignore (ex: boutons de partage)
+        if (node instanceof HTMLElement && node.dataset.exportIgnore === 'true') {
+          return false;
+        }
+        return true;
+      },
     });
-  } catch (firstErr) {
-    // Repli automatique avec cacheBust: true si une image IGDB avait été mise en cache sans CORS
-    if (typeof navigator === 'undefined' || navigator.onLine) {
-      return await toPng(element, {
-        ...baseOptions,
-        cacheBust: true,
-      });
+
+    const attempts: Array<{ ratio: number; skipFonts: boolean }> = [
+      { ratio: pixelRatio, skipFonts: false },
+      ...(pixelRatio > 1 ? [{ ratio: 1, skipFonts: false }] : []),
+      { ratio: 1, skipFonts: true },
+    ];
+
+    let lastError: unknown;
+    let warmedUp = false;
+    for (const attempt of attempts) {
+      try {
+        // Passe de préchauffage légère : force WebKit / Safari mobile à décoder les images
+        // intégrées dans <foreignObject> dès le premier export (évite les jaquettes blanches).
+        if (!warmedUp) {
+          warmedUp = true;
+          await toPng(element, buildRenderOptions(1, attempt.skipFonts)).catch(() => undefined);
+          await new Promise<void>((resolve) => {
+            window.requestAnimationFrame(() => window.setTimeout(resolve, 40));
+          });
+        }
+
+        const result = await toPng(
+          element,
+          buildRenderOptions(attempt.ratio, attempt.skipFonts)
+        );
+        if (result && result !== 'data:,') {
+          return result;
+        }
+        lastError = new Error('Generated canvas PNG is empty');
+      } catch (err) {
+        lastError = err;
+      }
     }
-    throw firstErr;
+
+    throw lastError instanceof Error
+      ? lastError
+      : new Error('Unable to capture element to PNG');
+  } finally {
+    restoreImages();
   }
 }
 
@@ -106,6 +252,10 @@ export async function captureElementToPng(
  * (évite le blocage silencieux des longs data: URL sur iOS Safari et Android PWA)
  */
 export function downloadDataUrl(dataUrl: string, fileName: string): void {
+  if (!dataUrl || !dataUrl.startsWith('data:image/')) {
+    throw new Error('Invalid image data URL');
+  }
+
   const normalizedName = fileName.endsWith('.png') ? fileName : `${fileName}.png`;
   const link = document.createElement('a');
   link.download = normalizedName;

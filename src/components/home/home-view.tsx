@@ -3,16 +3,16 @@ import { useUserGames, useCompletedGamesForYear, useLibraryStats } from '@/db/ho
 import { updateGame } from '@/db/operations';
 import { getReleaseCountdown, formatReadableDate } from '@/lib/date-utils';
 import { getRatingTier } from '@/lib/rating-utils';
-import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+import { StatusDot } from '@/components/ui/status-dot';
 import {
   Gamepad2,
   Compass,
   Sparkles,
-  Search,
   Clock,
   Plus,
   Flame,
@@ -98,7 +98,6 @@ export function HomeView({
   const handleQuickAddHour = async (e: React.MouseEvent, game: UserGame) => {
     e.stopPropagation();
     if (!game.id) return;
-    haptics.selection();
     const newHours = (game.hoursPlayed || 0) + 1;
     await updateGame(game.id, { hoursPlayed: newHours });
     toast.success(
@@ -110,60 +109,184 @@ export function HomeView({
 
   return (
     <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-300">
-      {/* 1. Grand Bouton Rechercher Épuré avec micro-animation originale */}
+      {/* 1. Grand Bouton Rechercher / Ajouter Épuré avec micro-animation originale */}
       <div className="relative group">
         {/* Halo d'ambiance avec lueur diffuse aux couleurs du thème au survol */}
-        <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-brand/35 via-brand/15 to-brand/35 opacity-0 group-hover:opacity-100 blur-lg transition-all duration-500 pointer-events-none" />
+        <div className="absolute -inset-0.5 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-brand/35 via-brand/15 to-brand/35 opacity-0 group-hover:opacity-100 blur-lg transition-all duration-500 pointer-events-none" />
 
         <button
           type="button"
           onClick={() => {
-            haptics.selection();
             onOpenSearch();
           }}
-          className="relative w-full py-3 sm:py-3.5 px-4 sm:px-5 rounded-2xl bg-card border border-border group-hover:border-brand/60 shadow-xs group-hover:shadow-lg group-hover:shadow-brand/10 transition-all duration-300 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer group-hover:-translate-y-0.5 active:translate-y-0 select-none"
+          className="relative w-full py-3.5 sm:py-4.5 px-4.5 sm:px-6 rounded-2xl sm:rounded-3xl bg-card border border-border group-hover:border-brand/60 shadow-xs group-hover:shadow-lg group-hover:shadow-brand/10 transition-all duration-300 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer group-hover:-translate-y-0.5 active:translate-y-0 select-none min-h-[64px] sm:min-h-[72px]"
         >
           {/* Côté gauche : Icône Sonar Gaming + Textes stimulants */}
-          <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
             {/* Icône Sonar Radar interactive */}
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden flex items-center justify-center shrink-0 border border-brand/25 bg-brand/10 transition-all duration-300 group-hover:border-brand/70 group-hover:shadow-md group-hover:shadow-brand/20">
+            <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl overflow-hidden flex items-center justify-center shrink-0 border border-brand/25 bg-brand/10 transition-all duration-300 group-hover:border-brand/70 group-hover:shadow-md group-hover:shadow-brand/20">
               {/* Sonar pulse ring */}
-              <span className="absolute inset-0 rounded-xl bg-brand/10 group-hover:bg-brand/25 transition-colors" />
-              <span className="absolute -inset-1 rounded-xl border border-brand/40 opacity-0 group-hover:opacity-100 group-hover:scale-125 transition-all duration-700 pointer-events-none" />
+              <span className="absolute inset-0 rounded-2xl bg-brand/10 group-hover:bg-brand/25 transition-colors" />
+              <span className="absolute -inset-1 rounded-2xl border border-brand/40 opacity-0 group-hover:opacity-100 group-hover:scale-125 transition-all duration-700 pointer-events-none" />
 
               {/* Shimmer sweep lumineux qui traverse au survol */}
               <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full duration-700 bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform ease-out pointer-events-none" />
 
-              {/* Loupe gaming avec orientation -12° et zoom */}
-              <Search className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-brand transition-all duration-300 group-hover:scale-115 group-hover:-rotate-12" />
+              {/* Icône Plus gaming avec animation de rotation douce au survol */}
+              <Plus className="w-6 h-6 text-brand transition-all duration-300 group-hover:scale-125 group-hover:rotate-90" />
             </div>
 
             <div className="min-w-0">
-              <div className="text-xs sm:text-sm font-bold text-foreground group-hover:text-brand transition-colors truncate">
-                {t.home.searchButton}
+              <div className="text-sm sm:text-base font-extrabold text-foreground group-hover:text-brand transition-colors truncate">
+                {t.common.addGame}
               </div>
-              <p className="text-[11px] text-muted-foreground mt-0.5 hidden sm:block truncate">
+              <p className="text-xs text-muted-foreground mt-0.5 hidden sm:block truncate">
                 {isEn
-                  ? 'Official IGDB catalog • New releases, upcoming hits & classics'
-                  : 'Catalogue officiel IGDB • Sorties récentes, futurs hits & classiques'}
+                  ? 'Official IGDB catalog • Add to your collection or find your games'
+                  : 'Catalogue officiel IGDB • Ajoutez à votre collection ou retrouvez vos jeux'}
               </p>
             </div>
           </div>
 
           {/* Côté droit : Badge de raccourci ⌘K & Flèche dynamique */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold bg-muted/80 text-muted-foreground border border-border group-hover:border-brand/30 group-hover:text-foreground transition-all">
-              <kbd className="font-mono text-[10px] bg-background px-1.5 py-0.5 rounded border border-border shadow-2xs">⌘K</kbd>
-              <span className="text-[11px]">{t.common.search}</span>
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <span className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-muted/80 text-muted-foreground border border-border group-hover:border-brand/30 group-hover:text-foreground transition-all">
+              <kbd className="font-mono text-[11px] bg-background px-1.5 py-0.5 rounded border border-border shadow-2xs">⌘K</kbd>
+              <span className="text-xs">{t.common.addGame}</span>
             </span>
-            <div className="w-8 h-8 rounded-xl bg-muted/70 group-hover:bg-brand group-hover:text-white flex items-center justify-center text-muted-foreground transition-all duration-300 group-hover:translate-x-0.5 shadow-2xs">
-              <ArrowRight className="w-3.5 h-3.5" />
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-muted/70 group-hover:bg-brand group-hover:text-white flex items-center justify-center text-muted-foreground transition-all duration-300 group-hover:translate-x-0.5 shadow-2xs">
+              <ArrowRight className="w-4 h-4" />
             </div>
           </div>
         </button>
       </div>
 
-      {/* 2. MODULE 1 : En ce moment (Jeux en cours) */}
+      {/* 2. Cockpit : Résumé Global de la Ludothèque (KPIs interactifs) */}
+      <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {/* Total Collection */}
+        <button
+          type="button"
+          onClick={() => {
+            if (onOpenLibraryStatus) {
+              onOpenLibraryStatus('all');
+            } else {
+              onNavigateToView('library');
+            }
+          }}
+          className="p-3.5 sm:p-4 rounded-2xl border border-border bg-card hover:border-brand/50 hover:shadow-md hover:shadow-brand/5 transition-all text-left flex items-center gap-3 select-none cursor-pointer group active:scale-98"
+        >
+          <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <Trophy className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+          </div>
+          <div className="min-w-0 flex-1">
+            {libraryStats === undefined ? (
+              <Skeleton className="h-6 w-12 rounded-lg mb-1" />
+            ) : (
+              <div className="text-lg sm:text-xl font-black tracking-tight text-card-foreground group-hover:text-brand transition-colors">
+                {libraryStats.totalGames}
+              </div>
+            )}
+            <div className="text-[11px] sm:text-xs text-muted-foreground truncate">{t.home.totalGames}</div>
+            {libraryStats && libraryStats.counts.backlog > 0 && (
+              <div className="text-[10px] text-muted-foreground/80 truncate mt-0.5 hidden sm:block">
+                Backlog : {libraryStats.counts.backlog}
+              </div>
+            )}
+          </div>
+        </button>
+
+        {/* En cours */}
+        <button
+          type="button"
+          onClick={() => {
+            if (onOpenLibraryStatus) {
+              onOpenLibraryStatus('playing');
+            } else {
+              onNavigateToView('library');
+            }
+          }}
+          className="p-3.5 sm:p-4 rounded-2xl border border-border bg-card hover:border-emerald-500/50 hover:shadow-md hover:shadow-emerald-500/5 transition-all text-left flex items-center gap-3 select-none cursor-pointer group active:scale-98"
+        >
+          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <Flame className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+          </div>
+          <div className="min-w-0 flex-1">
+            {libraryStats === undefined ? (
+              <Skeleton className="h-6 w-10 rounded-lg mb-1" />
+            ) : (
+              <div className="text-lg sm:text-xl font-black tracking-tight text-card-foreground group-hover:text-emerald-500 transition-colors">
+                {libraryStats.counts.playing}
+              </div>
+            )}
+            <div className="text-[11px] sm:text-xs text-muted-foreground truncate">{t.status.playing}</div>
+            <div className="text-[10px] text-emerald-500/90 font-medium truncate mt-0.5 hidden sm:block">
+              {isEn ? 'Active sessions' : 'Sessions actives'}
+            </div>
+          </div>
+        </button>
+
+        {/* Terminés */}
+        <button
+          type="button"
+          onClick={() => {
+            if (onOpenLibraryStatus) {
+              onOpenLibraryStatus('completed');
+            } else {
+              onNavigateToView('library');
+            }
+          }}
+          className="p-3.5 sm:p-4 rounded-2xl border border-border bg-card hover:border-blue-500/50 hover:shadow-md hover:shadow-blue-500/5 transition-all text-left flex items-center gap-3 select-none cursor-pointer group active:scale-98"
+        >
+          <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <CheckCircle2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+          </div>
+          <div className="min-w-0 flex-1">
+            {libraryStats === undefined ? (
+              <Skeleton className="h-6 w-10 rounded-lg mb-1" />
+            ) : (
+              <div className="text-lg sm:text-xl font-black tracking-tight text-card-foreground group-hover:text-blue-500 transition-colors">
+                {(libraryStats.counts.completed || 0) + (libraryStats.counts.mastered || 0)}
+              </div>
+            )}
+            <div className="text-[11px] sm:text-xs text-muted-foreground truncate">{t.home.completedGames}</div>
+            {libraryStats && libraryStats.counts.mastered > 0 && (
+              <div className="text-[10px] text-purple-400 font-medium truncate mt-0.5 hidden sm:block">
+                {isEn ? `${libraryStats.counts.mastered} Platinum / 100%` : `dont ${libraryStats.counts.mastered} Platine`}
+              </div>
+            )}
+          </div>
+        </button>
+
+        {/* Temps de jeu */}
+        <button
+          type="button"
+          onClick={() => {
+            onNavigateToView('wrapped');
+          }}
+          className="p-3.5 sm:p-4 rounded-2xl border border-border bg-card hover:border-purple-500/50 hover:shadow-md hover:shadow-purple-500/5 transition-all text-left flex items-center gap-3 select-none cursor-pointer group active:scale-98"
+        >
+          <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <Clock className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+          </div>
+          <div className="min-w-0 flex-1">
+            {libraryStats === undefined ? (
+              <Skeleton className="h-6 w-14 rounded-lg mb-1" />
+            ) : (
+              <div className="text-lg sm:text-xl font-black tracking-tight text-card-foreground group-hover:text-purple-500 transition-colors">
+                {libraryStats.totalHours} <span className="text-xs font-normal text-muted-foreground">{t.common.hoursAbbr}</span>
+              </div>
+            )}
+            <div className="text-[11px] sm:text-xs text-muted-foreground truncate">{t.home.hoursEstimated}</div>
+            {libraryStats && libraryStats.averageRating > 0 && (
+              <div className="text-[10px] text-muted-foreground/80 truncate mt-0.5 hidden sm:block">
+                {isEn ? `Average: ${libraryStats.averageRating}/100` : `Moyenne : ${libraryStats.averageRating}/100`}
+              </div>
+            )}
+          </div>
+        </button>
+      </section>
+
+      {/* 3. MODULE 1 : En ce moment (Jeux en cours) */}
       <section className="space-y-3.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -181,7 +304,6 @@ export function HomeView({
           {playingGames && playingGames.length > 0 && (
             <button
               onClick={() => {
-                haptics.selection();
                 if (onOpenLibraryStatus) {
                   onOpenLibraryStatus('playing');
                 } else {
@@ -204,7 +326,6 @@ export function HomeView({
                 <div
                   key={game.id}
                   onClick={() => {
-                    haptics.selection();
                     onSelectGame(game);
                   }}
                   className={`group relative p-3.5 sm:p-4 rounded-2xl border border-border bg-card hover:border-brand/50 hover:shadow-lg hover:shadow-brand/5 transition-all cursor-pointer flex gap-3.5 sm:gap-4 items-center justify-between min-w-0 ${
@@ -222,7 +343,7 @@ export function HomeView({
                       loading="lazy"
                     />
                     <div className="absolute top-1 left-1">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 block shadow-xs" title={t.status.playing} />
+                      <StatusDot variant="emerald" size="sm" pulse />
                     </div>
                   </div>
 
@@ -233,7 +354,7 @@ export function HomeView({
                         {game.title}
                       </h4>
                       <div className="flex items-center gap-2 mt-1">
-                        <Badge variant="outline" className="text-[10px] py-0 px-1.5 rounded-md border-border text-muted-foreground">
+                        <Badge variant="readonly" className="text-[10px] py-0 px-1.5 rounded-md border-border text-muted-foreground">
                           {game.platform}
                         </Badge>
                         {tier && (
@@ -267,7 +388,6 @@ export function HomeView({
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            haptics.selection();
                             setCompleteModalGame(game);
                           }}
                           title={t.home.completeAction}
@@ -302,7 +422,6 @@ export function HomeView({
                 size="sm"
                 variant="outline"
                 onClick={() => {
-                  haptics.selection();
                   if (onOpenLibraryStatus) {
                     onOpenLibraryStatus('backlog');
                   } else {
@@ -317,13 +436,12 @@ export function HomeView({
               <Button
                 size="sm"
                 onClick={() => {
-                  haptics.selection();
                   onOpenSearch();
                 }}
                 className="rounded-full bg-brand text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm"
               >
-                <Search className="w-3.5 h-3.5" />
-                <span>{t.home.searchButton}</span>
+                <Plus className="w-3.5 h-3.5" />
+                <span>{t.common.addGame}</span>
               </Button>
             </div>
           </div>
@@ -351,7 +469,6 @@ export function HomeView({
 
             <button
               onClick={() => {
-                haptics.selection();
                 onNavigateToView('radar');
               }}
               className="text-xs text-brand hover:underline font-medium flex items-center gap-1 py-1.5 px-2 -mr-2 rounded-lg select-none"
@@ -370,7 +487,6 @@ export function HomeView({
                 return (
                   <div
                     onClick={() => {
-                      haptics.selection();
                       onSelectGame(spotlight);
                     }}
                     className="group p-3.5 sm:p-4 rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-indigo-500/10 via-card to-card hover:border-indigo-500/60 transition-all cursor-pointer shadow-xs flex gap-3.5 items-center"
@@ -418,7 +534,6 @@ export function HomeView({
                       <div
                         key={g.id}
                         onClick={() => {
-                          haptics.selection();
                           onSelectGame(g);
                         }}
                         className="p-2.5 rounded-xl border border-border bg-card hover:border-brand/40 transition-all cursor-pointer flex items-center justify-between gap-2.5 text-xs"
@@ -438,7 +553,7 @@ export function HomeView({
                           </div>
                         </div>
 
-                        <Badge variant="outline" className="text-[10px] shrink-0 font-medium border-border">
+                        <Badge variant="readonly" className="text-[10px] shrink-0 font-medium border-border">
                           {cd.text}
                         </Badge>
                       </div>
@@ -465,7 +580,6 @@ export function HomeView({
                 size="sm"
                 variant="outline"
                 onClick={() => {
-                  haptics.selection();
                   onNavigateToView('radar');
                 }}
                 className="rounded-full text-xs h-8"
@@ -496,7 +610,6 @@ export function HomeView({
 
             <button
               onClick={() => {
-                haptics.selection();
                 onNavigateToView('wrapped');
               }}
               className="text-xs text-brand hover:underline font-medium flex items-center gap-1 py-1.5 px-2 -mr-2 rounded-lg select-none"
@@ -541,21 +654,9 @@ export function HomeView({
               </div>
             </div>
 
-            {/* Vue d'ensemble de la collection totale */}
-            <div className="p-3.5 rounded-xl bg-muted/30 border border-border/60 flex items-center justify-between text-xs">
-              <div className="text-muted-foreground">
-                {isEn ? 'Total collection' : 'Collection totale'} : <strong className="text-foreground">{libraryStats?.totalGames || 0}</strong> {isEn ? 'games' : 'jeux'}
-              </div>
-              <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
-                <span>Backlog : <strong className="text-foreground">{libraryStats?.counts.backlog || 0}</strong></span>
-                <span>Wishlist : <strong className="text-foreground">{libraryStats?.counts.wishlist || 0}</strong></span>
-              </div>
-            </div>
-
             {/* Bannière d'accès direct au Bilan Wrapped */}
             <Button
               onClick={() => {
-                haptics.selection();
                 onNavigateToView('wrapped');
               }}
               className="w-full rounded-xl bg-gradient-to-r from-brand via-brand to-purple-600 hover:opacity-95 text-white font-semibold text-xs h-10 shadow-sm flex items-center justify-center gap-2"

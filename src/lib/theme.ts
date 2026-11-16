@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import type { LibraryLayoutMode } from '@/types/game';
+import { setHapticsEnabled } from './haptics';
 
 export type ThemeMode = 'dark' | 'light' | 'system';
 export type PrimaryColor = 'indigo' | 'emerald' | 'blue' | 'rose' | 'amber' | 'fuchsia';
 export type WrappedTheme = 'dark' | 'brand' | 'retro16bit';
 export type WrappedTopCount = 3 | 5 | 10;
-export type DefaultStartView = 'home' | 'library';
+export type DefaultStartView = 'home' | 'library' | 'radar';
 export type AppLanguage = 'fr' | 'en' | 'system';
 
 export interface AppSettings {
@@ -165,6 +166,7 @@ export function saveSettings(partial: Partial<AppSettings>): AppSettings {
     }
   }
 
+  setHapticsEnabled(updated.enableHaptics);
   applyThemeToDom(updated.theme, updated.primaryColor);
   window.dispatchEvent(new CustomEvent('stagecleared-settings-changed', { detail: updated }));
   return updated;

@@ -1,12 +1,14 @@
 import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { StatusDot } from '@/components/ui/status-dot';
 import { Switch } from '@/components/ui/switch';
 import { useAppSettings, PRIMARY_PALETTES, type PrimaryColor, type ThemeMode } from '@/lib/theme';
-import { DEFAULT_PLATFORM_OPTIONS } from '@/types/game';
+import { DEFAULT_PLATFORM_OPTIONS, type UserGame } from '@/types/game';
 import { downloadBackupFile, importBackupJson, type ImportResult } from '@/db/backup';
 import { useLibraryStats } from '@/db/hooks';
-import { clearAllLocalData } from '@/db/operations';
+import { clearAllLocalData, updateGame } from '@/db/operations';
+import { getIgdbGameById } from '@/services/igdb';
 import { db } from '@/db';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { haptics } from '@/lib/haptics';
@@ -19,6 +21,8 @@ import {
   type ChangelogChangeType,
   type ReleaseChannel,
 } from '@/data/changelog';
+import { FEATURE_FLAGS } from '@/lib/feature-flags';
+import { GithubIcon } from '@/components/brand/github-icon';
 import { ContactSupportSection } from './contact-support-section';
 import {
   Palette,
@@ -45,11 +49,16 @@ import {
   Sun,
   Laptop,
   Home,
+  Compass,
   Globe,
   History,
+  MessageSquare,
   ChevronDown,
   ChevronUp,
+  ExternalLink,
 } from 'lucide-react';
+
+const GITHUB_REPO_URL = 'https://github.com/knowarkh/stagecleared';
 
 const CHANNEL_BADGE_STYLES: Record<ReleaseChannel, string> = {
   alpha: 'border-rose-500/40 text-rose-600 dark:text-rose-400 bg-rose-500/10',
@@ -65,7 +74,7 @@ const CHANGE_TYPE_STYLES: Record<ChangelogChangeType, string> = {
   docs: 'bg-muted text-muted-foreground border-border',
 };
 
-export type SettingsTab = 'appearance' | 'preferences' | 'data' | 'about';
+export type SettingsTab = 'appearance' | 'preferences' | 'data' | 'about' | 'contact';
 
 interface SettingsViewProps {
   onBackToLibrary?: () => void;
@@ -86,6 +95,11 @@ export function SettingsView({
   const { t, language, setLanguage, resolvedLanguage, formatDate } = useTranslation();
   const isEn = resolvedLanguage === 'en';
 
+  // Force le retour en haut de page à chaque changement d'onglet
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [activeTab]);
+
   useEffect(() => {
     return () => {
       if (versionTapTimerRef.current) {
@@ -95,7 +109,6 @@ export function SettingsView({
   }, []);
 
   const handleVersionTap = () => {
-    haptics.selection();
     if (versionTapTimerRef.current) {
       window.clearTimeout(versionTapTimerRef.current);
     }
@@ -125,6 +138,7 @@ export function SettingsView({
     { id: 'preferences', label: t.settings.tabs.preferences, icon: Sliders },
     { id: 'data', label: t.settings.tabs.data, icon: HardDrive },
     { id: 'about', label: t.settings.tabs.about, icon: Info },
+    { id: 'contact', label: t.settings.tabs.contact, icon: MessageSquare },
   ];
 
   const themeOptions: Array<{
@@ -160,6 +174,82 @@ export function SettingsView({
   // Données et statistiques de la base locale
   const stats = useLibraryStats();
   const predictionsCount = useLiveQuery(() => db.predictions.count()) ?? 0;
+  const allGames = useLiveQuery(() => db.games.toArray()) ?? [];
+
+  // Détection des jeux existants ayant des métadonnées manquantes
+  const incompleteGames = allGames.filter(
+    (g) =>
+      (!g.developers?.length || !g.publishers?.length || g.criticRating === undefined) &&
+      Boolean(g.igdbId)
+  );
+
+  // État pour l'enrichissement des métadonnées IGDB
+  const [isEnriching, setIsEnriching] = useState<boolean>(false);
+  const [enrichProgress, setEnrichProgress] = useState<{ current: number; total: number } | null>(null);
+
+  const handleEnrichIncompleteGames = async () => {
+    if (incompleteGames.length === 0 || isEnriching) return;
+    setIsEnriching(true);
+    setEnrichProgress({ current: 0, total: incompleteGames.length });
+    haptics.selection();
+
+    let updatedCount = 0;
+    try {
+      for (let i = 0; i < incompleteGames.length; i++) {
+        const game = incompleteGames[i];
+        setEnrichProgress({ current: i + 1, total: incompleteGames.length });
+
+        try {
+          const fresh = await getIgdbGameById(game.igdbId);
+          if (fresh) {
+            const updates: Partial<UserGame> = {};
+
+            // ⚠️ RÈGLE D'OR : On ne complète QUE ce qui manque, JAMAIS on n'écrase les données utilisateur
+            if ((!game.developers || game.developers.length === 0) && fresh.developers?.length) {
+              updates.developers = fresh.developers;
+            }
+            if ((!game.publishers || game.publishers.length === 0) && fresh.publishers?.length) {
+              updates.publishers = fresh.publishers;
+            }
+            if (game.criticRating === undefined && fresh.criticRating !== undefined) {
+              updates.criticRating = fresh.criticRating;
+            }
+            if ((!game.genres || game.genres.length === 0) && fresh.genres?.length) {
+              updates.genres = fresh.genres;
+            }
+
+            if (Object.keys(updates).length > 0 && game.id) {
+              await updateGame(game.id, updates);
+              updatedCount++;
+            }
+          }
+        } catch (itemErr) {
+          console.warn(`Erreur enrichissement pour ${game.title}:`, itemErr);
+        }
+
+        // Petit délai de 80ms pour lisser les requêtes IGDB
+        await new Promise((r) => setTimeout(r, 80));
+      }
+
+      haptics.success();
+      toast.success(
+        isEn
+          ? `${updatedCount} game(s) successfully enriched with IGDB metadata!`
+          : `${updatedCount} jeu(x) enrichi(s) avec succès depuis IGDB !`,
+        {
+          description: isEn
+            ? 'Personal ratings, notes and statuses remained untouched.'
+            : 'Vos notes, statuts et temps de jeu personnels ont été préservés intacts.',
+        }
+      );
+    } catch (err) {
+      console.error('Erreur globale enrichissement:', err);
+      toast.error(isEn ? 'Failed to enrich metadata' : 'Erreur lors de l\'enrichissement');
+    } finally {
+      setIsEnriching(false);
+      setEnrichProgress(null);
+    }
+  };
 
   // État pour l'import de données
   const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
@@ -172,7 +262,6 @@ export function SettingsView({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleExport = async () => {
-    haptics.selection();
     try {
       await downloadBackupFile();
       toast.success('Sauvegarde exportée', {
@@ -192,7 +281,6 @@ export function SettingsView({
     const file = e.target.files?.[0];
     if (!file) return;
 
-    haptics.selection();
     setSelectedFile(file);
     setImportResult(null);
 
@@ -306,8 +394,8 @@ export function SettingsView({
       </div>
 
       {/* 3. Navigation par onglets responsive (Mobile swipe rail / Desktop grille équilibrée) */}
-      <div className="p-1.5 bg-muted/70 border border-border rounded-2xl">
-        <div className="flex sm:grid sm:grid-cols-4 gap-1.5 overflow-x-auto no-scrollbar scroll-smooth">
+      <div className="p-1.5 bg-muted/70 border border-border rounded-2xl shadow-xs">
+        <div className="flex sm:grid sm:grid-cols-5 gap-1.5 overflow-x-auto no-scrollbar scroll-smooth">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             const Icon = tab.icon;
@@ -316,17 +404,20 @@ export function SettingsView({
                 key={tab.id}
                 type="button"
                 onClick={() => {
-                  haptics.selection();
                   setActiveTab(tab.id);
                   onTabChange?.(tab.id);
                 }}
-                className={`min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-2 shrink-0 sm:shrink ${
+                className={`group min-h-[46px] sm:min-h-[40px] px-4 py-2.5 sm:px-3 sm:py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2 shrink-0 sm:shrink cursor-pointer active:scale-[0.985] ${
                   isActive
-                    ? 'bg-card text-foreground font-semibold shadow-sm border border-border/80'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-card/40'
+                    ? 'bg-card text-foreground font-bold shadow-sm border border-border/80'
+                    : 'text-muted-foreground hover:text-brand hover:bg-brand/10 dark:hover:bg-brand/15 border border-transparent hover:border-brand/20'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-brand' : 'text-muted-foreground'}`} />
+                <Icon
+                  className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
+                    isActive ? 'text-brand' : 'text-muted-foreground group-hover:text-brand'
+                  }`}
+                />
                 <span>{tab.label}</span>
               </button>
             );
@@ -344,12 +435,18 @@ export function SettingsView({
               <div>
                 <h4 className="text-sm font-semibold text-foreground flex items-center gap-2">
                   {t.settings.appearance.themeTitle}
-                  <Badge variant="outline" className="text-[10px] py-0 border-border">
-                    {settings.theme === 'system'
-                      ? `${t.settings.appearance.systemLabel} (${resolvedTheme === 'dark' ? t.settings.appearance.darkLabel : t.settings.appearance.lightLabel})`
-                      : settings.theme === 'dark'
-                      ? t.settings.appearance.darkBadge
-                      : t.settings.appearance.lightBadge}
+                  <Badge variant="readonly" className="text-[10px] py-0.5 px-2 border-border flex items-center gap-1.5">
+                    <StatusDot
+                      size="sm"
+                      variant={settings.theme === 'system' ? 'blue' : settings.theme === 'dark' ? 'zinc' : 'amber'}
+                    />
+                    <span>
+                      {settings.theme === 'system'
+                        ? `${t.settings.appearance.systemLabel} (${resolvedTheme === 'dark' ? t.settings.appearance.darkLabel : t.settings.appearance.lightLabel})`
+                        : settings.theme === 'dark'
+                        ? t.settings.appearance.darkBadge
+                        : t.settings.appearance.lightBadge}
+                    </span>
                   </Badge>
                 </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
@@ -366,7 +463,6 @@ export function SettingsView({
                       key={opt.id}
                       type="button"
                       onClick={() => {
-                        haptics.selection();
                         updateSettings({ theme: opt.id });
                       }}
                       className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between ${
@@ -422,7 +518,6 @@ export function SettingsView({
                       key={pal.id}
                       type="button"
                       onClick={() => {
-                        haptics.selection();
                         updateSettings({ primaryColor: pal.id as PrimaryColor });
                       }}
                       className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between ${
@@ -470,7 +565,6 @@ export function SettingsView({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     setLanguage('fr');
                   }}
                   className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
@@ -485,7 +579,6 @@ export function SettingsView({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     setLanguage('en');
                   }}
                   className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
@@ -500,7 +593,6 @@ export function SettingsView({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     setLanguage('system');
                   }}
                   className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
@@ -526,11 +618,10 @@ export function SettingsView({
                   {t.settings.preferences.startViewDesc}
                 </p>
               </div>
-              <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border self-start sm:self-auto shrink-0">
+              <div className="flex flex-wrap items-center gap-1 bg-muted p-1 rounded-xl border border-border self-start sm:self-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     updateSettings({ defaultStartView: 'home' });
                   }}
                   className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
@@ -545,7 +636,6 @@ export function SettingsView({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     updateSettings({ defaultStartView: 'library' });
                   }}
                   className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
@@ -556,6 +646,20 @@ export function SettingsView({
                 >
                   <Gamepad2 className="w-3 h-3 text-brand" />
                   <span>{t.settings.preferences.viewLibrary}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateSettings({ defaultStartView: 'radar' });
+                  }}
+                  className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                    settings.defaultStartView === 'radar'
+                      ? 'bg-card text-foreground font-semibold shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <Compass className="w-3 h-3 text-brand" />
+                  <span>{t.settings.preferences.viewRadar}</span>
                 </button>
               </div>
             </div>
@@ -600,7 +704,6 @@ export function SettingsView({
                     key={plat}
                     type="button"
                     onClick={() => {
-                      haptics.selection();
                       updateSettings({ defaultPlatform: plat });
                     }}
                     className={`text-xs px-2.5 py-1 rounded-xl border transition-all ${
@@ -630,7 +733,6 @@ export function SettingsView({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     updateSettings({ defaultRadarSort: 'hypes' });
                   }}
                   className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition-colors ${
@@ -644,7 +746,6 @@ export function SettingsView({
                 <button
                   type="button"
                   onClick={() => {
-                    haptics.selection();
                     updateSettings({ defaultRadarSort: 'date' });
                   }}
                   className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition-colors ${
@@ -697,7 +798,6 @@ export function SettingsView({
                     <button
                       type="button"
                       onClick={() => {
-                        haptics.selection();
                         updateSettings({ wrappedTheme: 'dark' });
                       }}
                       className={`text-[11px] px-2.5 py-1 rounded-lg font-medium transition-colors ${
@@ -711,7 +811,6 @@ export function SettingsView({
                     <button
                       type="button"
                       onClick={() => {
-                        haptics.selection();
                         updateSettings({ wrappedTheme: 'brand' });
                       }}
                       className={`text-[11px] px-2.5 py-1 rounded-lg font-medium transition-colors flex items-center gap-1.5 ${
@@ -777,7 +876,12 @@ export function SettingsView({
               </div>
               <Switch
                 checked={settings.enableHaptics}
-                onCheckedChange={(checked) => updateSettings({ enableHaptics: checked })}
+                onCheckedChange={(checked) => {
+                  updateSettings({ enableHaptics: checked });
+                  if (checked) {
+                    haptics.toggle();
+                  }
+                }}
                 aria-label={t.settings.preferences.hapticsTitle}
               />
             </div>
@@ -817,6 +921,72 @@ export function SettingsView({
                 <div className="text-xs font-semibold mt-1 text-foreground">
                   Dexie / IndexedDB
                 </div>
+              </div>
+            </div>
+
+            {/* Maintenance & Auto-Enrichissement des Métadonnées IGDB */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-brand" />
+                    <h4 className="text-sm font-semibold">
+                      {isEn ? 'IGDB Metadata Auto-Enrichment' : 'Auto-Enrichissement des Métadonnées IGDB'}
+                    </h4>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    {isEn
+                      ? 'Fetch missing studios, publishers and press scores for your existing games. Your personal ratings, reviews, playtime and statuses will never be touched.'
+                      : 'Complétez les studios, éditeurs et notes presse manquants pour tous vos jeux existants. Vos notes, statuts, dates et critiques personnelles sont rigoureusement préservés.'}
+                  </p>
+                </div>
+
+                <Button
+                  size="sm"
+                  onClick={handleEnrichIncompleteGames}
+                  disabled={incompleteGames.length === 0 || isEnriching}
+                  className="bg-brand hover:brightness-110 text-white flex items-center gap-2 text-xs rounded-xl shadow-md shrink-0 disabled:opacity-50 cursor-pointer"
+                >
+                  {isEnriching ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>
+                        {enrichProgress
+                          ? `${enrichProgress.current}/${enrichProgress.total}`
+                          : isEn
+                          ? 'Enriching...'
+                          : 'Enrichissement...'}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>
+                        {incompleteGames.length > 0
+                          ? isEn
+                            ? `Enrich (${incompleteGames.length} games)`
+                            : `Compléter (${incompleteGames.length} jeux)`
+                          : isEn
+                          ? 'All up to date'
+                          : 'Tout est à jour'}
+                      </span>
+                    </>
+                  )}
+                </Button>
+              </div>
+
+              {/* Statut synthétique */}
+              <div className="flex items-center gap-2 pt-1 text-xs">
+                {incompleteGames.length > 0 ? (
+                  <Badge variant="outline" className="border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-medium">
+                    {incompleteGames.length} {isEn ? 'game(s) with missing metadata' : 'jeu(x) avec crédits ou note presse manquants'}
+                  </Badge>
+                ) : (
+                  <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1.5">
+                    <Check className="w-3 h-3" />
+                    <span>{isEn ? 'All library metadata 100% complete' : 'Toutes les métadonnées de votre ludothèque sont complètes'}</span>
+                  </Badge>
+                )}
               </div>
             </div>
 
@@ -876,7 +1046,6 @@ export function SettingsView({
                       <button
                         type="button"
                         onClick={() => {
-                          haptics.selection();
                           setImportMode('merge');
                         }}
                         className={`text-xs px-2.5 py-1.5 rounded-lg font-medium transition-colors ${
@@ -890,7 +1059,6 @@ export function SettingsView({
                       <button
                         type="button"
                         onClick={() => {
-                          haptics.selection();
                           setImportMode('replace');
                         }}
                         className={`text-xs px-2.5 py-1.5 rounded-lg font-medium transition-colors ${
@@ -989,7 +1157,7 @@ export function SettingsView({
                 </div>
                 <div className="flex flex-col items-end gap-1.5 shrink-0">
                   <Badge
-                    variant="outline"
+                    variant="readonly"
                     className={`${CHANNEL_BADGE_STYLES[releaseChannel]} text-xs`}
                   >
                     {t.settings.about.channels[releaseChannel]}
@@ -998,7 +1166,6 @@ export function SettingsView({
                     <button
                       type="button"
                       onClick={() => {
-                        haptics.selection();
                         openKonamiPad();
                       }}
                       title={t.easterEgg.padTitle}
@@ -1017,7 +1184,7 @@ export function SettingsView({
 
             {/* Notes de version dynamiques */}
             <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-3">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div>
                   <h5 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                     <History className="w-3.5 h-3.5 text-brand" />
@@ -1027,25 +1194,53 @@ export function SettingsView({
                     {t.settings.about.changelogSubtitle}
                   </p>
                 </div>
-                {APP_CHANGELOG.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      haptics.selection();
-                      setShowAllChangelog((prev) => !prev);
-                    }}
-                    className="inline-flex items-center gap-1 text-[11px] font-medium text-brand hover:underline shrink-0"
-                  >
-                    <span>
-                      {showAllChangelog ? t.settings.about.showLatestOnly : t.settings.about.showAllReleases}
+
+                <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
+                  {/* Lien Dépôt GitHub (désactivé pour le moment tant que le dépôt est en phase bêta privée) */}
+                  {FEATURE_FLAGS.publicRepoLinks ? (
+                    <a
+                      href={GITHUB_REPO_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-border bg-card hover:bg-muted text-foreground text-xs font-medium transition-colors shadow-2xs"
+                    >
+                      <GithubIcon className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                      <ExternalLink className="w-3 h-3 text-muted-foreground" />
+                    </a>
+                  ) : (
+                    <span
+                      aria-disabled="true"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-border/70 bg-muted/60 text-muted-foreground text-xs font-medium cursor-not-allowed select-none opacity-80 shadow-2xs"
+                      title={isEn ? 'Public repository will open with the v1.0 release' : 'Dépôt public disponible à la sortie v1.0'}
+                    >
+                      <GithubIcon className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                      <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-background text-muted-foreground border border-border/80">
+                        {isEn ? 'Soon' : 'Bientôt'}
+                      </span>
                     </span>
-                    {showAllChangelog ? (
-                      <ChevronUp className="w-3.5 h-3.5" />
-                    ) : (
-                      <ChevronDown className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-                )}
+                  )}
+
+                  {APP_CHANGELOG.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowAllChangelog((prev) => !prev);
+                      }}
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-brand hover:underline shrink-0 ml-1"
+                    >
+                      <span>
+                        {showAllChangelog ? t.settings.about.showLatestOnly : t.settings.about.showAllReleases}
+                      </span>
+                      {showAllChangelog ? (
+                        <ChevronUp className="w-3.5 h-3.5" />
+                      ) : (
+                        <ChevronDown className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+                  )}
+                </div>
               </div>
 
               {visibleReleases.length === 0 ? (
@@ -1066,10 +1261,11 @@ export function SettingsView({
                             </span>
                             {isCurrent && (
                               <Badge
-                                variant="outline"
-                                className="text-[10px] px-1.5 py-0 border-brand/30 bg-brand/10 text-brand"
+                                variant="readonly"
+                                className="text-[10px] px-1.5 py-0 border-brand/30 bg-brand/10 text-brand flex items-center gap-1"
                               >
-                                {t.settings.about.changelogCurrentBadge}
+                                <StatusDot variant="brand" size="sm" pulse />
+                                <span>{t.settings.about.changelogCurrentBadge}</span>
                               </Badge>
                             )}
                           </div>
@@ -1120,7 +1316,12 @@ export function SettingsView({
                 </li>
               </ul>
             </div>
+          </div>
+        )}
 
+        {/* ONGLET 5 : CONTACT, RETOURS & SOUTIEN */}
+        {activeTab === 'contact' && (
+          <div className="space-y-6 animate-in fade-in duration-200">
             <ContactSupportSection />
           </div>
         )}

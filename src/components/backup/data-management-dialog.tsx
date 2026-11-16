@@ -48,7 +48,6 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleExport = async () => {
-    haptics.selection();
     try {
       await downloadBackupFile();
       haptics.success();
@@ -63,7 +62,6 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
     const file = e.target.files?.[0];
     if (!file) return;
 
-    haptics.selection();
     setSelectedFile(file);
     setImportResult(null);
 
@@ -138,7 +136,7 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg max-h-[90vh] flex flex-col p-0 gap-0 overflow-hidden bg-neutral-950 text-neutral-100 border-neutral-800">
+      <DialogContent className="w-full sm:max-w-lg max-h-[92dvh] sm:max-h-[90dvh] flex flex-col p-0 gap-0 overflow-hidden bg-neutral-950 text-neutral-100 border-neutral-800 rounded-t-3xl sm:rounded-3xl">
         <DialogHeader className="p-4 sm:p-6 border-b border-neutral-800/80 bg-neutral-900/40">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-600/20 border border-indigo-500/30 flex items-center justify-center shrink-0">
@@ -149,7 +147,7 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
                 <DialogTitle className="text-base sm:text-lg font-bold tracking-tight">
                   {t.settings.data.title}
                 </DialogTitle>
-                <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-emerald-800/60 bg-emerald-950/40 text-emerald-300 flex items-center gap-1">
+                <Badge variant="readonly" className="text-[10px] px-1.5 py-0 border-emerald-800/60 bg-emerald-950/40 text-emerald-300 flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3 text-emerald-400" />
                   Local-First
                 </Badge>
@@ -241,13 +239,12 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
               <button
                 type="button"
                 onClick={() => {
-                  haptics.selection();
                   setImportMode('merge');
                 }}
-                className={`p-2.5 rounded-xl border text-left text-xs transition-all ${
+                className={`p-2.5 rounded-xl border text-left text-xs transition-all cursor-pointer active:scale-[0.985] ${
                   importMode === 'merge'
                     ? 'border-indigo-500/80 bg-indigo-950/30 text-indigo-200 font-semibold shadow-sm'
-                    : 'border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-neutral-200'
+                    : 'border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-neutral-200 hover:border-indigo-500/40 hover:bg-neutral-900/80'
                 }`}
               >
                 <div className="font-semibold text-neutral-200">{t.settings.data.modeMerge}</div>
@@ -257,13 +254,12 @@ export function DataManagementDialog({ open, onOpenChange }: DataManagementDialo
               <button
                 type="button"
                 onClick={() => {
-                  haptics.selection();
                   setImportMode('replace');
                 }}
-                className={`p-2.5 rounded-xl border text-left text-xs transition-all ${
+                className={`p-2.5 rounded-xl border text-left text-xs transition-all cursor-pointer active:scale-[0.985] ${
                   importMode === 'replace'
                     ? 'border-rose-500/80 bg-rose-950/30 text-rose-200 font-semibold shadow-sm'
-                    : 'border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-neutral-200'
+                    : 'border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-neutral-200 hover:border-rose-500/40 hover:bg-neutral-900/80'
                 }`}
               >
                 <div className="font-semibold text-neutral-200">{t.settings.data.modeReplace}</div>
