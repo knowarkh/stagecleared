@@ -244,7 +244,7 @@ export function SettingsView({
       );
     } catch (err) {
       console.error('Erreur globale enrichissement:', err);
-      toast.error(isEn ? 'Failed to enrich metadata' : 'Erreur lors de l\'enrichissement');
+      toast.error(isEn ? 'Failed to enrich metadata' : 'Erreur lors de l’enrichissement');
     } finally {
       setIsEnriching(false);
       setEnrichProgress(null);
@@ -664,26 +664,6 @@ export function SettingsView({
               </div>
             </div>
 
-            {/* Module The Game Awards & Événements */}
-            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between gap-3">
-              <div>
-                <h4 className="text-sm font-semibold flex items-center gap-2">
-                  <Trophy className="w-4 h-4 text-amber-500" />
-                  {isEn ? 'The Game Awards Module' : 'Module The Game Awards'}
-                </h4>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  {isEn
-                    ? 'Show or hide The Game Awards tab and predictions (ideal if you only use the app as a personal video game tracker).'
-                    : 'Affiche ou masque l’onglet The Game Awards et ses pronostics (idéal si vous utilisez l\'application uniquement comme un tracker de jeux personnel).'}
-                </p>
-              </div>
-              <Switch
-                checked={settings.enableTgaModule !== false}
-                onCheckedChange={(checked) => updateSettings({ enableTgaModule: checked })}
-                aria-label={isEn ? 'Toggle The Game Awards module' : 'Bascule du module The Game Awards'}
-              />
-            </div>
-
             {/* Plateforme préférée par défaut */}
             <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-2">
               <div>
@@ -777,90 +757,24 @@ export function SettingsView({
               />
             </div>
 
-            {/* Options Bilan Annuel Game Wrapped */}
-            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-4">
+            {/* Module The Game Awards & Événements */}
+            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex items-center justify-between gap-3">
               <div>
                 <h4 className="text-sm font-semibold flex items-center gap-2">
-                  <Palette className="w-4 h-4 text-brand" />
-                  Bilan Annuel Game Wrapped (Export HD)
+                  <Trophy className="w-4 h-4 text-amber-500" />
+                  {isEn ? 'The Game Awards Module' : 'Module The Game Awards'}
                 </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Personnalisez l'ambiance par défaut et le contenu affiché sur votre carte de rétrospective.
+                  {isEn
+                    ? 'Show or hide The Game Awards tab and predictions (ideal if you only use the app as a personal video game tracker).'
+                    : 'Affiche ou masque l’onglet The Game Awards et ses pronostics (idéal si vous utilisez l\'application uniquement comme un tracker de jeux personnel).'}
                 </p>
               </div>
-
-              <div className="space-y-3 pt-1 border-t border-border/60">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                  <div className="text-xs text-foreground font-medium">
-                    Ambiance de fond par défaut
-                  </div>
-                  <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border self-start sm:self-auto shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        updateSettings({ wrappedTheme: 'dark' });
-                      }}
-                      className={`text-[11px] px-2.5 py-1 rounded-lg font-medium transition-colors ${
-                        settings.wrappedTheme === 'dark'
-                          ? 'bg-card text-foreground font-semibold shadow-xs'
-                          : 'text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      Obsidian Sombre
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        updateSettings({ wrappedTheme: 'brand' });
-                      }}
-                      className={`text-[11px] px-2.5 py-1 rounded-lg font-medium transition-colors flex items-center gap-1.5 ${
-                        settings.wrappedTheme === 'brand'
-                          ? 'bg-brand text-white font-semibold shadow-xs'
-                          : 'text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      <span className="w-2 h-2 rounded-full bg-current shadow-xs" />
-                      <span>Couleur Thème</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between gap-3 pt-1">
-                  <div>
-                    <div className="text-xs text-foreground font-medium">Afficher le temps de jeu</div>
-                    <div className="text-[11px] text-muted-foreground">Inclure le total d'heures estimées dans le bilan</div>
-                  </div>
-                  <Switch
-                    checked={settings.wrappedShowHours !== false}
-                    onCheckedChange={(checked) => updateSettings({ wrappedShowHours: checked })}
-                    aria-label="Afficher le temps de jeu sur le Wrapped"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between gap-3 pt-1">
-                  <div>
-                    <div className="text-xs text-foreground font-medium">Afficher la plateforme reine</div>
-                    <div className="text-[11px] text-muted-foreground">Mettre en avant la console ou machine dominante</div>
-                  </div>
-                  <Switch
-                    checked={settings.wrappedShowPlatform !== false}
-                    onCheckedChange={(checked) => updateSettings({ wrappedShowPlatform: checked })}
-                    aria-label="Afficher la plateforme reine sur le Wrapped"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between gap-3 pt-1">
-                  <div>
-                    <div className="text-xs text-foreground font-medium">Afficher les divergences critiques</div>
-                    <div className="text-[11px] text-muted-foreground">Mettre en avant le Jeu Totem et la Désillusion</div>
-                  </div>
-                  <Switch
-                    checked={settings.wrappedShowDelta !== false}
-                    onCheckedChange={(checked) => updateSettings({ wrappedShowDelta: checked })}
-                    aria-label="Afficher les divergences critiques sur le Wrapped"
-                  />
-                </div>
-              </div>
+              <Switch
+                checked={settings.enableTgaModule !== false}
+                onCheckedChange={(checked) => updateSettings({ enableTgaModule: checked })}
+                aria-label={isEn ? 'Toggle The Game Awards module' : 'Bascule du module The Game Awards'}
+              />
             </div>
 
             {/* Retours Haptiques (Vibrations mobiles) */}
@@ -991,20 +905,25 @@ export function SettingsView({
             </div>
 
             {/* Export JSON */}
-            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-5 rounded-3xl border border-emerald-500/25 dark:border-emerald-500/20 bg-card shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h4 className="text-sm font-semibold">Exporter une Sauvegarde Complète</h4>
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <Download className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <span>{isEn ? 'Export Full Backup' : 'Exporter une Sauvegarde Complète'}</span>
+                </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Téléchargez un fichier JSON universel contenant toute votre bibliothèque et vos votes.
+                  {isEn
+                    ? 'Download a universal JSON file containing your entire library and predictions.'
+                    : 'Téléchargez un fichier JSON universel contenant toute votre bibliothèque et vos votes.'}
                 </p>
               </div>
               <Button
                 size="sm"
                 onClick={handleExport}
-                className="bg-brand hover:brightness-110 text-white flex items-center gap-1.5 text-xs rounded-xl shadow-md shrink-0"
+                className="bg-brand hover:brightness-110 text-white flex items-center gap-1.5 text-xs rounded-xl shadow-md shrink-0 self-start sm:self-auto"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Exporter JSON</span>
+                <span>{isEn ? 'Export JSON' : 'Exporter JSON'}</span>
               </Button>
             </div>
 
@@ -1015,59 +934,74 @@ export function SettingsView({
             )}
 
             {/* Import JSON */}
-            <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-4">
-              <div>
-                <h4 className="text-sm font-semibold">Restaurer ou Importer un Fichier JSON</h4>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Importez une sauvegarde issue de StageCleared pour la transférer sur cet appareil.
-                </p>
+            <div className="p-5 rounded-3xl border border-blue-500/25 dark:border-blue-500/20 bg-card shadow-sm space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h4 className="text-sm font-semibold flex items-center gap-2">
+                    <Upload className="w-4 h-4 text-blue-500 shrink-0" />
+                    <span>{isEn ? 'Restore or Import a JSON File' : 'Restaurer ou Importer un Fichier JSON'}</span>
+                  </h4>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    {isEn
+                      ? 'Import a backup from StageCleared to transfer it to this device.'
+                      : 'Importez une sauvegarde issue de StageCleared pour la transférer sur cet appareil.'}
+                  </p>
+                </div>
+
+                <div className="shrink-0 self-start sm:self-auto">
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".json,application/json"
+                    onChange={handleFileChange}
+                    className="hidden"
+                    id="settings-backup-input"
+                  />
+                  <label
+                    htmlFor="settings-backup-input"
+                    className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border bg-muted hover:bg-muted/80 text-foreground text-xs font-medium transition-colors shadow-xs"
+                  >
+                    <FileJson className="w-4 h-4 text-blue-500" />
+                    <span>{selectedFile ? selectedFile.name : isEn ? 'Choose a JSON file...' : 'Choisir un fichier JSON...'}</span>
+                  </label>
+                </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept=".json,application/json"
-                  onChange={handleFileChange}
-                  className="hidden"
-                  id="settings-backup-input"
-                />
-                <label
-                  htmlFor="settings-backup-input"
-                  className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border bg-muted hover:bg-muted/80 text-foreground text-xs font-medium transition-colors"
-                >
-                  <FileJson className="w-4 h-4 text-brand" />
-                  <span>{selectedFile ? selectedFile.name : 'Choisir un fichier JSON...'}</span>
-                </label>
+              {previewInfo && (
+                <div className="p-3.5 rounded-2xl bg-muted/60 border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in duration-200">
+                  <div className="text-xs text-muted-foreground flex items-center gap-2.5 flex-wrap">
+                    <span className="font-medium text-foreground">🎮 {previewInfo.gamesCount} {isEn ? 'game(s) found' : 'jeu(x) détecté(s)'}</span>
+                    <span>•</span>
+                    <span className="font-medium text-foreground">🏆 {previewInfo.predictionsCount} {isEn ? 'prediction(s)' : 'pronostic(s)'}</span>
+                  </div>
 
-                {previewInfo && (
-                  <div className="flex items-center gap-2">
-                    <div className="inline-flex p-1 bg-muted rounded-xl border border-border">
+                  <div className="flex items-center gap-2 self-start sm:self-auto">
+                    <div className="inline-flex p-1 bg-background rounded-xl border border-border">
                       <button
                         type="button"
                         onClick={() => {
                           setImportMode('merge');
                         }}
-                        className={`text-xs px-2.5 py-1.5 rounded-lg font-medium transition-colors ${
+                        className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
                           importMode === 'merge'
-                            ? 'bg-card text-foreground font-semibold shadow-sm'
+                            ? 'bg-card text-foreground font-semibold shadow-xs'
                             : 'text-muted-foreground hover:text-foreground'
                         }`}
                       >
-                        Fusionner
+                        {isEn ? 'Merge' : 'Fusionner'}
                       </button>
                       <button
                         type="button"
                         onClick={() => {
                           setImportMode('replace');
                         }}
-                        className={`text-xs px-2.5 py-1.5 rounded-lg font-medium transition-colors ${
+                        className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
                           importMode === 'replace'
-                            ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 font-semibold shadow-sm'
+                            ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 font-semibold shadow-xs'
                             : 'text-muted-foreground hover:text-foreground'
                         }`}
                       >
-                        Écraser
+                        {isEn ? 'Overwrite' : 'Écraser'}
                       </button>
                     </div>
 
@@ -1075,23 +1009,16 @@ export function SettingsView({
                       size="sm"
                       disabled={isImporting}
                       onClick={handleRunImport}
-                      className="bg-brand hover:brightness-110 text-white flex items-center gap-1 text-xs rounded-xl h-9"
+                      className="bg-brand hover:brightness-110 text-white flex items-center gap-1.5 text-xs rounded-xl h-8.5 shadow-sm"
                     >
                       {isImporting ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
                       ) : (
                         <Upload className="w-3.5 h-3.5" />
                       )}
-                      <span>Importer</span>
+                      <span>{isEn ? 'Import' : 'Importer'}</span>
                     </Button>
                   </div>
-                )}
-              </div>
-
-              {previewInfo && (
-                <div className="text-xs text-muted-foreground flex items-center gap-3">
-                  <span>🎮 {previewInfo.gamesCount} jeu(x) détecté(s)</span>
-                  <span>🏆 {previewInfo.predictionsCount} pronostic(s)</span>
                 </div>
               )}
 

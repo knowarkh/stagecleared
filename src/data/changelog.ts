@@ -36,6 +36,52 @@ export function getReleaseChannel(version: string): ReleaseChannel {
  */
 export const APP_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.0.0-beta.2',
+    date: '2026-11-16',
+    channel: 'beta',
+    title: {
+      fr: 'Bêta 2 — Ergonomie Mobile, Moteur PWA & Expérience Tactile',
+      en: 'Beta 2 — Mobile Ergonomics, PWA Engine & Tactile Experience',
+    },
+    changes: [
+      {
+        type: 'feat',
+        fr: 'Cycle de vie PWA : bandeau de notification de mise à jour instantanée avec rechargement à chaud et toast post-livraison présentant les nouveautés.',
+        en: 'PWA lifecycle: instant update notification banner with hot reload and post-delivery toast highlighting new features.',
+      },
+      {
+        type: 'feat',
+        fr: 'Bouton d’action flottant (FAB) mobile étendu rétractable au défilement, avec rendu bimodal adapté (néon vibrant en thème sombre, badge émail laqué en thème clair).',
+        en: 'Extended mobile floating action button (FAB) that collapses on scroll, with adaptive dual-theme styling (vibrant neon in dark mode, lacquered enamel badge in light mode).',
+      },
+      {
+        type: 'feat',
+        fr: 'Hall of Fame GOTY rétrospectif multi-années avec podium Top 3, statistiques de complétion et exportation visuelle mobile avec Web Share natif.',
+        en: 'Multi-year retrospective GOTY Hall of Fame with Top 3 podium, completion stats, and mobile visual export with native Web Share.',
+      },
+      {
+        type: 'feat',
+        fr: 'Formulaire de contact privé et sécurisé (Web3Forms) avec protection anti-spam triple niveau (honeypot, time-trap et rate-limit sans captcha intrusif).',
+        en: 'Secure private contact form (Web3Forms) with triple-layer anti-spam protection (honeypot, time-trap, and rate-limit without intrusive captchas).',
+      },
+      {
+        type: 'perf',
+        fr: 'Recherche IGDB optimisée : filtrage par typologie (jeux principaux vs DLC/mods), double requête parallèle et correction de routage proxy 404 sur PWA/mobile.',
+        en: 'Optimized IGDB search: game-type filtering (main games vs DLCs/mods), parallel dual querying, and 404 proxy routing fix on PWA/mobile.',
+      },
+      {
+        type: 'fix',
+        fr: 'Refonte de l’ergonomie mobile (bottom-sheets, cibles tactiles élargies, safe-areas, vibration haptique 10ms, padding aéré du bouton d’accueil) et passe éditoriale FR/EN.',
+        en: 'Mobile ergonomics overhaul (bottom-sheets, enlarged touch targets, safe-areas, 10ms haptics, airy home button padding) and complete FR/EN editorial review.',
+      },
+      {
+        type: 'feat',
+        fr: 'Easter egg Konami Code (audio chiptune Web Audio API, confettis pixels et skin rétro 16-Bit pour l’export HD).',
+        en: 'Konami Code easter egg (Web Audio API chiptune, pixel confetti, and 16-Bit retro skin for HD exports).',
+      },
+    ],
+  },
+  {
     version: '1.0.0-beta.1',
     date: '2026-11-13',
     channel: 'beta',

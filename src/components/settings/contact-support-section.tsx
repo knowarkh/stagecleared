@@ -228,7 +228,7 @@ export function ContactSupportSection() {
               <GithubIcon className="w-3.5 h-3.5" />
               <span>{t.settings.about.publicChannelButton}</span>
               <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-muted text-muted-foreground border border-border/80">
-                {isEn ? 'Soon' : 'Bientôt disponible'}
+                {isEn ? 'Soon' : 'Bientôt'}
               </span>
             </span>
           )}
