@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "updatedAt": "2026-11-20T11:08:33.143Z",
+  "updatedAt": "2026-11-21T10:48:56.589Z",
   "categories": [
     {
       "slug": "best-game-direction",
@@ -840,31 +840,31 @@
       "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best User Creation.",
       "nominees": [
         {
-          "igdbId": 294007,
+          "igdbId": 866359,
           "title": "A Dream of Silence ReVamped",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
         },
         {
-          "igdbId": 898190,
+          "igdbId": 674189,
           "title": "Create Aeronautics",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
         },
         {
-          "igdbId": 881112,
+          "igdbId": 257601,
           "title": "nopixel V",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
         },
         {
-          "igdbId": 298995,
+          "igdbId": 642322,
           "title": "Star Wars Droid Tycoon",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
         },
         {
-          "igdbId": 517560,
+          "igdbId": 759185,
           "title": "TTK",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
@@ -877,7 +877,7 @@
       "description": "Récompense 100% élue par les votes directs des joueurs à travers le monde.",
       "nominees": [
         {
-          "igdbId": 280487,
+          "igdbId": 404056,
           "title": "TBD",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
