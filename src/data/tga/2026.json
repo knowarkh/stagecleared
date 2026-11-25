@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "updatedAt": "2026-11-24T13:26:47.596Z",
+  "updatedAt": "2026-11-25T12:23:37.251Z",
   "categories": [
     {
       "slug": "best-game-direction",
@@ -322,10 +322,10 @@
           "releaseYear": 2025
         },
         {
-          "igdbId": 231090,
+          "igdbId": 1905,
           "title": "Fortnite",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ztm.jpg",
-          "releaseYear": 2018
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocxbi.jpg",
+          "releaseYear": 2020
         },
         {
           "igdbId": 423130,
@@ -840,31 +840,31 @@
       "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best User Creation.",
       "nominees": [
         {
-          "igdbId": 801221,
+          "igdbId": 180463,
           "title": "A Dream of Silence ReVamped",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
         },
         {
-          "igdbId": 870914,
+          "igdbId": 398057,
           "title": "Create Aeronautics",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
         },
         {
-          "igdbId": 175219,
+          "igdbId": 452139,
           "title": "nopixel V",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
         },
         {
-          "igdbId": 801610,
+          "igdbId": 299770,
           "title": "Star Wars Droid Tycoon",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
         },
         {
-          "igdbId": 647621,
+          "igdbId": 726664,
           "title": "TTK",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
@@ -877,7 +877,7 @@
       "description": "Récompense 100% élue par les votes directs des joueurs à travers le monde.",
       "nominees": [
         {
-          "igdbId": 402749,
+          "igdbId": 576042,
           "title": "TBD",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
