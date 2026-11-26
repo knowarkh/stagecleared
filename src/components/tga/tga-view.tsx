@@ -27,8 +27,39 @@ import { toast } from '@/lib/toast';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { CustomSelect, type SelectOption } from '@/components/ui/select';
 import { Top3GotyModal, PERSONAL_GOTY_PODIUM_SLUG } from './top3-goty-modal';
+import {
+  TgaGamePickerModal,
+  type TgaPickerCandidate,
+} from './tga-game-picker-modal';
+
+function buildPickerCandidates(params: {
+  libraryGames: TgaPickerCandidate[];
+  wishlistGames: TgaPickerCandidate[];
+  upcomingWishlistGames?: TgaPickerCandidate[];
+  pretenderGames: TgaPickerCandidate[];
+  userGamesMap: Map<number, UserGame>;
+}): TgaPickerCandidate[] {
+  const seen = new Set<number>();
+  const list: TgaPickerCandidate[] = [];
+
+  const pushUnique = (item: TgaPickerCandidate) => {
+    if (seen.has(item.igdbId)) return;
+    seen.add(item.igdbId);
+    const local = params.userGamesMap.get(item.igdbId);
+    list.push({
+      ...item,
+      userRating: local?.rating && local.rating > 0 ? local.rating : item.userRating,
+    });
+  };
+
+  for (const g of params.upcomingWishlistGames || []) pushUnique(g);
+  for (const g of params.libraryGames) pushUnique(g);
+  for (const g of params.wishlistGames) pushUnique(g);
+  for (const g of params.pretenderGames) pushUnique(g);
+
+  return list;
+}
 import {
   Trophy,
   Crown,
@@ -263,6 +294,15 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
   const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
   const [shareModalInitialTab, setShareModalInitialTab] = useState<'goty' | 'predictions'>('predictions');
+  const [pickerTarget, setPickerTarget] = useState<{
+    categorySlug: string;
+    categoryName: string;
+    slotType: 'favorite' | 'prediction';
+    isMostAnticipated: boolean;
+  } | null>(null);
+  const [customPickedGames, setCustomPickedGames] = useState<Map<number, UnifiedPretenderGame>>(
+    () => new Map()
+  );
 
   const handleOpenShareModal = (tab: 'goty' | 'predictions' = 'predictions') => {
     haptics.selection();
@@ -354,6 +394,8 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
     if (!gameId) return undefined;
     const found = candidatePoolForYear.find((g) => g.igdbId === gameId);
     if (found) return found;
+    const custom = customPickedGames.get(gameId);
+    if (custom) return custom;
     const local = userGamesMap.get(gameId);
     if (local) {
       return {
@@ -402,79 +444,79 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
     };
   }, [candidatePoolForYear, userGamesMap]);
 
-  // Options enrichies pour le composant CustomSelect des pronostics anticipés
-  const candidateSelectOptions = useMemo<SelectOption<string>[]>(() => {
-    const opts: SelectOption<string>[] = [];
+  // Liste visuelle structurée pour le sélecteur de jeux (modale avec recherche & jaquettes)
+  const pickerBaseCandidates = useMemo<TgaPickerCandidate[]>(() => {
+    return buildPickerCandidates({
+      libraryGames: libraryCandidateGames.map((g) => ({
+        igdbId: g.igdbId,
+        title: g.title,
+        coverUrl: g.coverUrl,
+        releaseYear: g.releaseYear,
+        criticRating: g.criticRating,
+        source: 'library',
+      })),
+      wishlistGames: wishlistCandidateGames.map((g) => ({
+        igdbId: g.igdbId,
+        title: g.title,
+        coverUrl: g.coverUrl,
+        releaseYear: g.releaseYear,
+        criticRating: g.criticRating,
+        source: 'wishlist',
+      })),
+      pretenderGames: pretenderCandidateGames.map((g) => ({
+        igdbId: g.igdbId,
+        title: g.title,
+        coverUrl: g.coverUrl,
+        releaseYear: g.releaseYear,
+        criticRating: g.criticRating,
+        source: 'pretender',
+      })),
+      userGamesMap,
+    });
+  }, [libraryCandidateGames, wishlistCandidateGames, pretenderCandidateGames, userGamesMap]);
 
-    if (libraryCandidateGames.length > 0) {
-      for (const g of libraryCandidateGames) {
-        const local = userGamesMap.get(g.igdbId);
-        opts.push({
-          value: String(g.igdbId),
-          label: g.title,
-          icon: <span className="text-xs leading-none">🎮</span>,
-          badge: local?.rating ? `★ ${local.rating}` : undefined,
-          group: isEn ? '🎮 In My Library' : '🎮 Dans ma ludothèque',
-        });
-      }
-    }
-
-    if (wishlistCandidateGames.length > 0) {
-      for (const g of wishlistCandidateGames) {
-        opts.push({
-          value: String(g.igdbId),
-          label: g.title,
-          icon: <span className="text-xs leading-none">🔖</span>,
-          badge: isEn ? 'Wishlist' : 'Wishlist',
-          group: isEn ? '🔖 In My Wishlist' : '🔖 Dans ma wishlist',
-        });
-      }
-    }
-
-    if (pretenderCandidateGames.length > 0) {
-      for (const g of pretenderCandidateGames) {
-        opts.push({
-          value: String(g.igdbId),
-          label: g.title,
-          icon: <span className="text-xs leading-none">🔥</span>,
-          badge: g.criticRating ? `${g.criticRating}` : undefined,
-          group: isEn ? '🔥 Press Pretenders' : '🔥 Prétendants Presse',
-        });
-      }
-    }
-
-    return opts;
-  }, [libraryCandidateGames, wishlistCandidateGames, pretenderCandidateGames, userGamesMap, isEn]);
-
-  // Options enrichies dédiées à la catégorie "Jeu le Plus Attendu" (inclut les jeux à paraître de la wishlist)
-  const anticipatedSelectOptions = useMemo<SelectOption<string>[]>(() => {
+  const pickerAnticipatedCandidates = useMemo<TgaPickerCandidate[]>(() => {
     const upcomingWishlist = (userGames || [])
       .filter((g) => g.status === 'wishlist' && (!g.releaseYear || g.releaseYear > selectedYear))
-      .sort((a, b) => a.title.localeCompare(b.title));
+      .sort((a, b) => a.title.localeCompare(b.title))
+      .map((g) => ({
+        igdbId: g.igdbId,
+        title: g.title,
+        coverUrl: g.coverUrl,
+        releaseYear: g.releaseYear,
+        criticRating: g.criticRating,
+        source: 'upcoming' as const,
+      }));
 
-    const opts: SelectOption<string>[] = [];
-    const seenIds = new Set<string>();
-
-    for (const g of upcomingWishlist) {
-      const value = String(g.igdbId);
-      seenIds.add(value);
-      opts.push({
-        value,
-        label: g.title,
-        icon: <span className="text-xs leading-none">⏳</span>,
-        badge: g.releaseYear ? String(g.releaseYear) : 'TBD',
-        group: isEn ? '⏳ Upcoming (Wishlist)' : '⏳ À paraître (Wishlist)',
-      });
-    }
-
-    for (const opt of candidateSelectOptions) {
-      if (!seenIds.has(opt.value)) {
-        opts.push(opt);
-      }
-    }
-
-    return opts;
-  }, [userGames, selectedYear, candidateSelectOptions, isEn]);
+    return buildPickerCandidates({
+      upcomingWishlistGames: upcomingWishlist,
+      libraryGames: libraryCandidateGames.map((g) => ({
+        igdbId: g.igdbId,
+        title: g.title,
+        coverUrl: g.coverUrl,
+        releaseYear: g.releaseYear,
+        criticRating: g.criticRating,
+        source: 'library',
+      })),
+      wishlistGames: wishlistCandidateGames.map((g) => ({
+        igdbId: g.igdbId,
+        title: g.title,
+        coverUrl: g.coverUrl,
+        releaseYear: g.releaseYear,
+        criticRating: g.criticRating,
+        source: 'wishlist',
+      })),
+      pretenderGames: pretenderCandidateGames.map((g) => ({
+        igdbId: g.igdbId,
+        title: g.title,
+        coverUrl: g.coverUrl,
+        releaseYear: g.releaseYear,
+        criticRating: g.criticRating,
+        source: 'pretender',
+      })),
+      userGamesMap,
+    });
+  }, [userGames, selectedYear, libraryCandidateGames, wishlistCandidateGames, pretenderCandidateGames, userGamesMap]);
 
   // Mode Pronostics Anticipés : actif quand l'édition courante n'a pas encore publié ses nominations officielles
   const isEarlyPredictionMode =
@@ -496,7 +538,12 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
     }));
   }, [categories, selectedYear]);
 
-  const effectiveCeremonyMode = ceremonyMode;
+  // Le mode Cérémonie / évaluation de score ne s'active que si des lauréats officiels existent réellement
+  const hasAnyOfficialWinner = useMemo(
+    () => effectiveCategories.some((c) => c.nominees.some((n) => n.winner)),
+    [effectiveCategories]
+  );
+  const effectiveCeremonyMode = ceremonyMode && hasAnyOfficialWinner;
 
   // Ensemble des igdbId nommés dans la grille active
   const officialNomineeIgdbIds = useMemo(() => {
@@ -974,9 +1021,13 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
               <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl">
                 {currentSubView === 'pretenders'
                   ? t.tga.pretendersSubtitle
+                  : isEarlyPredictionMode
+                  ? isEn
+                    ? `Vote on the ${effectiveCategories.length} recurring flagship categories (Heart and Bet picks).`
+                    : `Votez sur les ${effectiveCategories.length} grandes catégories récurrentes (choix Cœur et Pari).`
                   : isEn
-                  ? 'Vote on the 8 recurring flagship categories (Heart and Bet picks).'
-                  : 'Votez sur les 8 grandes catégories récurrentes (choix Cœur et Pari).'}
+                  ? `Vote on all ${effectiveCategories.length} official categories (Heart ❤️ and Bet 🏆).`
+                  : `Votez sur les ${effectiveCategories.length} catégories officielles (choix Cœur ❤️ et Pari 🏆).`}
               </p>
             </div>
           </div>
@@ -1034,7 +1085,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                     : 'bg-muted text-muted-foreground'
                 }`}
               >
-                {votedCategoriesCount}/8
+                {votedCategoriesCount}/{effectiveCategories.length}
               </span>
             </button>
           </nav>
@@ -1530,10 +1581,26 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                     ? isEn
                       ? `Lock in your Heart ❤️ and Bet 🏆 picks now on the ${effectiveCategories.length} recurring categories. Your choices are saved for automatic reconciliation once official nominees and winners drop.`
                       : `Votez dès maintenant (Cœur ❤️ et Pari 🏆) sur les ${effectiveCategories.length} grandes catégories récurrentes : le rapprochement se fera automatiquement à la publication des nominés et résultats officiels.`
+                    : !hasAnyOfficialWinner
+                    ? isEn
+                      ? 'Official nominees are live! Pick your personal Heart ❤️ favorite and your 🏆 Jury Bet in each category before the ceremony results are announced.'
+                      : 'Les nominés officiels sont disponibles ! Choisissez votre ❤️ Coup de Cœur et votre 🏆 Pari gagnant dans chaque catégorie en attendant les résultats de la cérémonie.'
                     : isEn
-                    ? 'Your early picks have been automatically reconciled with the official Academy nominations.'
-                    : 'Vos pronostics anticipés ont été rapprochés automatiquement avec la sélection officielle de l’académie.'}
+                    ? 'Ceremony winners are live! Your predictions are compared automatically against the official Academy results.'
+                    : 'Les résultats officiels sont publiés ! Vos pronostics sont comparés automatiquement au palmarès de l’académie.'}
                 </p>
+                {!isEarlyPredictionMode && (
+                  <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] text-muted-foreground">
+                    <span className="inline-flex items-center gap-1">
+                      <Heart className="w-3 h-3 text-rose-500 fill-current" />
+                      <span>{isEn ? 'Heart = Your personal favorite' : 'Cœur = Votre préférence'}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Trophy className="w-3 h-3 text-amber-500 fill-current" />
+                      <span>{isEn ? 'Bet = Your predicted winner' : 'Pari = Votre pronostic gagnant'}</span>
+                    </span>
+                  </div>
+                )}
               </div>
 
               <Button
@@ -1844,34 +1911,29 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                   </div>
                                 </div>
 
-                                {/* Sélecteur compact pour modifier le choix */}
+                                {/* Bouton visuel pour modifier le choix */}
                                 <div
                                   data-export-ignore="true"
-                                  className="pt-2 border-t border-rose-500/20 flex items-center gap-2"
+                                  className="pt-2 border-t border-rose-500/20 flex items-center justify-between gap-2"
                                 >
-                                  <span className="text-[11px] text-muted-foreground shrink-0 font-medium">
-                                    {isEn ? 'Change pick:' : 'Modifier :'}
-                                  </span>
-                                  <div className="flex-1 min-w-0">
-                                    <CustomSelect
-                                      value={String(favGame.igdbId)}
-                                      onChange={(pickedId) => {
-                                        if (pickedId) {
-                                          void handleVoteOfficial(category.slug, 'favorite', Number(pickedId));
-                                        }
-                                      }}
-                                      options={
-                                        isMostAnticipated
-                                          ? anticipatedSelectOptions
-                                          : candidateSelectOptions
-                                      }
-                                      placeholder={isEn ? 'Change...' : 'Changer...'}
-                                      className="w-full border-rose-500/30 text-xs rounded-xl"
-                                      dropdownClassName="w-full sm:w-80 max-h-72"
-                                      align="right"
-                                      size="sm"
-                                    />
-                                  </div>
+                                  <Button
+                                    type="button"
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => {
+                                      haptics.selection();
+                                      setPickerTarget({
+                                        categorySlug: category.slug,
+                                        categoryName: locCat.name,
+                                        slotType: 'favorite',
+                                        isMostAnticipated,
+                                      });
+                                    }}
+                                    className="w-full h-9 sm:h-8 text-xs rounded-xl border-rose-500/30 hover:border-rose-500/60 hover:bg-rose-500/10 text-foreground font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                                  >
+                                    <Heart className="w-3.5 h-3.5 text-rose-500" />
+                                    <span>{isEn ? 'Change favorite pick' : 'Changer de coup de cœur'}</span>
+                                  </Button>
                                 </div>
                               </div>
                             );
@@ -1897,29 +1959,26 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                 </div>
                               </div>
                               <div data-export-ignore="true" className="w-full">
-                                <CustomSelect
-                                  value=""
-                                  onChange={(pickedId) => {
-                                    if (pickedId) {
-                                      void handleVoteOfficial(category.slug, 'favorite', Number(pickedId));
-                                    }
-                                  }}
-                                  options={
-                                    isMostAnticipated
-                                      ? anticipatedSelectOptions
-                                      : candidateSelectOptions
-                                  }
-                                  placeholder={
-                                    isEn
-                                      ? '+ Choose My Favorite (❤️)...'
-                                      : '+ Choisir mon Coup de Cœur (❤️)...'
-                                  }
-                                  icon={<Heart className="w-3.5 h-3.5 text-rose-500" />}
-                                  className="w-full border-rose-500/40 hover:border-rose-500/70 text-xs rounded-xl"
-                                  dropdownClassName="w-full sm:w-80 max-h-72"
-                                  align="left"
+                                <Button
+                                  type="button"
                                   size="sm"
-                                />
+                                  variant="outline"
+                                  onClick={() => {
+                                    haptics.selection();
+                                    setPickerTarget({
+                                      categorySlug: category.slug,
+                                      categoryName: locCat.name,
+                                      slotType: 'favorite',
+                                      isMostAnticipated,
+                                    });
+                                  }}
+                                  className="w-full h-10 sm:h-9 text-xs rounded-xl border-rose-500/40 hover:border-rose-500/70 bg-card hover:bg-rose-500/10 text-foreground font-semibold flex items-center justify-center gap-2 cursor-pointer"
+                                >
+                                  <Heart className="w-3.5 h-3.5 text-rose-500" />
+                                  <span>
+                                    {isEn ? 'Choose My Favorite (❤️)' : 'Choisir mon Coup de Cœur (❤️)'}
+                                  </span>
+                                </Button>
                               </div>
                             </div>
                           );
@@ -1995,34 +2054,29 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                   </div>
                                 </div>
 
-                                {/* Sélecteur compact pour modifier le choix */}
+                                {/* Bouton visuel pour modifier le choix */}
                                 <div
                                   data-export-ignore="true"
-                                  className="pt-2 border-t border-amber-500/20 flex items-center gap-2"
+                                  className="pt-2 border-t border-amber-500/20 flex items-center justify-between gap-2"
                                 >
-                                  <span className="text-[11px] text-muted-foreground shrink-0 font-medium">
-                                    {isEn ? 'Change bet:' : 'Modifier :'}
-                                  </span>
-                                  <div className="flex-1 min-w-0">
-                                    <CustomSelect
-                                      value={String(predGame.igdbId)}
-                                      onChange={(pickedId) => {
-                                        if (pickedId) {
-                                          void handleVoteOfficial(category.slug, 'prediction', Number(pickedId));
-                                        }
-                                      }}
-                                      options={
-                                        isMostAnticipated
-                                          ? anticipatedSelectOptions
-                                          : candidateSelectOptions
-                                      }
-                                      placeholder={isEn ? 'Change...' : 'Changer...'}
-                                      className="w-full border-amber-500/30 text-xs rounded-xl"
-                                      dropdownClassName="w-full sm:w-80 max-h-72"
-                                      align="right"
-                                      size="sm"
-                                    />
-                                  </div>
+                                  <Button
+                                    type="button"
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => {
+                                      haptics.selection();
+                                      setPickerTarget({
+                                        categorySlug: category.slug,
+                                        categoryName: locCat.name,
+                                        slotType: 'prediction',
+                                        isMostAnticipated,
+                                      });
+                                    }}
+                                    className="w-full h-9 sm:h-8 text-xs rounded-xl border-amber-500/30 hover:border-amber-500/60 hover:bg-amber-500/10 text-foreground font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                                  >
+                                    <Trophy className="w-3.5 h-3.5 text-amber-500" />
+                                    <span>{isEn ? 'Change jury bet' : 'Changer de pari'}</span>
+                                  </Button>
                                 </div>
                               </div>
                             );
@@ -2048,27 +2102,26 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                 </div>
                               </div>
                               <div data-export-ignore="true" className="w-full">
-                                <CustomSelect
-                                  value=""
-                                  onChange={(pickedId) => {
-                                    if (pickedId) {
-                                      void handleVoteOfficial(category.slug, 'prediction', Number(pickedId));
-                                    }
-                                  }}
-                                  options={
-                                    isMostAnticipated
-                                      ? anticipatedSelectOptions
-                                      : candidateSelectOptions
-                                  }
-                                  placeholder={
-                                    isEn ? '+ Choose My Bet (🏆)...' : '+ Choisir mon Pari (🏆)...'
-                                  }
-                                  icon={<Trophy className="w-3.5 h-3.5 text-amber-500" />}
-                                  className="w-full border-amber-500/40 hover:border-amber-500/70 text-xs rounded-xl"
-                                  dropdownClassName="w-full sm:w-80 max-h-72"
-                                  align="left"
+                                <Button
+                                  type="button"
                                   size="sm"
-                                />
+                                  variant="outline"
+                                  onClick={() => {
+                                    haptics.selection();
+                                    setPickerTarget({
+                                      categorySlug: category.slug,
+                                      categoryName: locCat.name,
+                                      slotType: 'prediction',
+                                      isMostAnticipated,
+                                    });
+                                  }}
+                                  className="w-full h-10 sm:h-9 text-xs rounded-xl border-amber-500/40 hover:border-amber-500/70 bg-card hover:bg-amber-500/10 text-foreground font-semibold flex items-center justify-center gap-2 cursor-pointer"
+                                >
+                                  <Trophy className="w-3.5 h-3.5 text-amber-500" />
+                                  <span>
+                                    {isEn ? 'Choose My Bet (🏆)' : 'Choisir mon Pari (🏆)'}
+                                  </span>
+                                </Button>
                               </div>
                             </div>
                           );
@@ -2088,7 +2141,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
 
                         let borderClass =
                           'border-border bg-card dark:border-neutral-800/80 dark:bg-neutral-900/40 shadow-xs';
-                        if (effectiveCeremonyMode) {
+                        if (effectiveCeremonyMode && officialWinner) {
                           if (isWinner) {
                             borderClass =
                               'border-amber-500/80 bg-amber-500/15 dark:bg-amber-950/20 shadow-md shadow-amber-500/10';
@@ -2117,25 +2170,29 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                 isEn={isEn}
                               />
 
-                              {/* Badges de vote actif (édition courante) */}
+                              {/* Badges de vote actif (édition courante, distincts du Lauréat officiel) */}
                               {!isArchiveYear && (
-                                <div className="absolute top-1.5 left-1.5 right-1.5 flex items-center justify-between pointer-events-none">
-                                  {isFavorite && (
-                                    <span className="p-1 rounded-md bg-rose-600/90 text-white shadow-md">
-                                      <Heart className="w-3 h-3 fill-current" />
-                                    </span>
-                                  )}
-                                  {isInMyGotyTop && (
-                                    <span
-                                      className="p-1 rounded-md bg-amber-500 text-neutral-950 font-bold shadow-md text-[9px]"
-                                      title={t.tga.inMyTopGotyBadge}
-                                    >
-                                      <Trophy className="w-3 h-3" />
-                                    </span>
-                                  )}
+                                <div className="absolute top-1.5 left-1.5 right-1.5 flex items-center justify-between gap-1 pointer-events-none">
+                                  <div className="flex items-center gap-1">
+                                    {isFavorite && (
+                                      <span className="px-1.5 py-0.5 rounded-md bg-rose-600/95 text-white shadow-md flex items-center gap-1 text-[9px] font-bold">
+                                        <Heart className="w-2.5 h-2.5 fill-current" />
+                                        <span>{isEn ? 'Heart' : 'Cœur'}</span>
+                                      </span>
+                                    )}
+                                    {isInMyGotyTop && !isFavorite && (
+                                      <span
+                                        className="px-1.5 py-0.5 rounded-md bg-neutral-900/85 text-amber-400 border border-amber-500/50 font-bold shadow-md text-[9px]"
+                                        title={t.tga.inMyTopGotyBadge}
+                                      >
+                                        GOTY
+                                      </span>
+                                    )}
+                                  </div>
                                   {isPredicted && (
-                                    <span className="p-1 rounded-md bg-amber-500/90 text-neutral-950 font-bold shadow-md ml-auto">
-                                      <Trophy className="w-3 h-3 fill-current" />
+                                    <span className="px-1.5 py-0.5 rounded-md bg-amber-500/95 text-neutral-950 font-extrabold shadow-md ml-auto flex items-center gap-1 text-[9px]">
+                                      <Trophy className="w-2.5 h-2.5 fill-current" />
+                                      <span>{isEn ? 'Bet' : 'Pari'}</span>
                                     </span>
                                   )}
                                 </div>
@@ -2241,10 +2298,11 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                   data-export-ignore="true"
                                 >
                                   <button
+                                    type="button"
                                     onClick={() =>
                                       handleVoteOfficial(category.slug, 'favorite', nominee.igdbId)
                                     }
-                                    className={`flex-1 py-1 rounded-lg text-[10px] font-semibold flex items-center justify-center gap-1 transition-all ${
+                                    className={`flex-1 min-h-[36px] sm:min-h-[30px] py-1.5 sm:py-1 px-1.5 rounded-lg text-[11px] sm:text-[10px] font-semibold flex items-center justify-center gap-1 transition-all cursor-pointer active:scale-95 ${
                                       isFavorite
                                         ? 'bg-rose-600 text-white shadow-xs'
                                         : 'bg-muted text-muted-foreground hover:text-rose-600 dark:hover:text-rose-300 hover:bg-muted/80'
@@ -2252,18 +2310,17 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                     title={t.tga.heartPick}
                                   >
                                     <Heart
-                                      className={`w-3 h-3 ${isFavorite ? 'fill-current' : ''}`}
+                                      className={`w-3 h-3 shrink-0 ${isFavorite ? 'fill-current' : ''}`}
                                     />
-                                    <span className="hidden sm:inline">
-                                      {isEn ? 'Heart' : 'Cœur'}
-                                    </span>
+                                    <span>{isEn ? 'Heart' : 'Cœur'}</span>
                                   </button>
 
                                   <button
+                                    type="button"
                                     onClick={() =>
                                       handleVoteOfficial(category.slug, 'prediction', nominee.igdbId)
                                     }
-                                    className={`flex-1 py-1 rounded-lg text-[10px] font-semibold flex items-center justify-center gap-1 transition-all ${
+                                    className={`flex-1 min-h-[36px] sm:min-h-[30px] py-1.5 sm:py-1 px-1.5 rounded-lg text-[11px] sm:text-[10px] font-semibold flex items-center justify-center gap-1 transition-all cursor-pointer active:scale-95 ${
                                       isPredicted
                                         ? 'bg-amber-500 text-neutral-950 shadow-xs font-bold'
                                         : 'bg-muted text-muted-foreground hover:text-amber-600 dark:hover:text-amber-300 hover:bg-muted/80'
@@ -2271,17 +2328,15 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                                     title={t.tga.predictionPick}
                                   >
                                     <Trophy
-                                      className={`w-3 h-3 ${isPredicted ? 'fill-current' : ''}`}
+                                      className={`w-3 h-3 shrink-0 ${isPredicted ? 'fill-current' : ''}`}
                                     />
-                                    <span className="hidden sm:inline">
-                                      {isEn ? 'Bet' : 'Pari'}
-                                    </span>
+                                    <span>{isEn ? 'Bet' : 'Pari'}</span>
                                   </button>
                                 </div>
                               )}
 
-                              {/* Indicateur résultat en mode cérémonie pour l'édition courante */}
-                              {!isArchiveYear && effectiveCeremonyMode && isPredicted && (
+                              {/* Indicateur résultat en mode cérémonie (uniquement si le lauréat officiel existe) */}
+                              {!isArchiveYear && effectiveCeremonyMode && officialWinner && isPredicted && (
                                 <div className="mt-2 pt-1 text-[10px] font-bold flex items-center justify-center gap-1">
                                   {isWinner ? (
                                     <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
@@ -2491,10 +2546,53 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
         year={selectedYear}
         userGames={userGames || []}
         candidatePool={candidatePoolForYear}
+        officialCategories={effectiveCategories}
         initialTab={shareModalInitialTab}
         onToggleGotyCandidate={handleToggleLibraryGotyCandidate}
         onOpenGameDetail={onOpenGameDetail}
       />
+
+      {/* Sélecteur visuel avec recherche pour les pronostics anticipés */}
+      {pickerTarget && (
+        <TgaGamePickerModal
+          open={Boolean(pickerTarget)}
+          onOpenChange={(open) => {
+            if (!open) setPickerTarget(null);
+          }}
+          categoryName={pickerTarget.categoryName}
+          slotType={pickerTarget.slotType}
+          selectedGameId={
+            pickerTarget.slotType === 'favorite'
+              ? predictionsMap.get(pickerTarget.categorySlug)?.favoriteGameId
+              : predictionsMap.get(pickerTarget.categorySlug)?.predictedGameId
+          }
+          candidates={
+            pickerTarget.isMostAnticipated
+              ? pickerAnticipatedCandidates
+              : pickerBaseCandidates
+          }
+          onSelectGame={(picked) => {
+            setCustomPickedGames((prev) => {
+              const next = new Map(prev);
+              next.set(picked.igdbId, {
+                igdbId: picked.igdbId,
+                title: picked.title,
+                coverUrl: picked.coverUrl,
+                releaseYear: picked.releaseYear,
+                genres: [],
+                platforms: [],
+                criticRating: picked.criticRating,
+              });
+              return next;
+            });
+            void handleVoteOfficial(
+              pickerTarget.categorySlug,
+              pickerTarget.slotType,
+              picked.igdbId
+            );
+          }}
+        />
+      )}
     </div>
   );
 }

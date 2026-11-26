@@ -19,6 +19,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type { UserGame } from '@/types/game';
+import type { CategoryItem } from '@/data/tga';
 import { useTgaPredictions } from '@/db/hooks';
 import { saveTgaPrediction } from '@/db/operations';
 import { captureElementToPng, downloadDataUrl, shareOrCopyImage } from '@/lib/export-image';
@@ -42,6 +43,7 @@ export interface TgaShareModalProps {
   year: number;
   userGames: UserGame[];
   candidatePool?: UnifiedPretenderMeta[];
+  officialCategories?: CategoryItem[];
   initialTab?: 'goty' | 'predictions';
   onToggleGotyCandidate?: (game: UserGame) => Promise<void>;
   onOpenGameDetail?: (igdbId: number) => void;
@@ -53,6 +55,7 @@ export function TgaShareModal({
   year,
   userGames,
   candidatePool,
+  officialCategories,
   initialTab = 'predictions',
   onToggleGotyCandidate,
   onOpenGameDetail,
@@ -88,10 +91,22 @@ export function TgaShareModal({
     return new Map((userGames || []).map((g) => [g.igdbId, g]));
   }, [userGames]);
 
-  // Table de recherche rapide des candidats (ludothèque + prétendants)
+  // Table de recherche rapide des candidats (ludothèque + prétendants + nominés officiels)
   const candidatePoolMap = useMemo(() => {
     return new Map(candidatePool?.map((g) => [g.igdbId, g]) || []);
   }, [candidatePool]);
+
+  const officialNomineesMap = useMemo(() => {
+    const map = new Map<number, { title: string; coverUrl: string }>();
+    for (const cat of officialCategories || []) {
+      for (const nom of cat.nominees) {
+        if (!map.has(nom.igdbId)) {
+          map.set(nom.igdbId, { title: nom.title, coverUrl: nom.coverUrl });
+        }
+      }
+    }
+    return map;
+  }, [officialCategories]);
 
   // Récupération sécurisée du titre et de la jaquette pour n'importe quel jeu voté
   const getGameMeta = (igdbId?: number) => {
@@ -104,6 +119,10 @@ export function TgaShareModal({
     if (fromPool) {
       return { title: fromPool.title, coverUrl: fromPool.coverUrl, rating: undefined };
     }
+    const fromOfficial = officialNomineesMap.get(igdbId);
+    if (fromOfficial) {
+      return { title: fromOfficial.title, coverUrl: fromOfficial.coverUrl, rating: undefined };
+    }
     return null;
   };
 
@@ -113,18 +132,43 @@ export function TgaShareModal({
     return new Map(predictions?.map((p) => [p.categorySlug, p]));
   }, [predictions]);
 
-  // Décompte des catégories votées parmi les 8 catégories récurrentes phares
+  // Catégories actives : officielles si publiées, sinon les 8 catégories récurrentes
+  const activePredictionCategories = useMemo(() => {
+    if (officialCategories && officialCategories.length > 0) {
+      return officialCategories.map((c) => ({
+        slug: c.slug,
+        name: c.name,
+        description: c.description,
+      }));
+    }
+    return CORE_RECURRING_TGA_CATEGORIES;
+  }, [officialCategories]);
+
+  // Décompte des catégories votées sur l'ensemble des catégories actives
   const votedCategoriesCount = useMemo(() => {
     if (!predictionsMap) return 0;
     let count = 0;
-    for (const cat of CORE_RECURRING_TGA_CATEGORIES) {
+    for (const cat of activePredictionCategories) {
       const pred = predictionsMap.get(cat.slug);
       if (pred && (pred.predictedGameId || pred.favoriteGameId)) {
         count++;
       }
     }
     return count;
-  }, [predictionsMap]);
+  }, [predictionsMap, activePredictionCategories]);
+
+  // Catégories affichées et exportées : toutes les catégories votées si grille officielle complète, sinon les 8 phares
+  const previewCategories = useMemo(() => {
+    if (officialCategories && officialCategories.length > 0) {
+      const votedOnly = activePredictionCategories.filter((cat) => {
+        const pred = predictionsMap.get(cat.slug);
+        return Boolean(pred && (pred.predictedGameId || pred.favoriteGameId));
+      });
+      if (votedOnly.length > 0) return votedOnly;
+      return activePredictionCategories.slice(0, 8);
+    }
+    return CORE_RECURRING_TGA_CATEGORIES;
+  }, [officialCategories, activePredictionCategories, predictionsMap]);
 
   const savedPodiumEntry = useMemo(() => {
     return predictions?.find((p) => p.categorySlug === PERSONAL_GOTY_PODIUM_SLUG);
@@ -438,13 +482,13 @@ export function TgaShareModal({
       onClick={onClose}
     >
       <div
-        className="bg-card border border-border rounded-t-3xl sm:rounded-3xl max-w-4xl w-full max-h-[92dvh] overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200 text-foreground"
+        className="bg-card border border-border rounded-t-3xl sm:rounded-3xl max-w-4xl w-full max-h-[92dvh] sm:max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200 text-foreground"
         onClick={(e) => e.stopPropagation()}
       >
         {/* ========================================================== */}
-        {/* EN-TÊTE DE LA MODALE & SÉLECTEUR D'ONGLETS UNIFIÉ */}
+        {/* EN-TÊTE FIXE DE LA MODALE & SÉLECTEUR D'ONGLETS UNIFIÉ */}
         {/* ========================================================== */}
-        <div className="space-y-4 border-b border-border pb-4">
+        <div className="shrink-0 p-4 sm:p-6 pb-4 space-y-4 border-b border-border bg-card">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <span className="p-2.5 rounded-2xl bg-amber-500/20 text-amber-500 shrink-0">
@@ -455,7 +499,7 @@ export function TgaShareModal({
                   <span>{isEn ? `Export TGA Predictions (${year})` : `Exporter mes Pronostics TGA (${year})`}</span>
                   <Badge variant="outline" className="border-amber-500/40 text-amber-500 text-xs">
                     {activeTab === 'predictions'
-                      ? `${votedCategoriesCount}/8 ${isEn ? 'voted' : 'catégories votées'}`
+                      ? `${votedCategoriesCount}/${activePredictionCategories.length} ${isEn ? 'voted' : 'votées'}`
                       : `${activePodiumGames.length} ${isEn ? 'selected' : 'sélectionné'}${activePodiumGames.length > 1 ? 's' : ''}`}
                   </Badge>
                 </h2>
@@ -471,7 +515,7 @@ export function TgaShareModal({
               type="button"
               onClick={onClose}
               className="min-w-[36px] min-h-[36px] flex items-center justify-center text-muted-foreground hover:text-foreground text-sm p-2 rounded-full border border-border/60 bg-muted/60 hover:bg-muted transition-all shrink-0 cursor-pointer"
-              aria-label="Fermer"
+              aria-label={isEn ? 'Close' : 'Fermer'}
             >
               <X className="w-4 h-4" />
             </button>
@@ -500,7 +544,7 @@ export function TgaShareModal({
                     : 'bg-muted text-muted-foreground'
                 }`}
               >
-                {votedCategoriesCount}/8
+                {votedCategoriesCount}/{activePredictionCategories.length}
               </span>
             </button>
 
@@ -530,6 +574,11 @@ export function TgaShareModal({
             </button>
           </div>
         </div>
+
+        {/* ========================================================== */}
+        {/* CORPS SCROLLABLE UNIQUE (SANS PIÈGE DE SCROLL IMBRIQUÉ) */}
+        {/* ========================================================== */}
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-5">
 
         {/* ========================================================== */}
         {/* VUE A : MON TOP 3 GOTY PERSONNEL (COMPOSITEUR DE PODIUM) */}
@@ -828,7 +877,7 @@ export function TgaShareModal({
               </div>
 
               {yearGames.length > 0 ? (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 sm:max-h-56 sm:overflow-y-auto sm:pr-1 no-scrollbar">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
                   {yearGames.map((game) => {
                     const isSelectedInPodium = podiumIds.includes(game.igdbId);
                     const podiumRank = podiumIds.indexOf(game.igdbId);
@@ -960,85 +1009,58 @@ export function TgaShareModal({
                 </div>
               )}
             </div>
-
-            {/* Actions d'Export Top 3 GOTY */}
-            <div className="pt-2 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div className="text-xs text-muted-foreground">
-                {gotyFeedback ? (
-                  <span className="text-emerald-400 font-bold flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5" /> {gotyFeedback}
-                  </span>
-                ) : (
-                  <span>{isEn ? 'Social card generated 100% client-side (1 to 3 games).' : 'Carte sociale générée à 100% côté client (1 à 3 jeux).'}</span>
-                )}
-              </div>
-
-              <div className="flex items-center gap-2 w-full sm:w-auto">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={handleCopyGotyPng}
-                  disabled={isExportingGoty || activePodiumGames.length === 0}
-                  className="flex-1 sm:flex-initial h-9 rounded-xl border-border text-xs cursor-pointer"
-                >
-                  {isExportingGoty ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" /> : <Share2 className="w-3.5 h-3.5 mr-1.5" />}
-                  {isEn ? 'Share / Copy' : "Copier l'image"}
-                </Button>
-                <Button
-                  size="sm"
-                  onClick={handleDownloadGotyPng}
-                  disabled={isExportingGoty || activePodiumGames.length === 0}
-                  className="flex-1 sm:flex-initial h-9 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs shadow-md shadow-amber-500/20 cursor-pointer"
-                >
-                  {isExportingGoty ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" /> : <Download className="w-3.5 h-3.5 mr-1.5" />}
-                  {isEn ? 'Download PNG HD' : 'Télécharger PNG HD'}
-                </Button>
-              </div>
-            </div>
           </div>
         )}
 
         {/* ========================================================== */}
-        {/* VUE B : GRILLE DE PRONOSTICS TGA (8 GRANDES CATÉGORIES) */}
+        {/* VUE B : GRILLE DE PRONOSTICS TGA (CATÉGORIES VOTÉES) */}
         {/* ========================================================== */}
         {activeTab === 'predictions' && (
           <div className="space-y-5">
-            {/* Bannière de progression des 8 catégories */}
+            {/* Bannière de progression des catégories */}
             <div className="p-4 rounded-2xl bg-linear-to-r from-amber-500/10 via-card to-card border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-500 shrink-0">
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                    <span>{isEn ? 'Official Recurring Flagship Categories' : '8 Grandes Catégories Récurrentes'}</span>
+                  <h3 className="text-sm font-bold text-foreground flex items-center gap-2 flex-wrap">
+                    <span>
+                      {officialCategories && officialCategories.length > 0
+                        ? isEn
+                          ? 'Your Voted Categories'
+                          : 'Vos Catégories Votées'
+                        : isEn
+                        ? 'Official Recurring Flagship Categories'
+                        : '8 Grandes Catégories Récurrentes'}
+                    </span>
                     <Badge variant="outline" className="text-[10px] border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono font-bold">
-                      {votedCategoriesCount} / 8 {isEn ? 'voted' : 'votées'}
+                      {votedCategoriesCount} / {activePredictionCategories.length} {isEn ? 'voted' : 'votées'}
                     </Badge>
                   </h3>
                   <p className="text-xs text-muted-foreground mt-0.5">
                     {isEn
-                      ? 'Your Heart ❤️ and Bet 🏆 votes on the 8 recurring flagship awards for this year.'
-                      : 'Vos votes Cœur ❤️ et Pari 🏆 sur les 8 catégories maîtresses pour l’édition de cette année.'}
+                      ? 'Your Heart ❤️ and Bet 🏆 votes ready to share as an HD social card.'
+                      : 'Vos votes Cœur ❤️ et Pari 🏆 prêts à être exportés en carte HD.'}
                   </p>
                 </div>
               </div>
 
-              {votedCategoriesCount === 8 ? (
+              {votedCategoriesCount === activePredictionCategories.length && activePredictionCategories.length > 0 ? (
                 <span className="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-xs font-bold flex items-center gap-1.5 self-start sm:self-auto shrink-0">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                   {isEn ? 'Grid 100% Completed' : 'Grille 100% Complète'}
                 </span>
               ) : (
                 <span className="text-xs text-muted-foreground self-start sm:self-auto shrink-0">
-                  {8 - votedCategoriesCount} {isEn ? 'remaining' : 'en attente'}
+                  {activePredictionCategories.length - votedCategoriesCount} {isEn ? 'remaining' : 'en attente'}
                 </span>
               )}
             </div>
 
-            {/* Grille de prévisualisation interactive des 8 catégories */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[50dvh] overflow-y-auto overscroll-contain pr-1 no-scrollbar">
-              {CORE_RECURRING_TGA_CATEGORIES.map((cat, idx) => {
+            {/* Grille de prévisualisation interactive des catégories */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {previewCategories.map((cat, idx) => {
                 const pred = predictionsMap.get(cat.slug);
                 const betGame = getGameMeta(pred?.predictedGameId);
                 const favGame = getGameMeta(pred?.favoriteGameId);
@@ -1132,52 +1154,118 @@ export function TgaShareModal({
                 );
               })}
             </div>
+          </div>
+        )}
+        </div>
 
-            {/* Actions d'Export Pronostics */}
-            <div className="pt-2 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div className="text-xs text-muted-foreground">
-                {predictionsFeedback ? (
-                  <span className="text-emerald-400 font-bold flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5" /> {predictionsFeedback}
+        {/* ========================================================== */}
+        {/* FOOTER STICKY FIXE (TOUJOURS ACCESSIBLE SUR MOBILE)        */}
+        {/* ========================================================== */}
+        <div className="shrink-0 p-4 sm:px-6 sm:py-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-border bg-card/95 backdrop-blur-sm flex flex-col sm:flex-row items-center justify-between gap-2.5">
+          {activeTab === 'goty' ? (
+            <>
+              <div className="text-xs text-muted-foreground text-center sm:text-left">
+                {gotyFeedback ? (
+                  <span className="text-emerald-500 font-bold flex items-center gap-1.5">
+                    <Check className="w-3.5 h-3.5" /> {gotyFeedback}
                   </span>
                 ) : (
                   <span>
                     {isEn
-                      ? 'HD Square card (1080x1080) generated 100% client-side, ready for Instagram & X.'
-                      : 'Carte carrée HD (1080x1080) générée à 100% côté client, optimisée pour Instagram & X.'}
+                      ? 'Social card generated 100% client-side (1 to 3 games).'
+                      : 'Carte sociale générée à 100% côté client (1 à 3 jeux).'}
                   </span>
                 )}
               </div>
 
               <div className="flex items-center gap-2 w-full sm:w-auto">
                 <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={handleCopyGotyPng}
+                  disabled={isExportingGoty || activePodiumGames.length === 0}
+                  className="flex-1 sm:flex-initial h-10 sm:h-9 rounded-xl border-border text-xs font-semibold cursor-pointer"
+                >
+                  {isExportingGoty ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />
+                  ) : (
+                    <Share2 className="w-3.5 h-3.5 mr-1.5" />
+                  )}
+                  {isEn ? 'Share' : 'Partager'}
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={handleDownloadGotyPng}
+                  disabled={isExportingGoty || activePodiumGames.length === 0}
+                  className="flex-1 sm:flex-initial h-10 sm:h-9 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs shadow-md shadow-amber-500/20 cursor-pointer"
+                >
+                  {isExportingGoty ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />
+                  ) : (
+                    <Download className="w-3.5 h-3.5 mr-1.5" />
+                  )}
+                  {isEn ? 'Download PNG HD' : 'Télécharger PNG HD'}
+                </Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="text-xs text-muted-foreground text-center sm:text-left">
+                {predictionsFeedback ? (
+                  <span className="text-emerald-500 font-bold flex items-center gap-1.5">
+                    <Check className="w-3.5 h-3.5" /> {predictionsFeedback}
+                  </span>
+                ) : (
+                  <span>
+                    {isEn
+                      ? 'HD card generated 100% client-side, ready to share.'
+                      : 'Carte HD générée à 100% côté client, prête à partager.'}
+                  </span>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2 w-full sm:w-auto">
+                <Button
+                  type="button"
                   size="sm"
                   variant="outline"
                   onClick={handleCopyPredictionsPng}
                   disabled={isExportingPredictions || votedCategoriesCount === 0}
-                  className="flex-1 sm:flex-initial h-9 rounded-xl border-border text-xs cursor-pointer"
+                  className="flex-1 sm:flex-initial h-10 sm:h-9 rounded-xl border-border text-xs font-semibold cursor-pointer"
                 >
-                  {isExportingPredictions ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" /> : <Share2 className="w-3.5 h-3.5 mr-1.5" />}
-                  {isEn ? 'Share / Copy' : "Copier l'image"}
+                  {isExportingPredictions ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />
+                  ) : (
+                    <Share2 className="w-3.5 h-3.5 mr-1.5" />
+                  )}
+                  {isEn ? 'Share' : 'Partager'}
                 </Button>
                 <Button
+                  type="button"
                   size="sm"
                   onClick={handleDownloadPredictionsPng}
                   disabled={isExportingPredictions || votedCategoriesCount === 0}
-                  className="flex-1 sm:flex-initial h-9 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs shadow-md shadow-amber-500/20 cursor-pointer"
+                  className="flex-1 sm:flex-initial h-10 sm:h-9 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs shadow-md shadow-amber-500/20 cursor-pointer"
                 >
-                  {isExportingPredictions ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" /> : <Download className="w-3.5 h-3.5 mr-1.5" />}
+                  {isExportingPredictions ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />
+                  ) : (
+                    <Download className="w-3.5 h-3.5 mr-1.5" />
+                  )}
                   {isEn ? 'Download PNG HD' : 'Télécharger PNG HD'}
                 </Button>
               </div>
-            </div>
-          </div>
-        )}
+            </>
+          )}
+        </div>
+      </div>
 
-        {/* ========================================================================= */}
-        {/* CARTE SOCIALE RETINA 1 : PODIUM GOTY (Générée hors-champ pour capture)     */}
-        {/* ========================================================================= */}
-        <div className="fixed left-[-9999px] top-[-9999px] pointer-events-none" aria-hidden="true">
+      {/* ========================================================================= */}
+      {/* CARTES SOCIALES RETINA (RENDUES HORS DE LA MODALE POUR ÉVITER LE CLIP)    */}
+      {/* ========================================================================= */}
+      <div className="fixed left-[-9999px] top-0 pointer-events-none" aria-hidden="true">
           <div
             ref={podiumCardRef}
             className="w-[1080px] p-10 bg-linear-to-b from-[#0e1017] via-[#090a0e] to-[#040507] text-white flex flex-col justify-between rounded-3xl border-2 border-amber-500/40 shadow-2xl relative overflow-hidden font-sans"
@@ -1456,52 +1544,55 @@ export function TgaShareModal({
               </div>
             </div>
           </div>
-        </div>
 
-        {/* ========================================================================= */}
-        {/* CARTE SOCIALE RETINA 2 : GRILLE DE PRONOSTICS TGA (Format Carré 1:1 HD)   */}
-        {/* ========================================================================= */}
-        <div className="fixed left-[-9999px] top-[-9999px] pointer-events-none" aria-hidden="true">
+          {/* CARTE SOCIALE RETINA 2 : GRILLE DE PRONOSTICS TGA (720px × 2 = 1440px Retina, mobile-safe) */}
           <div
             ref={predictionsCardRef}
-            className="w-[1080px] p-9 bg-linear-to-b from-[#0c0e14] via-[#08090d] to-[#040507] text-white flex flex-col justify-between rounded-3xl border-2 border-amber-500/40 shadow-2xl relative overflow-hidden font-sans"
-            style={{ width: '1080px', minHeight: '1080px' }}
+            className="w-[720px] p-7 bg-linear-to-b from-[#0c0e14] via-[#08090d] to-[#040507] text-white flex flex-col justify-between rounded-3xl border-2 border-amber-500/40 shadow-2xl relative overflow-hidden font-sans"
+            style={{ width: '720px' }}
           >
             {/* Lueur dorée d'ambiance */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-amber-500/10 blur-[140px] rounded-full pointer-events-none" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[560px] h-[280px] bg-amber-500/10 blur-[100px] rounded-full pointer-events-none" />
 
             {/* Header de la carte de pronostics */}
-            <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-5">
-              <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-amber-500 flex items-center justify-center text-neutral-950 font-black shadow-lg shadow-amber-500/30">
-                  <Sparkles className="w-7 h-7" />
+            <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-amber-500 flex items-center justify-center text-neutral-950 font-black shadow-lg shadow-amber-500/30">
+                  <Sparkles className="w-5 h-5" />
                 </div>
                 <div>
-                  <h1 className="text-2xl font-black uppercase tracking-tight text-white flex items-center gap-2.5">
-                    <span>The Game Awards {year} • Mes Pronostics</span>
-                    <span className="px-2.5 py-0.5 rounded-lg bg-amber-500 text-neutral-950 text-xs font-black">
-                      {votedCategoriesCount}/8 Votés
+                  <h1 className="text-lg font-black uppercase tracking-tight text-white flex items-center gap-2">
+                    <span>
+                      {isEn
+                        ? `The Game Awards ${year} • My Predictions`
+                        : `The Game Awards ${year} • Mes Pronostics`}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-lg bg-amber-500 text-neutral-950 text-[11px] font-black">
+                      {votedCategoriesCount}/{activePredictionCategories.length}{' '}
+                      {isEn ? 'Voted' : 'Votées'}
                     </span>
                   </h1>
-                  <p className="text-xs text-neutral-400 font-medium">
-                    Mes Paris Officiels 🏆 et Coups de Cœur ❤️ sur les 8 Catégories Phares
+                  <p className="text-[11px] text-neutral-400 font-medium">
+                    {isEn
+                      ? 'My Official Bets 🏆 and Personal Favorites ❤️'
+                      : 'Mes Paris Officiels 🏆 et Coups de Cœur ❤️'}
                   </p>
                 </div>
               </div>
 
               <div className="text-right">
-                <span className="text-[11px] font-black uppercase tracking-widest text-amber-400 block">
+                <span className="text-[10px] font-black uppercase tracking-widest text-amber-400 block">
                   StageCleared.com
                 </span>
-                <span className="text-[10px] text-neutral-400 font-mono">
+                <span className="text-[9px] text-neutral-400 font-mono">
                   100% Local-First Gaming
                 </span>
               </div>
             </div>
 
-            {/* Grille des 8 Catégories (2 colonnes x 4 rangées) */}
-            <div className="relative z-10 grid grid-cols-2 gap-3.5 my-4">
-              {CORE_RECURRING_TGA_CATEGORIES.map((cat, idx) => {
+            {/* Grille des Catégories Votées (2 colonnes) */}
+            <div className="relative z-10 grid grid-cols-2 gap-3 my-4">
+              {previewCategories.map((cat, idx) => {
                 const pred = predictionsMap.get(cat.slug);
                 const betGame = getGameMeta(pred?.predictedGameId);
                 const favGame = getGameMeta(pred?.favoriteGameId);
@@ -1510,55 +1601,55 @@ export function TgaShareModal({
                 return (
                   <div
                     key={cat.slug}
-                    className="p-3.5 rounded-2xl bg-neutral-900/90 border border-neutral-800/90 flex flex-col justify-between gap-2.5 shadow-md"
+                    className="p-3 rounded-2xl bg-neutral-900/90 border border-neutral-800/90 flex flex-col justify-between gap-2 shadow-md"
                   >
                     <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
-                      <span className="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-                        <span className="w-4 h-4 rounded bg-amber-500/20 text-amber-400 font-mono text-[10px] flex items-center justify-center font-bold">
+                      <span className="text-[11px] font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5 min-w-0">
+                        <span className="w-4 h-4 rounded bg-amber-500/20 text-amber-400 font-mono text-[9px] flex items-center justify-center font-bold shrink-0">
                           {idx + 1}
                         </span>
-                        {locCat.name}
+                        <span className="truncate">{locCat.name}</span>
                       </span>
-                      <span className="text-[10px] text-neutral-400 font-mono">
-                        {betGame && favGame ? '2/2 choix' : betGame || favGame ? '1/2 choix' : 'En attente'}
+                      <span className="text-[9px] text-neutral-400 font-mono shrink-0 ml-1.5">
+                        {betGame && favGame ? '2/2' : betGame || favGame ? '1/2' : '—'}
                       </span>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2">
                       {/* Pari 🏆 */}
                       <div className="flex items-center gap-2 p-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 min-w-0">
-                        <div className="relative aspect-[3/4] w-10 rounded-lg overflow-hidden bg-neutral-800 shrink-0 border border-amber-500/40">
+                        <div className="relative aspect-[3/4] w-8 rounded-md overflow-hidden bg-neutral-800 shrink-0 border border-amber-500/40">
                           {betGame?.coverUrl ? (
                             <img src={betGame.coverUrl} alt={betGame.title} className="w-full h-full object-cover" />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-[11px] text-neutral-500">—</div>
+                            <div className="w-full h-full flex items-center justify-center text-[10px] text-neutral-500">—</div>
                           )}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <span className="text-[9px] font-black uppercase text-amber-400 block tracking-wider">
-                            🏆 Pari
+                          <span className="text-[8px] font-black uppercase text-amber-400 block tracking-wider">
+                            🏆 {isEn ? 'Bet' : 'Pari'}
                           </span>
-                          <span className="text-[11px] font-bold text-white line-clamp-1 block" title={betGame?.title}>
-                            {betGame?.title || <em className="text-neutral-500 font-normal">Non pronostiqué</em>}
+                          <span className="text-[10px] font-bold text-white line-clamp-1 block" title={betGame?.title}>
+                            {betGame?.title || <em className="text-neutral-500 font-normal">{isEn ? 'None' : 'Aucun'}</em>}
                           </span>
                         </div>
                       </div>
 
                       {/* Cœur ❤️ */}
                       <div className="flex items-center gap-2 p-1.5 rounded-xl bg-rose-500/10 border border-rose-500/30 min-w-0">
-                        <div className="relative aspect-[3/4] w-10 rounded-lg overflow-hidden bg-neutral-800 shrink-0 border border-rose-500/40">
+                        <div className="relative aspect-[3/4] w-8 rounded-md overflow-hidden bg-neutral-800 shrink-0 border border-rose-500/40">
                           {favGame?.coverUrl ? (
                             <img src={favGame.coverUrl} alt={favGame.title} className="w-full h-full object-cover" />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-[11px] text-neutral-500">—</div>
+                            <div className="w-full h-full flex items-center justify-center text-[10px] text-neutral-500">—</div>
                           )}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <span className="text-[9px] font-black uppercase text-rose-400 block tracking-wider">
-                            ❤️ Cœur
+                          <span className="text-[8px] font-black uppercase text-rose-400 block tracking-wider">
+                            ❤️ {isEn ? 'Heart' : 'Cœur'}
                           </span>
-                          <span className="text-[11px] font-bold text-white line-clamp-1 block" title={favGame?.title}>
-                            {favGame?.title || <em className="text-neutral-500 font-normal">Non renseigné</em>}
+                          <span className="text-[10px] font-bold text-white line-clamp-1 block" title={favGame?.title}>
+                            {favGame?.title || <em className="text-neutral-500 font-normal">{isEn ? 'None' : 'Aucun'}</em>}
                           </span>
                         </div>
                       </div>
@@ -1569,17 +1660,20 @@ export function TgaShareModal({
             </div>
 
             {/* Footer filigrane de la carte de pronostics */}
-            <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-neutral-400">
+            <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-3 text-[11px] text-neutral-400">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-amber-500" />
-                <span>#TheGameAwards • Vos pronostics et votes enregistrés en toute souveraineté</span>
+                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                <span>
+                  {isEn
+                    ? '#TheGameAwards • Local-First Sovereign Predictions'
+                    : '#TheGameAwards • Vos pronostics enregistrés en toute souveraineté'}
+                </span>
               </div>
               <div className="flex items-center gap-3">
                 <span className="font-mono">StageCleared.com</span>
               </div>
             </div>
           </div>
-        </div>
       </div>
     </div>
   );
