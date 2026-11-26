@@ -80,7 +80,11 @@ export default function App() {
     key: 0,
   });
   const [activeSettingsTab, setActiveSettingsTab] = useState<SettingsTab>('appearance');
+  const [returnFromSettingsView, setReturnFromSettingsView] = useState<ActiveView>('home');
   const openSettingsTab = (tab: SettingsTab) => {
+    if (currentView !== 'settings') {
+      setReturnFromSettingsView(currentView);
+    }
     setSettingsTabKey((prev) => ({ tab, key: prev.key + 1 }));
     setActiveSettingsTab(tab);
     setActiveView('settings');
@@ -283,6 +287,15 @@ export default function App() {
     setDetailOpen(true);
   };
 
+  // Garde la fiche sélectionnée synchronisée avec Dexie si le jeu est modifié en arrière-plan
+  const activeSelectedGame = useMemo(() => {
+    if (!selectedGame) return null;
+    if (selectedGame.id && allGames) {
+      return allGames.find((g) => g.id === selectedGame.id) ?? selectedGame;
+    }
+    return selectedGame;
+  }, [selectedGame, allGames]);
+
   const handleOpenDetailByIgdbId = async (igdbId: number) => {
     setSearchOpen(false);
     let found = allGames?.find((g) => g.igdbId === igdbId);
@@ -290,9 +303,7 @@ export default function App() {
       found = await getGameByIgdbId(igdbId);
     }
     if (found) {
-      // Accès direct à l'emplacement du jeu dans la ludothèque
-      setSelectedStatus(found.status);
-      setActiveView('library');
+      // Ouvre la fiche directement sur la vue courante sans redirection forcée
       setSelectedGame(found);
       setDetailOpen(true);
     }
@@ -351,6 +362,17 @@ export default function App() {
               }`}
             />
             <span>{t.nav.library}</span>
+            {stats && stats.totalGames > 0 && (
+              <span
+                className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold ${
+                  currentView === 'library'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-muted text-muted-foreground'
+                }`}
+              >
+                {stats.totalGames > 99 ? '99+' : stats.totalGames}
+              </span>
+            )}
           </button>
           <button
             onClick={() => {
@@ -368,6 +390,17 @@ export default function App() {
               }`}
             />
             <span>{t.nav.radar}</span>
+            {stats && stats.counts.wishlist > 0 && (
+              <span
+                className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold ${
+                  currentView === 'radar'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-muted text-muted-foreground'
+                }`}
+              >
+                {stats.counts.wishlist > 99 ? '99+' : stats.counts.wishlist}
+              </span>
+            )}
           </button>
           <button
             onClick={() => {
@@ -407,20 +440,34 @@ export default function App() {
           )}
         </div>
 
-        {/* Actions droite : Command Bar Desktop (Recherche/Ajout) + Aide (?) & Paramètres */}
+        {/* Actions droite : Bouton d'ajout Desktop + Recherche (⌘K) + Aide (?) & Paramètres */}
         <div className="flex items-center gap-2 shrink-0">
-          {/* Command Bar / Search Pill Desktop (Style Linear / Raycast) */}
+          {/* Bouton CTA primaire Desktop pour ajouter un jeu depuis n'importe quelle vue */}
+          <Button
+            type="button"
+            size="sm"
+            onClick={() => openSearchWithStatus()}
+            style={{ background: 'var(--brand-gradient)' }}
+            className="hidden md:inline-flex items-center gap-2 h-10 px-3.5 rounded-xl text-xs sm:text-[13px] font-bold text-white shadow-md shadow-brand/25 ring-1 ring-white/15 hover:opacity-95 active:scale-95 transition-all cursor-pointer shrink-0"
+            title={`${currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame} (⌘K)`}
+            aria-label={currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}
+          >
+            <Plus className="w-4 h-4 stroke-[2.5]" />
+            <span>{currentView === 'radar' ? t.radar.addToWishlist : t.common.addGame}</span>
+            <kbd className="hidden lg:inline-flex xl:hidden items-center text-[10px] font-mono font-semibold bg-black/20 border border-white/20 px-1.5 py-0.5 rounded text-white/90">
+              ⌘K
+            </kbd>
+          </Button>
+
+          {/* Raccourci Recherche rapide Desktop (visible dès xl pour préserver l'espace header) */}
           <button
             type="button"
             onClick={() => openSearchWithStatus()}
-            className="hidden md:flex items-center gap-2.5 h-10 px-3.5 rounded-xl border border-border/80 bg-muted/40 hover:bg-muted/70 hover:border-brand/40 text-muted-foreground hover:text-foreground text-xs sm:text-[13px] transition-all duration-200 shadow-2xs group cursor-pointer active:scale-[0.985]"
+            className="hidden xl:flex items-center gap-2 h-10 px-3 rounded-xl border border-border/80 bg-muted/40 hover:bg-muted/70 hover:border-brand/40 text-muted-foreground hover:text-foreground text-xs transition-all duration-200 shadow-2xs group cursor-pointer active:scale-[0.985]"
             title={`${t.common.searchOrAddGame} (⌘K)`}
             aria-label={t.common.searchOrAddGame}
           >
             <Search className="w-4 h-4 text-muted-foreground group-hover:text-brand transition-colors" />
-            <span className="font-medium text-muted-foreground group-hover:text-foreground transition-colors pr-1">
-              {t.common.searchOrAddGame}
-            </span>
             <kbd className="inline-flex items-center text-[10px] font-mono font-semibold bg-background border border-border px-1.5 py-0.5 rounded text-muted-foreground group-hover:border-brand/30 group-hover:text-foreground transition-colors shadow-2xs">
               ⌘K
             </kbd>
@@ -445,8 +492,13 @@ export default function App() {
           <Button
             size="sm"
             onClick={() => {
-              setSettingsTabKey((prev) => ({ tab: 'appearance', key: prev.key + 1 }));
-              setActiveView(currentView === 'settings' ? 'library' : 'settings');
+              if (currentView === 'settings') {
+                setActiveView(returnFromSettingsView);
+              } else {
+                setReturnFromSettingsView(currentView);
+                setSettingsTabKey((prev) => ({ tab: 'appearance', key: prev.key + 1 }));
+                setActiveView('settings');
+              }
             }}
             variant={currentView === 'settings' ? 'default' : 'outline'}
             className={`group min-h-[42px] min-w-[42px] sm:min-h-[40px] sm:min-w-0 h-10.5 w-10.5 sm:h-10 sm:w-auto p-0 sm:px-3.5 flex items-center justify-center gap-2 text-xs sm:text-[13px] rounded-xl shrink-0 transition-all duration-200 shadow-xs active:scale-95 cursor-pointer ${
@@ -488,12 +540,15 @@ export default function App() {
             key={settingsTabKey.key}
             initialTab={activeSettingsTab}
             onTabChange={setActiveSettingsTab}
-            onBackToLibrary={() => setActiveView(settings.defaultStartView || 'home')}
+            onBackToLibrary={() => setActiveView(returnFromSettingsView)}
           />
         )}
 
         {currentView === 'radar' && (
-          <RadarView onOpenGameDetail={handleOpenDetailByIgdbId} />
+          <RadarView
+            onOpenGameDetail={handleOpenDetailByIgdbId}
+            onOpenAddToRadar={() => openSearchWithStatus('wishlist')}
+          />
         )}
 
         {currentView === 'tga' && (
@@ -504,66 +559,81 @@ export default function App() {
 
         {currentView === 'library' && (
           <>
-            {/* 1. Navigation par Statut de la Ludothèque (Onglets majeurs autonomes, agrandis pour mobile) */}
-            <nav
-              aria-label="Filtres de statut de la ludothèque"
-              className="flex items-center gap-2.5 overflow-x-auto pb-1.5 pt-1 px-3 sm:px-1 no-scrollbar scroll-smooth -mx-1 sm:mx-0"
-            >
-              <button
-                type="button"
-                onClick={() => handleStatusFilterChange('all')}
-                className={`min-h-[44px] sm:min-h-[38px] h-11 sm:h-9.5 px-5 sm:px-4 text-xs font-semibold rounded-2xl sm:rounded-xl transition-all shrink-0 select-none cursor-pointer flex items-center gap-2.5 active:scale-95 ${
-                  selectedStatus === 'all'
-                    ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
-                    : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15 shadow-xs'
-                }`}
+            {/* 1. Navigation par Statut de la Ludothèque + Bouton d'ajout Desktop */}
+            <div className="flex items-center justify-between gap-3">
+              <nav
+                aria-label="Filtres de statut de la ludothèque"
+                className="flex items-center gap-2.5 overflow-x-auto pb-1.5 pt-1 px-3 sm:px-1 no-scrollbar scroll-smooth -mx-1 sm:mx-0 flex-1 min-w-0"
               >
-                <span>{t.common.all}</span>
-                <span
-                  className={`px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold ${
+                <button
+                  type="button"
+                  onClick={() => handleStatusFilterChange('all')}
+                  className={`min-h-[44px] sm:min-h-[38px] h-11 sm:h-9.5 px-5 sm:px-4 text-xs font-semibold rounded-2xl sm:rounded-xl transition-all shrink-0 select-none cursor-pointer flex items-center gap-2.5 active:scale-95 ${
                     selectedStatus === 'all'
-                      ? 'bg-white/20 text-white'
-                      : 'bg-muted text-muted-foreground'
+                      ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
+                      : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15 shadow-xs'
                   }`}
                 >
-                  {stats?.totalGames || 0}
-                </span>
-              </button>
-
-              {LIBRARY_STATUSES.map((st) => {
-                const count = stats?.counts[st] || 0;
-                const isSelected = selectedStatus === st;
-                return (
-                  <button
-                    key={st}
-                    type="button"
-                    onClick={() => handleStatusFilterChange(st)}
-                    className={`group min-h-[44px] sm:min-h-[38px] h-11 sm:h-9.5 px-5 sm:px-4 text-xs font-semibold rounded-2xl sm:rounded-xl transition-all shrink-0 select-none flex items-center gap-2.5 cursor-pointer active:scale-95 ${
-                      isSelected
-                        ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
-                        : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15 shadow-xs'
+                  <span>{t.common.all}</span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold ${
+                      selectedStatus === 'all'
+                        ? 'bg-white/20 text-white'
+                        : 'bg-muted text-muted-foreground'
                     }`}
                   >
-                    <StatusDot
-                      variant={STATUS_DOT_VARIANTS[st]}
-                      size="md"
-                      pulse={st === 'playing' && isSelected}
-                      className="transition-transform duration-200 group-hover:scale-125"
-                    />
-                    <span>{statusLabels[st].label}</span>
-                    <span
-                      className={`px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold ${
+                    {stats?.totalGames || 0}
+                  </span>
+                </button>
+
+                {LIBRARY_STATUSES.map((st) => {
+                  const count = stats?.counts[st] || 0;
+                  const isSelected = selectedStatus === st;
+                  return (
+                    <button
+                      key={st}
+                      type="button"
+                      onClick={() => handleStatusFilterChange(st)}
+                      className={`group min-h-[44px] sm:min-h-[38px] h-11 sm:h-9.5 px-5 sm:px-4 text-xs font-semibold rounded-2xl sm:rounded-xl transition-all shrink-0 select-none flex items-center gap-2.5 cursor-pointer active:scale-95 ${
                         isSelected
-                          ? 'bg-white/20 text-white'
-                          : 'bg-muted text-muted-foreground'
+                          ? 'bg-brand text-white font-bold shadow-md shadow-brand/25 ring-1 ring-brand/40'
+                          : 'border border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-brand hover:border-brand/40 hover:bg-brand/10 dark:hover:bg-brand/15 shadow-xs'
                       }`}
                     >
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
-            </nav>
+                      <StatusDot
+                        variant={STATUS_DOT_VARIANTS[st]}
+                        size="md"
+                        pulse={st === 'playing' && isSelected}
+                        className="transition-transform duration-200 group-hover:scale-125"
+                      />
+                      <span>{statusLabels[st].label}</span>
+                      <span
+                        className={`px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold ${
+                          isSelected
+                            ? 'bg-white/20 text-white'
+                            : 'bg-muted text-muted-foreground'
+                        }`}
+                      >
+                        {count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </nav>
+
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() =>
+                  openSearchWithStatus(selectedStatus === 'all' ? 'backlog' : selectedStatus)
+                }
+                className="hidden md:inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl border-brand/40 bg-brand/10 hover:bg-brand text-brand hover:text-white text-xs font-bold shadow-xs transition-all cursor-pointer shrink-0 active:scale-95"
+              >
+                <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+                <span>{t.common.addGame}</span>
+              </Button>
+            </div>
 
             {/* 2. Panneau d'outils secondaire : Tri, Filtres & Bascule Grille/Liste (Card dédiée) */}
             <section className="relative z-20 rounded-2xl border border-border/80 bg-card/60 dark:bg-neutral-900/40 p-2.5 sm:p-3 backdrop-blur-sm shadow-xs">
@@ -638,7 +708,7 @@ export default function App() {
                   statusFilter={selectedStatus}
                   statusLabel={selectedStatus !== 'all' ? statusLabels[selectedStatus]?.label : undefined}
                   onOpenSearch={() => {
-                    setSearchOpen(true);
+                    openSearchWithStatus(selectedStatus === 'all' ? 'backlog' : selectedStatus);
                   }}
                   onResetFilter={() => {
                     setSelectedStatus('all');
@@ -831,6 +901,7 @@ export default function App() {
         activeView={currentView}
         onViewChange={setActiveView}
         gamesCount={stats?.totalGames}
+        radarCount={stats?.counts.wishlist}
         enableTgaModule={settings.enableTgaModule !== false}
       />
 
@@ -888,9 +959,14 @@ export default function App() {
 
       {/* Dialogue modal de fiche détaillée et notation */}
       <GameDetailDialog
-        game={selectedGame}
+        game={activeSelectedGame}
         open={detailOpen}
-        onOpenChange={setDetailOpen}
+        onOpenChange={(open) => {
+          setDetailOpen(open);
+          if (!open) {
+            setSelectedGame(null);
+          }
+        }}
         onUpdated={() => {
           // LiveQuery met automatiquement à jour la liste
         }}
