@@ -400,6 +400,11 @@ async function searchIgdbGame(
 
   if (!queryTitle || queryTitle.length < 2) return null;
 
+  // Ignorer les entrées placeholder (TBD / TBA) qui ne doivent pas être matchées sur IGDB
+  if (/^(tb[da]|to be (determined|announced))$/i.test(queryTitle)) {
+    return null;
+  }
+
   const cacheKey = `${queryTitle.toLowerCase()}_${targetYear}`;
   if (igdbMemoryCache.has(cacheKey)) {
     return igdbMemoryCache.get(cacheKey)!;
@@ -428,8 +433,8 @@ async function searchIgdbGame(
 
   for (const q of queriesToTry) {
     const escapedQuery = q.replace(/"/g, '\\"');
-    // Augmentation de limit à 20 pour trouver les Remakes et nouvelles versions (ex: Resident Evil 2 2019)
-    const body = `fields id, name, cover.image_id, cover.url, first_release_date; search "${escapedQuery}"; limit 20;`;
+    // Augmentation de limit à 20 avec métadonnées game_type / notoriété pour éviter les mods, ports obscurs et éditions dérivées
+    const body = `fields id, name, game_type, version_parent, parent_game, cover.image_id, cover.url, first_release_date, total_rating_count, aggregated_rating_count, hypes; search "${escapedQuery}"; limit 20;`;
 
     try {
       const res = await fetch('https://api.igdb.com/v4/games', {
@@ -447,23 +452,80 @@ async function searchIgdbGame(
       const games = (await res.json()) as Array<{
         id: number;
         name: string;
+        game_type?: number;
+        version_parent?: number;
+        parent_game?: number;
         cover?: { image_id?: string; url?: string };
         first_release_date?: number;
+        total_rating_count?: number;
+        aggregated_rating_count?: number;
+        hypes?: number;
       }>;
 
       if (!Array.isArray(games) || games.length === 0) continue;
 
-      // Sélection du jeu le plus proche selon le score de Dice pondéré par l'année cible
+      // Sélection du jeu le plus proche selon le score de Dice pondéré par type IGDB, notoriété et année cible
       let bestMatch: (typeof games)[0] | null = null;
       let bestScore = -999;
 
       for (const g of games) {
-        let score = diceCoefficient(queryTitle, g.name);
+        const dice = diceCoefficient(queryTitle, g.name);
+        const candidateLower = g.name.toLowerCase();
+        const queryLower = queryTitle.toLowerCase();
+
+        // Éliminer les faux positifs totalement disjoints lexicalement
+        if (dice < 0.35 && !candidateLower.includes(queryLower) && !queryLower.includes(candidateLower)) {
+          continue;
+        }
+
+        let score = dice;
 
         // Bonus déterminant si le titre est strictement identique
-        if (g.name.toLowerCase().trim() === queryTitle.toLowerCase().trim()) {
+        if (candidateLower.trim() === queryLower.trim()) {
           score += 1.5;
         }
+
+        // Priorisation par game_type IGDB (0=main_game, 8/9=remake/remaster, 4=standalone, 2=expansion)
+        switch (g.game_type) {
+          case 0:
+            score += 1.2;
+            break;
+          case 8:
+          case 9:
+            score += 0.8;
+            break;
+          case 4:
+            score += 0.7;
+            break;
+          case 2:
+            score += 0.3;
+            break;
+          case 10:
+          case 11:
+            score -= 0.4;
+            break;
+          case 5:
+          case 12:
+          case 13:
+          case 14:
+            score -= 2.5;
+            break;
+        }
+
+        // Favoriser la version canonique (hors éditions dérivées / ports)
+        if (g.version_parent == null) {
+          score += 0.3;
+        } else {
+          score -= 0.8;
+        }
+
+        // Signal de notoriété pour départager les homonymes (vrai jeu vs fiche obscure/fan)
+        const totalCount = Math.max(0, g.total_rating_count ?? 0);
+        const pressCount = Math.max(0, g.aggregated_rating_count ?? 0);
+        const hypes = Math.max(0, g.hypes ?? 0);
+        score += 0.25 * Math.log10(1 + totalCount);
+        score += 0.15 * Math.log10(1 + pressCount);
+        score += 0.12 * Math.log10(1 + hypes);
 
         // Malus sévère si le candidat contient des mots modificateurs absents de queryTitle
         // (élimine "Super Mario Odyssey 64", "PlayerUnknown's Battlegrounds: Season 5", romhacks, demakes, packs)
@@ -481,9 +543,8 @@ async function searchIgdbGame(
           'ds',
           'f.l.u.d.d.',
           'edition',
+          'ios',
         ];
-        const candidateLower = g.name.toLowerCase();
-        const queryLower = queryTitle.toLowerCase();
         for (const word of modifierWords) {
           const wordRegex = new RegExp(`\\b${word.replace('.', '\\.')}\\b`, 'i');
           if (wordRegex.test(candidateLower) && !wordRegex.test(queryLower)) {
@@ -575,7 +636,7 @@ async function extractFromWikipedia(
   // Découpage des blocs de tables "wikitable"
   const tableMatches = html.match(/<table class="wikitable"[^>]*>([\s\S]*?)<\/table>/gi) || [];
 
-  const ignoredKeywords = [
+  const ignoredExactKeywords = [
     'date',
     'venue',
     'nominations',
@@ -588,6 +649,16 @@ async function extractFromWikipedia(
     'name',
     'role',
     'ref',
+  ];
+
+  const ignoredPrefixKeywords = [
+    'date',
+    'venue',
+    'nominations',
+    'awards',
+    'presenter',
+    'song',
+    'game(s) / show(s)',
   ];
 
   for (const tableHtml of tableMatches) {
@@ -609,11 +680,13 @@ async function extractFromWikipedia(
       if (thMatches && thMatches.length > 0) {
         currentHeaders = thMatches
           .map(cleanCategoryHeader)
-          .filter(
-            (h) =>
-              h.length >= 3 &&
-              !ignoredKeywords.some((k) => h.toLowerCase() === k || h.toLowerCase().startsWith(`${k} `))
-          );
+          .filter((h) => {
+            const lower = h.toLowerCase();
+            if (h.length < 3) return false;
+            if (ignoredExactKeywords.includes(lower)) return false;
+            if (ignoredPrefixKeywords.some((k) => lower.startsWith(`${k} `))) return false;
+            return true;
+          });
         continue;
       }
 
@@ -676,8 +749,9 @@ async function extractFromWikipedia(
           // Détermination déterministe d'un Lauréat UNIQUE par catégorie
           // 1. Priorité absolue au symbole officiel double dagger ‡
           const daggerWinnerIdx = parsedChunks.findIndex((p) => p.hasDagger);
-          // 2. Si pas de dagger, le premier élément mis en gras
-          const boldWinnerIdx = parsedChunks.findIndex((p) => p.isBold);
+          // 2. Sur les éditions passées (<= 2015), repli possible sur le gras ; sur l'édition courante,
+          // exiger le symbole officiel ‡ pour éviter tout faux gagnant avant la cérémonie.
+          const boldWinnerIdx = year < CURRENT_YEAR ? parsedChunks.findIndex((p) => p.isBold) : -1;
           const winnerIdx = daggerWinnerIdx !== -1 ? daggerWinnerIdx : boldWinnerIdx;
 
           const nomineesList: Array<{ rawTitle: string; winner: boolean }> = parsedChunks.map(
@@ -865,6 +939,7 @@ async function syncSingleYear(
 
         if (
           existingNominee &&
+          existingNominee.igdbId < 9000000 &&
           existingNominee.coverUrl &&
           !existingNominee.coverUrl.includes('nocover') &&
           isYearCoherent &&
@@ -912,9 +987,9 @@ async function syncSingleYear(
         }
       }
 
-      // 3. Fallback sans ID officiel
+      // 3. Fallback déterministe sans ID officiel (évite toute dérive d'ID entre deux runs quotidiens)
       finalizedNominees.push({
-        igdbId: Math.floor(100000 + Math.random() * 900000),
+        igdbId: 9000000 + Math.abs(hashString(`${slug}_${nominee.rawTitle.toLowerCase()}`) % 900000),
         title: nominee.rawTitle,
         coverUrl: 'https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg',
         releaseYear: targetYear,
