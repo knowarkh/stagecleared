@@ -22,7 +22,9 @@ Le fichier [`vercel.json`](../../vercel.json) sécurise le déploiement SPA + Se
 - **Rewrites :**
   - `/api/games` (Serverless Function Vercel native servie depuis `api/games.ts`).
   - `/api/igdb` → `/api/games` (alias de rétro-compatibilité).
-  - `/((?!api/).*)` → `/index.html` (fallback SPA sans intercepter l’API).
+  - `/((?!api/|_vercel/).*)` → `/index.html` (fallback SPA sans intercepter l’API ni les scripts `/_vercel/insights/*` de Vercel Web Analytics, également exclus de Workbox via `navigateFallbackDenylist`).
+- **Télémétrie sans cookies (Vercel Web Analytics) :**
+  - Intégration de `<Analytics />` (`@vercel/analytics/react`) dans [`src/App.tsx`](../../src/App.tsx) : mesure anonyme de fréquentation 100 % sans cookies tiers ni stockage de données ludiques.
 - **Politiques de cache critiques :**
   - `/sw.js`, `/registerSW.js`, `/index.html` et `/manifest.webmanifest` : `public, max-age=0, must-revalidate` (évite tout blocage sur un ancien Service Worker ou shell HTML).
   - `/assets/(.*)` et `/workbox-(.*).js` : `public, max-age=31536000, immutable`.
