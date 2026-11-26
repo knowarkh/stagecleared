@@ -36,6 +36,42 @@ export function getReleaseChannel(version: string): ReleaseChannel {
  */
 export const APP_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.0.0-beta.3',
+    date: '2026-11-26',
+    channel: 'beta',
+    title: {
+      fr: 'Bêta 3 — Synchronisation IGDB, Fiabilisation TGA & Télémétrie Privée',
+      en: 'Beta 3 — IGDB Sync, TGA Reliability & Privacy-First Telemetry',
+    },
+    changes: [
+      {
+        type: 'feat',
+        fr: 'Enrichissement IGDB intelligent : mise à jour silencieuse lors du passage Wishlist → Ludothèque et bouton « Synchroniser IGDB » étendu aux notes presse et dates de sortie manquantes.',
+        en: 'Smart IGDB enrichment: silent metadata sync on Wishlist → Library transitions and expanded « Sync with IGDB » button for missing press scores and release dates.',
+      },
+      {
+        type: 'feat',
+        fr: 'Formulaire de contact Web3Forms opérationnel avec contexte technique automatique (version, langue, thème), validation e-mail et double vérification du cooldown.',
+        en: 'Operational Web3Forms contact form with automatic technical context (version, language, theme), email validation, and cooldown double-check.',
+      },
+      {
+        type: 'feat',
+        fr: 'Intégration de Vercel Web Analytics sans cookies tiers avec exclusion dédiée des routes /_vercel/ dans le routage SPA et Workbox.',
+        en: 'Cookieless Vercel Web Analytics integration with dedicated /_vercel/ exclusions in SPA rewrites and Workbox.',
+      },
+      {
+        type: 'fix',
+        fr: 'Module TGA : sélecteur visuel de jeux pour les pronostics, restauration Game of the Year, détection stricte des lauréats, statut pré-cérémonie corrigé et export mobile débloqué.',
+        en: 'TGA module: visual game picker for predictions, Game of the Year restoration, strict winner detection, fixed pre-ceremony status, and unlocked mobile export.',
+      },
+      {
+        type: 'fix',
+        fr: 'Navigation fluide sans redirections forcées, badges compteur sur le Radar, boutons d’ajout desktop et cycle de mise à jour PWA affiné (report 24 h et toast ciblé par version).',
+        en: 'Smooth navigation without forced redirects, Radar counter badges, desktop add buttons, and refined PWA update flow (24h snooze and version-scoped toast).',
+      },
+    ],
+  },
+  {
     version: '1.0.0-beta.2',
     date: '2026-11-16',
     channel: 'beta',
