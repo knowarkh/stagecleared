@@ -7,7 +7,7 @@ Le module [`TgaView`](../../src/components/tga/tga-view.tsx) est scindé au nive
 1. **🏆 Course GOTY {CURRENT_TGA_YEAR} (En cours) :**
    - QG interactif de la saison en direct, articulé autour de deux sous-onglets :
      - **🔥 Prétendants GOTY :** radar temps réel IGDB (`type=pretenders`) fusionné avec la ludothèque locale (`candidatePoolForYear`), filtrable par statut et favoris.
-     - **🗳️ Grille & Pronostics :** double vote (*❤️ Coup de Cœur* et *🏆 Pari officiel*) sur les **8 grandes catégories maîtresses permanentes** (`CORE_RECURRING_TGA_CATEGORIES`), rapprochées automatiquement dès publication des nominations officielles.
+     - **🗳️ Grille & Pronostics :** double vote (*❤️ Coup de Cœur* et *🏆 Pari officiel*) sur les **8 grandes catégories maîtresses permanentes** (`CORE_RECURRING_TGA_CATEGORIES`) en phase anticipée via [`TgaGamePickerModal`](../../src/components/tga/tga-game-picker-modal.tsx) (sélecteur visuel avec jaquettes et recherche IGDB), rapprochées automatiquement dès publication de l'ensemble des catégories officielles. L'évaluation de cérémonie (`Exact` / `Manqué`) ne s'active que lorsqu'un lauréat officiel (`winner: true`) est présent dans la catégorie.
      - Bouton contextuel **« Exporter mes Pronostics »** dans la bannière de la grille ouvrant le modal d'export (Mes Pronostics TGA par défaut + Mon Top 3 GOTY personnel).
 
 2. **🏛️ Archives & Panthéon (2014 → Année passée) :**
@@ -26,11 +26,11 @@ Les constantes temporelles (`FIRST_TGA_YEAR`, `CURRENT_YEAR`, `CURRENT_TGA_YEAR`
 
 [`TgaShareModal`](../../src/components/tga/top3-goty-modal.tsx) (intitulé « Exporter mes Pronostics TGA ({year}) ») centralise l'ensemble des exports visuels sociaux de la saison TGA sous une modale unifiée à deux onglets :
 
-1. **Onglet 1 (défaut) : Mes Pronostics TGA (Grille Officielle des 8 Catégories Phares) :**
-   - Synthèse élégante des votes enregistrés sur les **8 catégories récurrentes maîtresses** (`CORE_RECURRING_TGA_CATEGORIES`).
+1. **Onglet 1 (défaut) : Mes Pronostics TGA (Catégories Votées) :**
+   - Synthèse des votes enregistrés sur l'ensemble des catégories officielles votées (ou des 8 catégories récurrentes en phase anticipée) avec résolution de jaquettes depuis la ludothèque, le pool prétendants et les nominés officiels.
    - Pour chaque catégorie, affichage du double vote : **Pari Vainqueur 🏆** et **Coup de Cœur ❤️** avec jaquettes miniatures Retina et titres.
-   - Badge de progression en temps réel : `{votedCount} / 8 catégories votées` (avec badge de validation « Grille 100% Complète »).
-   - Export carré Retina 1:1 (`1080x1080`), taillé pour les publications Twitter/X, Instagram et Discord, généré à 100% côté client via Canvas HTML5 (`html-to-image`).
+   - Modale structurée en `flex-col` avec pied de page fixe (*sticky footer*) pour garantir l'accessibilité immédiate des boutons **Partager** et **Télécharger PNG HD** sur mobile sans piège de défilement imbriqué.
+   - Export Retina généré à 100% côté client (`720px` × `pixelRatio: 2` = `1440px`), rendu hors du conteneur transformé de la modale pour éviter tout rognage Canvas sur mobile.
 
 2. **Onglet 2 : Mon Top 3 GOTY Personnel :**
    - Composition d'un podium annuel de 1 à 3 jeux (sélection rapide tactile ou réorganisation par glisser-déposer HTML5).
@@ -43,7 +43,7 @@ L'accès à cette modale s'effectue directement depuis le bouton « Exporter mes
 
 Le script [`scripts/sync-tga.ts`](../../scripts/sync-tga.ts) (`npm run sync:tga`) synchronise les nominés et lauréats :
 - **Sources multi-canaux :** `thegameawards.com` (GraphQL / `__NEXT_DATA__`) avec repli résilient sur l’API REST **MediaWiki Wikipédia** (`The_Game_Awards_{year}`).
-- **Réconciliation IGDB :** nettoyage ciblé des titres (préservation des traits d’union internes tels que *Spider-Man* ou *Half-Life*), score de similarité (Sørensen-Dice) avec pondération temporelle sur l’année cible, élimination des mods/romhacks et traitement spécifique des catégories non-jeu (*Best Performance*, *Adaptation*, *Esports*).
+- **Réconciliation IGDB & intégrité pré-cérémonie :** nettoyage ciblé des titres (préservation des traits d’union internes tels que *Spider-Man* ou *Half-Life*), filtrage strict des colonnes d'en-têtes (sans exclure *Game of the Year* ni *Games for Impact*), pondération IGDB par `game_type`, `version_parent` et notoriété, score de similarité (Sørensen-Dice) avec pondération temporelle, IDs de repli déterministes, et détection stricte du lauréat par double dague (`‡`) sur l'édition courante afin d'éviter tout faux gagnant avant la cérémonie.
 - **Automatisation GitHub Actions ([`.github/workflows/sync-tga.yml`](../../.github/workflows/sync-tga.yml)) :** exécution quotidienne planifiée entre le 15 novembre et le 15 décembre (ou manuelle via `workflow_dispatch`), commit automatique des deltas dans `src/data/tga/`, rapport *Job Summary* et création automatique de GitHub Issues en cas de nouvelles données ou d’échec.
 
 ## 5. Modularité Rétrogaming (`enableTgaModule`)
