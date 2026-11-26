@@ -4,11 +4,12 @@ import { Badge } from '@/components/ui/badge';
 import { StatusDot } from '@/components/ui/status-dot';
 import { Switch } from '@/components/ui/switch';
 import { useAppSettings, PRIMARY_PALETTES, type PrimaryColor, type ThemeMode } from '@/lib/theme';
-import { DEFAULT_PLATFORM_OPTIONS, type UserGame } from '@/types/game';
+import { DEFAULT_PLATFORM_OPTIONS } from '@/types/game';
 import { downloadBackupFile, importBackupJson, type ImportResult } from '@/db/backup';
 import { useLibraryStats } from '@/db/hooks';
 import { clearAllLocalData, updateGame } from '@/db/operations';
 import { getIgdbGameById } from '@/services/igdb';
+import { buildIgdbMetadataPatch, hasValidCriticRating } from '@/lib/igdb-utils';
 import { db } from '@/db';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { haptics } from '@/lib/haptics';
@@ -179,7 +180,7 @@ export function SettingsView({
   // Détection des jeux existants ayant des métadonnées manquantes
   const incompleteGames = allGames.filter(
     (g) =>
-      (!g.developers?.length || !g.publishers?.length || g.criticRating === undefined) &&
+      (!g.developers?.length || !g.publishers?.length || !hasValidCriticRating(g.criticRating)) &&
       Boolean(g.igdbId)
   );
 
@@ -202,21 +203,8 @@ export function SettingsView({
         try {
           const fresh = await getIgdbGameById(game.igdbId);
           if (fresh) {
-            const updates: Partial<UserGame> = {};
-
             // ⚠️ RÈGLE D'OR : On ne complète QUE ce qui manque, JAMAIS on n'écrase les données utilisateur
-            if ((!game.developers || game.developers.length === 0) && fresh.developers?.length) {
-              updates.developers = fresh.developers;
-            }
-            if ((!game.publishers || game.publishers.length === 0) && fresh.publishers?.length) {
-              updates.publishers = fresh.publishers;
-            }
-            if (game.criticRating === undefined && fresh.criticRating !== undefined) {
-              updates.criticRating = fresh.criticRating;
-            }
-            if ((!game.genres || game.genres.length === 0) && fresh.genres?.length) {
-              updates.genres = fresh.genres;
-            }
+            const updates = buildIgdbMetadataPatch(game, fresh);
 
             if (Object.keys(updates).length > 0 && game.id) {
               await updateGame(game.id, updates);
