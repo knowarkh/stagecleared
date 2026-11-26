@@ -1,11 +1,11 @@
 {
   "year": 2026,
-  "updatedAt": "2026-11-26T12:05:32.020Z",
+  "updatedAt": "2026-11-26T15:09:02.067Z",
   "categories": [
     {
-      "slug": "best-game-direction",
-      "name": "Best Game Direction",
-      "description": "Récompense la vision créative exceptionnelle et l'innovation dans la conception et la réalisation du jeu.",
+      "slug": "game-of-the-year",
+      "name": "Game of the Year",
+      "description": "Récompense le jeu offrant la meilleure expérience absolue dans tous les domaines créatifs et techniques.",
       "nominees": [
         {
           "igdbId": 141114,
@@ -29,6 +29,43 @@
           "igdbId": 405460,
           "title": "The Legend of Zelda: Ocarina of Time",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv5r.jpg",
+          "releaseYear": 2026
+        },
+        {
+          "igdbId": 250618,
+          "title": "Phantom Blade Zero",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cococe.jpg",
+          "releaseYear": 2026
+        },
+        {
+          "igdbId": 347668,
+          "title": "Resident Evil Requiem",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobmj0.jpg",
+          "releaseYear": 2026
+        }
+      ]
+    },
+    {
+      "slug": "best-game-direction",
+      "name": "Best Game Direction",
+      "description": "Récompense la vision créative exceptionnelle et l'innovation dans la conception et la réalisation du jeu.",
+      "nominees": [
+        {
+          "igdbId": 225582,
+          "title": "Control Resonant",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc64f.jpg",
+          "releaseYear": 2026
+        },
+        {
+          "igdbId": 52189,
+          "title": "Grand Theft Auto VI",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
+          "releaseYear": 2026
+        },
+        {
+          "igdbId": 134612,
+          "title": "Pragmata",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobxnx.jpg",
           "releaseYear": 2026
         },
         {
@@ -231,6 +268,49 @@
       ]
     },
     {
+      "slug": "games-for-impact",
+      "name": "Games for Impact",
+      "description": "Récompense un jeu stimulant la réflexion doté d’un message social ou écologique marquant.",
+      "nominees": [
+        {
+          "igdbId": 279624,
+          "title": "Big Walk",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7h9m.jpg",
+          "releaseYear": 2026
+        },
+        {
+          "igdbId": 305017,
+          "title": "Cairn",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobdqk.jpg",
+          "releaseYear": 2026
+        },
+        {
+          "igdbId": 136299,
+          "title": "Forever Ago",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc78v.jpg",
+          "releaseYear": 2026
+        },
+        {
+          "igdbId": 386431,
+          "title": "Life Is Strange: Reunion",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobbp8.jpg",
+          "releaseYear": 2026
+        },
+        {
+          "igdbId": 323462,
+          "title": "Lily's World XD",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc67x.jpg",
+          "releaseYear": 2026
+        },
+        {
+          "igdbId": 305157,
+          "title": "Mixtape",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc2wi.jpg",
+          "releaseYear": 2026
+        }
+      ]
+    },
+    {
       "slug": "best-independent-game",
       "name": "Best Independent Game",
       "description": "Distingue la réalisation créative et technique exceptionnelle d’un studio indépendant.",
@@ -316,10 +396,10 @@
           "releaseYear": 2025
         },
         {
-          "igdbId": 322502,
-          "title": "Final Fantasy XIV Mobile",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9270.jpg",
-          "releaseYear": 2025
+          "igdbId": 386,
+          "title": "Final Fantasy XIV Online",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobl9m.jpg",
+          "releaseYear": 2013
         },
         {
           "igdbId": 1905,
@@ -328,16 +408,16 @@
           "releaseYear": 2020
         },
         {
-          "igdbId": 423130,
-          "title": "No Man's Sky: iOS",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod4qp.jpg",
-          "releaseYear": 2026
+          "igdbId": 3225,
+          "title": "No Man's Sky",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocnm2.jpg",
+          "releaseYear": 2016
         },
         {
-          "igdbId": 415005,
-          "title": "The Witcher 3: Wild Hunt Remastered",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocrjd.jpg",
-          "releaseYear": 2026
+          "igdbId": 1942,
+          "title": "The Witcher 3: Wild Hunt",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
+          "releaseYear": 2015
         }
       ]
     },
@@ -353,16 +433,16 @@
           "releaseYear": 2026
         },
         {
-          "igdbId": 412429,
-          "title": "Helldivers 2: Devoid of Liberty",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocoxb.jpg",
-          "releaseYear": 2026
+          "igdbId": 250616,
+          "title": "Helldivers 2",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coabbf.jpg",
+          "releaseYear": 2024
         },
         {
-          "igdbId": 423130,
-          "title": "No Man's Sky: iOS",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod4qp.jpg",
-          "releaseYear": 2026
+          "igdbId": 3225,
+          "title": "No Man's Sky",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocnm2.jpg",
+          "releaseYear": 2016
         },
         {
           "igdbId": 2903,
@@ -371,10 +451,10 @@
           "releaseYear": 2013
         },
         {
-          "igdbId": 415005,
-          "title": "The Witcher 3: Wild Hunt Remastered",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocrjd.jpg",
-          "releaseYear": 2026
+          "igdbId": 1942,
+          "title": "The Witcher 3: Wild Hunt",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
+          "releaseYear": 2015
         }
       ]
     },
@@ -386,7 +466,7 @@
         {
           "igdbId": 194558,
           "title": "Arknights: Endfield",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod4kv.jpg",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/codg98.jpg",
           "releaseYear": 2026
         },
         {
@@ -397,7 +477,7 @@
         },
         {
           "igdbId": 308535,
-          "title": "Neverness to Everness",
+          "title": "NTE: Neverness to Everness",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/codcmk.jpg",
           "releaseYear": 2026
         },
@@ -588,13 +668,13 @@
         },
         {
           "igdbId": 348216,
-          "title": "Invincible VS",
+          "title": "Invincible Vs.",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobzwk.jpg",
           "releaseYear": 2026
         },
         {
           "igdbId": 347132,
-          "title": "Marvel Tōkon: Fighting Souls",
+          "title": "Marvel Tokon: Fighting Souls",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cociit.jpg",
           "releaseYear": 2026
         },
@@ -840,31 +920,31 @@
       "description": "Récompense le meilleur accomplissement de l'année dans la catégorie Best User Creation.",
       "nominees": [
         {
-          "igdbId": 370086,
+          "igdbId": 9763515,
           "title": "A Dream of Silence ReVamped",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
         },
         {
-          "igdbId": 320342,
+          "igdbId": 9310505,
           "title": "Create Aeronautics",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
         },
         {
-          "igdbId": 262419,
+          "igdbId": 9776916,
           "title": "nopixel V",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
         },
         {
-          "igdbId": 998345,
+          "igdbId": 9267294,
           "title": "Star Wars Droid Tycoon",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
         },
         {
-          "igdbId": 743496,
+          "igdbId": 9486524,
           "title": "TTK",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
@@ -877,7 +957,7 @@
       "description": "Récompense 100% élue par les votes directs des joueurs à travers le monde.",
       "nominees": [
         {
-          "igdbId": 120627,
+          "igdbId": 9148654,
           "title": "TBD",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
@@ -951,10 +1031,10 @@
           "releaseYear": 2016
         },
         {
-          "igdbId": 390466,
-          "title": "Grand Valor",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobjuq.jpg",
-          "releaseYear": 2026
+          "igdbId": 126459,
+          "title": "Valorant",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cod8u8.jpg",
+          "releaseYear": 2020
         }
       ]
     },
