@@ -5,6 +5,7 @@ import { CustomSelect, type SelectOption } from '@/components/ui/select';
 import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
+import { useAppSettings } from '@/lib/theme';
 import { FEATURE_FLAGS } from '@/lib/feature-flags';
 import { GithubIcon } from '@/components/brand/github-icon';
 import {
@@ -29,8 +30,9 @@ const GITHUB_ISSUES_URL = 'https://github.com/knowarkh/stagecleared/issues/new/c
 // Renseigner l'URL de la page Ko-fi (ex. 'https://ko-fi.com/knowarkh') dès sa création
 const KOFI_URL = '';
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function getInitialCooldownSeconds(): number {
+function readRemainingCooldownSeconds(): number {
   if (typeof window === 'undefined') return 0;
   try {
     const raw = window.sessionStorage.getItem(COOLDOWN_STORAGE_KEY);
@@ -51,6 +53,7 @@ function getInitialCooldownSeconds(): number {
  */
 export function ContactSupportSection() {
   const { t, resolvedLanguage } = useTranslation();
+  const { settings } = useAppSettings();
   const isEn = resolvedLanguage === 'en';
   const web3FormsKey = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim();
   const isRelayConfigured = web3FormsKey.length > 0;
@@ -68,7 +71,7 @@ export function ContactSupportSection() {
   const [isSending, setIsSending] = useState(false);
   const [sentSuccess, setSentSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [cooldownSeconds, setCooldownSeconds] = useState<number>(getInitialCooldownSeconds);
+  const [cooldownSeconds, setCooldownSeconds] = useState<number>(readRemainingCooldownSeconds);
 
   useEffect(() => {
     if (cooldownSeconds <= 0) return;
@@ -123,8 +126,21 @@ export function ContactSupportSection() {
       return;
     }
 
-    // 3. Temporisation locale (Rate Limiting 60 s)
+    // 3. Temporisation locale (Rate Limiting 60 s) avec double vérification sessionStorage
+    const remainingCooldown = readRemainingCooldownSeconds();
+    if (remainingCooldown > 0) {
+      setCooldownSeconds(remainingCooldown);
+      return;
+    }
+
     if (cooldownSeconds > 0 || isSending) {
+      return;
+    }
+
+    const trimmedEmail = email.trim();
+    if (trimmedEmail.length > 0 && !EMAIL_REGEX.test(trimmedEmail)) {
+      haptics.warning();
+      setErrorMessage(t.settings.about.invalidEmailError);
       return;
     }
 
@@ -145,13 +161,30 @@ export function ContactSupportSection() {
 
     try {
       const topicLabel = t.settings.about.topics[topic];
-      const payload = {
+      const appVersion = __APP_VERSION__;
+      const commitSuffix = __GIT_COMMIT_SHA__ ? ` (${__GIT_COMMIT_SHA__})` : '';
+      const diagnosticFooter = [
+        `Version: v${appVersion}${commitSuffix}`,
+        `Lang: ${resolvedLanguage}`,
+        `Theme: ${settings.theme} (${settings.primaryColor})`,
+      ].join('\n');
+
+      const payload: {
+        access_key: string;
+        subject: string;
+        from_name: string;
+        message: string;
+        email?: string;
+      } = {
         access_key: web3FormsKey,
-        subject: `[StageCleared] ${topicLabel}`,
+        subject: `[StageCleared v${appVersion}] ${topicLabel}`,
         from_name: name.trim() || 'StageCleared User',
-        email: email.trim() || undefined,
-        message: trimmedMessage,
+        message: `${trimmedMessage}\n\n---\n${diagnosticFooter}`,
       };
+
+      if (trimmedEmail.length > 0) {
+        payload.email = trimmedEmail;
+      }
 
       const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',

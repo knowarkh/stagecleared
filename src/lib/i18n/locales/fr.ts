@@ -418,6 +418,7 @@ export const fr: TranslationSchema = {
       successMessage: 'Message envoyé avec succès ! Merci pour votre retour.',
       errorMessage: 'Impossible d’envoyer le message pour le moment. Veuillez réessayer dans quelques instants.',
       validationError: 'Veuillez saisir un message d’au moins 10 caractères.',
+      invalidEmailError: 'Veuillez saisir une adresse e-mail valide ou laisser ce champ vide.',
     },
   },
   help: {

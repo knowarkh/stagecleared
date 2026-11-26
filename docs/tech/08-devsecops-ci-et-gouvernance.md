@@ -31,7 +31,8 @@ Implémentée dans [`ContactSupportSection`](../../src/components/settings/conta
 1. **Canal privé sans serveur (Web3Forms — actif dès la Bêta) :** masque l’adresse e-mail personnelle du mainteneur tout en évitant tout captcha visuel grâce à 3 filtres 100 % côté client :
    - **Honeypot :** champ caché hors-écran interrompant l’envoi avant tout appel réseau s’il est rempli.
    - **Time Trap :** rejet silencieux de toute soumission effectuée en moins de 3,5 secondes après montage du formulaire.
-   - **Rate Limiting :** temporisation de 60 secondes persistée dans `sessionStorage` après un message envoyé.
+   - **Rate Limiting :** temporisation de 60 secondes persistée et revérifiée dans `sessionStorage` après un message envoyé.
+   - **Contexte technique automatique :** le relais Web3Forms joint la version (`__APP_VERSION__` / `__GIT_COMMIT_SHA__`), la langue et le thème actif en pied de message, tout en validant le format e-mail s’il est renseigné.
 2. **Canal public ([`.github/ISSUE_TEMPLATE/`](../../.github/ISSUE_TEMPLATE/)) & Soutien Ko-fi :** GitHub Issues s’active dès que `FEATURE_FLAGS.publicRepoLinks` passe à `true` lors de la mise en public `v1.0.0`. La carte **Ko-fi** reste affichée à titre informatif avec un bouton non cliquable tant que `KOFI_URL` n’est pas renseignée dans [`ContactSupportSection`](../../src/components/settings/contact-support-section.tsx) (un fichier `.github/FUNDING.yml` avec `ko_fi: <pseudo>` pourra être ajouté au même moment).
 
 ## 5. Versionnage Dynamique au Build & Changelog In-App
