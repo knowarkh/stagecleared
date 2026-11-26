@@ -1,4 +1,76 @@
+import type { UserGame } from '@/types/game';
 import type { IgdbRawGame, NormalizedGame } from '@/types/igdb';
+
+export interface IgdbMetadataPatchOptions {
+  /** Met à jour les dates de sortie même si une valeur existait déjà (utile pour les jeux repoussés sur le Radar) */
+  refreshReleaseInfo?: boolean;
+  /** Met à jour la note presse IGDB même si une valeur existait déjà */
+  refreshCriticRating?: boolean;
+}
+
+/**
+ * Indique si une note presse IGDB est valide (nombre strictement positif).
+ * Traite `undefined`, `null` et `0` comme absence de note presse.
+ */
+export function hasValidCriticRating(rating?: number | null): rating is number {
+  return typeof rating === 'number' && rating > 0;
+}
+
+/**
+ * Construit un patch non destructif des métadonnées IGDB pour un UserGame existant.
+ * Ne modifie jamais les données saisies par le joueur (note, statut, avis, heures, etc.).
+ */
+export function buildIgdbMetadataPatch(
+  current: UserGame,
+  fresh: NormalizedGame,
+  options: IgdbMetadataPatchOptions = {}
+): Partial<Omit<UserGame, 'id' | 'createdAt' | 'updatedAt'>> {
+  const patch: Partial<Omit<UserGame, 'id' | 'createdAt' | 'updatedAt'>> = {};
+
+  if ((!current.developers || current.developers.length === 0) && fresh.developers.length > 0) {
+    patch.developers = fresh.developers;
+  }
+
+  if ((!current.publishers || current.publishers.length === 0) && fresh.publishers.length > 0) {
+    patch.publishers = fresh.publishers;
+  }
+
+  if ((!current.genres || current.genres.length === 0) && fresh.genres.length > 0) {
+    patch.genres = fresh.genres;
+  }
+
+  if (!current.summary && fresh.summary) {
+    patch.summary = fresh.summary;
+  }
+
+  if (hasValidCriticRating(fresh.criticRating)) {
+    const shouldUpdateCritic = options.refreshCriticRating
+      ? fresh.criticRating !== current.criticRating
+      : !hasValidCriticRating(current.criticRating);
+
+    if (shouldUpdateCritic) {
+      patch.criticRating = fresh.criticRating;
+    }
+  }
+
+  if (fresh.releaseDateUnix !== undefined) {
+    const shouldUpdateRelease = options.refreshReleaseInfo || !current.releaseDateUnix;
+
+    if (shouldUpdateRelease) {
+      if (fresh.releaseDateUnix !== current.releaseDateUnix) {
+        patch.releaseDateUnix = fresh.releaseDateUnix;
+      }
+      if (fresh.releaseDateText && fresh.releaseDateText !== current.releaseDateText) {
+        patch.releaseDateText = fresh.releaseDateText;
+      }
+      if (fresh.releaseYear !== current.releaseYear) {
+        patch.releaseYear = fresh.releaseYear;
+      }
+    }
+  }
+
+  return patch;
+}
 
 /** Image de remplacement si le jeu ne possède pas de jaquette */
 export const PLACEHOLDER_COVER =

@@ -48,3 +48,13 @@ Le module [`RadarView`](../../src/components/radar/radar-view.tsx) croise deux f
 - **Message d'accompagnement :** mention claire affichée en bas de modale : *« Vous pourrez saisir le détail une fois le jeu ajouté »* (FR) / *« You can enter more details once the game is added »* (EN).
 - **Double action pour les jeux déjà possédés :** si le jeu est déjà présent dans la base locale Dexie.js, la carte affiche un bouton interactif *« Voir dans ma ludothèque »* qui bascule automatiquement vers l'onglet Ludothèque et ouvre la fiche complète.
 
+## 6. Enrichissement Post-Sortie & Synchronisation IGDB (`buildIgdbMetadataPatch`)
+
+Un jeu ajouté en `wishlist` (Radar) avant sa sortie ne dispose généralement pas encore de `criticRating`, et sa date de sortie peut évoluer (reports, passage de *TBD* à une date précise). Deux mécanismes complémentaires (centralisés via `buildIgdbMetadataPatch` dans [`src/lib/igdb-utils.ts`](../../src/lib/igdb-utils.ts)) maintiennent ces fiches à jour **sans jamais écraser les données saisies par le joueur** :
+
+1. **Enrichissement automatique silencieux à la transition `wishlist` → Ludothèque :**
+   - Lors de l'enregistrement dans [`GameDetailDialog`](../../src/components/game/game-detail-dialog.tsx) d'un passage depuis `wishlist` vers un statut actif de ludothèque (`playing`, `backlog`, `completed`, `mastered`), si `criticRating` ou des métadonnées (`releaseDateUnix`, studios, genres) manquent et que `navigator.onLine` est vrai, un appel non bloquant à `getIgdbGameById(igdbId)` complète la fiche IndexedDB en arrière-plan.
+2. **Synchronisation unitaire manuelle à la demande :**
+   - Le bouton *« Synchroniser IGDB »* de [`GameDetailDialog`](../../src/components/game/game-detail-dialog.tsx) reste affiché dès qu'il manque les crédits créatifs, la note presse `criticRating`, la date de sortie, ou que le jeu est en `wishlist` (permettant de répercuter un report de date sur le Radar en 1 clic).
+   - Il réutilise `buildIgdbMetadataPatch` avec rafraîchissement des dates de sortie et de la note presse, tout comme l'enrichissement groupé dans [`SettingsView`](../../src/components/settings/settings-view.tsx).
+

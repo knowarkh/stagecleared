@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -13,6 +13,7 @@ import { GameRatingGauge } from './game-rating-gauge';
 import { GameDeleteConfirmDialog } from './game-delete-confirm-dialog';
 import { updateGame, deleteGame } from '@/db/operations';
 import { getIgdbGameById } from '@/services/igdb';
+import { buildIgdbMetadataPatch, hasValidCriticRating } from '@/lib/igdb-utils';
 import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
@@ -56,6 +57,24 @@ interface GameDetailContentProps {
   onOpenChange: (open: boolean) => void;
   onUpdated?: () => void;
   onDeleted?: () => void;
+}
+
+const LIBRARY_TRANSITION_STATUSES: ReadonlySet<GameStatus> = new Set([
+  'playing',
+  'backlog',
+  'completed',
+  'mastered',
+]);
+
+function needsSilentIgdbEnrichment(game: UserGame): boolean {
+  return (
+    Boolean(game.igdbId) &&
+    (!hasValidCriticRating(game.criticRating) ||
+      !game.releaseDateUnix ||
+      !game.developers?.length ||
+      !game.publishers?.length ||
+      !game.genres?.length)
+  );
 }
 
 function GameDetailContent({
@@ -109,44 +128,121 @@ function GameDetailContent({
 
   // État pour la synchronisation manuelle à la demande
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
+  const isMountedRef = useRef<boolean>(true);
 
-  // Synchronisation unitaire manuelle avec IGDB (à la demande du joueur, ne fait rien automatiquement)
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
+
+  const hasMissingCredits = !currentGame.developers?.length || !currentGame.publishers?.length;
+  const hasMissingCriticRating = !hasValidCriticRating(currentGame.criticRating);
+  const hasMissingReleaseDate = !currentGame.releaseDateUnix;
+  const isWishlistGame = currentGame.status === 'wishlist';
+  const showIgdbSyncBanner =
+    Boolean(currentGame.igdbId) &&
+    (hasMissingCredits || hasMissingCriticRating || hasMissingReleaseDate || isWishlistGame);
+
+  const igdbSyncPromptText =
+    hasMissingCredits && hasMissingCriticRating
+      ? isEn
+        ? 'Missing credits or press score?'
+        : 'Crédits ou note presse incomplets ?'
+      : hasMissingCredits
+      ? isEn
+        ? 'Missing credits from IGDB?'
+        : 'Crédits créatifs incomplets ?'
+      : hasMissingCriticRating
+      ? isEn
+        ? 'Missing IGDB press score?'
+        : 'Note presse IGDB manquante ?'
+      : isEn
+      ? 'Refresh release date & IGDB info?'
+      : 'Actualiser la date et les infos IGDB ?';
+
+  // Enrichissement silencieux non bloquant lors du passage Wishlist (Radar) -> Ludothèque
+  const enrichGameAfterWishlistTransition = async (savedGame: UserGame) => {
+    if (!savedGame.id || !savedGame.igdbId) return;
+    if (typeof navigator !== 'undefined' && !navigator.onLine) return;
+
+    try {
+      const fresh = await getIgdbGameById(savedGame.igdbId);
+      if (!fresh) return;
+
+      const patch = buildIgdbMetadataPatch(savedGame, fresh, {
+        refreshReleaseInfo: true,
+        refreshCriticRating: true,
+      });
+
+      if (Object.keys(patch).length === 0) return;
+
+      await updateGame(savedGame.id, patch);
+
+      if (isMountedRef.current) {
+        setCurrentGame((prev) => ({
+          ...prev,
+          ...patch,
+          updatedAt: Date.now(),
+        }));
+        onUpdated?.();
+      }
+    } catch (err) {
+      // Échec réseau silencieux pour préserver la fluidité Local-First et le mode hors-ligne
+      console.warn(`Enrichissement IGDB silencieux ignoré pour ${savedGame.title}:`, err);
+    }
+  };
+
+  // Synchronisation unitaire manuelle avec IGDB (à la demande du joueur)
   const handleSyncMetadata = async () => {
     if (!currentGame.igdbId) return;
     setIsSyncing(true);
     haptics.selection();
     try {
       const fresh = await getIgdbGameById(currentGame.igdbId);
-      if (fresh) {
-        const newDevs = fresh.developers?.length ? fresh.developers : currentGame.developers;
-        const newPubs = fresh.publishers?.length ? fresh.publishers : currentGame.publishers;
-        const newCritic = fresh.criticRating ?? currentGame.criticRating;
+      if (!fresh) {
+        toast.error(isEn ? 'Failed to fetch from IGDB' : 'Échec de synchronisation IGDB');
+        return;
+      }
 
-        const updatedFields = {
-          developers: newDevs,
-          publishers: newPubs,
-          criticRating: newCritic,
-        };
+      const patch = buildIgdbMetadataPatch(currentGame, fresh, {
+        refreshReleaseInfo: true,
+        refreshCriticRating: true,
+      });
 
-        if (currentGame.id) {
-          await updateGame(currentGame.id, updatedFields);
-        }
+      if (Object.keys(patch).length === 0) {
+        toast.info(isEn ? 'Already up to date on IGDB' : 'Déjà à jour sur IGDB', {
+          description: isEn
+            ? 'No new metadata or press score available yet.'
+            : 'Aucune nouvelle métadonnée ou note presse disponible pour le moment.',
+        });
+        return;
+      }
 
+      if (currentGame.id) {
+        await updateGame(currentGame.id, patch);
+      }
+
+      if (isMountedRef.current) {
         setCurrentGame((prev) => ({
           ...prev,
-          ...updatedFields,
+          ...patch,
+          updatedAt: Date.now(),
         }));
-
-        haptics.success();
-        toast.success(isEn ? 'Metadata updated from IGDB' : 'Métadonnées synchronisées depuis IGDB', {
-          description: currentGame.title,
-        });
         onUpdated?.();
       }
+
+      haptics.success();
+      toast.success(isEn ? 'Metadata updated from IGDB' : 'Métadonnées synchronisées depuis IGDB', {
+        description: currentGame.title,
+      });
     } catch {
       toast.error(isEn ? 'Failed to fetch from IGDB' : 'Échec de synchronisation IGDB');
     } finally {
-      setIsSyncing(false);
+      if (isMountedRef.current) {
+        setIsSyncing(false);
+      }
     }
   };
 
@@ -185,6 +281,7 @@ function GameDetailContent({
   const handleSave = async () => {
     if (!currentGame.id) return;
     try {
+      const previousStatus = currentGame.status;
       const formattedCompletedAt = buildFlexibleCompletedDate(completedYear, completedMonth);
 
       const updatedFields: Partial<Omit<UserGame, 'id' | 'createdAt' | 'updatedAt'>> = {
@@ -217,10 +314,21 @@ function GameDetailContent({
 
       onUpdated?.();
 
+      // Transition Wishlist -> Ludothèque : enrichissement silencieux en arrière-plan si note presse/métadonnées manquantes
+      if (
+        previousStatus === 'wishlist' &&
+        LIBRARY_TRANSITION_STATUSES.has(status) &&
+        needsSilentIgdbEnrichment(updatedGame)
+      ) {
+        void enrichGameAfterWishlistTransition(updatedGame);
+      }
+
       // Repasse immédiatement en mode consultation propre
       setTimeout(() => {
-        setIsSaved(false);
-        setIsEditing(false);
+        if (isMountedRef.current) {
+          setIsSaved(false);
+          setIsEditing(false);
+        }
       }, 250);
     } catch (err) {
       console.error('Erreur mise à jour jeu:', err);
@@ -356,7 +464,11 @@ function GameDetailContent({
               {currentGame.rating > 0 ? (
                 <GameRatingGauge
                   playerRating={currentGame.rating}
-                  criticRating={currentGame.criticRating}
+                  criticRating={
+                    hasValidCriticRating(currentGame.criticRating)
+                      ? currentGame.criticRating
+                      : undefined
+                  }
                   isEditable={false}
                 />
               ) : (
@@ -366,7 +478,7 @@ function GameDetailContent({
                       <Star className="w-4 h-4 text-amber-400" />
                       <span>{t.gameDetail.notRatedYet}</span>
                     </p>
-                    {currentGame.criticRating ? (
+                    {hasValidCriticRating(currentGame.criticRating) ? (
                       <p className="text-[11px] text-muted-foreground">
                         {isEn ? 'Press Score: ' : 'Note Presse IGDB : '}
                         <span className="font-bold text-foreground">{currentGame.criticRating}/100</span>
@@ -386,6 +498,33 @@ function GameDetailContent({
                   >
                     <Pencil className="w-3.5 h-3.5 mr-1.5" />
                     <span>{t.gameDetail.rateGamePrompt}</span>
+                  </Button>
+                </div>
+              )}
+
+              {/* Bouton d'enrichissement manuel si note presse, crédits ou date IGDB manquants / wishlist */}
+              {showIgdbSyncBanner && (
+                <div className="px-3.5 py-2.5 rounded-xl bg-muted/25 border border-border/70 flex items-center justify-between gap-2">
+                  <p className="text-[11px] text-muted-foreground">{igdbSyncPromptText}</p>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={handleSyncMetadata}
+                    disabled={isSyncing}
+                    className="h-7 text-[11px] px-2.5 rounded-lg border-brand/40 text-brand hover:bg-brand/10 shrink-0"
+                  >
+                    {isSyncing ? (
+                      <>
+                        <Loader2 className="w-3 h-3 mr-1 animate-spin" />
+                        <span>{isEn ? 'Syncing...' : 'Synchronisation...'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles className="w-3 h-3 mr-1" />
+                        <span>{isEn ? 'Sync with IGDB' : 'Synchroniser IGDB'}</span>
+                      </>
+                    )}
                   </Button>
                 </div>
               )}
@@ -525,35 +664,6 @@ function GameDetailContent({
                   )}
                 </div>
               </div>
-
-              {/* Bouton d'enrichissement manuel si métadonnées manquantes */}
-              {(!currentGame.developers?.length || !currentGame.publishers?.length) && Boolean(currentGame.igdbId) && (
-                <div className="col-span-1 sm:col-span-2 pt-2 border-t border-border/60 flex items-center justify-between gap-2">
-                  <p className="text-[11px] text-muted-foreground">
-                    {isEn ? 'Missing credits from IGDB?' : 'Crédits créatifs incomplets ?'}
-                  </p>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="outline"
-                    onClick={handleSyncMetadata}
-                    disabled={isSyncing}
-                    className="h-7 text-[11px] px-2.5 rounded-lg border-brand/40 text-brand hover:bg-brand/10 shrink-0"
-                  >
-                    {isSyncing ? (
-                      <>
-                        <Loader2 className="w-3 h-3 mr-1 animate-spin" />
-                        <span>{isEn ? 'Syncing...' : 'Synchronisation...'}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Sparkles className="w-3 h-3 mr-1" />
-                        <span>{isEn ? 'Sync with IGDB' : 'Synchroniser IGDB'}</span>
-                      </>
-                    )}
-                  </Button>
-                </div>
-              )}
             </div>
           </div>
 
@@ -635,7 +745,11 @@ function GameDetailContent({
                   </h4>
                   <GameRatingGauge
                     playerRating={rating}
-                    criticRating={currentGame.criticRating}
+                    criticRating={
+                      hasValidCriticRating(currentGame.criticRating)
+                        ? currentGame.criticRating
+                        : undefined
+                    }
                     isEditable={true}
                     onRatingChange={setRating}
                   />
