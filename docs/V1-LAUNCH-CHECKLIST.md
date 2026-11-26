@@ -14,10 +14,9 @@
 - [x] **Easter egg :** Konami Code (`↑ ↑ ↓ ↓ ← → ← → B A`) via clavier + mini manette HUD ou 7 appuis sur la version dans **À propos** (manette tactile mobile), animation confettis pixels `STAGE CLEARED !`, jingle chiptune Web Audio API et skin export HD **16-Bit Arcade** (`wrappedTheme: 'retro16bit'`).
 - [x] **Préparation de la Bêta 2 ([`package.json`](../package.json) & [`src/data/changelog.ts`](../src/data/changelog.ts)) :**
   - Version incrémentée à `1.0.0-beta.2` avec journal détaillé bilingue (PWA update prompt, toast nouveautés, ergonomie mobile, Web3Forms, filtres IGDB).
-- [ ] **Relais Web3Forms (test bêta en conditions réelles) :** *(implémentation prête dans [`ContactSupportSection`](../src/components/settings/contact-support-section.tsx) avec `FEATURE_FLAGS.privateContactForm = true`)*
-  - Générer la clé publique gratuite sur [web3forms.com](https://web3forms.com).
-  - Renseigner `VITE_WEB3FORMS_ACCESS_KEY` dans `.env.local` et sur **Vercel (Preview & Production)**.
-  - Valider l’envoi réel depuis **Paramètres → Contact** (réception mail + Honeypot + Time Trap `< 3,5 s` + cooldown `60 s`).
+- [x] **Relais Web3Forms (test bêta en conditions réelles) :** *(implémentation prête dans [`ContactSupportSection`](../src/components/settings/contact-support-section.tsx) avec `FEATURE_FLAGS.privateContactForm = true`, enrichie avec contexte version/langue/thème et validation e-mail)*
+  - Clé publique générée et renseignée dans `.env.local` (penser à l'ajouter sur **Vercel Preview & Production**).
+  - Envoi réel validé depuis **Paramètres → Contact**.
 - [ ] **Figer l’URL de Bêta avant d’inviter les testeurs :**
   - StageCleared étant **100 % Local-First** (`IndexedDB` + `localStorage`), toutes les données des testeurs sont rattachées à l’origine exacte du site (*Same-Origin Policy*). Tout changement ultérieur d'URL nécessitera un export/import JSON manuel.
 - [ ] **Déploiement `dev` → `main` & Smoke Test Smartphone :**

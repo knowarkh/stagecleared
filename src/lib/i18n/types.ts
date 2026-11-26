@@ -424,6 +424,7 @@ export interface TranslationSchema {
       successMessage: string;
       errorMessage: string;
       validationError: string;
+      invalidEmailError: string;
     };
   };
   help: {

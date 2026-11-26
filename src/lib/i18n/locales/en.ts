@@ -418,6 +418,7 @@ export const en: TranslationSchema = {
       successMessage: 'Message sent successfully! Thank you for your feedback.',
       errorMessage: 'Unable to send your message right now. Please try again in a moment.',
       validationError: 'Please enter a message of at least 10 characters.',
+      invalidEmailError: 'Please enter a valid email address or leave this field blank.',
     },
   },
   help: {
