@@ -1,13 +1,47 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
+import { APP_CHANGELOG } from '@/data/changelog';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/lib/toast';
 import { useTranslation } from '@/lib/i18n';
 import { RefreshCw, Sparkles, X, Loader2 } from 'lucide-react';
 
 const LAST_SEEN_VERSION_KEY = 'stagecleared_last_seen_version';
+const DISMISSED_SW_AT_KEY = 'stagecleared_pwa_dismissed_at';
+const DISMISSED_SW_SCRIPT_KEY = 'stagecleared_pwa_dismissed_sw';
 const UPDATE_CHECK_INTERVAL_MS = 60 * 60 * 1000; // 1 heure
-const VISIBILITY_THROTTLE_MS = 30 * 1000; // 30 secondes
+const VISIBILITY_THROTTLE_MS = 15 * 60 * 1000; // 15 minutes
+const DISMISS_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 heures
+
+function isUpdateDismissed(waitingWorker: ServiceWorker | null): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const rawAt = window.localStorage.getItem(DISMISSED_SW_AT_KEY);
+    if (!rawAt) return false;
+    const dismissedAt = Number(rawAt);
+    if (!Number.isFinite(dismissedAt) || Date.now() - dismissedAt >= DISMISS_COOLDOWN_MS) {
+      return false;
+    }
+    const dismissedScript = window.localStorage.getItem(DISMISSED_SW_SCRIPT_KEY) || '';
+    const currentScript = waitingWorker?.scriptURL || '';
+    if (dismissedScript && currentScript && dismissedScript !== currentScript) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function clearDismissedUpdate(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.removeItem(DISMISSED_SW_AT_KEY);
+    window.localStorage.removeItem(DISMISSED_SW_SCRIPT_KEY);
+  } catch {
+    // Ignore si localStorage indisponible
+  }
+}
 
 interface PwaUpdatePromptProps {
   onOpenReleaseNotes?: () => void;
@@ -41,14 +75,21 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
     needRefresh: [needRefresh, setNeedRefresh],
     updateServiceWorker,
   } = useRegisterSW({
+    onNeedRefresh() {
+      if (isUpdateDismissed(registrationRef.current?.waiting ?? null)) {
+        setNeedRefresh(false);
+      }
+    },
     onRegisteredSW(_swUrl, registration) {
       if (!registration) return;
       registrationRef.current = registration;
 
-      // Si un Service Worker est déjà en attente au lancement (ex. préchargé en arrière-plan),
-      // on affiche immédiatement le bandeau d'actualisation.
-      if (registration.waiting) {
+      // Si un Service Worker est déjà en attente au lancement (hors report récent via "Plus tard"),
+      // on affiche le bandeau d'actualisation.
+      if (registration.waiting && !isUpdateDismissed(registration.waiting)) {
         setNeedRefresh(true);
+      } else if (registration.waiting && isUpdateDismissed(registration.waiting)) {
+        setNeedRefresh(false);
       }
 
       const checkForUpdate = () => {
@@ -89,17 +130,19 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
     };
   }, []);
 
-  // Détecte une montée de version ou de build effective après rechargement (hors premier lancement)
+  // Détecte une montée de version effective (APP_VERSION + entrée présente dans APP_CHANGELOG) après rechargement
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
       const currentVersion = __APP_VERSION__;
-      const buildSha = __GIT_COMMIT_SHA__;
-      const buildFingerprint = buildSha ? `${currentVersion}+${buildSha}` : currentVersion;
-      const previousFingerprint = window.localStorage.getItem(LAST_SEEN_VERSION_KEY);
-      window.localStorage.setItem(LAST_SEEN_VERSION_KEY, buildFingerprint);
+      const rawPrevious = window.localStorage.getItem(LAST_SEEN_VERSION_KEY);
+      // Normalise les anciens empreintes "<version>+<sha>" pour ne pas déclencher de faux toast lors de la migration
+      const previousVersion = rawPrevious ? rawPrevious.split('+')[0] : null;
+      window.localStorage.setItem(LAST_SEEN_VERSION_KEY, currentVersion);
 
-      if (previousFingerprint && previousFingerprint !== buildFingerprint) {
+      const hasReleaseNotes = APP_CHANGELOG.some((entry) => entry.version === currentVersion);
+
+      if (previousVersion && previousVersion !== currentVersion && hasReleaseNotes) {
         const copy = translationRef.current;
         toast.info(copy.updatedToastTitle(currentVersion), {
           description: copy.updatedToastDesc,
@@ -123,6 +166,7 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
 
   const handleRefresh = async () => {
     setIsUpdating(true);
+    clearDismissedUpdate();
 
     let reloaded = false;
     const triggerReload = () => {
@@ -152,6 +196,15 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
   };
 
   const handleDismiss = () => {
+    try {
+      window.localStorage.setItem(DISMISSED_SW_AT_KEY, String(Date.now()));
+      const waitingScript = registrationRef.current?.waiting?.scriptURL || '';
+      if (waitingScript) {
+        window.localStorage.setItem(DISMISSED_SW_SCRIPT_KEY, waitingScript);
+      }
+    } catch {
+      // Ignore si localStorage indisponible
+    }
     setNeedRefresh(false);
   };
 
