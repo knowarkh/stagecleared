@@ -7,10 +7,11 @@ interface BottomDockProps {
   activeView: ActiveView;
   onViewChange: (view: ActiveView) => void;
   gamesCount?: number;
+  radarCount?: number;
   enableTgaModule?: boolean;
 }
 
-export function BottomDock({ activeView, onViewChange, gamesCount, enableTgaModule = true }: BottomDockProps) {
+export function BottomDock({ activeView, onViewChange, gamesCount, radarCount, enableTgaModule = true }: BottomDockProps) {
   const { t } = useTranslation();
 
   const handleTabClick = (view: ActiveView) => {
@@ -35,6 +36,7 @@ export function BottomDock({ activeView, onViewChange, gamesCount, enableTgaModu
       id: 'radar' as const,
       label: t.nav.radar,
       icon: Compass,
+      badge: radarCount !== undefined && radarCount > 0 ? radarCount : undefined,
     },
     {
       id: 'wrapped' as const,

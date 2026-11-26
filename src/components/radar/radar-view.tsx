@@ -32,9 +32,10 @@ import type { LibraryLayoutMode } from '@/types/game';
 
 interface RadarViewProps {
   onOpenGameDetail?: (igdbId: number) => void;
+  onOpenAddToRadar?: () => void;
 }
 
-export function RadarView({ onOpenGameDetail }: RadarViewProps) {
+export function RadarView({ onOpenGameDetail, onOpenAddToRadar }: RadarViewProps) {
   const [subTab, setSubTab] = useState<'personal' | 'global'>('personal');
   const [days, setDays] = useState<number>(90);
   const [sortOrder, setSortOrder] = useState<'date' | 'hypes'>('hypes');
@@ -346,6 +347,19 @@ export function RadarView({ onOpenGameDetail }: RadarViewProps) {
                 </span>
               )}
             </div>
+
+            {onOpenAddToRadar && (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={onOpenAddToRadar}
+                className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border-brand/40 bg-brand/10 hover:bg-brand text-brand hover:text-white text-xs font-bold shadow-xs transition-all cursor-pointer shrink-0 active:scale-95"
+              >
+                <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+                <span>{t.radar.addToWishlist}</span>
+              </Button>
+            )}
           </div>
         </div>
       </section>
