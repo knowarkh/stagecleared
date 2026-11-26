@@ -862,6 +862,10 @@ async function syncSingleYear(
       }));
     } else {
       if (targetYear >= CURRENT_YEAR) {
+        if (existingData && Array.isArray(existingData.categories) && existingData.categories.length === 0) {
+          console.log(`ℹ️ Édition ${targetYear} déjà initialisée en mode pré-cérémonie (aucune écriture).`);
+          return true;
+        }
         console.log(`ℹ️ Initialisation de l'édition ${targetYear} en mode pré-cérémonie.`);
         const emptyOutput: TgaNomineesFile = {
           year: targetYear,
@@ -948,7 +952,7 @@ async function syncSingleYear(
         ) {
           finalizedNominees.push({
             igdbId: existingNominee.igdbId,
-            title: isExactTitle ? existingNominee.title : nominee.rawTitle,
+            title: existingNominee.title,
             coverUrl: existingNominee.coverUrl,
             releaseYear: existingNominee.releaseYear,
             winner: nominee.winner ? true : undefined,
@@ -1008,6 +1012,18 @@ async function syncSingleYear(
   if (finalizedCategories.length === 0) {
     console.warn(`⚠️ Aucune catégorie à enregistrer pour ${targetYear}.`);
     return false;
+  }
+
+  // Évite toute réécriture (et tout commit cron inutile sur main) si les catégories/nominés n'ont pas changé
+  const hasRealChanges =
+    !existingData ||
+    JSON.stringify(existingData.categories) !== JSON.stringify(finalizedCategories);
+
+  if (!hasRealChanges) {
+    console.log(
+      `ℹ️ Édition ${targetYear} inchangée (${finalizedCategories.length} catégories) : aucune écriture nécessaire.`
+    );
+    return true;
   }
 
   const finalOutput: TgaNomineesFile = {
@@ -1084,6 +1100,10 @@ export function getTgaEdition(year: number): TgaEditionData {
 `;
 
   const indexPath = path.join(editionDir, 'index.ts');
+  const existingIndex = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, 'utf-8') : null;
+  if (existingIndex === content) {
+    return;
+  }
   fs.writeFileSync(indexPath, content, 'utf-8');
   console.log(`📋 Registre central mis à jour : ${path.relative(projectRoot, indexPath)} (${years.length} éditions : ${years.join(', ')})`);
 }
