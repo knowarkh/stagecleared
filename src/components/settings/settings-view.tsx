@@ -81,25 +81,36 @@ interface SettingsViewProps {
   onBackToLibrary?: () => void;
   initialTab?: SettingsTab;
   onTabChange?: (tab: SettingsTab) => void;
+  highlightImport?: boolean;
+  onImportCompleted?: () => void;
 }
 
 export function SettingsView({
   onBackToLibrary,
   initialTab = 'appearance',
   onTabChange,
+  highlightImport = false,
+  onImportCompleted,
 }: SettingsViewProps) {
   const [activeTab, setActiveTab] = useState<SettingsTab>(initialTab);
   const [showAllChangelog, setShowAllChangelog] = useState(false);
   const [versionTapCount, setVersionTapCount] = useState(0);
   const versionTapTimerRef = useRef<number | null>(null);
+  const importSectionRef = useRef<HTMLDivElement>(null);
   const { settings, updateSettings, resolvedTheme } = useAppSettings();
   const { t, language, setLanguage, resolvedLanguage, formatDate } = useTranslation();
   const isEn = resolvedLanguage === 'en';
 
-  // Force le retour en haut de page à chaque changement d'onglet
+  // Force le retour en haut de page à chaque changement d'onglet (sauf focus direct sur l'import de migration)
   useEffect(() => {
+    if (highlightImport && activeTab === 'data') {
+      const timer = window.setTimeout(() => {
+        importSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 120);
+      return () => window.clearTimeout(timer);
+    }
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [activeTab]);
+  }, [activeTab, highlightImport]);
 
   useEffect(() => {
     return () => {
@@ -309,6 +320,7 @@ export function SettingsView({
       const result = await importBackupJson(fileContent, importMode);
       setImportResult(result);
       if (result.success) {
+        onImportCompleted?.();
         toast.success('Données restaurées', {
           description: result.message,
         });
@@ -922,7 +934,25 @@ export function SettingsView({
             )}
 
             {/* Import JSON */}
-            <div className="p-5 rounded-3xl border border-blue-500/25 dark:border-blue-500/20 bg-card shadow-sm space-y-4">
+            <div
+              ref={importSectionRef}
+              className={`p-5 rounded-3xl border bg-card shadow-sm space-y-4 transition-all ${
+                highlightImport
+                  ? 'border-brand/60 ring-2 ring-brand/40 shadow-md shadow-brand/10'
+                  : 'border-blue-500/25 dark:border-blue-500/20'
+              }`}
+            >
+              {highlightImport && (
+                <div className="p-3.5 rounded-2xl bg-brand/10 border border-brand/30 text-xs space-y-1 animate-in fade-in duration-300">
+                  <div className="font-bold text-brand flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                    <span>{t.domainMigration.importCalloutTitle}</span>
+                  </div>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {t.domainMigration.importCalloutDesc}
+                  </p>
+                </div>
+              )}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h4 className="text-sm font-semibold flex items-center gap-2">

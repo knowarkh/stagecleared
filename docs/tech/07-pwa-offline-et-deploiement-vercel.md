@@ -30,3 +30,13 @@ Le fichier [`vercel.json`](../../vercel.json) sécurise le déploiement SPA + Se
   - `/assets/(.*)` et `/workbox-(.*).js` : `public, max-age=31536000, immutable`.
 - **En-têtes de sécurité HTTP :** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `X-XSS-Protection: 1; mode=block`, `Referrer-Policy: strict-origin-when-cross-origin`.
 
+## 4. Migration de domaine Local-First (Same-Origin Policy)
+
+StageCleared stockant 100 % des données utilisateur dans `IndexedDB` et `localStorage`, tout changement de domaine (ex. passage de `*.vercel.app` vers un sous-domaine personnalisé HTTPS) crée une origine navigateur vierge.
+
+Pour éviter toute perte de données pendant la transition :
+- **Activation pilotée par environnement (`VITE_APP_URL`) :** [`src/lib/domain-migration.ts`](../../src/lib/domain-migration.ts) valide que `VITE_APP_URL` pointe vers une origine HTTPS personnalisée (hors `localhost` et `*.vercel.app`). Tant que la variable n’est pas configurée, le dispositif reste totalement dormant.
+- **Bandeau adaptatif sur l’ancienne origine :** [`src/components/layout/domain-migration-banner.tsx`](../../src/components/layout/domain-migration-banner.tsx) s’affiche uniquement sur `*.vercel.app` (ou en dev via `?previewMigration=1`), adapte son message via `useLiveQuery` selon la présence de données locales, et propose un parcours en 2 étapes : export direct (`downloadBackupFile()`) puis ouverture du nouveau domaine avec `?migrate=import`.
+- **Atterrissage guidé (`?migrate=import`) :** [`src/App.tsx`](../../src/App.tsx) ouvre directement **Paramètres → Données**, nettoie le paramètre d’URL (`history.replaceState`) et met en surbrillance la carte d’import JSON dans [`src/components/settings/settings-view.tsx`](../../src/components/settings/settings-view.tsx).
+- **Règle d’or Vercel :** attacher le nouveau domaine en parallèle sur `main` **sans** redirection HTTP `301`/`308` depuis `*.vercel.app` pendant la période de transition, afin que les utilisateurs puissent toujours ouvrir l’ancienne origine pour exporter leur sauvegarde.
+

@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { GameSearchDialog } from '@/components/game/game-search-dialog';
 import { GameDetailDialog } from '@/components/game/game-detail-dialog';
@@ -8,9 +8,12 @@ import { GameListItem } from '@/components/game/game-list-item';
 import { SettingsView, type SettingsTab } from '@/components/settings/settings-view';
 import { HomeView } from '@/components/home/home-view';
 import { Toaster } from '@/components/ui/toast';
+import { toast } from '@/lib/toast';
 import { BottomDock, type ActiveView } from '@/components/layout/bottom-dock';
 import { HelpDialog } from '@/components/layout/help-dialog';
 import { PwaUpdatePrompt } from '@/components/layout/pwa-update-prompt';
+import { DomainMigrationBanner } from '@/components/layout/domain-migration-banner';
+import { isMigrationImportLanding } from '@/lib/domain-migration';
 import { KonamiEasterEgg } from '@/components/easter-egg/konami-easter-egg';
 import { StageClearedLogo } from '@/components/brand/logo';
 import { RadarView } from '@/components/radar/radar-view';
@@ -55,7 +58,19 @@ export default function App() {
   const { settings, updateSettings } = useAppSettings();
   const { t, resolvedLanguage } = useTranslation();
   const isEn = resolvedLanguage === 'en';
+  const [highlightMigrationImport, setHighlightMigrationImport] = useState<boolean>(() =>
+    isMigrationImportLanding()
+  );
+  const migrationToastCopyRef = useRef(t.domainMigration);
+  useEffect(() => {
+    migrationToastCopyRef.current = t.domainMigration;
+  }, [t.domainMigration]);
+
   const [activeView, setActiveView] = useState<ActiveView>(() => {
+    // Raccourci de migration de domaine (?migrate=import) -> ouvre directement Paramètres > Données
+    if (isMigrationImportLanding()) {
+      return 'settings';
+    }
     // Prise en charge des raccourcis PWA (ex: ?view=radar ou ?view=library)
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -76,11 +91,13 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchDefaultStatus, setSearchDefaultStatus] = useState<GameStatus>('backlog');
   const [helpOpen, setHelpOpen] = useState(false);
-  const [settingsTabKey, setSettingsTabKey] = useState<{ tab: SettingsTab; key: number }>({
-    tab: 'appearance',
+  const [settingsTabKey, setSettingsTabKey] = useState<{ tab: SettingsTab; key: number }>(() => ({
+    tab: isMigrationImportLanding() ? 'data' : 'appearance',
     key: 0,
-  });
-  const [activeSettingsTab, setActiveSettingsTab] = useState<SettingsTab>('appearance');
+  }));
+  const [activeSettingsTab, setActiveSettingsTab] = useState<SettingsTab>(() =>
+    isMigrationImportLanding() ? 'data' : 'appearance'
+  );
   const [returnFromSettingsView, setReturnFromSettingsView] = useState<ActiveView>('home');
   const openSettingsTab = (tab: SettingsTab) => {
     if (currentView !== 'settings') {
@@ -90,6 +107,24 @@ export default function App() {
     setActiveSettingsTab(tab);
     setActiveView('settings');
   };
+
+  // Nettoyage de l'URL et toast d'accueil lors de l'arrivée depuis l'ancien domaine (?migrate=import)
+  useEffect(() => {
+    if (!isMigrationImportLanding()) return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('migrate');
+      const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+      window.history.replaceState({}, '', nextUrl);
+    } catch {
+      // Ignore si History API indisponible
+    }
+    const copy = migrationToastCopyRef.current;
+    toast.info(copy.importLandingToastTitle, {
+      description: copy.importLandingToastDesc,
+      duration: 7000,
+    });
+  }, []);
   const [selectedGame, setSelectedGame] = useState<UserGame | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<GameStatus | 'all'>('all');
@@ -519,6 +554,9 @@ export default function App() {
         </div>
       </header>
 
+      {/* Bandeau temporaire de migration de domaine (actif uniquement sur *.vercel.app si VITE_APP_URL pointe vers le nouveau domaine) */}
+      <DomainMigrationBanner />
+
       {/* Corps principal : marge basse dynamique pour éviter que le BottomDock et le FAB ne masquent du contenu sur mobile */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-8 pb-[calc(8.5rem+env(safe-area-inset-bottom))] md:pb-12">
         {currentView === 'home' && (
@@ -542,6 +580,8 @@ export default function App() {
             initialTab={activeSettingsTab}
             onTabChange={setActiveSettingsTab}
             onBackToLibrary={() => setActiveView(returnFromSettingsView)}
+            highlightImport={highlightMigrationImport}
+            onImportCompleted={() => setHighlightMigrationImport(false)}
           />
         )}
 
