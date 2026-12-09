@@ -51,6 +51,38 @@ function apiDevPlugin(env: Record<string, string>): Plugin {
   }
 }
 
+/**
+ * Plugin Vite émettant un manifeste léger `/version.json` contenant `__APP_VERSION__`.
+ * Permet à `PwaUpdatePrompt` de distinguer une véritable montée de version applicative
+ * d'un redéploiement technique (ex. synchronisation TGA ou rebuild Vercel) afin d'éviter
+ * les faux bandeaux « Mise à jour disponible ».
+ */
+function versionManifestPlugin(appVersion: string): Plugin {
+  const payload = `${JSON.stringify({ version: appVersion }, null, 2)}\n`
+
+  return {
+    name: "version-manifest",
+    generateBundle() {
+      this.emitFile({
+        type: "asset",
+        fileName: "version.json",
+        source: payload,
+      })
+    },
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (req.url && req.url.split("?")[0] === "/version.json") {
+          res.setHeader("Content-Type", "application/json; charset=utf-8")
+          res.setHeader("Cache-Control", "no-store")
+          res.end(payload)
+          return
+        }
+        next()
+      })
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => {
   // Charge toutes les variables d'environnement (y compris non préfixées par VITE_) depuis .env.local
   const env = loadEnv(mode, process.cwd(), "")
@@ -70,19 +102,11 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       apiDevPlugin(env),
+      versionManifestPlugin(appVersion),
       VitePWA({
         registerType: "prompt",
-        includeAssets: [
-          "favicon.svg",
-          "icons.svg",
-          "apple-touch-icon.png",
-          "pwa-192x192.png",
-          "pwa-512x512.png",
-          "pwa-maskable-512x512.png",
-          "pwa-192x192-v2.png",
-          "pwa-512x512-v2.png",
-          "pwa-maskable-512x512-v2.png",
-        ],
+        // Les icônes et SVG de public/ sont déjà couverts par workbox.globPatterns (évite les doublons de précaching)
+        includeAssets: [],
         manifest: {
           name: "StageCleared • Tracker de Ludothèque & Pronostics TGA",
           short_name: "StageCleared",
@@ -156,8 +180,7 @@ export default defineConfig(({ mode }) => {
         },
         workbox: {
           cleanupOutdatedCaches: true,
-          clientsClaim: true,
-          navigateFallbackDenylist: [/^\/api\//, /^\/_vercel\//],
+          navigateFallbackDenylist: [/^\/api\//, /^\/_vercel\//, /^\/version\.json$/],
           globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
           runtimeCaching: [
             {
