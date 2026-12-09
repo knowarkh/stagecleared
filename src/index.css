@@ -237,4 +237,14 @@
   .animate-pixel-burst {
     animation: pixel-confetti-burst 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
+
+  /* Barre de progression fluide façon Spotify / Instagram Stories (GPU scaleX) */
+  @keyframes wrapped-story-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
 }
