@@ -699,85 +699,34 @@ function GameDetailContent({
         <>
           {/* Header Mode Édition */}
           <DialogHeader className="p-4 pr-12 sm:p-6 sm:pr-14 border-b border-border bg-muted/30">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <img
-                  src={currentGame.coverUrl}
-                  alt={currentGame.title}
-                  className="w-12 h-16 sm:w-14 sm:h-20 object-cover rounded-xl bg-muted shadow-md border border-border shrink-0"
-                />
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <DialogTitle className="text-base sm:text-lg font-extrabold tracking-tight text-foreground truncate">
-                      {currentGame.title}
-                    </DialogTitle>
-                    <Badge className="bg-brand/15 text-brand border-brand/30 text-[10px] font-bold px-2 py-0.5 rounded-md">
-                      {t.gameDetail.editTitle}
-                    </Badge>
-                  </div>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    {isEn ? 'Modify your rating, status and completion dates.' : 'Ajustez votre note, statut et date de fin.'}
-                  </p>
+            <div className="flex items-center gap-3 min-w-0">
+              <img
+                src={currentGame.coverUrl}
+                alt={currentGame.title}
+                className="w-12 h-16 sm:w-14 sm:h-20 object-cover rounded-xl bg-muted shadow-md border border-border shrink-0"
+              />
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <DialogTitle className="text-base sm:text-lg font-extrabold tracking-tight text-foreground truncate">
+                    {currentGame.title}
+                  </DialogTitle>
+                  <Badge className="bg-brand/15 text-brand border-brand/30 text-[10px] font-bold px-2 py-0.5 rounded-md">
+                    {t.gameDetail.editTitle}
+                  </Badge>
                 </div>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {isEn ? 'Modify your rating, status and completion dates.' : 'Ajustez votre note, statut et date de fin.'}
+                </p>
               </div>
-
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={handleCancelEditing}
-                className="h-8 px-2.5 rounded-lg text-xs text-muted-foreground hover:text-foreground hidden sm:flex items-center gap-1"
-              >
-                <X className="w-3.5 h-3.5" />
-                <span>{t.gameDetail.cancelButton}</span>
-              </Button>
             </div>
           </DialogHeader>
 
-          {/* Corps Formulaire d'Édition */}
+          {/* Corps Formulaire d'Édition : Flux chronologique naturel (Suivi -> Verdict) */}
           <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-              {/* COLONNE GAUCHE (Desktop) : Slider Notation & Micro-Critique */}
-              <div className="md:col-span-7 space-y-6">
-                <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
-                    <span>{isEn ? '100-Point Rating & Critical Divergence' : 'Notation Centésimale & Écart Presse'}</span>
-                  </h4>
-                  <GameRatingGauge
-                    playerRating={rating}
-                    criticRating={
-                      hasValidCriticRating(currentGame.criticRating)
-                        ? currentGame.criticRating
-                        : undefined
-                    }
-                    isEditable={true}
-                    onRatingChange={setRating}
-                  />
-                </div>
-
-                {/* Micro-critique personnelle */}
-                <div className="space-y-2">
-                  <label
-                    htmlFor="user-review-input"
-                    className="text-xs font-semibold text-foreground flex items-center gap-1.5"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 text-brand" />
-                    <span>{t.gameDetail.userReview} :</span>
-                  </label>
-                  <textarea
-                    id="user-review-input"
-                    rows={4}
-                    value={userReview}
-                    onChange={(e) => setUserReview(e.target.value)}
-                    placeholder={t.gameDetail.reviewPlaceholder}
-                    className="w-full rounded-2xl bg-muted/40 border border-border text-foreground text-base sm:text-xs p-3.5 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand shadow-inner transition-all"
-                  />
-                </div>
-              </div>
-
-              {/* COLONNE DROITE (Desktop) : Statut, Plateforme, Date Flexible, GOTY */}
-              <div className="md:col-span-5 space-y-6">
-                {/* Statut du cycle de vie */}
+              {/* COLONNE GAUCHE (et HAUT sur mobile) : Suivi & Contexte (Statut, Plateforme, Temps, Date) */}
+              <div className="md:col-span-5 space-y-5">
+                {/* 1. Statut du cycle de vie */}
                 <div className="space-y-2.5">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     {t.gameDetail.statusLabel}
@@ -810,7 +759,7 @@ function GameDetailContent({
                   </div>
                 </div>
 
-                {/* Support / Plateforme */}
+                {/* 2. Support / Plateforme */}
                 <div className="space-y-2">
                   <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                     <Gamepad className="w-3.5 h-3.5 text-muted-foreground" />
@@ -834,7 +783,7 @@ function GameDetailContent({
                   </div>
                 </div>
 
-                {/* Temps de jeu */}
+                {/* 3. Temps de jeu */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
                     <label
@@ -880,8 +829,14 @@ function GameDetailContent({
                   />
                 </div>
 
-                {/* Sélecteur souple "Terminé le" (Année obligatoire si rempli, Mois optionnel) */}
-                <div className="space-y-2 p-3.5 rounded-2xl bg-muted/30 border border-border/80">
+                {/* 4. Sélecteur souple "Terminé le" (mis en avant si Terminé/Platine) */}
+                <div
+                  className={`space-y-2 p-3.5 rounded-2xl border transition-colors ${
+                    status === 'completed' || status === 'mastered'
+                      ? 'bg-brand/5 border-brand/40 shadow-2xs'
+                      : 'bg-muted/25 border-border/70 opacity-85'
+                  }`}
+                >
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                       <CalendarCheck className="w-3.5 h-3.5 text-brand" />
@@ -968,8 +923,28 @@ function GameDetailContent({
                     </p>
                   )}
                 </div>
+              </div>
 
-                {/* Carte Toggle Candidat GOTY Personnel */}
+              {/* COLONNE DROITE (et SUITE sur mobile) : Verdict (Note 0-100, Candidat GOTY, Micro-Critique) */}
+              <div className="md:col-span-7 space-y-5">
+                {/* 5. Notation Centésimale & Divergence Critique */}
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
+                    <span>{isEn ? '100-Point Rating & Critical Divergence' : 'Notation Centésimale & Écart Presse'}</span>
+                  </h4>
+                  <GameRatingGauge
+                    playerRating={rating}
+                    criticRating={
+                      hasValidCriticRating(currentGame.criticRating)
+                        ? currentGame.criticRating
+                        : undefined
+                    }
+                    isEditable={true}
+                    onRatingChange={setRating}
+                  />
+                </div>
+
+                {/* 6. Carte Toggle Candidat GOTY Personnel */}
                 <div
                   onClick={() => {
                     haptics.toggle();
@@ -1043,6 +1018,25 @@ function GameDetailContent({
                       )}
                     </Button>
                   </div>
+                </div>
+
+                {/* 7. Micro-critique personnelle */}
+                <div className="space-y-2">
+                  <label
+                    htmlFor="user-review-input"
+                    className="text-xs font-semibold text-foreground flex items-center gap-1.5"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 text-brand" />
+                    <span>{t.gameDetail.userReview} :</span>
+                  </label>
+                  <textarea
+                    id="user-review-input"
+                    rows={4}
+                    value={userReview}
+                    onChange={(e) => setUserReview(e.target.value)}
+                    placeholder={t.gameDetail.reviewPlaceholder}
+                    className="w-full rounded-2xl bg-muted/40 border border-border text-foreground text-base sm:text-xs p-3.5 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand shadow-inner transition-all"
+                  />
                 </div>
               </div>
             </div>
