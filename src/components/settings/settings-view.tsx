@@ -561,13 +561,13 @@ export function SettingsView({
                   {t.settings.preferences.languageDesc}
                 </p>
               </div>
-              <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border shrink-0 self-start sm:self-auto">
+              <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 bg-muted p-1 rounded-xl border border-border w-full sm:w-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => {
                     setLanguage('fr');
                   }}
-                  className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                  className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     language === 'fr'
                       ? 'bg-card text-foreground font-semibold shadow-xs'
                       : 'text-muted-foreground hover:text-foreground'
@@ -581,7 +581,7 @@ export function SettingsView({
                   onClick={() => {
                     setLanguage('en');
                   }}
-                  className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                  className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     language === 'en'
                       ? 'bg-card text-foreground font-semibold shadow-xs'
                       : 'text-muted-foreground hover:text-foreground'
@@ -595,7 +595,7 @@ export function SettingsView({
                   onClick={() => {
                     setLanguage('system');
                   }}
-                  className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                  className={`text-[11px] px-2.5 py-1.5 rounded-lg font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     language === 'system'
                       ? 'bg-card text-foreground font-semibold shadow-xs'
                       : 'text-muted-foreground hover:text-foreground'
@@ -618,48 +618,48 @@ export function SettingsView({
                   {t.settings.preferences.startViewDesc}
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-1 bg-muted p-1 rounded-xl border border-border self-start sm:self-auto shrink-0">
+              <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 bg-muted p-1 rounded-xl border border-border w-full sm:w-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => {
                     updateSettings({ defaultStartView: 'home' });
                   }}
-                  className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                  className={`text-[11px] px-2.5 py-1.5 sm:py-1 rounded-lg font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     (settings.defaultStartView || 'home') === 'home'
                       ? 'bg-card text-foreground font-semibold shadow-xs'
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
-                  <Home className="w-3 h-3 text-brand" />
-                  <span>{t.settings.preferences.viewHome}</span>
+                  <Home className="w-3 h-3 text-brand shrink-0" />
+                  <span className="truncate">{t.settings.preferences.viewHome}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => {
                     updateSettings({ defaultStartView: 'library' });
                   }}
-                  className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                  className={`text-[11px] px-2.5 py-1.5 sm:py-1 rounded-lg font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     settings.defaultStartView === 'library'
                       ? 'bg-card text-foreground font-semibold shadow-xs'
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
-                  <Gamepad2 className="w-3 h-3 text-brand" />
-                  <span>{t.settings.preferences.viewLibrary}</span>
+                  <Gamepad2 className="w-3 h-3 text-brand shrink-0" />
+                  <span className="truncate">{t.settings.preferences.viewLibrary}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => {
                     updateSettings({ defaultStartView: 'radar' });
                   }}
-                  className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition-colors ${
+                  className={`text-[11px] px-2.5 py-1.5 sm:py-1 rounded-lg font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     settings.defaultStartView === 'radar'
                       ? 'bg-card text-foreground font-semibold shadow-xs'
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
-                  <Compass className="w-3 h-3 text-brand" />
-                  <span>{t.settings.preferences.viewRadar}</span>
+                  <Compass className="w-3 h-3 text-brand shrink-0" />
+                  <span className="truncate">{t.settings.preferences.viewRadar}</span>
                 </button>
               </div>
             </div>
@@ -709,13 +709,13 @@ export function SettingsView({
                   {t.settings.preferences.radarSortDesc}
                 </p>
               </div>
-              <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border self-start sm:self-auto shrink-0">
+              <div className="grid grid-cols-2 sm:inline-flex items-center gap-1 bg-muted p-1 rounded-xl border border-border w-full sm:w-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => {
                     updateSettings({ defaultRadarSort: 'hypes' });
                   }}
-                  className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition-colors ${
+                  className={`text-[11px] px-2.5 py-1.5 sm:py-1 rounded-lg font-medium flex items-center justify-center gap-1 transition-colors cursor-pointer ${
                     settings.defaultRadarSort === 'hypes'
                       ? 'bg-card text-foreground font-semibold shadow-sm'
                       : 'text-muted-foreground hover:text-foreground'
@@ -728,7 +728,7 @@ export function SettingsView({
                   onClick={() => {
                     updateSettings({ defaultRadarSort: 'date' });
                   }}
-                  className={`text-[11px] px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition-colors ${
+                  className={`text-[11px] px-2.5 py-1.5 sm:py-1 rounded-lg font-medium flex items-center justify-center gap-1 transition-colors cursor-pointer ${
                     settings.defaultRadarSort === 'date'
                       ? 'bg-card text-foreground font-semibold shadow-sm'
                       : 'text-muted-foreground hover:text-foreground'
@@ -859,7 +859,7 @@ export function SettingsView({
                   size="sm"
                   onClick={handleEnrichIncompleteGames}
                   disabled={incompleteGames.length === 0 || isEnriching}
-                  className="bg-brand hover:brightness-110 text-white flex items-center gap-2 text-xs rounded-xl shadow-md shrink-0 disabled:opacity-50 cursor-pointer"
+                  className="w-full sm:w-auto h-10 sm:h-9 bg-brand hover:brightness-110 text-white flex items-center justify-center gap-2 text-xs rounded-xl shadow-md shrink-0 disabled:opacity-50 cursor-pointer"
                 >
                   {isEnriching ? (
                     <>
@@ -878,8 +878,8 @@ export function SettingsView({
                       <span>
                         {incompleteGames.length > 0
                           ? isEn
-                            ? `Enrich (${incompleteGames.length} games)`
-                            : `Compléter (${incompleteGames.length} jeux)`
+                            ? `Enrich (${incompleteGames.length} ${incompleteGames.length > 1 ? 'games' : 'game'})`
+                            : `Compléter (${incompleteGames.length} ${incompleteGames.length > 1 ? 'jeux' : 'jeu'})`
                           : isEn
                           ? 'All up to date'
                           : 'Tout est à jour'}
@@ -920,7 +920,7 @@ export function SettingsView({
               <Button
                 size="sm"
                 onClick={handleExport}
-                className="bg-brand hover:brightness-110 text-white flex items-center gap-1.5 text-xs rounded-xl shadow-md shrink-0 self-start sm:self-auto"
+                className="w-full sm:w-auto h-10 sm:h-9 bg-brand hover:brightness-110 text-white flex items-center justify-center gap-1.5 text-xs rounded-xl shadow-md shrink-0 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>{isEn ? 'Export JSON' : 'Exporter JSON'}</span>
@@ -966,7 +966,7 @@ export function SettingsView({
                   </p>
                 </div>
 
-                <div className="shrink-0 self-start sm:self-auto">
+                <div className="w-full sm:w-auto shrink-0">
                   <input
                     ref={fileInputRef}
                     type="file"
@@ -977,10 +977,10 @@ export function SettingsView({
                   />
                   <label
                     htmlFor="settings-backup-input"
-                    className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border bg-muted hover:bg-muted/80 text-foreground text-xs font-medium transition-colors shadow-xs"
+                    className="cursor-pointer w-full sm:w-auto h-10 sm:h-9 flex sm:inline-flex items-center justify-center gap-1.5 px-3.5 rounded-xl border border-border bg-muted hover:bg-muted/80 text-foreground text-xs font-medium transition-colors shadow-xs"
                   >
-                    <FileJson className="w-4 h-4 text-blue-500" />
-                    <span>{selectedFile ? selectedFile.name : isEn ? 'Choose a JSON file...' : 'Choisir un fichier JSON...'}</span>
+                    <FileJson className="w-4 h-4 text-blue-500 shrink-0" />
+                    <span className="truncate">{selectedFile ? selectedFile.name : isEn ? 'Choose a JSON file...' : 'Choisir un fichier JSON...'}</span>
                   </label>
                 </div>
               </div>
@@ -993,14 +993,14 @@ export function SettingsView({
                     <span className="font-medium text-foreground">🏆 {previewInfo.predictionsCount} {isEn ? 'prediction(s)' : 'pronostic(s)'}</span>
                   </div>
 
-                  <div className="flex items-center gap-2 self-start sm:self-auto">
-                    <div className="inline-flex p-1 bg-background rounded-xl border border-border">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto">
+                    <div className="grid grid-cols-2 sm:inline-flex p-1 bg-background rounded-xl border border-border w-full sm:w-auto">
                       <button
                         type="button"
                         onClick={() => {
                           setImportMode('merge');
                         }}
-                        className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
+                        className={`text-xs px-2.5 py-1.5 sm:py-1 rounded-lg font-medium transition-colors text-center cursor-pointer ${
                           importMode === 'merge'
                             ? 'bg-card text-foreground font-semibold shadow-xs'
                             : 'text-muted-foreground hover:text-foreground'
@@ -1013,7 +1013,7 @@ export function SettingsView({
                         onClick={() => {
                           setImportMode('replace');
                         }}
-                        className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
+                        className={`text-xs px-2.5 py-1.5 sm:py-1 rounded-lg font-medium transition-colors text-center cursor-pointer ${
                           importMode === 'replace'
                             ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 font-semibold shadow-xs'
                             : 'text-muted-foreground hover:text-foreground'
@@ -1027,7 +1027,7 @@ export function SettingsView({
                       size="sm"
                       disabled={isImporting}
                       onClick={handleRunImport}
-                      className="bg-brand hover:brightness-110 text-white flex items-center gap-1.5 text-xs rounded-xl h-8.5 shadow-sm"
+                      className="w-full sm:w-auto bg-brand hover:brightness-110 text-white flex items-center justify-center gap-1.5 text-xs rounded-xl h-10 sm:h-8.5 shadow-sm cursor-pointer"
                     >
                       {isImporting ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />

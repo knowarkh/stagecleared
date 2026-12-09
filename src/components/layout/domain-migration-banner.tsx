@@ -109,7 +109,7 @@ export function DomainMigrationBanner() {
             href={migration.targetOrigin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl bg-brand hover:brightness-110 text-white text-xs font-semibold shadow-sm transition-all shrink-0 self-start sm:self-auto"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl bg-brand hover:brightness-110 text-white text-xs font-semibold shadow-sm transition-all shrink-0"
           >
             <span>{migration.targetHostname}</span>
             <ExternalLink className="w-3.5 h-3.5" />

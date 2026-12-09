@@ -177,11 +177,11 @@ export function GameSortFilterBar({
         </div>
       </div>
 
-      {/* Contrôles modernes de tri et filtres (pliables sur mobile, toujours visibles dès sm) */}
+      {/* Contrôles modernes de tri et filtres (grille 2 colonnes sur mobile, ligne flex dès sm) */}
       <div
         className={`${
-          mobileFiltersOpen ? 'flex' : 'hidden'
-        } sm:flex flex-wrap items-center gap-1.5 sm:gap-2 pt-1 sm:pt-0`}
+          mobileFiltersOpen ? 'grid' : 'hidden'
+        } grid-cols-2 gap-2 w-full pt-2 sm:pt-0 sm:flex sm:flex-wrap sm:items-center sm:w-auto sm:gap-2`}
       >
         {/* Sélecteur de Tri */}
         <CustomSelect<LibrarySortOption>
@@ -191,6 +191,7 @@ export function GameSortFilterBar({
           icon={<ArrowUpDown className="w-3.5 h-3.5" />}
           isActive={sortOption !== 'updatedAt-desc'}
           title={t.library.sortLabel}
+          className="w-full sm:w-auto"
         />
 
         {/* Filtre Plateforme */}
@@ -201,6 +202,7 @@ export function GameSortFilterBar({
           icon={<Gamepad2 className="w-3.5 h-3.5" />}
           isActive={platformFilter !== 'all'}
           title={t.library.filterPlatform}
+          className="w-full sm:w-auto"
         />
 
         {/* Filtre Année */}
@@ -212,6 +214,7 @@ export function GameSortFilterBar({
           isActive={yearFilter !== 'all'}
           align="right"
           title={t.library.filterYear}
+          className="w-full sm:w-auto"
         />
 
         {/* Bouton Tactile GOTY Top 10 */}
@@ -220,7 +223,7 @@ export function GameSortFilterBar({
           size="sm"
           variant={gotyOnly ? 'default' : 'outline'}
           onClick={handleToggleGoty}
-          className={`h-9 sm:h-8 text-xs rounded-xl px-2.5 flex items-center gap-1.5 transition-all select-none ${
+          className={`w-full sm:w-auto h-9 sm:h-8 text-xs rounded-xl px-2.5 flex items-center justify-center gap-1.5 transition-all select-none ${
             gotyOnly
               ? 'bg-amber-500 text-neutral-950 font-bold border-amber-400 shadow-md shadow-amber-500/20 hover:bg-amber-400'
               : 'border-border bg-card dark:bg-neutral-900/60 text-muted-foreground hover:text-foreground hover:border-amber-500/40'
@@ -238,7 +241,7 @@ export function GameSortFilterBar({
             size="sm"
             variant="ghost"
             onClick={handleReset}
-            className="h-9 sm:h-8 text-xs px-2.5 text-muted-foreground hover:text-foreground rounded-xl flex items-center gap-1 hover:bg-muted"
+            className="col-span-2 sm:col-span-1 w-full sm:w-auto h-9 sm:h-8 text-xs px-2.5 text-muted-foreground hover:text-foreground rounded-xl flex items-center justify-center gap-1 hover:bg-muted border border-border/60 sm:border-0"
             title={t.library.resetFilters}
           >
             <RotateCcw className="w-3 h-3" />
