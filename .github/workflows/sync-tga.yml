@@ -97,25 +97,6 @@ jobs:
           echo "| **Données Modifiées** | ${{ steps.git_status.outputs.has_changes == 'true' && '✨ Oui (mise à jour détectée)' || 'ℹ️ Non (données déjà à jour)' }} |" >> $GITHUB_STEP_SUMMARY
           echo "| **Événement Déclencheur** | \`${{ github.event_name }}\` |" >> $GITHUB_STEP_SUMMARY
 
-      - name: 📢 Alerte GitHub Issue (En cas de nouvelles données détectées)
-        if: success() && steps.git_status.outputs.has_changes == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          DATE_STR="$(date -u '+%d/%m/%Y à %H:%M UTC')"
-          gh issue create \
-            --title "🏆 [TGA] Nouveaux nominés ou palmarès détectés ($DATE_STR)" \
-            --body "### 🎮 Synchronisation The Game Awards Réussie !
-
-          Le pipeline d'automatisation a détecté et synchronisé de nouvelles données pour les Game Awards.
-
-          - **Date d'exécution :** $DATE_STR
-          - **Déclencheur :** \`${{ github.event_name }}\`
-          - **Fichiers actualisés :** \`src/data/tga/\`
-          - **Déploiement Vercel :** Déclenché automatiquement en production.
-
-          > Les catégories officielles et le palmarès de l'application sont désormais à jour !"
-
       - name: 🚨 Alerte GitHub Issue (En cas d'échec / plantage)
         if: failure()
         env:
