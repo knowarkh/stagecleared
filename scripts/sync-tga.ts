@@ -614,7 +614,7 @@ async function extractFromWikipedia(
 
   const res = await fetch(url, {
     headers: {
-      'User-Agent': 'StageCleared-TGA-Sync/1.0 (contact@stagecleared.com; https://stagecleared.com)',
+      'User-Agent': 'StageCleared-TGA-Sync/1.0 (https://stagecleared.arkhworks.com)',
     },
   });
 

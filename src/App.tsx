@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { GameSearchDialog } from '@/components/game/game-search-dialog';
 import { GameDetailDialog } from '@/components/game/game-detail-dialog';
 import { GameEmptyState } from '@/components/game/game-empty-state';
@@ -1032,8 +1033,9 @@ export default function App() {
       {/* Système de Toasts Gaming global */}
       <Toaster />
 
-      {/* Télémétrie anonyme sans cookies (Vercel Web Analytics) */}
+      {/* Télémétrie anonyme sans cookies (Vercel Web Analytics & Speed Insights) */}
       <Analytics />
+      <SpeedInsights />
     </div>
   );
 }
