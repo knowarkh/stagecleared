@@ -36,6 +36,32 @@ export function getReleaseChannel(version: string): ReleaseChannel {
  */
 export const APP_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.0.0',
+    date: '2026-12-10',
+    channel: 'stable',
+    title: {
+      fr: 'Version 1.0.0 — Sortie Publique Stable & Socle stagecleared.arkhworks.com',
+      en: 'Version 1.0.0 — Public Stable Release & stagecleared.arkhworks.com Launch',
+    },
+    changes: [
+      {
+        type: 'feat',
+        fr: 'Ouverture publique officielle : activation des liens GitHub Issues dans Paramètres → À propos et suivi des performances Web Vitals via Vercel Speed Insights.',
+        en: 'Official public launch: enabled GitHub Issues links in Settings → About and Web Vitals monitoring via Vercel Speed Insights.',
+      },
+      {
+        type: 'feat',
+        fr: 'Watermarks des exports HD (Game Wrapped, Grille TGA, Hall of Fame, Podium Top 3) alignés sur stagecleared.arkhworks.com et publication automatisée des GitHub Releases.',
+        en: 'HD export watermarks (Game Wrapped, TGA Grid, Hall of Fame, Top 3 Podium) aligned to stagecleared.arkhworks.com with automated GitHub Releases.',
+      },
+      {
+        type: 'fix',
+        fr: 'Durcissement sécurité et robustesse : validation stricte des entrées du proxy IGDB (échappement APICalypse, timeouts réseau) et assainissement complet des sauvegardes JSON avant import IndexedDB.',
+        en: 'Security and robustness hardening: strict IGDB proxy input validation (APICalypse escaping, network timeouts) and full JSON backup sanitization before IndexedDB import.',
+      },
+    ],
+  },
+  {
     version: '1.0.0-beta.4',
     date: '2026-12-10',
     channel: 'beta',

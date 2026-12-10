@@ -3,7 +3,7 @@
 > **Le tracker ludique Local-First nouvelle génération : Cockpit de suivi, Ludothèque sur 100, Radar de sorties IGDB, Bilan Annuel & The Game Awards.**  
 > Répertoriez votre ludothèque, comparez vos notes à la presse internationale avec la double jauge critique, anticipez les sorties majeures et exportez vos rétrospectives en haute résolution — sans compte utilisateur ni base cloud.
 
-[![Version](https://img.shields.io/badge/Version-1.0.0--beta.4-amber?style=flat-square)](package.json)
+[![Version](https://img.shields.io/badge/Version-1.0.0-emerald?style=flat-square)](package.json)
 [![CI](https://github.com/knowarkh/stagecleared/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/knowarkh/stagecleared/actions/workflows/ci.yml)
 [![React 19](https://img.shields.io/badge/React-19-blue?style=flat-square&logo=react)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite)](https://vitejs.dev/)
