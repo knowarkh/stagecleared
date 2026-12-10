@@ -14,7 +14,7 @@ StageCleared utilise `vite-plugin-pwa` (`registerType: "prompt"`) dans [`vite.co
 Le Service Worker généré (`sw.js`, avec `cleanupOutdatedCaches: true`) combine :
 1. **Precache statique (`globPatterns`):** `**/*.{js,css,html,svg,png,woff2}` (polices `@fontsource-variable/geist` incluses localement dans le bundle pour un rendu 100 % hors-ligne).
 2. **Runtime Caching (`StaleWhileRevalidate`) :** mise en cache locale des jaquettes `https://images.igdb.com/igdb/image/upload/.*` (`igdb-images-cache`, 120 entrées max, TTL 30 jours, statuts `[0, 200]`).
-3. **Détection & Notification de mise à jour (`PwaUpdatePrompt`) :** [`src/components/layout/pwa-update-prompt.tsx`](../../src/components/layout/pwa-update-prompt.tsx) utilise `useRegisterSW` (`virtual:pwa-register/react`), vérifie `registration.update()` toutes les heures ainsi qu’au retour au premier plan (`visibilitychange` / `focus`, espacé de 15 minutes), mémorise le report *« Plus tard »* pendant 24 heures pour un même Service Worker en attente, propose un bandeau non intrusif *« Actualiser »* (`updateServiceWorker(true)`) et ne déclenche le toast post-livraison *« Voir les nouveautés »* que lors d’une montée de `__APP_VERSION__` documentée dans [`APP_CHANGELOG`](../../src/data/changelog.ts) (sans faux positif sur les hotfix ou synchronisations TGA).
+3. **Détection & Notification de mise à jour (`PwaUpdatePrompt` & `/version.json`) :** [`vite.config.ts`](../../vite.config.ts) émet un manifeste léger `/version.json` (`{ "version": __APP_VERSION__ }`, servi sans cache via `vercel.json`) et laisse `registerType: "prompt"` sans `clientsClaim` ni doublons d’icônes dans Workbox. [`PwaUpdatePrompt`](../../src/components/layout/pwa-update-prompt.tsx) vérifie `/version.json` avant tout affichage : un redéploiement technique sans montée de `__APP_VERSION__` (ex. synchronisation TGA ou rebuild Vercel) ne déclenche plus de faux bandeau et s’applique silencieusement au prochain démarrage. En parallèle, [`sync-tga.ts`](../../scripts/sync-tga.ts) conserve le cache IGDB des titres exacts déjà résolus (jeux live-service type *Fortnite* / *Dota 2*) afin d’éviter des commits quotidiens superflus.
 
 ## 3. Routage & En-têtes Vercel (`vercel.json`)
 
@@ -29,4 +29,14 @@ Le fichier [`vercel.json`](../../vercel.json) sécurise le déploiement SPA + Se
   - `/sw.js`, `/registerSW.js`, `/index.html` et `/manifest.webmanifest` : `public, max-age=0, must-revalidate` (évite tout blocage sur un ancien Service Worker ou shell HTML).
   - `/assets/(.*)` et `/workbox-(.*).js` : `public, max-age=31536000, immutable`.
 - **En-têtes de sécurité HTTP :** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `X-XSS-Protection: 1; mode=block`, `Referrer-Policy: strict-origin-when-cross-origin`.
+
+## 4. Migration de domaine Local-First (Same-Origin Policy)
+
+StageCleared stockant 100 % des données utilisateur dans `IndexedDB` et `localStorage`, tout changement de domaine (ex. passage de `*.vercel.app` vers un sous-domaine personnalisé HTTPS) crée une origine navigateur vierge.
+
+Pour éviter toute perte de données pendant la transition :
+- **Activation pilotée par environnement (`VITE_APP_URL`) :** [`src/lib/domain-migration.ts`](../../src/lib/domain-migration.ts) valide que `VITE_APP_URL` pointe vers une origine HTTPS personnalisée (hors `localhost` et `*.vercel.app`). Tant que la variable n’est pas configurée, le dispositif reste totalement dormant.
+- **Bandeau adaptatif sur l’ancienne origine :** [`src/components/layout/domain-migration-banner.tsx`](../../src/components/layout/domain-migration-banner.tsx) s’affiche uniquement sur `*.vercel.app` (ou en dev via `?previewMigration=1`), adapte son message via `useLiveQuery` selon la présence de données locales, et propose un parcours en 2 étapes : export direct (`downloadBackupFile()`) puis ouverture du nouveau domaine avec `?migrate=import`.
+- **Atterrissage guidé (`?migrate=import`) :** [`src/App.tsx`](../../src/App.tsx) ouvre directement **Paramètres → Données**, nettoie le paramètre d’URL (`history.replaceState`) et met en surbrillance la carte d’import JSON dans [`src/components/settings/settings-view.tsx`](../../src/components/settings/settings-view.tsx).
+- **Règle d’or Vercel :** attacher le nouveau domaine en parallèle sur `main` **sans** redirection HTTP `301`/`308` depuis `*.vercel.app` pendant la période de transition, afin que les utilisateurs puissent toujours ouvrir l’ancienne origine pour exporter leur sauvegarde.
 

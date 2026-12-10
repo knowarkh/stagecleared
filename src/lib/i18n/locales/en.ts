@@ -461,6 +461,35 @@ export const en: TranslationSchema = {
     updatedToastDesc: 'The latest improvements and fixes are now active.',
     viewChangelog: 'Release notes',
   },
+  domainMigration: {
+    badge: 'New address',
+    previewBadge: 'Dev preview',
+    title: (hostname: string) => `StageCleared is moving to ${hostname}`,
+    descriptionWithData: (games: number, predictions: number) => {
+      const parts: string[] = [];
+      if (games > 0) parts.push(`${games} game${games > 1 ? 's' : ''}`);
+      if (predictions > 0) parts.push(`${predictions} prediction${predictions > 1 ? 's' : ''}`);
+      const summary = parts.join(' and ');
+      return `Your data (${summary}) is stored locally on this address. Export your JSON backup first, then import it on the new site.`;
+    },
+    descriptionNoData: (hostname: string) =>
+      `StageCleared is now available at its new official address: ${hostname}.`,
+    exportStep: '1. Export my backup (.json)',
+    exportDone: '1. Backup downloaded',
+    exporting: 'Exporting...',
+    openNewDomain: (hostname: string) => `2. Open ${hostname}`,
+    pwaHint:
+      'Installed app (PWA): after importing on the new address, reinstall the app from the new URL and remove the old icon.',
+    collapse: 'Collapse',
+    expand: 'Show guide',
+    collapsedLabel: (hostname: string) => `New address: ${hostname} — remember to transfer your data`,
+    importLandingToastTitle: 'Welcome to the new address!',
+    importLandingToastDesc:
+      'Pick your stagecleared-backup-*.json file in the Import section below to restore your library.',
+    importCalloutTitle: 'Complete your domain transfer',
+    importCalloutDesc:
+      'Choose the JSON file exported from the old Vercel URL, then click "Import". Remember to reinstall the PWA from this new address afterward.',
+  },
   easterEgg: {
     hudLabel: 'Secret Code',
     padTitle: 'Retro Pad • Secret Code',

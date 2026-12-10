@@ -3,7 +3,9 @@
 ## 1. Cockpit d’Accueil (`HomeView`)
 
 [`HomeView`](../../src/components/home/home-view.tsx) sert de point d’entrée orienté action rapide :
+- **Cockpit 6 KPIs interactifs :** grille responsive (`grid-cols-2 sm:grid-cols-3 xl:grid-cols-6`) affichant *Total collection*, *En cours*, *Finis en {année}* (avec heures de l’année), *Backlog* (filtre direct vers la ludothèque), *Terminés (total)* (dont Platine) et *Temps de jeu*.
 - **Jeux en cours (`playing`) :** incrémentation rapide `+1h` en un clic et bouton de complétion express ouvrant [`QuickCompleteModal`](../../src/components/home/quick-complete-modal.tsx) (saisie date de fin, note sur 100, heures, avis et présélection GOTY).
+- **Édition chronologique de fiche ([`GameDetailDialog`](../../src/components/game/game-detail-dialog.tsx)) :** le mode édition suit le flux naturel du joueur (*Suivi & Contexte* : Statut → Plateforme → Temps de jeu → Date de fin mise en avant si terminé, puis *Verdict* : Note centésimale 0–100 → Candidat GOTY → Micro-critique), aligné sur mobile et desktop.
 - **Sorties Wishlist imminentes :** aperçu trié des jeux attendus avec compte à rebours.
 - **Bilan express annuel & raccourcis :** compteurs de l’année en cours et accès direct aux modules Radar, Game Wrapped et The Game Awards.
 - **Vue au démarrage configurable :** choix entre *Cockpit Accueil* (`home`) et *Ludothèque* (`library`) via `AppSettings.defaultStartView`.

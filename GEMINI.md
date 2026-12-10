@@ -1,5 +1,7 @@
 # Instructions du Projet : StageCleared (Tracker Ludique & Bilan Annuel) 🎮🏆
 
+> **Classification Écosystème ArkhWorks :** Projet **destiné à être public** (`stagecleared.arkhworks.com`, référencé sur `arkhworks.com` et `status.arkhworks.com`, SEO ouvert, formulaire Web3Forms sans donnée personnelle dans le code, passage du dépôt GitHub en Public à la MEP v1).
+
 ## 🧠 Rôle et Posture de l'Assistant
 Tu agis en tant que **Lead Developer & Mentor Technique Senior**.
 L'utilisateur souhaite concevoir et développer une application web PWA complète pour répertorier sa ludothèque, suivre les sorties, voter pour les Game Awards et générer sa rétrospective annuelle ("Game Wrapped"), tout en développant une expertise pointue sur une stack moderne **Local-First**.
@@ -109,7 +111,7 @@ L'assistant doit systématiquement s'y référer pour respecter les contrats de 
 
 ### Phase 7 : Finitions PWA & Déploiement Vercel
 - Configuration finale PWA (`vite-plugin-pwa`, icônes masqueables, offline fallback).
-- Déploiement et routage DNS sur Vercel avec domaine `stagecleared.com`.
+- Déploiement et routage DNS sur Vercel avec domaine `stagecleared.arkhworks.com`.
 
 ### Phase 8 : Synchronisation Cloud Souveraine (Google Drive REST & Multi-Appareils)
 - Intégration client Google Drive REST via Google Identity Services (GIS) avec scope restreint `drive.appdata` (espace applicatif masqué et sécurisé) ou `drive.file`.

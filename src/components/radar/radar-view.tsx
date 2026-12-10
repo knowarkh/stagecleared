@@ -229,53 +229,87 @@ export function RadarView({ onOpenGameDetail, onOpenAddToRadar }: RadarViewProps
 
       {/* 2. Panneau de Contrôle Radar : Outils de Tri, Filtres & Bascule Grille/Liste (Card dédiée) */}
       <section className="relative z-10 rounded-2xl border border-border/80 bg-card/60 dark:bg-neutral-900/40 p-2.5 sm:p-3 backdrop-blur-sm shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 text-xs">
           {subTab === 'global' ? (
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              {/* Fenêtre temporelle 30j / 60j / 90j (Pills tactiles rapides) */}
-              <div
-                className="flex items-center gap-0.5 bg-card dark:bg-neutral-900/60 p-0.5 rounded-xl border border-border shadow-xs shrink-0"
-                title={isEn ? 'Upcoming releases window' : 'Période des sorties à venir'}
-              >
-                {[30, 60, 90].map((d) => {
-                  const isSelected = days === d;
-                  return (
-                    <button
-                      key={d}
-                      type="button"
-                      onClick={() => {
-                        setDays(d);
-                      }}
-                      className={`text-xs font-semibold px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg transition-all cursor-pointer select-none active:scale-95 ${
-                        isSelected
-                          ? 'bg-brand text-white shadow-xs'
-                          : 'text-muted-foreground hover:text-foreground hover:bg-muted/70'
-                      }`}
-                    >
-                      {d} {isEn ? 'd' : 'j'}
-                    </button>
-                  );
-                })}
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto">
+              {/* Ligne 1 mobile : Fenêtre 30j/60j/90j + Bascule Grille/Liste mobile */}
+              <div className="flex items-center justify-between gap-2 w-full sm:w-auto">
+                <div
+                  className="flex items-center gap-0.5 bg-card dark:bg-neutral-900/60 p-0.5 rounded-xl border border-border shadow-xs shrink-0"
+                  title={isEn ? 'Upcoming releases window' : 'Période des sorties à venir'}
+                >
+                  {[30, 60, 90].map((d) => {
+                    const isSelected = days === d;
+                    return (
+                      <button
+                        key={d}
+                        type="button"
+                        onClick={() => {
+                          setDays(d);
+                        }}
+                        className={`text-xs font-semibold px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg transition-all cursor-pointer select-none active:scale-95 ${
+                          isSelected
+                            ? 'bg-brand text-white shadow-xs'
+                            : 'text-muted-foreground hover:text-foreground hover:bg-muted/70'
+                        }`}
+                      >
+                        {d} {isEn ? 'd' : 'j'}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Bascule Grille / Liste (visible en Ligne 1 sur mobile uniquement) */}
+                <div className="flex sm:hidden items-center bg-muted/60 dark:bg-neutral-900/70 p-0.5 rounded-xl border border-border shrink-0 shadow-inner">
+                  <button
+                    type="button"
+                    onClick={() => handleLayoutModeChange('grid')}
+                    className={`min-w-[34px] min-h-[34px] flex items-center justify-center p-1.5 rounded-lg transition-all cursor-pointer ${
+                      layoutMode === 'grid'
+                        ? 'bg-card text-foreground font-semibold shadow-xs'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                    aria-label={isEn ? 'Grid cover view' : 'Affichage en Grille de jaquettes'}
+                  >
+                    <LayoutGrid className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleLayoutModeChange('list')}
+                    className={`min-w-[34px] min-h-[34px] flex items-center justify-center p-1.5 rounded-lg transition-all cursor-pointer ${
+                      layoutMode === 'list'
+                        ? 'bg-card text-foreground font-semibold shadow-xs'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                    aria-label={isEn ? 'Detailed list view' : 'Affichage en Liste détaillée'}
+                  >
+                    <List className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
 
-              {/* Sélecteur de Tri */}
-              <CustomSelect
-                value={sortOrder}
-                onChange={(val) => setSortOrder(val as 'date' | 'hypes')}
-                options={sortOptions}
-                icon={<ArrowUpDown className="w-3.5 h-3.5" />}
-                title={isEn ? 'Sort releases by' : 'Ordre de classement des sorties'}
-              />
+              {/* Ligne 2 mobile : Tri + Plateforme en grille 50/50 */}
+              <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:w-auto">
+                <CustomSelect
+                  value={sortOrder}
+                  onChange={(val) => setSortOrder(val as 'date' | 'hypes')}
+                  options={sortOptions}
+                  icon={<ArrowUpDown className="w-3.5 h-3.5" />}
+                  title={isEn ? 'Sort releases by' : 'Ordre de classement des sorties'}
+                  className="w-full sm:w-auto"
+                />
 
-              {/* Sélecteur de Plateforme */}
-              <CustomSelect
-                value={platformFilter}
-                onChange={setPlatformFilter}
-                options={radarPlatforms}
-                icon={<Gamepad2 className="w-3.5 h-3.5" />}
-                isActive={platformFilter !== 'all'}
-                title={isEn ? 'Filter by gaming platform' : 'Filtrer par plateforme de jeu'}
-              />
+                <CustomSelect
+                  value={platformFilter}
+                  onChange={setPlatformFilter}
+                  options={radarPlatforms}
+                  icon={<Gamepad2 className="w-3.5 h-3.5" />}
+                  isActive={platformFilter !== 'all'}
+                  align="right"
+                  title={isEn ? 'Filter by gaming platform' : 'Filtrer par plateforme de jeu'}
+                  className="w-full sm:w-auto"
+                />
+              </div>
             </div>
           ) : (
             <div className="text-xs text-muted-foreground">
@@ -285,8 +319,8 @@ export function RadarView({ onOpenGameDetail, onOpenAddToRadar }: RadarViewProps
             </div>
           )}
 
-          {/* Côté Droit : Bascule Grille/Liste & Compteur */}
-          <div className="flex items-center gap-2.5 ml-auto">
+          {/* Côté Droit : Bascule Grille/Liste (Desktop ou onglet Wishlist) & Compteur */}
+          <div className={`${subTab === 'global' ? 'hidden sm:flex' : 'flex'} items-center gap-2.5 ml-auto`}>
             {/* Bascule Grille / Liste */}
             <div className="flex items-center bg-muted/60 dark:bg-neutral-900/70 p-0.5 rounded-xl border border-border shrink-0 shadow-inner">
               <button

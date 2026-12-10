@@ -8,12 +8,32 @@ import { RefreshCw, Sparkles, X, Loader2 } from 'lucide-react';
 
 const LAST_SEEN_VERSION_KEY = 'stagecleared_last_seen_version';
 const DISMISSED_SW_AT_KEY = 'stagecleared_pwa_dismissed_at';
-const DISMISSED_SW_SCRIPT_KEY = 'stagecleared_pwa_dismissed_sw';
+const DISMISSED_VERSION_KEY = 'stagecleared_pwa_dismissed_version';
 const UPDATE_CHECK_INTERVAL_MS = 60 * 60 * 1000; // 1 heure
 const VISIBILITY_THROTTLE_MS = 15 * 60 * 1000; // 15 minutes
 const DISMISS_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 heures
 
-function isUpdateDismissed(waitingWorker: ServiceWorker | null): boolean {
+interface RemoteVersionManifest {
+  version?: string;
+}
+
+async function fetchRemoteAppVersion(): Promise<string | null> {
+  if (typeof window === 'undefined') return null;
+  if (typeof navigator !== 'undefined' && !navigator.onLine) return null;
+  try {
+    const response = await fetch(`/version.json?t=${Date.now()}`, {
+      cache: 'no-store',
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) return null;
+    const data = (await response.json()) as RemoteVersionManifest;
+    return typeof data.version === 'string' && data.version.trim() ? data.version.trim() : null;
+  } catch {
+    return null;
+  }
+}
+
+function isVersionDismissed(remoteVersion: string): boolean {
   if (typeof window === 'undefined') return false;
   try {
     const rawAt = window.localStorage.getItem(DISMISSED_SW_AT_KEY);
@@ -22,9 +42,8 @@ function isUpdateDismissed(waitingWorker: ServiceWorker | null): boolean {
     if (!Number.isFinite(dismissedAt) || Date.now() - dismissedAt >= DISMISS_COOLDOWN_MS) {
       return false;
     }
-    const dismissedScript = window.localStorage.getItem(DISMISSED_SW_SCRIPT_KEY) || '';
-    const currentScript = waitingWorker?.scriptURL || '';
-    if (dismissedScript && currentScript && dismissedScript !== currentScript) {
+    const dismissedVersion = window.localStorage.getItem(DISMISSED_VERSION_KEY) || '';
+    if (dismissedVersion && dismissedVersion !== remoteVersion) {
       return false;
     }
     return true;
@@ -37,7 +56,7 @@ function clearDismissedUpdate(): void {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.removeItem(DISMISSED_SW_AT_KEY);
-    window.localStorage.removeItem(DISMISSED_SW_SCRIPT_KEY);
+    window.localStorage.removeItem(DISMISSED_VERSION_KEY);
   } catch {
     // Ignore si localStorage indisponible
   }
@@ -50,18 +69,28 @@ interface PwaUpdatePromptProps {
 /**
  * Gère le cycle de vie des mises à jour PWA (mode `prompt`) :
  * - Vérifie régulièrement la disponibilité d'un nouveau Service Worker (intervalle + retour au premier plan).
- * - Affiche un bandeau non intrusif invitant l'utilisateur à actualiser sans couper une action en cours.
+ * - Vérifie `/version.json` avant d'afficher le bandeau : un redéploiement technique sans changement de `__APP_VERSION__`
+ *   (ex. sync TGA ou rebuild Vercel) ne dérange plus l'utilisateur et s'applique silencieusement au prochain démarrage.
  * - Signale discrètement la nouvelle version après rafraîchissement via un toast relié aux notes de version.
  */
 export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
   const { t } = useTranslation();
   const [isUpdating, setIsUpdating] = useState(false);
+  const [verifiedRemoteVersion, setVerifiedRemoteVersion] = useState<string | null>(null);
 
   const cleanupSwListenersRef = useRef<(() => void) | null>(null);
   const registrationRef = useRef<ServiceWorkerRegistration | null>(null);
   const lastCheckAtRef = useRef<number>(0);
+  const isMountedRef = useRef<boolean>(true);
   const onOpenReleaseNotesRef = useRef(onOpenReleaseNotes);
   const translationRef = useRef(t.pwaUpdate);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
 
   useEffect(() => {
     onOpenReleaseNotesRef.current = onOpenReleaseNotes;
@@ -76,20 +105,16 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
     updateServiceWorker,
   } = useRegisterSW({
     onNeedRefresh() {
-      if (isUpdateDismissed(registrationRef.current?.waiting ?? null)) {
-        setNeedRefresh(false);
-      }
+      void verifyAndPromptIfNewVersion();
     },
     onRegisteredSW(_swUrl, registration) {
       if (!registration) return;
       registrationRef.current = registration;
 
-      // Si un Service Worker est déjà en attente au lancement (hors report récent via "Plus tard"),
-      // on affiche le bandeau d'actualisation.
-      if (registration.waiting && !isUpdateDismissed(registration.waiting)) {
-        setNeedRefresh(true);
-      } else if (registration.waiting && isUpdateDismissed(registration.waiting)) {
-        setNeedRefresh(false);
+      // Si un Service Worker est déjà en attente au lancement, on vérifie `/version.json`
+      // avant de décider s'il s'agit d'une véritable nouvelle version applicative.
+      if (registration.waiting) {
+        void verifyAndPromptIfNewVersion();
       }
 
       const checkForUpdate = () => {
@@ -123,6 +148,27 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
       };
     },
   });
+
+  async function verifyAndPromptIfNewVersion(): Promise<void> {
+    const remoteVersion = await fetchRemoteAppVersion();
+    if (!isMountedRef.current) return;
+
+    // Même version applicative (ou hors-ligne) : pas de bandeau intrusif
+    if (!remoteVersion || remoteVersion === __APP_VERSION__) {
+      setVerifiedRemoteVersion(null);
+      setNeedRefresh(false);
+      return;
+    }
+
+    if (isVersionDismissed(remoteVersion)) {
+      setVerifiedRemoteVersion(null);
+      setNeedRefresh(false);
+      return;
+    }
+
+    setVerifiedRemoteVersion(remoteVersion);
+    setNeedRefresh(true);
+  }
 
   useEffect(() => {
     return () => {
@@ -162,7 +208,7 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
     }
   }, []);
 
-  if (!needRefresh) return null;
+  if (!needRefresh || !verifiedRemoteVersion) return null;
 
   const handleRefresh = async () => {
     setIsUpdating(true);
@@ -179,9 +225,8 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
       navigator.serviceWorker.addEventListener('controllerchange', triggerReload, { once: true });
     }
 
-    // Filet de sécurité : garantit le rechargement même si `controllerchange` ne se déclenche pas
-    // (ex. premier enregistrement sans contrôleur actif ou SW déjà activé)
-    const fallbackTimer = window.setTimeout(triggerReload, 1200);
+    // Filet de sécurité élargi (3,5 s) pour laisser aux mobiles le temps de finaliser `SKIP_WAITING`
+    const fallbackTimer = window.setTimeout(triggerReload, 3500);
 
     try {
       await updateServiceWorker(true);
@@ -198,13 +243,13 @@ export function PwaUpdatePrompt({ onOpenReleaseNotes }: PwaUpdatePromptProps) {
   const handleDismiss = () => {
     try {
       window.localStorage.setItem(DISMISSED_SW_AT_KEY, String(Date.now()));
-      const waitingScript = registrationRef.current?.waiting?.scriptURL || '';
-      if (waitingScript) {
-        window.localStorage.setItem(DISMISSED_SW_SCRIPT_KEY, waitingScript);
+      if (verifiedRemoteVersion) {
+        window.localStorage.setItem(DISMISSED_VERSION_KEY, verifiedRemoteVersion);
       }
     } catch {
       // Ignore si localStorage indisponible
     }
+    setVerifiedRemoteVersion(null);
     setNeedRefresh(false);
   };
 

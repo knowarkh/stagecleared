@@ -467,6 +467,25 @@ export interface TranslationSchema {
     updatedToastDesc: string;
     viewChangelog: string;
   };
+  domainMigration: {
+    badge: string;
+    previewBadge: string;
+    title: (hostname: string) => string;
+    descriptionWithData: (games: number, predictions: number) => string;
+    descriptionNoData: (hostname: string) => string;
+    exportStep: string;
+    exportDone: string;
+    exporting: string;
+    openNewDomain: (hostname: string) => string;
+    pwaHint: string;
+    collapse: string;
+    expand: string;
+    collapsedLabel: (hostname: string) => string;
+    importLandingToastTitle: string;
+    importLandingToastDesc: string;
+    importCalloutTitle: string;
+    importCalloutDesc: string;
+  };
   easterEgg: {
     hudLabel: string;
     padTitle: string;

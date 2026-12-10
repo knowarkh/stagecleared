@@ -36,6 +36,37 @@ export function getReleaseChannel(version: string): ReleaseChannel {
  */
 export const APP_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.0.0-beta.4',
+    date: '2026-12-10',
+    channel: 'beta',
+    title: {
+      fr: 'Bêta 4 — Game Wrapped Stories, Cockpit KPIs, Migration Domaine & Socle SEO',
+      en: 'Beta 4 — Game Wrapped Stories, Cockpit KPIs, Domain Migration & SEO Foundation',
+    },
+    changes: [
+      {
+        type: 'feat',
+        fr: 'Game Wrapped enrichi : mode Stories interactif, archétypes gamer, top genres, récapitulatif GOTY TGA et suivi des jeux en cours.',
+        en: 'Enhanced Game Wrapped: interactive Stories mode, gamer archetypes, top genres, TGA GOTY recap, and currently playing showcase.',
+      },
+      {
+        type: 'feat',
+        fr: 'Cockpit d’accueil : ajout des KPIs « Jeux finis sur l’année courante » et « Backlog » pour un suivi instantané.',
+        en: 'Home Cockpit: added « Finished this year » and « Backlog » KPIs for instant progress tracking.',
+      },
+      {
+        type: 'feat',
+        fr: 'Préparation de la migration vers stagecleared.arkhworks.com : bandeau guidé d’export/import JSON avec raccourci ?migrate=import, socle SEO complet (OpenGraph, JSON-LD, sitemap) et en-têtes HTTP durcis.',
+        en: 'Domain migration readiness for stagecleared.arkhworks.com: guided JSON export/import banner with ?migrate=import shortcut, full SEO foundation (OpenGraph, JSON-LD, sitemap), and hardened HTTP headers.',
+      },
+      {
+        type: 'fix',
+        fr: 'Ergonomie mobile uniformisée sur l’ensemble des vues, formulaire d’édition de jeu réordonné chronologiquement et filtrage fiable du bandeau de mise à jour PWA via /version.json.',
+        en: 'Unified mobile layout across all views, chronologically reordered game edit form, and reliable PWA update banner filtering via /version.json.',
+      },
+    ],
+  },
+  {
     version: '1.0.0-beta.3',
     date: '2026-11-26',
     channel: 'beta',

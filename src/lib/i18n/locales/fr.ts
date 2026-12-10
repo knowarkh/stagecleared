@@ -461,6 +461,35 @@ export const fr: TranslationSchema = {
     updatedToastDesc: 'Les dernières évolutions et correctifs sont actifs.',
     viewChangelog: 'Voir les nouveautés',
   },
+  domainMigration: {
+    badge: 'Nouvelle adresse',
+    previewBadge: 'Aperçu dev',
+    title: (hostname: string) => `StageCleared déménage sur ${hostname}`,
+    descriptionWithData: (games: number, predictions: number) => {
+      const parts: string[] = [];
+      if (games > 0) parts.push(`${games} jeu${games > 1 ? 'x' : ''}`);
+      if (predictions > 0) parts.push(`${predictions} pronostic${predictions > 1 ? 's' : ''}`);
+      const summary = parts.join(' et ');
+      return `Vos données (${summary}) sont stockées localement sur cette adresse. Exportez votre sauvegarde JSON puis importez-la sur le nouveau site.`;
+    },
+    descriptionNoData: (hostname: string) =>
+      `StageCleared dispose désormais de sa nouvelle adresse officielle : ${hostname}.`,
+    exportStep: '1. Sauvegarder mes données (.json)',
+    exportDone: '1. Sauvegarde téléchargée',
+    exporting: 'Export...',
+    openNewDomain: (hostname: string) => `2. Ouvrir ${hostname}`,
+    pwaHint:
+      'App installée (PWA) : après import sur la nouvelle adresse, pensez à réinstaller l’icône depuis le nouveau site et à supprimer l’ancienne.',
+    collapse: 'Réduire',
+    expand: 'Afficher le guide',
+    collapsedLabel: (hostname: string) => `Nouvelle adresse : ${hostname} — pensez à transférer vos données`,
+    importLandingToastTitle: 'Bienvenue sur la nouvelle adresse !',
+    importLandingToastDesc:
+      'Sélectionnez votre fichier stagecleared-backup-*.json dans la section Import ci-dessous pour restaurer votre ludothèque.',
+    importCalloutTitle: 'Finalisez votre transfert de domaine',
+    importCalloutDesc:
+      'Choisissez le fichier JSON téléchargé depuis l’ancienne adresse Vercel, puis cliquez sur « Importer ». Pensez ensuite à réinstaller la PWA depuis cette nouvelle adresse.',
+  },
   easterEgg: {
     hudLabel: 'Code Secret',
     padTitle: 'Manette Rétro • Code Secret',

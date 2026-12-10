@@ -1,10 +1,18 @@
 import { useState, useRef, useMemo, useEffect } from 'react';
-import { useCompletedGamesForYear, useUserGames } from '@/db/hooks';
+import { useCompletedGamesForYear, useUserGames, useTgaPredictions } from '@/db/hooks';
+import { TGA_EDITIONS } from '@/data/tga';
 import { captureElementToPng, downloadDataUrl, shareOrCopyImage } from '@/lib/export-image';
 import { useAppSettings, PRIMARY_PALETTES } from '@/lib/theme';
 import { useTranslation } from '@/lib/i18n';
 import { haptics } from '@/lib/haptics';
 import { toast } from '@/lib/toast';
+import {
+  computeGamerArchetype,
+  computeTopGenres,
+  computePeakMonth,
+  resolveAnnualGoty,
+} from '@/lib/wrapped-analytics';
+import { WrappedStoriesModal } from './wrapped-stories-modal';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
@@ -22,6 +30,8 @@ import {
   Heart,
   TrendingDown,
   Palette,
+  Play,
+  Crown,
 } from 'lucide-react';
 import type { UserGame } from '@/types/game';
 
@@ -35,6 +45,7 @@ interface GameWrappedStats {
   averageScore: number;
   topPlatform: string;
   topGames: UserGame[];
+  top5Games: UserGame[];
   totemGame: { game: UserGame; delta: number } | null;
   disillusionGame: { game: UserGame; delta: number } | null;
   gotyCandidates: UserGame[];
@@ -82,6 +93,7 @@ export function WrappedView() {
   const [format, setFormat] = useState<'story' | 'post'>('story');
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
+  const [storiesOpen, setStoriesOpen] = useState<boolean>(false);
 
   const { settings, updateSettings } = useAppSettings();
   const rawWrappedTheme = settings.wrappedTheme || 'dark';
@@ -91,6 +103,11 @@ export function WrappedView() {
   const wrappedShowHours = settings.wrappedShowHours !== false;
   const wrappedShowPlatform = settings.wrappedShowPlatform !== false;
   const wrappedShowDelta = settings.wrappedShowDelta !== false;
+  const wrappedShowArchetype = settings.wrappedShowArchetype !== false;
+  const wrappedShowGoty = settings.wrappedShowGoty !== false;
+  const wrappedShowPlaying = settings.wrappedShowPlaying !== false;
+  const enableTgaModule = settings.enableTgaModule !== false;
+  const isCurrentYear = selectedYear === currentYear;
 
   // Règle d'or : Format Story 9:16 = Top 5 centré • Format Post 1:1 = Top 3 carré
   const effectiveTopCount = format === 'post' ? 3 : 5;
@@ -100,6 +117,8 @@ export function WrappedView() {
   }, [settings.primaryColor]);
 
   const completedGames = useCompletedGamesForYear(selectedYear);
+  const playingGames = useUserGames('playing');
+  const tgaPredictions = useTgaPredictions(selectedYear);
   const exportCardRef = useRef<HTMLDivElement>(null);
   const previewContainerRef = useRef<HTMLDivElement>(null);
 
@@ -149,6 +168,7 @@ export function WrappedView() {
         averageScore: 0,
         topPlatform: 'N/A',
         topGames: [],
+        top5Games: [],
         totemGame: null,
         disillusionGame: null,
         gotyCandidates: [],
@@ -207,9 +227,10 @@ export function WrappedView() {
       }
     }
 
-    // Top ordonné par note joueur (Story: Top 5, Post: Top 3)
+    // Top ordonné par note joueur (Story: Top 5, Post: Top 3 ; Stories modal toujours Top 5)
     const sortedByScore = [...completedGames].sort((a, b) => (b.rating || 0) - (a.rating || 0));
     const topGames = sortedByScore.slice(0, effectiveTopCount);
+    const top5Games = sortedByScore.slice(0, 5);
 
     return {
       completedCount: completedGames.length,
@@ -217,11 +238,54 @@ export function WrappedView() {
       averageScore: scoredCount > 0 ? Math.round(sumScore / scoredCount) : 0,
       topPlatform,
       topGames,
+      top5Games,
       totemGame: totemGame && totemGame.delta > 0 ? totemGame : null,
       disillusionGame: disillusionGame && disillusionGame.delta < -5 ? disillusionGame : null,
       gotyCandidates,
     };
   }, [completedGames, effectiveTopCount]);
+
+  // Enrichissements Spotify-style : Archétype Gamer, Top Genres, Mois Record & Mon GOTY
+  const topGenres = useMemo(
+    () => computeTopGenres(completedGames || [], 3),
+    [completedGames]
+  );
+
+  const peakMonth = useMemo(
+    () => computePeakMonth(completedGames || [], selectedYear, resolvedLanguage),
+    [completedGames, selectedYear, resolvedLanguage]
+  );
+
+  const archetype = useMemo(
+    () =>
+      computeGamerArchetype(
+        completedGames || [],
+        selectedYear,
+        stats.topPlatform,
+        resolvedLanguage
+      ),
+    [completedGames, selectedYear, stats.topPlatform, resolvedLanguage]
+  );
+
+  const resolvedGoty = useMemo(
+    () =>
+      resolveAnnualGoty({
+        enableTgaModule,
+        predictions: tgaPredictions,
+        edition: TGA_EDITIONS[selectedYear],
+        allUserGames,
+        completedGames,
+      }),
+    [enableTgaModule, tgaPredictions, selectedYear, allUserGames, completedGames]
+  );
+
+  const activePlayingGames = useMemo(
+    () => (isCurrentYear && playingGames ? playingGames : []),
+    [isCurrentYear, playingGames]
+  );
+
+  const showGotyOnCard = wrappedShowGoty && Boolean(resolvedGoty);
+  const showPlayingOnCard = wrappedShowPlaying && activePlayingGames.length > 0;
 
   const handleExportPng = async () => {
     if (!exportCardRef.current) return;
@@ -286,104 +350,127 @@ export function WrappedView() {
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
       {/* Barre d'outils et sélecteur d'année */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-card border border-border shadow-sm">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 sm:p-6 rounded-3xl bg-card border border-border shadow-sm">
         <div>
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-6 h-6 text-brand" />
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-              {t.wrapped.title}
-            </h2>
+          <div className="flex items-center justify-between sm:justify-start gap-2 flex-wrap">
+            <div className="flex items-center gap-2 min-w-0">
+              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-brand shrink-0" />
+              <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-foreground leading-tight">
+                {t.wrapped.title}
+              </h2>
+            </div>
             <Badge
               variant="outline"
-              className="text-xs border-brand/30 bg-brand/10 text-brand font-semibold"
+              className="text-[11px] sm:text-xs border-brand/30 bg-brand/10 text-brand font-semibold shrink-0"
             >
               {isEn ? `Retrospective ${selectedYear}` : `Rétrospective ${selectedYear}`}
             </Badge>
           </div>
-          <p className="text-sm text-muted-foreground mt-1">
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             {isEn
               ? 'Generate and export your gaming stats as an ultra-high resolution visual card.'
               : 'Générez et exportez vos statistiques ludiques sous forme de carte visuelle ultra-haute résolution.'}
           </p>
         </div>
 
-        {/* Sélecteur d'année & format */}
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Sélecteur dynamique d'années issues de la ludothèque */}
-          <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border max-w-[200px] sm:max-w-[260px] overflow-x-auto no-scrollbar">
-            {availableYears.map((y) => (
+        {/* Sélecteur d'année, format & actions (alignés proprement en grille sur mobile) */}
+        <div className="flex flex-col gap-2.5 w-full lg:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+          {/* Ligne 1 mobile : Année + Format côte à côte */}
+          <div className="flex items-center justify-between gap-2 w-full sm:w-auto">
+            {/* Sélecteur dynamique d'années issues de la ludothèque */}
+            <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border flex-1 sm:flex-initial max-w-[52%] sm:max-w-[260px] overflow-x-auto no-scrollbar">
+              {availableYears.map((y) => (
+                <button
+                  key={y}
+                  onClick={() => {
+                    setUserSelectedYear(y);
+                  }}
+                  className={`flex-1 sm:flex-initial text-xs px-2.5 py-1.5 sm:py-1 rounded-lg font-medium transition-colors shrink-0 cursor-pointer ${
+                    selectedYear === y
+                      ? 'bg-card text-foreground font-semibold shadow-sm'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {y}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border shrink-0">
               <button
-                key={y}
                 onClick={() => {
-                  setUserSelectedYear(y);
+                  setFormat('story');
                 }}
-                className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors shrink-0 ${
-                  selectedYear === y
-                    ? 'bg-card text-foreground font-semibold shadow-sm'
+                className={`text-xs px-2.5 py-1.5 sm:py-1 rounded-lg font-medium transition-colors cursor-pointer ${
+                  format === 'story'
+                    ? 'bg-brand text-white font-semibold shadow-sm'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                {y}
+                Story 9:16
               </button>
-            ))}
+              <button
+                onClick={() => {
+                  setFormat('post');
+                }}
+                className={`text-xs px-2.5 py-1.5 sm:py-1 rounded-lg font-medium transition-colors cursor-pointer ${
+                  format === 'post'
+                    ? 'bg-brand text-white font-semibold shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                Post 1:1
+              </button>
+            </div>
           </div>
 
-          <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
-            <button
-              onClick={() => {
-                setFormat('story');
-              }}
-              className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
-                format === 'story'
-                  ? 'bg-brand text-white font-semibold shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              Story 9:16
-            </button>
-            <button
-              onClick={() => {
-                setFormat('post');
-              }}
-              className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
-                format === 'post'
-                  ? 'bg-brand text-white font-semibold shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              Post 1:1
-            </button>
-          </div>
-
+          {/* Ligne 2 mobile : Bouton Rétrospective plein largeur */}
           <Button
             size="sm"
             variant="outline"
-            onClick={handleCopyClipboard}
-            disabled={isExporting || stats.completedCount === 0}
-            className="h-9 text-xs rounded-xl border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted flex items-center gap-1.5"
-            title={isEn ? 'Copy image' : 'Copier l\'image'}
+            onClick={() => {
+              haptics.selection();
+              setStoriesOpen(true);
+            }}
+            disabled={stats.completedCount === 0}
+            className="w-full sm:w-auto h-10 sm:h-9 text-xs rounded-xl border-brand/40 bg-brand/10 hover:bg-brand text-brand hover:text-white font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
           >
-            {isExporting ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <Share2 className="w-3.5 h-3.5" />
-            )}
-            <span>{isEn ? 'Share' : 'Partager'}</span>
+            <Play className="w-3.5 h-3.5 fill-current" />
+            <span>{isEn ? 'Play Stories' : 'Lancer ma rétrospective'}</span>
           </Button>
 
-          <Button
-            size="sm"
-            onClick={handleExportPng}
-            disabled={isExporting || stats.completedCount === 0}
-            className="h-9 text-xs rounded-xl bg-brand hover:brightness-110 text-white font-semibold flex items-center gap-1.5 shadow-md shadow-brand/20"
-          >
-            {isExporting ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <Download className="w-3.5 h-3.5" />
-            )}
-            <span>{isEn ? 'HD PNG Export' : 'Export PNG HD'}</span>
-          </Button>
+          {/* Ligne 3 mobile : Partager + Export PNG HD 50/50 */}
+          <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:w-auto">
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={handleCopyClipboard}
+              disabled={isExporting || stats.completedCount === 0}
+              className="w-full sm:w-auto h-10 sm:h-9 text-xs rounded-xl border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted flex items-center justify-center gap-1.5 cursor-pointer"
+              title={isEn ? 'Copy image' : 'Copier l\'image'}
+            >
+              {isExporting ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Share2 className="w-3.5 h-3.5" />
+              )}
+              <span>{isEn ? 'Share' : 'Partager'}</span>
+            </Button>
+
+            <Button
+              size="sm"
+              onClick={handleExportPng}
+              disabled={isExporting || stats.completedCount === 0}
+              className="w-full sm:w-auto h-10 sm:h-9 text-xs rounded-xl bg-brand hover:brightness-110 text-white font-semibold flex items-center justify-center gap-1.5 shadow-md shadow-brand/20 cursor-pointer"
+            >
+              {isExporting ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Download className="w-3.5 h-3.5" />
+              )}
+              <span>{isEn ? 'HD PNG Export' : 'Export PNG HD'}</span>
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -394,22 +481,32 @@ export function WrappedView() {
       )}
 
       {/* Ruban de Personnalisation Graphique & Filtres de Contenu */}
-      <div className="flex flex-col gap-3.5 p-3.5 sm:p-4 rounded-3xl bg-card border border-border shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col gap-3.5 p-4 rounded-3xl bg-card border border-border shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3">
           {/* Ambiance de fond */}
-          <div className="flex items-center gap-2 flex-wrap">
-            <div className="text-xs font-semibold text-foreground flex items-center gap-1.5 shrink-0">
-              <Palette className="w-4 h-4 text-brand" />
-              <span>{t.wrapped.themeTitle}</span>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto">
+            <div className="flex items-center justify-between sm:justify-start gap-2">
+              <div className="text-xs font-semibold text-foreground flex items-center gap-1.5 shrink-0">
+                <Palette className="w-4 h-4 text-brand" />
+                <span>{t.wrapped.themeTitle}</span>
+              </div>
+
+              {/* Indicateur de gabarit visible à droite du titre sur mobile */}
+              <div className="flex sm:hidden items-center gap-1.5 text-[11px] text-muted-foreground bg-muted/60 px-2.5 py-1 rounded-lg border border-border/60">
+                <Trophy className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <span className="font-medium text-foreground">
+                  {format === 'story' ? 'Top 5' : 'Top 3'}
+                </span>
+              </div>
             </div>
 
-            <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border">
+            <div className="flex items-center gap-1 bg-muted p-1 rounded-xl border border-border w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => {
                   updateSettings({ wrappedTheme: 'dark' });
                 }}
-                className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${
+                className={`flex-1 sm:flex-initial text-xs px-2.5 py-1.5 sm:py-1 rounded-lg font-medium transition-colors cursor-pointer ${
                   wrappedTheme === 'dark'
                     ? 'bg-foreground text-background font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -422,17 +519,17 @@ export function WrappedView() {
                 onClick={() => {
                   updateSettings({ wrappedTheme: 'brand' });
                 }}
-                className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors flex items-center gap-1.5 ${
+                className={`flex-1 sm:flex-initial text-xs px-2.5 py-1.5 sm:py-1 rounded-lg font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                   wrappedTheme === 'brand'
                     ? 'bg-brand text-white font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                <span className="w-2 h-2 rounded-full bg-current shadow-xs" />
-                <span>
+                <span className="w-2 h-2 rounded-full bg-current shadow-xs shrink-0" />
+                <span className="truncate">
                   {isEn
-                    ? `Theme Color (${settings.primaryColor})`
-                    : `Couleur Thème (${settings.primaryColor})`}
+                    ? `Theme (${settings.primaryColor})`
+                    : `Thème (${settings.primaryColor})`}
                 </span>
               </button>
               {settings.unlockedRetroSkin && (
@@ -441,7 +538,7 @@ export function WrappedView() {
                   onClick={() => {
                     updateSettings({ wrappedTheme: 'retro16bit' });
                   }}
-                  className={`text-xs px-2.5 py-1 rounded-lg font-mono font-medium transition-colors flex items-center gap-1.5 ${
+                  className={`flex-1 sm:flex-initial text-xs px-2.5 py-1.5 sm:py-1 rounded-lg font-mono font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                     isRetro
                       ? 'bg-cyan-400 text-slate-950 font-bold shadow-xs'
                       : 'text-cyan-600 dark:text-cyan-400 hover:text-cyan-500'
@@ -454,8 +551,8 @@ export function WrappedView() {
             </div>
           </div>
 
-          {/* Indicateur de gabarit automatique selon le format */}
-          <div className="flex items-center gap-2 text-xs text-muted-foreground bg-muted/60 px-3 py-1.5 rounded-xl border border-border/60">
+          {/* Indicateur de gabarit automatique selon le format (Desktop) */}
+          <div className="hidden sm:flex items-center gap-2 text-xs text-muted-foreground bg-muted/60 px-3 py-1.5 rounded-xl border border-border/60">
             <Trophy className="w-4 h-4 text-amber-500 shrink-0" />
             <span className="font-medium text-foreground">
               {format === 'story'
@@ -465,41 +562,75 @@ export function WrappedView() {
           </div>
         </div>
 
-        {/* Filtres de contenu */}
-        <div className="flex items-center justify-between gap-4 pt-2.5 border-t border-border/60 text-xs flex-wrap">
-          <div className="text-[11px] text-muted-foreground">
-            {isEn ? 'Card display filters:' : 'Filtres d\'affichage sur la carte :'}
+        {/* Filtres de contenu : grille 2 colonnes alignée sur mobile, flex compact sur desktop */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 pt-2.5 border-t border-border/60 text-xs">
+          <div className="text-[11px] font-medium text-muted-foreground shrink-0">
+            {isEn ? 'Card display filters:' : 'Filtres d’affichage sur la carte :'}
           </div>
-          <div className="flex items-center gap-4 flex-wrap">
-            <label className="flex items-center gap-2 cursor-pointer select-none text-muted-foreground hover:text-foreground">
+          <div className="grid grid-cols-2 gap-2 w-full sm:w-auto sm:flex sm:flex-wrap sm:items-center sm:gap-4">
+            <label className="flex items-center justify-between sm:justify-start gap-2 px-3 py-2 sm:p-0 rounded-xl sm:rounded-none bg-muted/40 sm:bg-transparent border border-border/60 sm:border-0 cursor-pointer select-none text-foreground sm:text-muted-foreground hover:text-foreground">
+              <span className="truncate">{isEn ? 'Playtime' : 'Temps de jeu'}</span>
               <Switch
                 size="sm"
                 checked={wrappedShowHours}
                 onCheckedChange={(checked) => updateSettings({ wrappedShowHours: checked })}
                 aria-label="Afficher ou masquer les heures de jeu"
               />
-              <span>{isEn ? 'Playtime' : 'Temps de jeu'}</span>
             </label>
 
-            <label className="flex items-center gap-2 cursor-pointer select-none text-muted-foreground hover:text-foreground">
+            <label className="flex items-center justify-between sm:justify-start gap-2 px-3 py-2 sm:p-0 rounded-xl sm:rounded-none bg-muted/40 sm:bg-transparent border border-border/60 sm:border-0 cursor-pointer select-none text-foreground sm:text-muted-foreground hover:text-foreground">
+              <span className="truncate">{isEn ? 'Top Platform' : 'Plateforme'}</span>
               <Switch
                 size="sm"
                 checked={wrappedShowPlatform}
                 onCheckedChange={(checked) => updateSettings({ wrappedShowPlatform: checked })}
                 aria-label="Afficher ou masquer la plateforme reine"
               />
-              <span>{isEn ? 'Top Platform' : 'Plateforme Reine'}</span>
             </label>
 
-            <label className="flex items-center gap-2 cursor-pointer select-none text-muted-foreground hover:text-foreground">
+            <label className="flex items-center justify-between sm:justify-start gap-2 px-3 py-2 sm:p-0 rounded-xl sm:rounded-none bg-muted/40 sm:bg-transparent border border-border/60 sm:border-0 cursor-pointer select-none text-foreground sm:text-muted-foreground hover:text-foreground">
+              <span className="truncate">{isEn ? 'Totem / Letdown' : 'Totem / Écart'}</span>
               <Switch
                 size="sm"
                 checked={wrappedShowDelta}
                 onCheckedChange={(checked) => updateSettings({ wrappedShowDelta: checked })}
                 aria-label="Afficher ou masquer les divergences totem et désillusion"
               />
-              <span>{isEn ? 'Totem & Letdown' : 'Totem & Désillusion'}</span>
             </label>
+
+            <label className="flex items-center justify-between sm:justify-start gap-2 px-3 py-2 sm:p-0 rounded-xl sm:rounded-none bg-muted/40 sm:bg-transparent border border-border/60 sm:border-0 cursor-pointer select-none text-foreground sm:text-muted-foreground hover:text-foreground">
+              <span className="truncate">{isEn ? 'Archetype' : 'Archétype'}</span>
+              <Switch
+                size="sm"
+                checked={wrappedShowArchetype}
+                onCheckedChange={(checked) => updateSettings({ wrappedShowArchetype: checked })}
+                aria-label="Afficher ou masquer l'archétype gamer et le top genre"
+              />
+            </label>
+
+            {resolvedGoty && (
+              <label className="flex items-center justify-between sm:justify-start gap-2 px-3 py-2 sm:p-0 rounded-xl sm:rounded-none bg-muted/40 sm:bg-transparent border border-border/60 sm:border-0 cursor-pointer select-none text-foreground sm:text-muted-foreground hover:text-foreground">
+                <span className="truncate">{isEn ? 'My GOTY' : 'Mon GOTY'}</span>
+                <Switch
+                  size="sm"
+                  checked={wrappedShowGoty}
+                  onCheckedChange={(checked) => updateSettings({ wrappedShowGoty: checked })}
+                  aria-label="Afficher ou masquer mon GOTY"
+                />
+              </label>
+            )}
+
+            {activePlayingGames.length > 0 && (
+              <label className="flex items-center justify-between sm:justify-start gap-2 px-3 py-2 sm:p-0 rounded-xl sm:rounded-none bg-muted/40 sm:bg-transparent border border-border/60 sm:border-0 cursor-pointer select-none text-foreground sm:text-muted-foreground hover:text-foreground">
+                <span className="truncate">{isEn ? 'Playing' : 'En cours'}</span>
+                <Switch
+                  size="sm"
+                  checked={wrappedShowPlaying}
+                  onCheckedChange={(checked) => updateSettings({ wrappedShowPlaying: checked })}
+                  aria-label="Afficher ou masquer les jeux en cours"
+                />
+              </label>
+            )}
           </div>
         </div>
       </div>
@@ -681,6 +812,54 @@ export function WrappedView() {
                 </div>
               </div>
             </div>
+
+            {/* Ruban Archétype Gamer & Top Genre (façon Spotify Wrapped) */}
+            {wrappedShowArchetype && (
+              <div
+                className={`relative z-10 flex items-center justify-between gap-2 shrink-0 ${
+                  format === 'post' ? 'mt-1.5 px-2.5 py-1.5 rounded-xl' : 'mt-2 px-3 py-2 rounded-2xl'
+                } ${
+                  isRetro
+                    ? 'bg-[#121c5c]/90 border-2 border-cyan-400/60'
+                    : 'bg-neutral-900/70 border border-neutral-800/90 backdrop-blur-md'
+                }`}
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className={format === 'post' ? 'text-base leading-none' : 'text-lg leading-none'}>
+                    {archetype.emoji}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[9px] font-bold uppercase tracking-wider text-neutral-400">
+                        {isEn ? 'Archetype' : 'Archétype'}
+                      </span>
+                      <span className="text-[11px] font-black text-white truncate">
+                        {archetype.title}
+                      </span>
+                    </div>
+                    {format === 'story' && (
+                      <div className="text-[10px] text-neutral-400 truncate">
+                        {archetype.reason}
+                        {peakMonth ? ` • ${isEn ? 'Peak' : 'Pic'} : ${peakMonth.label}` : ''}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {topGenres[0] && (
+                  <span
+                    className="px-2 py-0.5 rounded-lg text-[10px] font-bold shrink-0 border"
+                    style={{
+                      backgroundColor: `${archetype.accentHex}22`,
+                      borderColor: `${archetype.accentHex}55`,
+                      color: '#f8fafc',
+                    }}
+                  >
+                    #1 {topGenres[0].genre}
+                  </span>
+                )}
+              </div>
+            )}
 
             {/* Grille de statistiques clés adaptative */}
             {(() => {
@@ -1035,6 +1214,73 @@ export function WrappedView() {
               </div>
             )}
 
+            {/* Ruban Mon GOTY (si TGA utilisé / candidat) & Jeux en cours (année courante) */}
+            {(showGotyOnCard || showPlayingOnCard) && format === 'story' && (
+              <div className="relative z-10 my-1 shrink-0">
+                <div
+                  className={
+                    showGotyOnCard && showPlayingOnCard
+                      ? 'grid grid-cols-2 gap-2'
+                      : 'grid grid-cols-1'
+                  }
+                >
+                  {showGotyOnCard && resolvedGoty && (
+                    <div className="p-2 rounded-xl bg-gradient-to-r from-amber-500/15 via-neutral-900/70 to-neutral-900/50 border border-amber-500/40 flex items-center gap-2 min-w-0">
+                      {resolvedGoty.coverUrl && (
+                        <img
+                          src={resolvedGoty.coverUrl}
+                          alt={resolvedGoty.title}
+                          className="w-7 h-9 rounded-md object-cover shrink-0 border border-amber-400/50"
+                        />
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[9px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1 truncate">
+                          <Crown className="w-2.5 h-2.5 shrink-0" />
+                          <span className="truncate">
+                            {isEn ? `My ${selectedYear} GOTY` : `Mon GOTY ${selectedYear}`}
+                          </span>
+                        </div>
+                        <div className="text-[11px] font-bold text-white truncate">
+                          {resolvedGoty.title}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {showPlayingOnCard && activePlayingGames.length > 0 && (
+                    <div className="p-2 rounded-xl bg-gradient-to-r from-emerald-500/15 via-neutral-900/70 to-neutral-900/50 border border-emerald-500/35 flex items-center gap-2 min-w-0">
+                      <div className="flex -space-x-2 shrink-0">
+                        {activePlayingGames.slice(0, 2).map((g) => (
+                          <img
+                            key={g.id ?? g.igdbId}
+                            src={g.coverUrl}
+                            alt={g.title}
+                            className="w-6 h-8 rounded-md object-cover border border-neutral-900"
+                          />
+                        ))}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[9px] font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1 truncate">
+                          <Flame className="w-2.5 h-2.5 shrink-0" />
+                          <span className="truncate">
+                            {isEn
+                              ? `Playing (${activePlayingGames.length})`
+                              : `En cours (${activePlayingGames.length})`}
+                          </span>
+                        </div>
+                        <div className="text-[11px] font-semibold text-white truncate">
+                          {activePlayingGames
+                            .slice(0, 2)
+                            .map((g) => g.title)
+                            .join(', ')}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
             {/* Filigrane officiel StageCleared */}
             <div
               className={`relative z-10 border-t ${
@@ -1055,6 +1301,33 @@ export function WrappedView() {
           );
         })()
       )}
+
+      {/* Mode Stories interactif plein-écran façon Spotify Wrapped */}
+      <WrappedStoriesModal
+        open={storiesOpen}
+        onClose={() => setStoriesOpen(false)}
+        lang={resolvedLanguage}
+        isExporting={isExporting}
+        onExportPng={handleExportPng}
+        onShareImage={handleCopyClipboard}
+        data={{
+          selectedYear,
+          isCurrentYear,
+          completedCount: stats.completedCount,
+          totalHours: stats.totalHours,
+          averageScore: stats.averageScore,
+          topPlatform: stats.topPlatform,
+          topGames: stats.top5Games,
+          totemGame: stats.totemGame,
+          disillusionGame: stats.disillusionGame,
+          archetype,
+          topGenres,
+          peakMonth,
+          resolvedGoty,
+          playingGames: activePlayingGames,
+          brandColorHex: activePalette.colorHex,
+        }}
+      />
     </div>
   );
 }

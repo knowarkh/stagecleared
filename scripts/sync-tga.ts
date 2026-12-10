@@ -928,7 +928,8 @@ async function syncSingleYear(
           targetYear < CURRENT_YEAR &&
           existingNominee?.releaseYear &&
           existingNominee.releaseYear > targetYear;
-        const isYearCoherent = !isFutureAnomaly && (yearDiff <= 1 || (isExactTitle && yearDiff <= 3));
+        // Un titre exact déjà résolu sur IGDB (ex: Fortnite, Dota 2 en Ongoing/Esports) reste valide quelle que soit son année de sortie initiale
+        const isYearCoherent = !isFutureAnomaly && (isExactTitle || yearDiff <= 1);
 
         // Rejeter le cache si le titre contient des mots modificateurs suspects (ex: "Super Mario Odyssey 64")
         const hasSuspiciousModifier =

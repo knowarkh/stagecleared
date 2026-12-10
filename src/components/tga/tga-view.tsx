@@ -1279,16 +1279,18 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 </div>
 
                 {/* Sélecteur de tri */}
-                <div className="flex items-center gap-1.5 self-start md:self-auto">
-                  <ArrowUpDown className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-                  <span className="text-[11px] text-muted-foreground font-medium">
-                    {isEn ? 'Sort:' : 'Tri :'}
-                  </span>
-                  <div className="flex flex-wrap items-center gap-1 bg-muted/50 p-1 rounded-xl border border-border/70">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 w-full md:w-auto">
+                  <div className="flex items-center gap-1.5">
+                    <ArrowUpDown className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                    <span className="text-[11px] text-muted-foreground font-medium">
+                      {isEn ? 'Sort:' : 'Tri :'}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 bg-muted/50 p-1 rounded-xl border border-border/70 w-full sm:w-auto">
                     {(
                       [
                         { id: 'critic', label: isEn ? 'Critic Score' : 'Note Presse' },
-                        { id: 'reviews', label: isEn ? 'Most Reviewed' : 'Popularité Presse' },
+                        { id: 'reviews', label: isEn ? 'Most Reviewed' : 'Popularité' },
                         { id: 'my-rating', label: isEn ? 'My Rating' : 'Ma Note' },
                       ] as const
                     ).map((s) => (
@@ -1298,7 +1300,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                         onClick={() => {
                           setPretenderSort(s.id);
                         }}
-                        className={`px-2.5 py-1.5 sm:py-0.5 rounded-lg text-xs sm:text-[11px] font-semibold transition-all ${
+                        className={`px-2 py-1.5 sm:px-2.5 sm:py-0.5 rounded-lg text-[11px] font-semibold transition-all text-center truncate cursor-pointer ${
                           pretenderSort === s.id
                             ? 'bg-card text-foreground shadow-xs font-bold'
                             : 'text-muted-foreground hover:text-foreground'
@@ -1606,7 +1608,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
               <Button
                 size="sm"
                 onClick={() => handleOpenShareModal('predictions')}
-                className="h-9 sm:h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-sm shrink-0 self-start md:self-auto cursor-pointer"
+                className="w-full md:w-auto h-10 md:h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center justify-center gap-1.5 shadow-sm shrink-0 cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5" />
                 <span>{isEn ? 'Export Predictions' : 'Exporter mes Pronostics'}</span>
@@ -2404,14 +2406,14 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 </p>
               </div>
 
-              {/* Boutons d'exportation HD du Hall of Fame (remplaçant le badge) */}
-              <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto" data-export-ignore="true">
+              {/* Boutons d'exportation HD du Hall of Fame (grille 50/50 sur mobile) */}
+              <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:w-auto sm:items-center" data-export-ignore="true">
                 <Button
                   size="sm"
                   variant="outline"
                   onClick={handleCopyClipboard}
                   disabled={isExporting}
-                  className="h-8 text-xs rounded-xl border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted flex items-center gap-1.5"
+                  className="w-full sm:w-auto h-9 sm:h-8 text-xs rounded-xl border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted flex items-center justify-center gap-1.5"
                   title={isEn ? 'Copy image to clipboard' : "Copier l'image"}
                 >
                   {isExporting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Share2 className="w-3.5 h-3.5" />}
@@ -2421,7 +2423,7 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                   size="sm"
                   onClick={handleExportPng}
                   disabled={isExporting}
-                  className="h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20"
+                  className="w-full sm:w-auto h-9 sm:h-8 text-xs rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20"
                 >
                   {isExporting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
                   <span>{isEn ? 'Export Hall of Fame HD' : 'Exporter le Hall of Fame HD'}</span>

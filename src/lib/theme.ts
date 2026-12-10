@@ -24,6 +24,9 @@ export interface AppSettings {
   wrappedShowHours: boolean;
   wrappedShowPlatform: boolean;
   wrappedShowDelta: boolean;
+  wrappedShowArchetype: boolean;
+  wrappedShowGoty: boolean;
+  wrappedShowPlaying: boolean;
   wrappedTopCount: WrappedTopCount;
   defaultStartView: DefaultStartView;
   enableTgaModule: boolean;
@@ -97,6 +100,9 @@ export const DEFAULT_SETTINGS: AppSettings = {
   wrappedShowHours: true,
   wrappedShowPlatform: true,
   wrappedShowDelta: true,
+  wrappedShowArchetype: true,
+  wrappedShowGoty: true,
+  wrappedShowPlaying: true,
   wrappedTopCount: 5,
   defaultStartView: 'home',
   enableTgaModule: true,

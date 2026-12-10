@@ -21,6 +21,8 @@ import {
   Trophy,
   ArrowRight,
   Library,
+  CalendarCheck,
+  Layers,
 } from 'lucide-react';
 import { QuickCompleteModal } from '@/components/home/quick-complete-modal';
 import type { UserGame } from '@/types/game';
@@ -161,8 +163,8 @@ export function HomeView({
         </button>
       </div>
 
-      {/* 2. Cockpit : Résumé Global de la Ludothèque (KPIs interactifs) */}
-      <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      {/* 2. Cockpit : Résumé Global de la Ludothèque (6 KPIs interactifs) */}
+      <section className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2.5 sm:gap-3">
         {/* Total Collection */}
         <button
           type="button"
@@ -173,10 +175,10 @@ export function HomeView({
               onNavigateToView('library');
             }
           }}
-          className="p-3.5 sm:p-4 rounded-2xl border border-border bg-card hover:border-brand/50 hover:shadow-md hover:shadow-brand/5 transition-all text-left flex items-center gap-3 select-none cursor-pointer group active:scale-98"
+          className="p-3 sm:p-3.5 rounded-2xl border border-border bg-card hover:border-brand/50 hover:shadow-md hover:shadow-brand/5 transition-all text-left flex items-center gap-2.5 sm:gap-3 select-none cursor-pointer group active:scale-98"
         >
-          <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-            <Trophy className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <Trophy className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-indigo-600 dark:text-indigo-400" />
           </div>
           <div className="min-w-0 flex-1">
             {libraryStats === undefined ? (
@@ -187,11 +189,6 @@ export function HomeView({
               </div>
             )}
             <div className="text-[11px] sm:text-xs text-muted-foreground truncate">{t.home.totalGames}</div>
-            {libraryStats && libraryStats.counts.backlog > 0 && (
-              <div className="text-[10px] text-muted-foreground/80 truncate mt-0.5 hidden sm:block">
-                Backlog : {libraryStats.counts.backlog}
-              </div>
-            )}
           </div>
         </button>
 
@@ -205,10 +202,10 @@ export function HomeView({
               onNavigateToView('library');
             }
           }}
-          className="p-3.5 sm:p-4 rounded-2xl border border-border bg-card hover:border-emerald-500/50 hover:shadow-md hover:shadow-emerald-500/5 transition-all text-left flex items-center gap-3 select-none cursor-pointer group active:scale-98"
+          className="p-3 sm:p-3.5 rounded-2xl border border-border bg-card hover:border-emerald-500/50 hover:shadow-md hover:shadow-emerald-500/5 transition-all text-left flex items-center gap-2.5 sm:gap-3 select-none cursor-pointer group active:scale-98"
         >
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-            <Flame className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <Flame className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-emerald-600 dark:text-emerald-400" />
           </div>
           <div className="min-w-0 flex-1">
             {libraryStats === undefined ? (
@@ -225,7 +222,67 @@ export function HomeView({
           </div>
         </button>
 
-        {/* Terminés */}
+        {/* Finis cette année */}
+        <button
+          type="button"
+          onClick={() => {
+            onNavigateToView('wrapped');
+          }}
+          className="p-3 sm:p-3.5 rounded-2xl border border-border bg-card hover:border-sky-500/50 hover:shadow-md hover:shadow-sky-500/5 transition-all text-left flex items-center gap-2.5 sm:gap-3 select-none cursor-pointer group active:scale-98"
+        >
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <CalendarCheck className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-sky-600 dark:text-sky-400" />
+          </div>
+          <div className="min-w-0 flex-1">
+            {completedThisYear === undefined ? (
+              <Skeleton className="h-6 w-10 rounded-lg mb-1" />
+            ) : (
+              <div className="text-lg sm:text-xl font-black tracking-tight text-card-foreground group-hover:text-sky-500 transition-colors">
+                {yearStats.count}
+              </div>
+            )}
+            <div className="text-[11px] sm:text-xs text-muted-foreground truncate">
+              {isEn ? `Cleared ${currentYear}` : `Finis en ${currentYear}`}
+            </div>
+            {yearStats.hours > 0 && (
+              <div className="text-[10px] text-sky-500/90 font-medium truncate mt-0.5 hidden sm:block">
+                {yearStats.hours} {t.common.hoursAbbr}
+              </div>
+            )}
+          </div>
+        </button>
+
+        {/* Backlog */}
+        <button
+          type="button"
+          onClick={() => {
+            if (onOpenLibraryStatus) {
+              onOpenLibraryStatus('backlog');
+            } else {
+              onNavigateToView('library');
+            }
+          }}
+          className="p-3 sm:p-3.5 rounded-2xl border border-border bg-card hover:border-amber-500/50 hover:shadow-md hover:shadow-amber-500/5 transition-all text-left flex items-center gap-2.5 sm:gap-3 select-none cursor-pointer group active:scale-98"
+        >
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <Layers className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-amber-600 dark:text-amber-400" />
+          </div>
+          <div className="min-w-0 flex-1">
+            {libraryStats === undefined ? (
+              <Skeleton className="h-6 w-10 rounded-lg mb-1" />
+            ) : (
+              <div className="text-lg sm:text-xl font-black tracking-tight text-card-foreground group-hover:text-amber-500 transition-colors">
+                {libraryStats.counts.backlog}
+              </div>
+            )}
+            <div className="text-[11px] sm:text-xs text-muted-foreground truncate">{t.status.backlog}</div>
+            <div className="text-[10px] text-amber-500/90 font-medium truncate mt-0.5 hidden sm:block">
+              {isEn ? 'Waiting to play' : 'En attente'}
+            </div>
+          </div>
+        </button>
+
+        {/* Terminés (total) */}
         <button
           type="button"
           onClick={() => {
@@ -235,10 +292,10 @@ export function HomeView({
               onNavigateToView('library');
             }
           }}
-          className="p-3.5 sm:p-4 rounded-2xl border border-border bg-card hover:border-blue-500/50 hover:shadow-md hover:shadow-blue-500/5 transition-all text-left flex items-center gap-3 select-none cursor-pointer group active:scale-98"
+          className="p-3 sm:p-3.5 rounded-2xl border border-border bg-card hover:border-blue-500/50 hover:shadow-md hover:shadow-blue-500/5 transition-all text-left flex items-center gap-2.5 sm:gap-3 select-none cursor-pointer group active:scale-98"
         >
-          <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-            <CheckCircle2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <CheckCircle2 className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-blue-600 dark:text-blue-400" />
           </div>
           <div className="min-w-0 flex-1">
             {libraryStats === undefined ? (
@@ -251,7 +308,7 @@ export function HomeView({
             <div className="text-[11px] sm:text-xs text-muted-foreground truncate">{t.home.completedGames}</div>
             {libraryStats && libraryStats.counts.mastered > 0 && (
               <div className="text-[10px] text-purple-400 font-medium truncate mt-0.5 hidden sm:block">
-                {isEn ? `${libraryStats.counts.mastered} Platinum / 100%` : `dont ${libraryStats.counts.mastered} Platine`}
+                {isEn ? `${libraryStats.counts.mastered} Platinum` : `dont ${libraryStats.counts.mastered} Platine`}
               </div>
             )}
           </div>
@@ -263,10 +320,10 @@ export function HomeView({
           onClick={() => {
             onNavigateToView('wrapped');
           }}
-          className="p-3.5 sm:p-4 rounded-2xl border border-border bg-card hover:border-purple-500/50 hover:shadow-md hover:shadow-purple-500/5 transition-all text-left flex items-center gap-3 select-none cursor-pointer group active:scale-98"
+          className="p-3 sm:p-3.5 rounded-2xl border border-border bg-card hover:border-purple-500/50 hover:shadow-md hover:shadow-purple-500/5 transition-all text-left flex items-center gap-2.5 sm:gap-3 select-none cursor-pointer group active:scale-98"
         >
-          <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-            <Clock className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <Clock className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-purple-600 dark:text-purple-400" />
           </div>
           <div className="min-w-0 flex-1">
             {libraryStats === undefined ? (
@@ -279,7 +336,7 @@ export function HomeView({
             <div className="text-[11px] sm:text-xs text-muted-foreground truncate">{t.home.hoursEstimated}</div>
             {libraryStats && libraryStats.averageRating > 0 && (
               <div className="text-[10px] text-muted-foreground/80 truncate mt-0.5 hidden sm:block">
-                {isEn ? `Average: ${libraryStats.averageRating}/100` : `Moyenne : ${libraryStats.averageRating}/100`}
+                {isEn ? `Avg: ${libraryStats.averageRating}/100` : `Moy. : ${libraryStats.averageRating}/100`}
               </div>
             )}
           </div>
