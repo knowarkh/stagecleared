@@ -6,9 +6,9 @@
 export const FEATURE_FLAGS = {
   /**
    * Active les liens vers le dépôt public (GitHub Issues).
-   * À passer à `true` uniquement lors du passage du dépôt en public (v1.0.0).
+   * Activé pour l'ouverture publique du dépôt.
    */
-  publicRepoLinks: false,
+  publicRepoLinks: true,
 
   /**
    * Active le formulaire de contact privé sans serveur (Web3Forms) dans À propos.
