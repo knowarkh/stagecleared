@@ -15,5 +15,11 @@ export const FEATURE_FLAGS = {
    * Fonctionne même avec un dépôt privé (idéal pour les retours bêta).
    */
   privateContactForm: true,
+
+  /**
+   * Affiche la carte de soutien Ko-fi dans À propos / Contact.
+   * Masquée par défaut jusqu'à l'ouverture officielle de la page Ko-fi.
+   */
+  kofiEnabled: false,
 } as const;
 

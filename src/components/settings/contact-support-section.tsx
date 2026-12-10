@@ -419,38 +419,40 @@ export function ContactSupportSection() {
       )}
       </div>
 
-      {/* Carte Soutien Ko-fi (lien non cliquable tant que KOFI_URL n'est pas renseignée) */}
-      <div className="p-5 rounded-3xl border border-brand/25 bg-gradient-to-br from-brand/10 via-card to-card shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <h5 className="text-sm font-semibold text-foreground flex items-center gap-2">
-            <Coffee className="w-4 h-4 text-amber-500 shrink-0" />
-            <span>{t.settings.about.sponsorsTitle}</span>
-          </h5>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            {t.settings.about.sponsorsDesc}
-          </p>
+      {/* Carte Soutien Ko-fi (pilotée par FEATURE_FLAGS.kofiEnabled) */}
+      {FEATURE_FLAGS.kofiEnabled && (
+        <div className="p-5 rounded-3xl border border-brand/25 bg-gradient-to-br from-brand/10 via-card to-card shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h5 className="text-sm font-semibold text-foreground flex items-center gap-2">
+              <Coffee className="w-4 h-4 text-amber-500 shrink-0" />
+              <span>{t.settings.about.sponsorsTitle}</span>
+            </h5>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              {t.settings.about.sponsorsDesc}
+            </p>
+          </div>
+          {hasKofiUrl ? (
+            <a
+              href={trimmedKofiUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand text-white text-xs font-semibold shadow-md shadow-brand/20 hover:brightness-110 transition-all shrink-0"
+            >
+              <Coffee className="w-3.5 h-3.5" />
+              <span>{t.settings.about.sponsorsButton}</span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+            </a>
+          ) : (
+            <span
+              aria-disabled="true"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-muted text-muted-foreground border border-border text-xs font-semibold cursor-not-allowed select-none opacity-75 shrink-0"
+            >
+              <Coffee className="w-3.5 h-3.5" />
+              <span>{t.settings.about.sponsorsButtonSoon}</span>
+            </span>
+          )}
         </div>
-        {hasKofiUrl ? (
-          <a
-            href={trimmedKofiUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand text-white text-xs font-semibold shadow-md shadow-brand/20 hover:brightness-110 transition-all shrink-0"
-          >
-            <Coffee className="w-3.5 h-3.5" />
-            <span>{t.settings.about.sponsorsButton}</span>
-            <ExternalLink className="w-3.5 h-3.5 opacity-80" />
-          </a>
-        ) : (
-          <span
-            aria-disabled="true"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-muted text-muted-foreground border border-border text-xs font-semibold cursor-not-allowed select-none opacity-75 shrink-0"
-          >
-            <Coffee className="w-3.5 h-3.5" />
-            <span>{t.settings.about.sponsorsButtonSoon}</span>
-          </span>
-        )}
-      </div>
+      )}
     </div>
   );
 }
