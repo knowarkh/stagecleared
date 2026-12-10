@@ -3,7 +3,8 @@
 > **Le tracker ludique Local-First nouvelle génération : Cockpit de suivi, Ludothèque sur 100, Radar de sorties IGDB, Bilan Annuel & The Game Awards.**  
 > Répertoriez votre ludothèque, comparez vos notes à la presse internationale avec la double jauge critique, anticipez les sorties majeures et exportez vos rétrospectives en haute résolution — sans compte utilisateur ni base cloud.
 
-[![Version](https://img.shields.io/badge/Version-1.0.0--beta.3-amber?style=flat-square)](package.json)
+[![Version](https://img.shields.io/badge/Version-1.0.0--beta.4-amber?style=flat-square)](package.json)
+[![CI](https://github.com/knowarkh/stagecleared/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/knowarkh/stagecleared/actions/workflows/ci.yml)
 [![React 19](https://img.shields.io/badge/React-19-blue?style=flat-square&logo=react)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite)](https://vitejs.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
@@ -185,7 +186,7 @@ npm run sync:tga  # Synchronisation manuelle des nominés/lauréats TGA
 - [x] **Phase 4 :** Radar de sorties IGDB (30–90 jours), filtres plateformes et Mon Radar Perso.
 - [x] **Phase 5 :** Module The Game Awards, Game Wrapped et moteur d’export PNG Retina (`html-to-image`).
 - [x] **Phase 6 :** Pipeline automatisé `sync-tga.ts` + GitHub Actions, archives TGA 2014–2026, Hall of Fame, Podium Top 3 GOTY, pronostics anticipés double-slot et modularité rétrogaming.
-- [ ] **Phase 7 (En cours — Bêta) :** Finitions ergonomie mobile, pertinence recherche IGDB, déploiement continu sur `stagecleared.com` et stabilisation avant `v1.0.0`.
+- [ ] **Phase 7 (En cours — Bêta) :** Finitions ergonomie mobile, pertinence recherche IGDB, déploiement continu sur `stagecleared.arkhworks.com` et stabilisation avant `v1.0.0`.
 - [ ] **Phase 8 :** Synchronisation Cloud souveraine optionnelle (Google Drive REST `drive.appdata` client-side & Web Share API).
 - [ ] **Phase 9 :** Panthéon Rétro historique par année et génération de consoles.
 
@@ -193,7 +194,7 @@ npm run sync:tga  # Synchronisation manuelle des nominés/lauréats TGA
 
 ## 🤝 Contact, Anomalies & Soutien
 
-- **Bêta privée en cours (`v1.0.0-beta.1`) :**
+- **Bêta privée en cours (`v1.0.0-beta.4`) :**
   - **Formulaire de contact privé :** Accessible directement dans l’application via **Paramètres → À propos** (relais sans serveur protégé par honeypot, contrôle de vélocité et temporisation locale).
 - **À l’ouverture publique (`v1.0.0`) :**
   - **Signaler un bug ou proposer une idée :** via GitHub Issues (modèles prêts dans `.github/ISSUE_TEMPLATE/`).
@@ -203,5 +204,5 @@ npm run sync:tga  # Synchronisation manuelle des nominés/lauréats TGA
 
 ## 📄 Propriété Intellectuelle
 
-**Copyright © 2026 StageCleared. Tous droits réservés.**  
+**Pas de licence libre (Tous droits réservés) — © 2026 ArkhWorks.**  
 Ce dépôt est publié à code source visible à des fins de transparence et d’audit de confidentialité. Aucune licence open-source n’est accordée : consultez le fichier [LICENSE](LICENSE) pour le détail des usages autorisés et interdits.

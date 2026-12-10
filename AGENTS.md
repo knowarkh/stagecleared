@@ -1,5 +1,7 @@
 # Directives & Standards pour Agents IA : StageCleared 🎮
 
+> **Classification Écosystème ArkhWorks :** Projet **destiné à être public** (`stagecleared.arkhworks.com`, référencé sur `arkhworks.com` et `status.arkhworks.com`, SEO ouvert, formulaire Web3Forms sans donnée personnelle dans le code, passage du dépôt GitHub en Public à la MEP v1).
+
 Ce document définit les règles, conventions et invariants d'architecture que tout agent d'assistance ou de développement automatisé doit scrupuleusement respecter sur le projet **StageCleared**.
 
 ---
@@ -68,6 +70,6 @@ Chaque commit doit respecter le formalisme :
 Exemples :
 - `feat(db): mise en place du schéma Dexie.js pour UserGame et TgaPrediction`
 - `feat(rating): implémentation de la double jauge et du calcul du delta critique`
-- `fix(pwa): correction du scope dans le manifest pour stagecleared.com`
+- `fix(pwa): correction du scope dans le manifest pour stagecleared.arkhworks.com`
 - `docs(tech): ajout de la fiche 01 sur l'architecture Local-First`
 
