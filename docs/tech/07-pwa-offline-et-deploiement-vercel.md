@@ -22,13 +22,15 @@ Le fichier [`vercel.json`](../../vercel.json) sécurise le déploiement SPA + Se
 - **Rewrites :**
   - `/api/games` (Serverless Function Vercel native servie depuis `api/games.ts`).
   - `/api/igdb` → `/api/games` (alias de rétro-compatibilité).
-  - `/((?!api/|_vercel/).*)` → `/index.html` (fallback SPA sans intercepter l’API ni les scripts `/_vercel/insights/*` de Vercel Web Analytics, également exclus de Workbox via `navigateFallbackDenylist`).
-- **Télémétrie sans cookies (Vercel Web Analytics) :**
-  - Intégration de `<Analytics />` (`@vercel/analytics/react`) dans [`src/App.tsx`](../../src/App.tsx) : mesure anonyme de fréquentation 100 % sans cookies tiers ni stockage de données ludiques.
+  - `/((?!api/|_vercel/|robots\.txt|sitemap\.xml).*)` → `/index.html` (fallback SPA sans intercepter l’API, les scripts `/_vercel/*` ni les fichiers SEO statiques, `/_vercel/` étant également exclu de Workbox via `navigateFallbackDenylist`).
+- **Télémétrie sans cookies (Vercel Web Analytics & Speed Insights) :**
+  - Intégration de `<Analytics />` (`@vercel/analytics/react`) et `<SpeedInsights />` (`@vercel/speed-insights/react`) dans [`src/App.tsx`](../../src/App.tsx) : mesure anonyme de fréquentation et de Web Vitals 100 % sans cookies tiers ni stockage de données ludiques.
 - **Politiques de cache critiques :**
-  - `/sw.js`, `/registerSW.js`, `/index.html` et `/manifest.webmanifest` : `public, max-age=0, must-revalidate` (évite tout blocage sur un ancien Service Worker ou shell HTML).
+  - `/sw.js` : `no-cache, no-store, must-revalidate` + `Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self' https:;`.
+  - `/registerSW.js`, `/index.html`, `/manifest.webmanifest` et `/version.json` : `public, max-age=0, must-revalidate`.
   - `/assets/(.*)` et `/workbox-(.*).js` : `public, max-age=31536000, immutable`.
-- **En-têtes de sécurité HTTP :** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `X-XSS-Protection: 1; mode=block`, `Referrer-Policy: strict-origin-when-cross-origin`.
+- **En-têtes de sécurité HTTP globaux :** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `X-XSS-Protection: 1; mode=block`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
+- **SEO & Partage Social :** [`index.html`](../../index.html) embarque `<link rel="canonical">`, les balises OpenGraph / Twitter Card absolues (`https://stagecleared.arkhworks.com/og-image.png`) et un bloc JSON-LD `WebApplication`, complétés par [`public/robots.txt`](../../public/robots.txt) et [`public/sitemap.xml`](../../public/sitemap.xml).
 
 ## 4. Migration de domaine Local-First (Same-Origin Policy)
 

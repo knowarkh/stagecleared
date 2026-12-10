@@ -1542,8 +1542,8 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
               <Flame className="w-3.5 h-3.5 text-amber-500" />
               <span>
                 {isEn
-                  ? `GOTY Pretenders Radar ${selectedYear} • Generated on StageCleared.com`
-                  : `Radar des Prétendants GOTY ${selectedYear} • Généré sur StageCleared.com`}
+                  ? `GOTY Pretenders Radar ${selectedYear} • Generated on stagecleared.arkhworks.com`
+                  : `Radar des Prétendants GOTY ${selectedYear} • Généré sur stagecleared.arkhworks.com`}
               </span>
             </div>
           </div>
@@ -2369,15 +2369,15 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
                 <span>
                   {isEarlyPredictionMode
                     ? isEn
-                      ? `TGA ${selectedYear} Predictions • Generated on StageCleared.com`
-                      : `Pronostics TGA ${selectedYear} • Généré sur StageCleared.com`
+                      ? `TGA ${selectedYear} Predictions • Generated on stagecleared.arkhworks.com`
+                      : `Pronostics TGA ${selectedYear} • Généré sur stagecleared.arkhworks.com`
                     : isArchiveTgaYear(selectedYear)
                     ? isEn
-                      ? `The Game Awards ${selectedYear} • Official Palmarès • Generated on StageCleared.com`
-                      : `The Game Awards ${selectedYear} • Palmarès Officiel • Généré sur StageCleared.com`
+                      ? `The Game Awards ${selectedYear} • Official Palmarès • Generated on stagecleared.arkhworks.com`
+                      : `The Game Awards ${selectedYear} • Palmarès Officiel • Généré sur stagecleared.arkhworks.com`
                     : isEn
-                    ? `TGA ${selectedYear} Predictions Grid • Generated on StageCleared.com`
-                    : `Grille des Pronostics TGA ${selectedYear} • Généré sur StageCleared.com`}
+                    ? `TGA ${selectedYear} Predictions Grid • Generated on stagecleared.arkhworks.com`
+                    : `Grille des Pronostics TGA ${selectedYear} • Généré sur stagecleared.arkhworks.com`}
                 </span>
               </div>
             </div>
@@ -2533,8 +2533,8 @@ export function TgaView({ onOpenGameDetail }: TgaViewProps = {}) {
               <Crown className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
               <span>
                 {isEn
-                  ? `The Game Awards • Hall of Fame GOTY (2014 - ${LAST_COMPLETED_TGA_YEAR}) • Generated on StageCleared.com`
-                  : `The Game Awards • Hall of Fame GOTY (2014 - ${LAST_COMPLETED_TGA_YEAR}) • Généré sur StageCleared.com`}
+                  ? `The Game Awards • Hall of Fame GOTY (2014 - ${LAST_COMPLETED_TGA_YEAR}) • Generated on stagecleared.arkhworks.com`
+                  : `The Game Awards • Hall of Fame GOTY (2014 - ${LAST_COMPLETED_TGA_YEAR}) • Généré sur stagecleared.arkhworks.com`}
               </span>
             </div>
           </div>

@@ -85,7 +85,7 @@ export function formatIgdbCoverUrl(
 ): string {
   if (!cover) return PLACEHOLDER_COVER;
 
-  // Priorité 1 : Utilisation de image_id (méthode directe et infaillible comme dans LootBase)
+  // Priorité 1 : Utilisation directe de image_id (source canonique IGDB)
   if (cover.image_id) {
     return `https://images.igdb.com/igdb/image/upload/t_${size}/${cover.image_id}.jpg`;
   }

@@ -176,6 +176,7 @@ async function fetchIgdbGames(
       Accept: 'application/json',
     },
     body: apicalypseBody,
+    signal: AbortSignal.timeout(8000),
   });
 
   if (!igdbRes.ok) {
@@ -212,8 +213,8 @@ function setCachedSearch(cacheKey: string, games: IgdbSearchCandidate[]): void {
 }
 
 /**
- * Récupère ou réutilise un token d'accès Twitch OAuth2 valide
- * Met en cache le token en mémoire avec 60 secondes de marge de sécurité (pattern LootBase)
+ * Récupère ou réutilise un token d'accès Twitch OAuth2 valide.
+ * Met en cache le token en mémoire avec 60 secondes de marge de sécurité.
  */
 async function getTwitchAccessToken(): Promise<string | null> {
   const clientId = process.env.TWITCH_CLIENT_ID;
@@ -233,7 +234,10 @@ async function getTwitchAccessToken(): Promise<string | null> {
       clientId
     )}&client_secret=${encodeURIComponent(clientSecret)}&grant_type=client_credentials`;
 
-    const res = await fetch(url, { method: 'POST' });
+    const res = await fetch(url, {
+      method: 'POST',
+      signal: AbortSignal.timeout(8000),
+    });
     if (!res.ok) {
       console.error('[IGDB Proxy] Échec obtention token Twitch:', res.status, res.statusText);
       return null;
@@ -322,7 +326,7 @@ export default async function handler(
         return;
       }
 
-      const trimmedQuery = query.trim();
+      const trimmedQuery = query.trim().slice(0, 120);
       const normalizedQuery = normalizeTitleForMatch(trimmedQuery);
       const cacheKey = `v2:${normalizedQuery}:${limit}`;
       const searchCacheHeader = 'public, s-maxage=900, stale-while-revalidate=3600';
@@ -337,7 +341,10 @@ export default async function handler(
         return;
       }
 
-      const escapedQuery = trimmedQuery.replace(/"/g, '\\"');
+      const escapedQuery = trimmedQuery
+        .replace(/[\r\n\t]/g, ' ')
+        .replace(/\\/g, '\\\\')
+        .replace(/"/g, '\\"');
       const poolLimit = Math.min(Math.max(limit * 2, 35), 50);
 
       // Requête A : jeux canoniques (main_game, expansion, standalone_expansion, remake, remaster) hors éditions dérivées
@@ -408,11 +415,12 @@ export default async function handler(
     let apicalypseBody = '';
     if (gameId) {
       // 1. Recherche par identifiant unique IGDB
-      const numericId = parseInt(gameId, 10);
-      if (isNaN(numericId)) {
+      const trimmedId = gameId.trim();
+      const numericId = /^\d+$/.test(trimmedId) ? Number.parseInt(trimmedId, 10) : NaN;
+      if (Number.isNaN(numericId) || numericId <= 0) {
         res.statusCode = 400;
         res.setHeader('Content-Type', 'application/json');
-        res.end(JSON.stringify({ error: "L'identifiant du jeu doit être un entier." }));
+        res.end(JSON.stringify({ error: "L'identifiant du jeu doit être un entier positif." }));
         return;
       }
       apicalypseBody = `fields ${baseFields}; where id = ${numericId}; limit 1;`;
@@ -431,9 +439,11 @@ export default async function handler(
     } else if (type === 'pretenders') {
       // 3. Prétendants GOTY de l'année : jeux principaux (version_parent = null) sortis depuis le 1er janvier
       // avec une réception critique confirmée (aggregated_rating >= 80 & >= 2 tests presse, ou total_rating >= 80 & >= 5 évaluations)
-      const targetYear = parseInt(parsedUrl.searchParams.get('year') || req.query?.year || `${new Date().getFullYear()}`, 10);
       const currentYear = new Date().getFullYear();
-      const validYear = isNaN(targetYear) ? currentYear : targetYear;
+      const targetYear = parseInt(parsedUrl.searchParams.get('year') || req.query?.year || `${currentYear}`, 10);
+      const validYear = isNaN(targetYear)
+        ? currentYear
+        : Math.min(Math.max(targetYear, 1970), currentYear + 1);
 
       const startSec = Math.floor(new Date(`${validYear}-01-01T00:00:00Z`).getTime() / 1000);
       const endSec =

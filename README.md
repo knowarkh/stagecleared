@@ -26,7 +26,7 @@
 
 ### 🏠 Cockpit d’Accueil & Navigation Rapide
 - **Suivi Actif en 1 Clic :** Liste des jeux *En cours* avec bouton `+1h` instantané et modale de complétion rapide (*Quick Complete*).
-- **Aperçu Radar & Bilan Express :** Prochaines sorties issues de votre *Wishlist* et métriques de l’année en cours.
+- **Aperçu Radar & KPIs Express :** Prochaines sorties issues de votre *Wishlist*, compteur de jeux finis sur l’année courante et état du *Backlog*.
 - **Recherche Universelle (`⌘K` / `Ctrl+K`) :** Autocomplétion instantanée IGDB avec jaquettes HD et pré-remplissage de la plateforme favorite.
 
 ### 🎯 Notation Centésimale (0 à 100) & Double Jauge Critique
@@ -48,8 +48,9 @@
 - **Synchronisation Automatisée :** Pipeline [`scripts/sync-tga.ts`](scripts/sync-tga.ts) orchestré par GitHub Actions (`.github/workflows/sync-tga.yml`).
 - **Modularité Rétrogaming :** Interrupteur dans les préférences permettant de masquer l’onglet TGA pour un usage 100 % tracker personnel / rétro.
 
-### 📊 Bilan Annuel (« Game Wrapped ») & Export Visuel HD
-- **Rétrospective Dynamique par Année :** Calcul automatique à partir de vos jeux terminés/platinés (total achevé, heures estimées, note moyenne, plateforme reine, jeu Totem et Désillusion).
+### 📊 Bilan Annuel (« Game Wrapped »), Mode Stories & Export Visuel HD
+- **Rétrospective Dynamique par Année :** Calcul automatique à partir de vos jeux terminés/platinés (total achevé, heures estimées, note moyenne, archétypes gamer, top genres, plateforme reine, jeu Totem, Désillusion, GOTY TGA et jeux en cours).
+- **Mode Stories Interactif :** Navigation slide par slide plein écran retraçant votre année vidéoludique.
 - **Export PNG Retina 100 % Client-Side (`html-to-image`, `pixelRatio: 2`) :**
   - **Story 9:16 (`540 × 960` → `1080 × 1920`) :** Top 5 centré.
   - **Post 1:1 (`540 × 540` → `1080 × 1080`) :** Top 3 épuré.
@@ -71,7 +72,7 @@
 | **Design System** | Tailwind CSS + shadcn/ui (`@base-ui/react`, Lucide) | Composants accessibles, thème sombre/clair et ergonomie mobile. |
 | **Proxy Serverless** | Vercel Serverless (`/api/games`) | Authentification Twitch OAuth2, cache token mémoire & cache HTTP Edge. |
 | **Export Graphique** | `html-to-image` | Capture DOM haute définition côté navigateur. |
-| **PWA** | `vite-plugin-pwa` (Workbox) | Manifest, raccourcis applicatifs, support hors-ligne. |
+| **PWA & Télémétrie** | `vite-plugin-pwa` (Workbox), Vercel Analytics & Speed Insights | Manifest, raccourcis applicatifs, support hors-ligne et mesures anonymes sans cookies. |
 
 ---
 
@@ -186,7 +187,7 @@ npm run sync:tga  # Synchronisation manuelle des nominés/lauréats TGA
 - [x] **Phase 4 :** Radar de sorties IGDB (30–90 jours), filtres plateformes et Mon Radar Perso.
 - [x] **Phase 5 :** Module The Game Awards, Game Wrapped et moteur d’export PNG Retina (`html-to-image`).
 - [x] **Phase 6 :** Pipeline automatisé `sync-tga.ts` + GitHub Actions, archives TGA 2014–2026, Hall of Fame, Podium Top 3 GOTY, pronostics anticipés double-slot et modularité rétrogaming.
-- [ ] **Phase 7 (En cours — Bêta) :** Finitions ergonomie mobile, pertinence recherche IGDB, déploiement continu sur `stagecleared.arkhworks.com` et stabilisation avant `v1.0.0`.
+- [x] **Phase 7 :** Finitions ergonomie mobile, pertinence recherche IGDB, socle SEO/OpenGraph, migration de domaine Local-First (`?migrate=import`) et déploiement continu sur `stagecleared.arkhworks.com`.
 - [ ] **Phase 8 :** Synchronisation Cloud souveraine optionnelle (Google Drive REST `drive.appdata` client-side & Web Share API).
 - [ ] **Phase 9 :** Panthéon Rétro historique par année et génération de consoles.
 
@@ -194,11 +195,9 @@ npm run sync:tga  # Synchronisation manuelle des nominés/lauréats TGA
 
 ## 🤝 Contact, Anomalies & Soutien
 
-- **Bêta privée en cours (`v1.0.0-beta.4`) :**
-  - **Formulaire de contact privé :** Accessible directement dans l’application via **Paramètres → À propos** (relais sans serveur protégé par honeypot, contrôle de vélocité et temporisation locale).
-- **À l’ouverture publique (`v1.0.0`) :**
-  - **Signaler un bug ou proposer une idée :** via GitHub Issues (modèles prêts dans `.github/ISSUE_TEMPLATE/`).
-  - **Soutenir le projet :** via Ko-fi *(bientôt disponible lors du lancement public `v1.0.0`)*.
+- **Formulaire de contact privé :** Accessible directement dans l’application via **Paramètres → À propos** (relais Web3Forms sans serveur, protégé par honeypot, contrôle de vélocité et temporisation locale).
+- **Signaler un bug ou proposer une idée :** via GitHub Issues (modèles prêts dans `.github/ISSUE_TEMPLATE/`, activés dans l’interface via `FEATURE_FLAGS.publicRepoLinks` au passage en dépôt public).
+- **Soutenir le projet :** carte Ko-fi pilotée par `FEATURE_FLAGS.kofiEnabled` *(activée dès l’ouverture de la page Ko-fi)*.
 
 ---
 

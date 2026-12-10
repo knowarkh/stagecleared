@@ -1289,7 +1289,7 @@ export function WrappedView() {
                 format === 'post' ? 'pt-1.5 text-[9px]' : 'pt-2.5 text-[10px]'
               }`}
             >
-              <span>{isEn ? 'Generated on StageCleared.com' : 'Généré sur StageCleared.com'}</span>
+              <span>{isEn ? 'Generated on stagecleared.arkhworks.com' : 'Généré sur stagecleared.arkhworks.com'}</span>
               <span className={`font-mono ${isRetro ? 'text-amber-300 font-bold' : ''}`}>
                 {isRetro ? 'STAGE CLEARED! • 16-BIT' : 'Local-First Gaming'}
               </span>

@@ -75,6 +75,9 @@ export async function getUpcomingIgdbGames(
     }
 
     const rawGames = (await res.json()) as IgdbRawGame[];
+    if (!Array.isArray(rawGames)) {
+      return { games: [] };
+    }
     return {
       games: rawGames.map(normalizeIgdbGame),
     };
@@ -102,6 +105,9 @@ export async function getGotyPretenders(
     }
 
     const rawGames = (await res.json()) as IgdbRawGame[];
+    if (!Array.isArray(rawGames)) {
+      return { games: [] };
+    }
     return {
       games: rawGames.map(normalizeIgdbGame),
     };

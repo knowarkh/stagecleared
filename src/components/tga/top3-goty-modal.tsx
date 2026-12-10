@@ -1305,7 +1305,7 @@ export function TgaShareModal({
 
               <div className="text-right">
                 <span className="text-[11px] font-black uppercase tracking-widest text-amber-400 block">
-                  StageCleared.com
+                  stagecleared.arkhworks.com
                 </span>
                 <span className="text-[10px] text-neutral-400 font-mono">
                   100% Local-First Gaming
@@ -1540,7 +1540,7 @@ export function TgaShareModal({
                 <span>#TheGameAwards • Mon Palmarès Personnalisé {year}</span>
               </div>
               <div className="flex items-center gap-3">
-                <span>Généré sur StageCleared.com</span>
+                <span>Généré sur stagecleared.arkhworks.com</span>
               </div>
             </div>
           </div>
@@ -1582,7 +1582,7 @@ export function TgaShareModal({
 
               <div className="text-right">
                 <span className="text-[10px] font-black uppercase tracking-widest text-amber-400 block">
-                  StageCleared.com
+                  stagecleared.arkhworks.com
                 </span>
                 <span className="text-[9px] text-neutral-400 font-mono">
                   100% Local-First Gaming
@@ -1670,7 +1670,7 @@ export function TgaShareModal({
                 </span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="font-mono">StageCleared.com</span>
+                <span className="font-mono">stagecleared.arkhworks.com</span>
               </div>
             </div>
           </div>
