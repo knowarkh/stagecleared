@@ -1,12 +1,19 @@
 {
   "year": 2026,
-  "updatedAt": "2026-12-08T13:59:33.565Z",
+  "updatedAt": "2026-12-11T19:05:01.964Z",
   "categories": [
     {
       "slug": "game-of-the-year",
       "name": "Game of the Year",
       "description": "Récompense le jeu offrant la meilleure expérience absolue dans tous les domaines créatifs et techniques.",
       "nominees": [
+        {
+          "igdbId": 52189,
+          "title": "Grand Theft Auto VI",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
         {
           "igdbId": 141114,
           "title": "007 First Light",
@@ -17,12 +24,6 @@
           "igdbId": 225582,
           "title": "Control Resonant",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc64f.jpg",
-          "releaseYear": 2026
-        },
-        {
-          "igdbId": 52189,
-          "title": "Grand Theft Auto VI",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
           "releaseYear": 2026
         },
         {
@@ -51,15 +52,16 @@
       "description": "Récompense la vision créative exceptionnelle et l'innovation dans la conception et la réalisation du jeu.",
       "nominees": [
         {
-          "igdbId": 225582,
-          "title": "Control Resonant",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc64f.jpg",
-          "releaseYear": 2026
-        },
-        {
           "igdbId": 52189,
           "title": "Grand Theft Auto VI",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
+        {
+          "igdbId": 225582,
+          "title": "Control Resonant",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc64f.jpg",
           "releaseYear": 2026
         },
         {
@@ -88,6 +90,13 @@
       "description": "Distingue une écriture scénaristique et un développement narratif exceptionnels dans un jeu vidéo.",
       "nominees": [
         {
+          "igdbId": 52189,
+          "title": "Grand Theft Auto VI",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
+        {
           "igdbId": 141114,
           "title": "007 First Light",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaoiz.jpg",
@@ -106,12 +115,6 @@
           "releaseYear": 2026
         },
         {
-          "igdbId": 52189,
-          "title": "Grand Theft Auto VI",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
-          "releaseYear": 2026
-        },
-        {
           "igdbId": 347668,
           "title": "Resident Evil Requiem",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobmj0.jpg",
@@ -124,6 +127,13 @@
       "name": "Best Art Direction",
       "description": "Salue les accomplissements artistiques exceptionnels en matière de design, d'animation et de direction visuelle.",
       "nominees": [
+        {
+          "igdbId": 405460,
+          "title": "The Legend of Zelda: Ocarina of Time",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv5r.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
         {
           "igdbId": 225582,
           "title": "Control Resonant",
@@ -147,12 +157,6 @@
           "title": "Phantom Blade Zero",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cococe.jpg",
           "releaseYear": 2026
-        },
-        {
-          "igdbId": 405460,
-          "title": "The Legend of Zelda: Ocarina of Time",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv5r.jpg",
-          "releaseYear": 2026
         }
       ]
     },
@@ -162,15 +166,16 @@
       "description": "Célèbre la musique originale, les thèmes instrumentaux et la bande-son globale d'un jeu vidéo.",
       "nominees": [
         {
-          "igdbId": 381247,
-          "title": "Ace Combat 8: Wings of Theve",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob0h1.jpg",
-          "releaseYear": 2026
-        },
-        {
           "igdbId": 52189,
           "title": "Grand Theft Auto VI",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
+        {
+          "igdbId": 381247,
+          "title": "Ace Combat 8: Wings of Theve",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob0h1.jpg",
           "releaseYear": 2026
         },
         {
@@ -199,6 +204,13 @@
       "description": "Récompense l'excellence de la conception sonore, des effets audio ambiants et du mixage immersif.",
       "nominees": [
         {
+          "igdbId": 52189,
+          "title": "Grand Theft Auto VI",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
+        {
           "igdbId": 381247,
           "title": "Ace Combat 8: Wings of Theve",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob0h1.jpg",
@@ -208,12 +220,6 @@
           "igdbId": 225582,
           "title": "Control Resonant",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc64f.jpg",
-          "releaseYear": 2026
-        },
-        {
-          "igdbId": 52189,
-          "title": "Grand Theft Auto VI",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
           "releaseYear": 2026
         },
         {
@@ -236,6 +242,13 @@
       "description": "Distingue la meilleure interprétation d'un comédien ou doubleur en motion capture et voix.",
       "nominees": [
         {
+          "igdbId": 52189,
+          "title": "Manni L. Perez as Lucia Caminos – Grand Theft Auto VI",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
+        {
           "igdbId": 347668,
           "title": "Angela Sant'Albano as Grace Ashcroft – Resident Evil Requiem",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobmj0.jpg",
@@ -245,12 +258,6 @@
           "igdbId": 168667,
           "title": "Liam McIntyre as Wolverine / James Howlett – Marvel's Wolverine",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob5mk.jpg",
-          "releaseYear": 2026
-        },
-        {
-          "igdbId": 52189,
-          "title": "Manni L. Perez as Lucia Caminos – Grand Theft Auto VI",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
           "releaseYear": 2026
         },
         {
@@ -276,7 +283,8 @@
           "igdbId": 279624,
           "title": "Big Walk",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7h9m.jpg",
-          "releaseYear": 2026
+          "releaseYear": 2026,
+          "winner": true
         },
         {
           "igdbId": 305017,
@@ -316,6 +324,13 @@
       "description": "Distingue la réalisation créative et technique exceptionnelle d’un studio indépendant.",
       "nominees": [
         {
+          "igdbId": 189781,
+          "title": "Mina the Hollower",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4g15.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
+        {
           "igdbId": 279624,
           "title": "Big Walk",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7h9m.jpg",
@@ -338,12 +353,6 @@
           "title": "Mewgenics",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9n5k.jpg",
           "releaseYear": 2026
-        },
-        {
-          "igdbId": 189781,
-          "title": "Mina the Hollower",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4g15.jpg",
-          "releaseYear": 2026
         }
       ]
     },
@@ -352,6 +361,13 @@
       "name": "Best Debut Indie Game",
       "description": "Salue le premier jeu vidéo remarquable développé par un nouveau studio indépendant.",
       "nominees": [
+        {
+          "igdbId": 381237,
+          "title": "Orbitals",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc9r6.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
         {
           "igdbId": 365465,
           "title": "Dressmaker",
@@ -362,12 +378,6 @@
           "igdbId": 213016,
           "title": "Esoteric Ebb",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobakp.jpg",
-          "releaseYear": 2026
-        },
-        {
-          "igdbId": 381237,
-          "title": "Orbitals",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc9r6.jpg",
           "releaseYear": 2026
         },
         {
@@ -389,6 +399,13 @@
       "name": "Best Ongoing Game",
       "description": "Récompense le développement continu remarquable et le renouvellement de contenu au fil des saisons.",
       "nominees": [
+        {
+          "igdbId": 1942,
+          "title": "The Witcher 3: Wild Hunt",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
+          "releaseYear": 2015,
+          "winner": true
+        },
         {
           "igdbId": 185258,
           "title": "ARC Raiders",
@@ -412,12 +429,6 @@
           "title": "No Man's Sky",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocnm2.jpg",
           "releaseYear": 2016
-        },
-        {
-          "igdbId": 1942,
-          "title": "The Witcher 3: Wild Hunt",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.jpg",
-          "releaseYear": 2015
         }
       ]
     },
@@ -430,7 +441,8 @@
           "igdbId": 125633,
           "title": "Crimson Desert Enhanced",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocyjx.jpg",
-          "releaseYear": 2026
+          "releaseYear": 2026,
+          "winner": true
         },
         {
           "igdbId": 250616,
@@ -464,6 +476,13 @@
       "description": "Célèbre le meilleur jeu conçu prioritairement pour smartphones et tablettes.",
       "nominees": [
         {
+          "igdbId": 214414,
+          "title": "Where Winds Meet",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coauhs.jpg",
+          "releaseYear": 2024,
+          "winner": true
+        },
+        {
           "igdbId": 194558,
           "title": "Arknights: Endfield",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/codg98.jpg",
@@ -486,12 +505,6 @@
           "title": "Pokémon Champions",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9gu3.jpg",
           "releaseYear": 2026
-        },
-        {
-          "igdbId": 214414,
-          "title": "Where Winds Meet",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coauhs.jpg",
-          "releaseYear": 2024
         }
       ]
     },
@@ -500,6 +513,13 @@
       "name": "Best VR / AR Game",
       "description": "Récompense la meilleure expérience en réalité virtuelle ou réalité augmentée.",
       "nominees": [
+        {
+          "igdbId": 350904,
+          "title": "Little Nightmares VR: Altered Echoes",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobrbm.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
         {
           "igdbId": 335125,
           "title": "Forefront",
@@ -510,12 +530,6 @@
           "igdbId": 279128,
           "title": "Into the Radius 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co8my0.jpg",
-          "releaseYear": 2026
-        },
-        {
-          "igdbId": 350904,
-          "title": "Little Nightmares VR: Altered Echoes",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobrbm.jpg",
           "releaseYear": 2026
         },
         {
@@ -538,6 +552,13 @@
       "description": "Célèbre le meilleur jeu d'action centré sur le combat et l'intensité des mécaniques de jeu.",
       "nominees": [
         {
+          "igdbId": 250618,
+          "title": "Phantom Blade Zero",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cococe.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
+        {
           "igdbId": 381247,
           "title": "Ace Combat 8: Wings of Theve",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob0h1.jpg",
@@ -556,12 +577,6 @@
           "releaseYear": 2026
         },
         {
-          "igdbId": 250618,
-          "title": "Phantom Blade Zero",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cococe.jpg",
-          "releaseYear": 2026
-        },
-        {
           "igdbId": 331215,
           "title": "Saros",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coajye.jpg",
@@ -575,6 +590,13 @@
       "description": "Récompense la combinaison parfaite entre mécaniques d'action et exploration scénarisée.",
       "nominees": [
         {
+          "igdbId": 52189,
+          "title": "Grand Theft Auto VI",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
+        {
           "igdbId": 141114,
           "title": "007 First Light",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaoiz.jpg",
@@ -584,12 +606,6 @@
           "igdbId": 225582,
           "title": "Control Resonant",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc64f.jpg",
-          "releaseYear": 2026
-        },
-        {
-          "igdbId": 52189,
-          "title": "Grand Theft Auto VI",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
           "releaseYear": 2026
         },
         {
@@ -621,7 +637,8 @@
           "igdbId": 282831,
           "title": "The Blood of Dawnwalker",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob7ym.jpg",
-          "releaseYear": 2026
+          "releaseYear": 2026,
+          "winner": true
         },
         {
           "igdbId": 405454,
@@ -655,6 +672,13 @@
       "description": "Salue le meilleur jeu de combat en un-contre-un compétitif et technique.",
       "nominees": [
         {
+          "igdbId": 347132,
+          "title": "Marvel Tōkon: Fighting Souls",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cociit.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
+        {
           "igdbId": 126460,
           "title": "2XKO",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc7pp.jpg",
@@ -673,12 +697,6 @@
           "releaseYear": 2026
         },
         {
-          "igdbId": 347132,
-          "title": "Marvel Tōkon: Fighting Souls",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cociit.jpg",
-          "releaseYear": 2026
-        },
-        {
           "igdbId": 352409,
           "title": "My Hero Academia: All's Justice",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa2oy.jpg",
@@ -691,6 +709,13 @@
       "name": "Best Family Game",
       "description": "Distingue le meilleur jeu accessible, convivial et rassembleur pour tous les âges et en famille.",
       "nominees": [
+        {
+          "igdbId": 366893,
+          "title": "Pokémon Pokopia",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobbur.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
         {
           "igdbId": 279624,
           "title": "Big Walk",
@@ -710,12 +735,6 @@
           "releaseYear": 2026
         },
         {
-          "igdbId": 366893,
-          "title": "Pokémon Pokopia",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobbur.jpg",
-          "releaseYear": 2026
-        },
-        {
           "igdbId": 366883,
           "title": "Yoshi and the Mysterious Book",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobr0r.jpg",
@@ -729,6 +748,13 @@
       "description": "Célèbre le meilleur jeu de réflexion, de gestion économique ou de stratégie tactique.",
       "nominees": [
         {
+          "igdbId": 366893,
+          "title": "Pokémon Pokopia",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobbur.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
+        {
           "igdbId": 8042,
           "title": "Mewgenics",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9n5k.jpg",
@@ -738,12 +764,6 @@
           "igdbId": 402959,
           "title": "Planet Zoo 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc5at.jpg",
-          "releaseYear": 2026
-        },
-        {
-          "igdbId": 366893,
-          "title": "Pokémon Pokopia",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobbur.jpg",
           "releaseYear": 2026
         },
         {
@@ -765,6 +785,13 @@
       "name": "Best Sports / Racing Game",
       "description": "Distingue le meilleur jeu de simulation sportive traditionnelle ou de course automobile.",
       "nominees": [
+        {
+          "igdbId": 381248,
+          "title": "Star Wars: Galactic Racer",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobihx.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
         {
           "igdbId": 408819,
           "title": "EA Sports FC 27",
@@ -788,12 +815,6 @@
           "title": "Screamer",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaafo.jpg",
           "releaseYear": 2026
-        },
-        {
-          "igdbId": 381248,
-          "title": "Star Wars: Galactic Racer",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobihx.jpg",
-          "releaseYear": 2026
         }
       ]
     },
@@ -806,7 +827,8 @@
           "igdbId": 279624,
           "title": "Big Walk",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7h9m.jpg",
-          "releaseYear": 2026
+          "releaseYear": 2026,
+          "winner": true
         },
         {
           "igdbId": 403310,
@@ -846,6 +868,13 @@
       "description": "Honore le jeu ou la technologie faisant progresser l'accessibilité logicielle et matérielle pour tous.",
       "nominees": [
         {
+          "igdbId": 168667,
+          "title": "Marvel's Wolverine",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob5mk.jpg",
+          "releaseYear": 2026,
+          "winner": true
+        },
+        {
           "igdbId": 337738,
           "title": "Assassin's Creed Black Flag Resynced",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobyue.jpg",
@@ -864,12 +893,6 @@
           "releaseYear": 2026
         },
         {
-          "igdbId": 168667,
-          "title": "Marvel's Wolverine",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob5mk.jpg",
-          "releaseYear": 2026
-        },
-        {
           "igdbId": 337031,
           "title": "Rhythm Heaven Groove",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobwkn.jpg",
@@ -882,6 +905,13 @@
       "name": "Most Anticipated Game",
       "description": "Récompense le jeu en cours de développement suscitant la plus forte attente auprès du public.",
       "nominees": [
+        {
+          "igdbId": 194662,
+          "title": "The Witcher IV",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co95i0.jpg",
+          "releaseYear": 2028,
+          "winner": true
+        },
         {
           "igdbId": 92550,
           "title": "Fable",
@@ -905,12 +935,6 @@
           "title": "Resident Evil Veronica",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocsoe.jpg",
           "releaseYear": 2027
-        },
-        {
-          "igdbId": 194662,
-          "title": "The Witcher IV",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co95i0.jpg",
-          "releaseYear": 2028
         }
       ]
     },
@@ -923,10 +947,11 @@
           "igdbId": 9763515,
           "title": "A Dream of Silence ReVamped",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
-          "releaseYear": 2026
+          "releaseYear": 2026,
+          "winner": true
         },
         {
-          "igdbId": 9310505,
+          "igdbId": 434597,
           "title": "Create Aeronautics",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/nocover.jpg",
           "releaseYear": 2026
@@ -960,7 +985,8 @@
           "igdbId": 52189,
           "title": "Grand Theft Auto VI",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
-          "releaseYear": 2026
+          "releaseYear": 2026,
+          "winner": true
         },
         {
           "igdbId": 405460,
@@ -994,6 +1020,13 @@
       "description": "Honore la meilleure adaptation d'une franchise de jeu vidéo en film, série ou média dérivé.",
       "nominees": [
         {
+          "igdbId": 832981,
+          "title": "Resident Evil (feature film) – Constantin Film, PlayStation Productions / Columbia Pictures; based on Resident Evil by Capcom",
+          "coverUrl": "",
+          "releaseYear": 2026,
+          "winner": true
+        },
+        {
           "igdbId": 822647,
           "title": "Cyberpunk: Edgerunners 2 (anime series) – Trigger, CD Projekt Red / Netflix; based on Cyberpunk 2077 by CD Projekt Red",
           "coverUrl": "",
@@ -1012,12 +1045,6 @@
           "releaseYear": 2026
         },
         {
-          "igdbId": 832981,
-          "title": "Resident Evil (feature film) – Constantin Film, PlayStation Productions / Columbia Pictures; based on Resident Evil by Capcom",
-          "coverUrl": "",
-          "releaseYear": 2026
-        },
-        {
           "igdbId": 804308,
           "title": "The Super Mario Galaxy Movie (animated film) – Illumination, Nintendo / Universal Pictures; based on Mario by Nintendo",
           "coverUrl": "",
@@ -1031,6 +1058,13 @@
       "description": "Distingue le jeu offrant la scène compétitive et l’expérience de tournoi la plus aboutie.",
       "nominees": [
         {
+          "igdbId": 115,
+          "title": "League of Legends",
+          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
+          "releaseYear": 2009,
+          "winner": true
+        },
+        {
           "igdbId": 242408,
           "title": "Counter-Strike 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaczd.jpg",
@@ -1041,12 +1075,6 @@
           "title": "Dota 2",
           "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coduns.jpg",
           "releaseYear": 2013
-        },
-        {
-          "igdbId": 115,
-          "title": "League of Legends",
-          "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/coc99o.jpg",
-          "releaseYear": 2009
         },
         {
           "igdbId": 79392,
@@ -1068,6 +1096,13 @@
       "description": "Récompense le joueur professionnel ayant délivré les performances les plus impressionnantes de l’année.",
       "nominees": [
         {
+          "igdbId": 840997,
+          "title": "Ilya \"Yatoro\" Mulyarchuk (Team Spirit)",
+          "coverUrl": "",
+          "releaseYear": 2026,
+          "winner": true
+        },
+        {
           "igdbId": 855401,
           "title": "Jung \"Chovy\" Ji-hoon (Gen.G)",
           "coverUrl": "",
@@ -1086,12 +1121,6 @@
           "releaseYear": 2026
         },
         {
-          "igdbId": 840997,
-          "title": "Ilya \"Yatoro\" Mulyarchuk (Team Spirit)",
-          "coverUrl": "",
-          "releaseYear": 2026
-        },
-        {
           "igdbId": 888298,
           "title": "Mathieu \"ZywOo\" Herbaut (Team Vitality)",
           "coverUrl": "",
@@ -1104,6 +1133,13 @@
       "name": "Best Esports Team",
       "description": "Salue l’organisation ou l’équipe ayant dominé les compétitions mondiales de la saison.",
       "nominees": [
+        {
+          "igdbId": 869655,
+          "title": "Team Vitality (Counter-Strike 2)",
+          "coverUrl": "",
+          "releaseYear": 2026,
+          "winner": true
+        },
         {
           "igdbId": 854812,
           "title": "Gen.G (League of Legends)",
@@ -1133,12 +1169,6 @@
           "title": "Team Spirit (Dota 2)",
           "coverUrl": "",
           "releaseYear": 2026
-        },
-        {
-          "igdbId": 869655,
-          "title": "Team Vitality (Counter-Strike 2)",
-          "coverUrl": "",
-          "releaseYear": 2026
         }
       ]
     },
@@ -1148,6 +1178,13 @@
       "description": "Salue un créateur de contenu ou streamer ayant eu un impact positif majeur sur la communauté.",
       "nominees": [
         {
+          "igdbId": 814042,
+          "title": "IShowSpeed",
+          "coverUrl": "",
+          "releaseYear": 2026,
+          "winner": true
+        },
+        {
           "igdbId": 853493,
           "title": "CDawg",
           "coverUrl": "",
@@ -1156,12 +1193,6 @@
         {
           "igdbId": 881830,
           "title": "Cellbit",
-          "coverUrl": "",
-          "releaseYear": 2026
-        },
-        {
-          "igdbId": 814042,
-          "title": "IShowSpeed",
           "coverUrl": "",
           "releaseYear": 2026
         },
